@@ -25,6 +25,51 @@ describe a component's look move to its module; arbitrary values (`[...]`) becom
 become a component or a `cva`-style variant map (only add `class-variance-authority` if more than a few components
 need variants — otherwise a small local `variants` object).
 
+## The theme config (owner direction, 24 Nov 2026): a MUI-style `createTheme`
+
+The owner wants theming through **one config object, like Material UI's `createTheme`**, so nobody edits CSS to restyle the app.
+Do **not** install `@mui/*` (it would bring its own components and look); build the same idea on our tokens.
+
+```ts
+// core/theme/theme.ts: the only file a designer edits
+export const theme = createTheme({
+  palette: {
+    light: { primary: '#1C1C1F', accent: '#F2DC3B', surface: '#FFFFFF', ink: '#1C1C1F', good: '#…', bad: '#…', series: ['#…', /* 8 */] },
+    dark:  { /* same keys */ },
+  },
+  typography: { fontFamily: { text: 'var(--font-inter-tight)', mono: 'var(--font-geist-mono)', arabic: 'var(--font-plex-arabic)' },
+                scale: { h1: { size: 'clamp(…)', weight: 650, tracking: '…' }, body: {…}, caption: {…} } },
+  spacing: 4,                       // base unit; theme.spacing(3) -> 12px; the page frame (--ff-page-x/-top/-max) lives here
+  shape: { radius: { sm: 8, md: 14, lg: 22, pill: 999 } },
+  shadows: { card: '…', pop: '…' },
+  breakpoints: { sm: 640, md: 768, lg: 1024, xl: 1440 },
+  motion: { spring: '…', liquid: '…', liquidSoft: '…' },
+  components: {                     // per-component defaults and variant styling, no CSS edit needed
+    Button: { defaultProps: { variant: 'primary' }, variants: { primary: { background: 'palette.ink', color: 'palette.onInk' } } },
+    Card:   { radius: 'lg', shadow: 'card' },
+  },
+});
+```
+
+- `createTheme(config, overrides?)` validates the config (types), fills defaults, and returns the resolved theme.
+- **`ThemeProvider`** (server component) writes the theme as CSS variables on `<html>` (`data-theme`, `data-palette`, the generated `tokens.css`)
+  so there is no flash and no runtime cost; **`useTheme()`** gives client code the same object (charts need colours as values).
+- **Per-organisation brand**: the `custom` palette is `createTheme(theme, { palette: brand.tokens })` from the organisation's stored brand
+  (what `brandOf()` does today), so a tenant is re-themed by data, not code.
+- **Component overrides**: every `components/ui/<Name>` reads its defaults and variants from `theme.components.<Name>` (through CSS variables
+  the provider emits, e.g. `--c-button-primary-bg`), so a variant or a default prop changes in `theme.ts` only. Its `.module.css` holds structure
+  and states and references those variables and the tokens; it never contains a raw colour.
+- A build step (`build-tokens`) may still generate `tokens.css` from the theme for server rendering, but **`theme.ts` is the one source** and
+  generated files are never edited.
+- Dark/light and palette switching only swap the variable set; nothing re-renders.
+
+### Acceptance additions
+- [ ] `createTheme`, `ThemeProvider`, `useTheme` exist with types and tests (defaults filled, overrides merged, invalid config rejected).
+- [ ] Changing `palette.light.accent` in `theme.ts` alone re-colours every consumer (a test renders a component under two themes and asserts the
+      resolved variables differ).
+- [ ] `components` overrides work for at least Button, Card, Text and Modal (the pattern the rest of Phase 6 follows).
+- [ ] The parity test (below) still passes with the default theme: the default theme reproduces today's look exactly.
+
 ## Deliverables — `frontend/core/theme/`
 
 | File | Contents |
