@@ -37,7 +37,11 @@ Read, in order: `docs/frontend-refactor/README.md`, `phase-05-theme-and-styling.
 conflict), the Python backend.
 
 **Rules**
-- The look must not change. Same token names (`--ff-*`) so existing `.module.css` keep working.
+- The look must not change. Theming is **shadcn-style CSS variables in `core/theme/theme.css`** (read `phase-05` first): no `@mui/*`, no `createTheme`, no generator
+  script, no TypeScript theme object. Keep the old `--ff-*` names as aliases so existing `.module.css` keep working. Reuse the token extraction you already did; drop
+  `build-tokens.ts` and the per-token `.ts` files.
+- shadcn dependencies (`class-variance-authority`, `clsx`, `tailwind-merge`, `radix-ui`, `tw-animate-css`), `components.json` and `core/utils/cn.ts` are added by Claude;
+  merge `refactor/frontend` to get them. `npx shadcn@latest add <name>` is fine afterwards; if it needs another package, add only that (separate commit, `package.json` + lockfile only).
 - Component folder: `Name.tsx`, `index.ts`, `Name.module.css`, `Name.test.tsx`; no catch-all barrel.
 - Keep the SPDX header on every file; run `corepack pnpm exec prettier --write <files>`.
 - Use `corepack pnpm`, not `pnpm`; run npm/Playwright from the junction `C:\Users\basil\fpa` (the `&` in the folder name breaks cmd).

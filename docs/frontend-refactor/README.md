@@ -40,7 +40,7 @@ The frontend (`frontend/`, Next.js 16, React 19) works but is not unified:
 | --- | --- |
 | HTTP | **Native `fetch`**, one client in `core/http`. axios is removed. Works in server components, route handlers and the browser; supports streaming and Next cache tags. |
 | State | **TanStack Query for server state, Zustand for client (UI/session) state.** Context only for dependency injection (providers), never for state that changes often. |
-| Styling | **Tailwind stays for layout/utility composition; component-specific design goes in `<Name>.module.css`.** All values come from tokens defined in `core/theme/theme.ts`. No hex colours, no inline styles (except truly dynamic values such as a computed width, which go through a CSS variable). |
+| Styling | **shadcn/ui components on Tailwind 4, themed by CSS variables in one file (`core/theme/theme.css`).** Tailwind utilities with semantic colours do most styling; `<Name>.module.css` only for bespoke design (glass, liquid motion). No theme framework, no TypeScript theme object, no generator, no MUI. No hex colours, no inline styles (except truly dynamic values such as a computed width, which go through a CSS variable). |
 | RBAC / ACS | Moved into `core/migration/access/` behind one facade; later the facade switches to a backend fetcher without callers changing. |
 | i18n | One provider, typed keys, `en` / `ar` catalogues per feature. Runtime DOM translation is phased out for interface text. |
 | Execution | Foundations are horizontal (Phases 0–7); features are then migrated as vertical slices (Phase 8) so the app keeps working between slices. |
@@ -60,7 +60,7 @@ frontend/
     query/                  queryClient, queryKeys factory, shared hooks helpers
     store/                  Zustand stores (ui, preferences, session)
     i18n/                   provider, messages/{en,ar}/<feature>.json, formatters, rtl
-    theme/                  theme.ts (tokens), build script output tokens.css, palettes
+    theme/                  theme.css (all design variables: light, dark, palettes), brand.ts, cssVar.ts
     migration/access/       Role, resources, actions, access map, getAccessPolicy() facade
   components/
     ui/<Name>/              generic design-system components: Name.tsx, index.ts, Name.module.css, Name.test.tsx
@@ -126,7 +126,7 @@ Phases 3, 4, 5, 7 only depend on Phase 0 and can run in parallel with 1–2 if w
 The hard rules in the root `CLAUDE.md` (default dashboard layout, fit-and-scroll page frame, liquid hover, liquid
 motion, dotted numbers, one accent colour) and the project skill `.claude/skills/frontier-design-system/SKILL.md`
 describe the look this refactor must keep. Their tokens (`--ff-*`, `--ff-series-1…8`, `--ff-page-*`, `--ff-dvh`,
-`--ios-spring`, `--ff-liquid*`) become the seed of `theme.ts` (Phase 5). The components they name
+`--ios-spring`, `--ff-liquid*`) become the seed of `theme.css` (Phase 5). The components they name
 (`PackDashboard`, `DashboardSwitcher`, `AnalyseModal`, `InsightModal`, `PageTransition`, `PopupMotion`, `DotNumber`)
 move only as a whole and keep their behaviour. When a file path in those rules changes, update the rule's path in
 the same commit.

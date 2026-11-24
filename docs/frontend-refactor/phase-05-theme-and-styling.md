@@ -1,101 +1,101 @@
-# Phase 5 — Theme tokens and the styling system
+# Phase 5 — Theming and styling (shadcn/ui approach)
 
-**Goal:** keep the current look exactly, but make every design value come from one typed source, so a visual change
-is a token change, not a CSS hunt.
+**Goal:** keep today's look exactly, but make restyling a one-file job: every colour, radius, font and shadow is a CSS variable in
+**one theme file**, and the UI components (shadcn/ui, restyled to this look) read only those variables. No theme framework, no generator,
+no TypeScript theme object. (Owner decision, 24 Nov 2026: *no MUI-style `createTheme`; a simple mechanism; use shadcn and style it properly.*)
 
 ## Today
-- `app/globals.css`, 4,040 lines: Tailwind import, `@theme`, `@layer base`, dark/light (`data-theme`), palettes
-  (`data-palette`, incl. `custom` set from the organisation's brand in `app/layout.tsx` `brandOf()`), ~296 custom
-  properties (`--ff-*`, `--ff-series-1…8`, `--ff-page-*`, `--ios-spring`, `--ff-liquid*` …), and **feature styles**
-  (chat, nav rail, ResultChart, Arabic layer, personalisation, voice, sidebar, login …).
+- `app/globals.css`, 4,040 lines: Tailwind import, `@theme`, `@layer base`, dark/light (`data-theme`), palettes (`data-palette`, incl. `custom`
+  set from the organisation's brand in `app/layout.tsx` `brandOf()`), ~296 custom properties (`--ff-*`, `--ff-series-1…8`, `--ff-page-*`,
+  `--ios-spring`, `--ff-liquid*` …), and **feature styles** (chat, nav rail, ResultChart, Arabic layer, personalisation, voice, sidebar, login …).
 - 61 `.module.css` files, Tailwind classes in ~100 files, 558 inline `style={{}}`, 310 hex colours in TSX.
 - `@nvidia/foundations-react-core` components (8 files) restyled from `globals.css`.
 
-## Styling policy (owner decision)
+## The mechanism: shadcn's CSS-variable theme
+
+shadcn/ui themes with **semantic CSS variables** that Tailwind 4 maps to utilities, so a component says `bg-card text-card-foreground` and the
+look comes from the variables. To restyle the app, change the variables; no component or CSS module is edited.
+
+```css
+/* core/theme/theme.css: the one file a designer edits */
+:root {                                   /* light */
+  --radius: 0.875rem;
+  --background: …;  --foreground: …;      /* page surface and text            (today: --ff-bg / ink) */
+  --card: …;        --card-foreground: …;
+  --popover: …;     --popover-foreground: …;
+  --primary: …;     --primary-foreground: …;   /* the main action: ink          */
+  --secondary: …;   --secondary-foreground: …;
+  --muted: …;       --muted-foreground: …;
+  --accent: …;      --accent-foreground: …;    /* shadcn's hover surface, NOT our yellow */
+  --brand: …;       --brand-foreground: …;     /* our one accent colour (#F2DC3B), kept as its own token */
+  --destructive: …; --good: …;
+  --border: …;      --input: …;       --ring: …;
+  --chart-1: …; … --chart-8: …;         /* today's --ff-series-1…8 */
+  --font-sans: …;   --font-mono: …;     --font-arabic: …;
+  --shadow-card: …; --shadow-pop: …;
+}
+[data-theme='dark'] { /* same variables */ }
+[data-palette='…']  { /* organisation palettes override a few of them */ }
+```
+
+and in `app/globals.css` (small): `@import 'tailwindcss'; @import 'tw-animate-css'; @import '../core/theme/theme.css';`,
+`@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));` (already there) and an `@theme inline { --color-background: var(--background); … }`
+block mapping every variable to a Tailwind colour, radius, shadow and font. Existing `--ff-*` names stay as aliases of the new variables
+(`--ff-accent: var(--brand)`), so the 61 module files and every `var(--ff-…)` keep working until Phase 8 rewrites them.
+
+- **Per-organisation brand** keeps working as today: `brandOf()` sets a few variables on `<html style>`; they override the defaults.
+- **Charts** read variables with a tiny helper `cssVar('--chart-1')` (no theme object).
+- **Dark/light/palette switching** only swaps the variable set.
+
+## Styling policy
 
 | Use | When |
 | --- | --- |
-| **Tailwind utilities** | layout and composition in feature/page code: flex/grid, gap, padding/margin from the spacing scale, responsive variants, `sr-only`. Tailwind's theme is mapped to our tokens, so `bg-surface`, `text-ink`, `gap-page` exist and raw palette classes (`bg-gray-800`, `text-[#…]`, `p-[13px]`) are not allowed. |
-| **`<Name>.module.css`** | a component's own design: its surfaces, states (hover/focus/active/disabled), animation, variants, pseudo-elements, anything with more than a handful of utilities or any selector logic. Values only through `var(--token)`. |
-| **`globals.css`** | only: Tailwind import + `@theme` mapping, reset/base, the generated token file, `html` attributes (`data-theme`, `data-palette`, `data-zoom`, `data-text`, `dir`). Target < 300 lines. |
-| **inline `style`** | only for runtime values (computed width, chart coordinates) and then via a custom property: `style={{ '--w': pct }}` + CSS `width: var(--w)`. |
+| **Tailwind utilities** with the semantic colours (`bg-card`, `text-muted-foreground`, `rounded-lg`) | layout, composition and most component styling, as shadcn does. No raw palette classes, no arbitrary values (`bg-[#fff]`, `p-[13px]`) |
+| **`cva` variants** | a component's variants and sizes (shadcn convention: `buttonVariants`) |
+| **`<Name>.module.css`** | only a component's bespoke design that utilities express badly: glass surfaces, liquid-motion springs, pseudo-elements, keyframes. Values still come from the variables |
+| **`globals.css`** | Tailwind import, theme import, `@theme inline` mapping, reset/base, `html` attributes. Target < 300 lines |
+| **inline `style`** | only a runtime value passed as a CSS variable (`style={{ '--w': pct }}`) |
 
-Review existing Tailwind usage against this table in Phase 8 slices ("have a second look"): long utility strings that
-describe a component's look move to its module; arbitrary values (`[...]`) become tokens; duplicated class strings
-become a component or a `cva`-style variant map (only add `class-variance-authority` if more than a few components
-need variants — otherwise a small local `variants` object).
+Review of existing Tailwind usage ("have a second look", owner): long utility strings that describe a component's look move into that component
+(a shadcn-style `cva` or its module); duplicated class strings become a component.
 
-## The theme config (owner direction, 24 Nov 2026): a MUI-style `createTheme`
+## shadcn setup
 
-The owner wants theming through **one config object, like Material UI's `createTheme`**, so nobody edits CSS to restyle the app.
-Do **not** install `@mui/*` (it would bring its own components and look); build the same idea on our tokens.
-
-```ts
-// core/theme/theme.ts: the only file a designer edits
-export const theme = createTheme({
-  palette: {
-    light: { primary: '#1C1C1F', accent: '#F2DC3B', surface: '#FFFFFF', ink: '#1C1C1F', good: '#…', bad: '#…', series: ['#…', /* 8 */] },
-    dark:  { /* same keys */ },
-  },
-  typography: { fontFamily: { text: 'var(--font-inter-tight)', mono: 'var(--font-geist-mono)', arabic: 'var(--font-plex-arabic)' },
-                scale: { h1: { size: 'clamp(…)', weight: 650, tracking: '…' }, body: {…}, caption: {…} } },
-  spacing: 4,                       // base unit; theme.spacing(3) -> 12px; the page frame (--ff-page-x/-top/-max) lives here
-  shape: { radius: { sm: 8, md: 14, lg: 22, pill: 999 } },
-  shadows: { card: '…', pop: '…' },
-  breakpoints: { sm: 640, md: 768, lg: 1024, xl: 1440 },
-  motion: { spring: '…', liquid: '…', liquidSoft: '…' },
-  components: {                     // per-component defaults and variant styling, no CSS edit needed
-    Button: { defaultProps: { variant: 'primary' }, variants: { primary: { background: 'palette.ink', color: 'palette.onInk' } } },
-    Card:   { radius: 'lg', shadow: 'card' },
-  },
-});
-```
-
-- `createTheme(config, overrides?)` validates the config (types), fills defaults, and returns the resolved theme.
-- **`ThemeProvider`** (server component) writes the theme as CSS variables on `<html>` (`data-theme`, `data-palette`, the generated `tokens.css`)
-  so there is no flash and no runtime cost; **`useTheme()`** gives client code the same object (charts need colours as values).
-- **Per-organisation brand**: the `custom` palette is `createTheme(theme, { palette: brand.tokens })` from the organisation's stored brand
-  (what `brandOf()` does today), so a tenant is re-themed by data, not code.
-- **Component overrides**: every `components/ui/<Name>` reads its defaults and variants from `theme.components.<Name>` (through CSS variables
-  the provider emits, e.g. `--c-button-primary-bg`), so a variant or a default prop changes in `theme.ts` only. Its `.module.css` holds structure
-  and states and references those variables and the tokens; it never contains a raw colour.
-- A build step (`build-tokens`) may still generate `tokens.css` from the theme for server rendering, but **`theme.ts` is the one source** and
-  generated files are never edited.
-- Dark/light and palette switching only swap the variable set; nothing re-renders.
-
-### Acceptance additions
-- [ ] `createTheme`, `ThemeProvider`, `useTheme` exist with types and tests (defaults filled, overrides merged, invalid config rejected).
-- [ ] Changing `palette.light.accent` in `theme.ts` alone re-colours every consumer (a test renders a component under two themes and asserts the
-      resolved variables differ).
-- [ ] `components` overrides work for at least Button, Card, Text and Modal (the pattern the rest of Phase 6 follows).
-- [ ] The parity test (below) still passes with the default theme: the default theme reproduces today's look exactly.
+- Tooling files (**Claude adds these**; Gemini does not touch `package.json` for them): `components.json` (aliases: `ui` → `@/components/ui`,
+  `utils` → `@/core/utils/cn`, css → `app/globals.css`, empty `tailwind.config` for Tailwind 4, `rsc: true`), `core/utils/cn.ts`
+  (`clsx` + `tailwind-merge`), dependencies `class-variance-authority`, `clsx`, `tailwind-merge`, `radix-ui`, `tw-animate-css`.
+  Not added: `lucide-react` (icons stay in our own `components/icons`).
+- Components are **copied into the repo** (`npx shadcn@latest add button …`, or copy the source), then **owned and restyled by us**. The CLI writes flat
+  files (`components/ui/button.tsx`); move each into its folder (Phase 6 convention) and fix its imports.
+- A shadcn component is only "done" when its variables, radii, shadows, focus ring, sizes and motion reproduce the current component's look.
 
 ## Deliverables — `frontend/core/theme/`
 
 | File | Contents |
 | --- | --- |
-| `tokens/color.ts` | the palettes: `linear` dark + light, the others under `data-palette`, `custom` keys (`accent`, `accent_deep`, … as in `brandOf()`), series 1–8, semantic aliases (`ink`, `surface`, `line`, `title`, `good`, `bad`, `accent`) |
-| `tokens/space.ts`, `radius.ts`, `shadow.ts`, `font.ts`, `motion.ts`, `zIndex.ts`, `breakpoints.ts` | scales, including the `clamp()` page frame values and springs from the root `CLAUDE.md` |
-| `theme.ts` | `export const theme = { color, space, … } as const` + `type Theme` |
-| `build-tokens.ts` | script (run in `prebuild`/`predev` and in CI check mode) that writes `core/theme/tokens.css` (`:root`, `[data-theme=light]`, `[data-palette=…]`) and the Tailwind `@theme` block. Output is committed and checked for drift. |
-| `cssVar.ts` | `cssVar('color.accent')` typed helper for the rare TS need (charts) |
-| `brand.ts` | `brandOf()` moved from `app/layout.tsx`, typed against `tokens/color.ts` |
-| `README.md` | how to change a colour/spacing, the styling policy table |
+| `theme.css` | all variables above, light + dark + palettes; the single source of every design value |
+| `brand.ts` | `brandOf()` moved from `app/layout.tsx`, mapping the organisation's stored palette onto the variables |
+| `cssVar.ts` | `cssVar('--chart-1')` for the few TypeScript readers (charts) |
+| `theme.parity.test.ts` | the look-preservation test (below) |
+| `README.md` | how to change a colour, radius, font; the styling policy table |
 
-### How to extract without changing the look
-1. Parse the current `:root`, `@theme`, `[data-theme]`, `[data-palette]` blocks into `tokens/*` — same names, same
-   values (keep `--ff-*` names so the 61 module files keep working).
-2. Generate `tokens.css`; replace those blocks in `globals.css` with `@import './tokens.css'` (path under `core/theme`).
-   **Token parity test** (`core/theme/tokens.parity.test.ts`): parse the original `:root`, `[data-theme]` and `[data-palette]` blocks (kept as `core/theme/__fixtures__/globals.original.css` from the baseline commit) and assert every custom property exists in the generated `tokens.css` with the identical value.
-3. Move each **feature section** of `globals.css` (the commented blocks: chat, nav rail, ResultChart, Arabic, voice,
-   sidebar, login, personalisation …) into the module CSS of the component that owns it. Global class names used by
-   many components (`.ff-topbar-glass`, `.ff-accent-pink`, …) become either a `components/ui` component or a small
-   `core/theme/utilities.css` — listed and justified in the README. One section per commit, smoke suite per commit.
-4. Hex colours in TSX (310) and inline styles (558) are replaced in Phase 8 per slice; add a lint rule now that
-   blocks new ones (Phase 10 makes it an error).
+### Preserving the look without screenshots
+1. Extract the current `:root`, `@theme`, `[data-theme]`, `[data-palette]` blocks from `globals.css` into `theme.css` with the same values; add the
+   shadcn semantic variables as new names defined *from* those values (`--primary: var(--ff-ink)`), and keep every old `--ff-*` name.
+2. **Parity test** (`core/theme/theme.parity.test.ts`): keep the original blocks as `core/theme/__fixtures__/globals.original.css` (from the baseline commit),
+   parse both, and assert every original custom property exists in the new theme with the identical resolved value (light, dark and each palette).
+3. Move each **feature section** of `globals.css` (chat, nav rail, ResultChart, Arabic, voice, sidebar, login …) into the module CSS of the component
+   that owns it, one section per commit; run the smoke suite after each. Global classes used by many components (`.ff-topbar-glass`,
+   `.ff-accent-pink` …) become a component or a small `core/theme/utilities.css`, justified in the README.
+4. Hex colours in TSX (310) and inline styles (558) are replaced per slice in Phase 8; a lint rule blocks new ones now (error in Phase 10).
 
 ## Acceptance
-- [ ] `theme.ts` is the only place a design value is defined; `tokens.css` is generated and drift-checked in CI.
+- [ ] `theme.css` is the only place a design value is defined; changing `--primary` or `--radius` there restyles every shadcn component (a test renders a component
+      under two variable sets and asserts the resolved style differs).
+- [ ] The parity test passes: every original custom property is present with the same value, for light, dark and each palette, including the `custom` brand keys.
 - [ ] `globals.css` < 300 lines.
-- [ ] The token parity test passes (every original custom property present with the same value, for the light, dark and each palette block, including the `custom` brand keys). No screenshots.
+- [ ] shadcn tooling in place (`components.json`, `cn`, dependencies) and at least Button, Card, Input, Dialog, Popover, Tooltip, Tabs, Select, Table, Badge,
+      Skeleton and Toast restyled to the current look (Phase 6 finishes the rest).
+- [ ] No generator script, no TypeScript theme object, no `@mui/*`.
 - [ ] `.claude/skills/frontier-design-system/SKILL.md` updated where it points at `globals.css` for tokens.

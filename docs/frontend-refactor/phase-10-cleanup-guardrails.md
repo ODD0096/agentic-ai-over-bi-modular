@@ -51,7 +51,7 @@ match the repo) with the architecture diagram from the master plan.
 - `react/jsx-no-literals` (or i18next plugin) as error, with the agreed allow-list.
 - Stylelint for module CSS: `color-no-hex`, `declaration-property-value-disallowed-list` for raw px on spacing
   properties, logical properties preferred.
-- CI: `build-tokens --check`, `check-messages`, `knip` (no new unused deps), component folder convention check
+- CI: `check-messages`, `knip` (no new unused deps), component folder convention check
   (`components/ui/*/` has the 4 files).
 - Update `frontend/CLAUDE.md`, `.cursor/rules/`, `.coderabbit.yaml` (review rules) and
   `.claude/skills/frontier-design-system` to the final conventions.
