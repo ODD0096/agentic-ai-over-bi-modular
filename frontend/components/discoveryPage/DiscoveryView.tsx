@@ -5,12 +5,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { rulesApi } from '@/api/rules';
-import {
-	globalSearchCountsFromResponse,
-	globalSearchItemsFromResponse,
-	searchApi,
-} from '@/api/search';
+import { ruleService } from '@core/services/rules';
+import { searchService } from '@core/services/search';
+import { plainError } from '@lib/failText';
 import { Placeholders } from '@/assets/images/placeholders';
 import { BackPanelLayout } from '@/common/BackPanelLayout';
 import { Button } from '@/common/Button';
@@ -36,7 +33,7 @@ import {
 import { ButtonTheme, Size } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { TextMatchOption } from '@/enums/search';
-import { notifyRulesChanged } from '@/hooks/useRulesChanged';
+import { notifyRulesChanged } from '@hooks/useRulesChanged';
 import type { DiscoveryFilters, DiscoverySearch } from '@/types/discovery';
 import type { RuleTagDraft } from '@/types/rules';
 import type { GlobalSearchItem, GlobalSearchRequest } from '@/types/search';
@@ -227,14 +224,20 @@ export const DiscoveryView = ({ initialQuery = '', handoverId = '' }: DiscoveryV
 		if (applied === null || appliedMatchesNothing) return;
 
 		const abort = new AbortController();
-		void searchApi
-			.globalSearch(discoveryRequest(applied, selectedTab), abort)
-			.then((response) => {
+		void searchService.globalSearch(discoveryRequest(applied, selectedTab), abort.signal).then(
+			(response) => {
 				if (abort.signal.aborted) return;
-				setListError(response.error ? (response.message ?? 'Request failed') : null);
-				setItems(globalSearchItemsFromResponse(response));
+				setListError(null);
+				setItems(response.data);
 				setAnsweredKey(searchKey);
-			});
+			},
+			(failure) => {
+				if (abort.signal.aborted) return;
+				setListError(plainError(failure) || 'Request failed');
+				setItems([]);
+				setAnsweredKey(searchKey);
+			},
+		);
 
 		return () => abort.abort();
 	}, [applied, appliedMatchesNothing, selectedTab, searchKey]);
@@ -245,14 +248,21 @@ export const DiscoveryView = ({ initialQuery = '', handoverId = '' }: DiscoveryV
 		if (applied === null || appliedMatchesNothing) return;
 
 		const abort = new AbortController();
-		void searchApi
-			.globalSearchCount(discoveryRequest(applied, GLOBAL_SEARCH_ALL_TAB), abort)
-			.then((response) => {
-				if (abort.signal.aborted) return;
-				if (!response.error) setCounts(globalSearchCountsFromResponse(response));
-				setCountsFailed(response.error === true);
-				setCountedKey(countsKey);
-			});
+		void searchService
+			.globalSearchCount(discoveryRequest(applied, GLOBAL_SEARCH_ALL_TAB), abort.signal)
+			.then(
+				(response) => {
+					if (abort.signal.aborted) return;
+					setCounts(response.data);
+					setCountsFailed(false);
+					setCountedKey(countsKey);
+				},
+				() => {
+					if (abort.signal.aborted) return;
+					setCountsFailed(true);
+					setCountedKey(countsKey);
+				},
+			);
 
 		return () => abort.abort();
 	}, [applied, appliedMatchesNothing, countsKey]);
@@ -333,12 +343,15 @@ export const DiscoveryView = ({ initialQuery = '', handoverId = '' }: DiscoveryV
 			return 'A search for untagged objects cannot be saved as a rule.';
 		}
 
-		const response = await rulesApi.create({
-			...discoveryRequest(applied, selectedTab),
-			name: draft.name,
-			tags: draft.tags,
-		});
-		if (response.error) return response.message ?? 'Failed to save the rule.';
+		try {
+			await ruleService.create({
+				...discoveryRequest(applied, selectedTab),
+				name: draft.name,
+				tags: draft.tags,
+			});
+		} catch (failure) {
+			return plainError(failure) || 'Failed to save the rule.';
+		}
 		notifyRulesChanged();
 		return null;
 	};

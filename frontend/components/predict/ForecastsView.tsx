@@ -7,14 +7,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { fmt, fmtDate, monthYear, type Fmt } from '@/components/packs/charts';
-import shared from '@/components/packs/packs.module.css';
-import { PageHeader } from '@/components/work/ui';
-import { api } from '@/lib/predict/api';
+import { fmt, fmtDate, monthYear, type Fmt } from '@components/packs/charts';
+import shared from '@components/packs/packs.module.css';
+import { PageHeader } from '@components/work/ui';
+import { api } from '@lib/predict/api';
 import { ForecastChart, type FValue, type Point } from './ForecastChart';
 import { DriversTab } from './DriversTab';
 import styles from './predict.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type CatalogItem = {
 	id: number;

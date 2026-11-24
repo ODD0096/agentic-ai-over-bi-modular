@@ -4,4 +4,9 @@
 
 'use client';
 
-export { SqlBlock, SqlEditor, type SqlBlockProps, type SqlEditorProps } from '@/components/ui/SqlBlock';
+export {
+	SqlBlock,
+	SqlEditor,
+	type SqlBlockProps,
+	type SqlEditorProps,
+} from '@/components/ui/SqlBlock';

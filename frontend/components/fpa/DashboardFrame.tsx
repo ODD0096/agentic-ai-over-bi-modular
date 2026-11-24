@@ -10,7 +10,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, type ReactNode } from 'react';
-import w from '@/components/work/work.module.css';
+import w from '@components/work/work.module.css';
 import { useEmbedded } from './embed';
 import s from './fpa.module.css';
 import { month, scaleLabel } from './format';

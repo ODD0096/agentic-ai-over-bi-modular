@@ -4,14 +4,14 @@
    rolling backtests and the holdout, the quality gate, every monthly value with when it was known, and a CSV download.
    Every figure is a row of the stored dataset version (the same file the experiment used). */
 
-import { prettyName, prettySource } from '@/lib/predict/format';
+import { prettyName, prettySource } from '@lib/predict/format';
 import { useEffect, useState } from 'react';
-import { fmt, fmtDate, monthYear } from '@/components/packs/charts';
-import shared from '@/components/packs/packs.module.css';
-import { api } from '@/lib/predict/api';
+import { fmt, fmtDate, monthYear } from '@components/packs/charts';
+import shared from '@components/packs/packs.module.css';
+import { api } from '@lib/predict/api';
 import styles from './insights.module.css';
 import base from './predict.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Row = {
 	period: string;

@@ -22,7 +22,7 @@ import { getCurrentSession } from '@/auth/auth-guards';
 import { extractApiToken, verifyApiToken } from '@/auth/api-token';
 import { extractOAuthToken, verifyOAuthToken } from '@/auth/oauth-token';
 import { verifyBearer } from '@/auth/bearer';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 
 export type ResolvedUser = { id: string; role: string | null };
 

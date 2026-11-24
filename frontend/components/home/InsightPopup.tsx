@@ -4,8 +4,8 @@
    title, the summary's first sentence as the headline, the facts as AI Insights (each with its verification), the
    options as the recommendations, and the actions. Every line is a row of the decision package. */
 
-import { InsightModal } from '@/components/insight/InsightModal';
-import type { Insight } from '@/components/work/types';
+import { InsightModal } from '@components/insight/InsightModal';
+import type { Insight } from '@components/work/types';
 import { compactFigures, itemTitle } from './titles';
 
 const firstSentence = (t: string) => {

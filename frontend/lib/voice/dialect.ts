@@ -2,7 +2,7 @@
    Emirati, Nour Egyptian, Salma Moroccan …) unless you choose otherwise in Personalization. The dialect
    sets the speech-recognition locale, the system voice preferred, and how spoken answers are phrased. */
 
-import { AGENT_FIGURES, type AgentLook } from '@/components/personal/agents';
+import { AGENT_FIGURES, type AgentLook } from '@components/personal/agents';
 
 export type Dialect = 'msa' | 'ae' | 'sa' | 'qa' | 'kw' | 'eg' | 'levant' | 'ma';
 export type Gender = 'male' | 'female';

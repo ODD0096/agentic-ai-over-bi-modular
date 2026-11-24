@@ -10,11 +10,11 @@ import { APIError, createAuthMiddleware, getAuthoritativeSessionFromCtx } from '
 import { sso } from '@better-auth/sso';
 import { apiKey } from '@better-auth/api-key';
 import { mcp } from '@better-auth/mcp';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import { ac, roles } from '@/auth/auth-access';
 import { isExactAdmin, removesLastExactAdmin, storedRole } from '@/auth/exact-admin';
 import { isPlatformAdmin } from '@/auth/platform-admin';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
 	typeof value === 'object' && value !== null && !Array.isArray(value);

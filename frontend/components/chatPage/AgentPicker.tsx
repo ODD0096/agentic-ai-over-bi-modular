@@ -5,8 +5,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AGENT_FIGURES, AgentAvatar } from '@/components/personal/agents';
-import { refreshPersonal, usePersonal } from '@/lib/personal/usePersonal';
+import { AGENT_FIGURES, AgentAvatar } from '@components/personal/agents';
+import { refreshPersonal, usePersonal } from '@lib/personal/usePersonal';
 
 export function AgentPicker({ big = false }: { big?: boolean }) {
 	const agent = usePersonal()?.agent;

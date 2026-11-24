@@ -20,10 +20,11 @@ import { ConfirmModal, ModalCreateNewItem } from '@/common/modal';
 import { SqlBlock, SqlEditor } from '@/common/SqlBlock';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
-import { analyses } from '@/api/analyses';
-import { pqlAnalyses } from '@/api/pqlAnalyses';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@/hooks/useInfiniteList';
+import { customAnalysisService } from '@core/services/analyses';
+import { pqlAnalysisService } from '@core/services/pqlAnalyses';
+import { plainError } from '@lib/failText';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
+import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@hooks/useInfiniteList';
 
 export type AnalysisViewProps = Record<string, never>;
 
@@ -114,31 +115,37 @@ export const AnalysisView = () => {
 				limit,
 			};
 			if (isPql) {
-				const res = await pqlAnalyses.list(params);
-				if (res.error) return { error: res.message ?? 'Failed to load PQL analyses' };
+				try {
+					const res = await pqlAnalysisService.list(params);
+					setHasLoaded(true);
+					return {
+						items: (res.data ?? []).map((a) => ({
+							id: a.id,
+							name: a.name,
+							description: a.description,
+							code: a.pql,
+						})),
+						total: res.total ?? 0,
+					};
+				} catch (thrown) {
+					return { error: plainError(thrown) || 'Failed to load PQL analyses' };
+				}
+			}
+			try {
+				const res = await customAnalysisService.list(params);
 				setHasLoaded(true);
 				return {
 					items: (res.data ?? []).map((a) => ({
 						id: a.id,
 						name: a.name,
 						description: a.description,
-						code: a.pql,
+						code: a.sql,
 					})),
 					total: res.total ?? 0,
 				};
+			} catch (thrown) {
+				return { error: plainError(thrown) || 'Failed to load custom analyses' };
 			}
-			const res = await analyses.list(params);
-			if (res.error) return { error: res.message ?? 'Failed to load custom analyses' };
-			setHasLoaded(true);
-			return {
-				items: (res.data ?? []).map((a) => ({
-					id: a.id,
-					name: a.name,
-					description: a.description,
-					code: a.sql,
-				})),
-				total: res.total ?? 0,
-			};
 		},
 		[debouncedSearchQuery, isPql],
 	);
@@ -224,14 +231,15 @@ export const AnalysisView = () => {
 	const handleDeleteConfirm = async () => {
 		if (deletingItem == null) return;
 		setDeleting(true);
-		const res = isPql
-			? await pqlAnalyses.delete(deletingItem.id)
-			: await analyses.delete(deletingItem.id);
-		setDeleting(false);
-		if (res.error) {
-			setDeleteError(res.message ?? `Failed to delete ${MODE_LABEL[mode]} analysis`);
+		try {
+			if (isPql) await pqlAnalysisService.delete(deletingItem.id);
+			else await customAnalysisService.delete(deletingItem.id);
+		} catch (thrown) {
+			setDeleting(false);
+			setDeleteError(plainError(thrown) || `Failed to delete ${MODE_LABEL[mode]} analysis`);
 			return;
 		}
+		setDeleting(false);
 		// Not a client-side filter: the next page is read from the count of
 		// rows fetched so far, and the delete shifted every later row up one,
 		// so one analysis would never be read at all.
@@ -256,12 +264,15 @@ export const AnalysisView = () => {
 		setValidating(true);
 		setValidationMessage(null);
 		setSqlValidated(false);
-		const res = await analyses.validate(trimmedCode);
-		setValidating(false);
-		if (res.error) {
-			setValidationMessage(res.message ?? 'SQL validation failed');
+		let res;
+		try {
+			res = await customAnalysisService.validate(trimmedCode);
+		} catch (thrown) {
+			setValidating(false);
+			setValidationMessage(plainError(thrown) || 'SQL validation failed');
 			return;
 		}
+		setValidating(false);
 		const isValid = res.data.valid === true;
 		setSqlValidated(isValid);
 		setValidationMessage(isValid ? 'SQL is valid.' : 'SQL validation failed');
@@ -281,19 +292,19 @@ export const AnalysisView = () => {
 				description: trimmedDescription,
 				pql: trimmedCode,
 			};
-			const res =
-				editingId !== null
-					? await pqlAnalyses.update(editingId, payload)
-					: await pqlAnalyses.create(payload);
-			if (res.error) {
-				failure = res.message ?? null;
-			} else {
+			try {
+				const res =
+					editingId !== null
+						? await pqlAnalysisService.update(editingId, payload)
+						: await pqlAnalysisService.create(payload);
 				savedItem = {
 					id: res.data.id,
 					name: res.data.name,
 					description: res.data.description,
 					code: res.data.pql,
 				};
+			} catch (thrown) {
+				failure = plainError(thrown) || null;
 			}
 		} else {
 			const payload = {
@@ -301,19 +312,19 @@ export const AnalysisView = () => {
 				description: trimmedDescription,
 				sql: trimmedCode,
 			};
-			const res =
-				editingId !== null
-					? await analyses.update(editingId, payload)
-					: await analyses.create(payload);
-			if (res.error) {
-				failure = res.message ?? null;
-			} else {
+			try {
+				const res =
+					editingId !== null
+						? await customAnalysisService.update(editingId, payload)
+						: await customAnalysisService.create(payload);
 				savedItem = {
 					id: res.data.id,
 					name: res.data.name,
 					description: res.data.description,
 					code: res.data.sql,
 				};
+			} catch (thrown) {
+				failure = plainError(thrown) || null;
 			}
 		}
 

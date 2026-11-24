@@ -6,7 +6,7 @@
 // them again. Ownership is checked by FastAPI against the conversation's user.
 
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';
 

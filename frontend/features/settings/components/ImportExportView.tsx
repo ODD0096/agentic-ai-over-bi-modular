@@ -5,8 +5,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { datasources } from '@/api/datasources';
-import { modelInterchangeApi } from '@/api/modelInterchange';
+import { datasourcesSettled } from '@core/services/datasources';
+import { isApiError } from '@core/http/errors';
+import { modelInterchangeService } from '@core/services/modelInterchange';
+import { plainError } from '@lib/failText';
 import { Button } from '@/common/Button';
 import { FileUpload } from '@/common/FileUpload';
 import { Icon, IconName } from '@/common/icons';
@@ -18,7 +20,7 @@ import { Toggle } from '@/common/Toggle';
 import { ButtonTheme, Size } from '@/enums/button';
 import { ModelFormat } from '@/enums/modelInterchange';
 import { ToastVariant } from '@/enums/toast';
-import { useSmoothProgress } from '@/lib/useSmoothProgress';
+import { useSmoothProgress } from '@lib/useSmoothProgress';
 import type { Database } from '@/types/datasources';
 import type { ImportEntityCounts, ImportSummary } from '@/types/modelInterchange';
 
@@ -96,7 +98,7 @@ export const ImportExportView = () => {
 		let active = true;
 		void (async () => {
 			setDatabasesLoading(true);
-			const res = await datasources.getDBs();
+			const res = await datasourcesSettled.getDBs();
 			if (!active) return;
 			if (res.error) {
 				setDatabasesError(res.message ?? 'Failed to load databases.');
@@ -145,19 +147,14 @@ export const ImportExportView = () => {
 				2200 + selectedDbIds.size * 450 + (exportFormat === ModelFormat.OSSIE ? 1200 : 0),
 		});
 		try {
-			const res = await modelInterchangeApi.exportModel(
+			const blob = await modelInterchangeService.exportModel(
 				Array.from(selectedDbIds),
 				exportFormat,
 				withOntology,
 			);
-			if (res.error) {
-				exportProgress.fail();
-				setExportError(res.message ?? 'Failed to export model.');
-				return;
-			}
 			await exportProgress.complete();
 			downloadBlob(
-				res.blob,
+				blob,
 				withOntology ? OSSIE_WITH_ONTOLOGY_FILENAME : EXPORT_FILENAME[exportFormat],
 			);
 			setExportMessage(
@@ -165,9 +162,10 @@ export const ImportExportView = () => {
 					? `Model exported as ${FORMAT_LABEL[exportFormat]}, with its ontology and mapping.`
 					: `Model exported as ${FORMAT_LABEL[exportFormat]}.`,
 			);
-		} catch {
+		} catch (failure) {
 			exportProgress.fail();
-			setExportError('Failed to export model.');
+			// What the backend said, else the plain sentence: a browser-side failure after the download is not the person's concern.
+			setExportError(isApiError(failure) ? failure.message : 'Failed to export model.');
 		} finally {
 			setExporting(false);
 		}
@@ -194,15 +192,17 @@ export const ImportExportView = () => {
 		if (!importFile) return;
 		setImporting(true);
 		setImportError(null);
-		const res = await modelInterchangeApi.importModel(importFile, { replace, embed });
-		setImporting(false);
-
-		if (res.error) {
-			setImportError(res.message ?? 'Failed to import model.');
+		let result;
+		try {
+			result = await modelInterchangeService.importModel(importFile, { replace, embed });
+		} catch (failure) {
+			setImporting(false);
+			setImportError(plainError(failure) || 'Failed to import model.');
 			return;
 		}
+		setImporting(false);
 
-		setImportSummary(res.summary);
+		setImportSummary(result.summary);
 		setConfirmImportOpen(false);
 		setImportFile(null);
 	};

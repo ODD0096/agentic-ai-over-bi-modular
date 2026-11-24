@@ -1,4 +1,4 @@
-import { AdminBrand } from '@/components/admin/AdminBrand';
+import { AdminBrand } from '@components/admin/AdminBrand';
 
 export default function AdminBrandPage() {
 	return <AdminBrand />;

@@ -11,8 +11,8 @@
 // on what eventually gets saved.
 
 import { withPermission } from '@/auth/with-auth';
-import { findOwnedConversation } from '@/lib/chatConversations';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { findOwnedConversation } from '@lib/chatConversations';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';
 

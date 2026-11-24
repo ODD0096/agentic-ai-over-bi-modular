@@ -20,10 +20,10 @@ import { ConfirmModal, ModalCreateNewItem } from '@/common/modal';
 import { SearchInput } from '@/common/SearchInput';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
-import { termsApi } from '@/api/terms';
-import { sqlAttributesApi } from '@/api/sqlAttributes';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@/hooks/useInfiniteList';
+import { termsSettled } from '@core/services/terms';
+import { sqlAttributesSettled } from '@core/services/sqlAttributes';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
+import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@hooks/useInfiniteList';
 import { type ComposerEditValue } from '@/common/SinglePageComposer';
 import { entitySidePanel } from '@/common/SidePanel';
 import { Label } from '@/common/Label';
@@ -33,17 +33,17 @@ import { CertificationStatus } from '@/enums/certification';
 import { useBreadcrumbTrail } from '@/contexts/BreadcrumbContext';
 import { TagItemType } from '@/enums/tags';
 import { ToastVariant } from '@/enums/toast';
-import { attributeStatus } from '@/lib/certification';
+import { attributeStatus } from '@lib/certification';
 import {
 	TAGS_SECTION_ID,
 	entityTagsSection,
 	fetchTagOptions,
 	stagedTagIds,
 	syncTags,
-} from '@/lib/tags';
-import { sampleValuesEditable, sampleValuesReadOnlyHint } from '@/lib/column-types';
-import { canEditEntity, changedOwnerId, entityOwnerSection, findOwner } from '@/lib/owners';
-import { fetchOwnerDirectory, ownerQueries } from '@/lib/queries/owners';
+} from '@lib/tags';
+import { sampleValuesEditable, sampleValuesReadOnlyHint } from '@lib/column-types';
+import { canEditEntity, changedOwnerId, entityOwnerSection, findOwner } from '@lib/owners';
+import { fetchOwnerDirectory, ownerQueries } from '@core/services/owners';
 import { OwnerPermission } from '@/types/owners';
 import { useSession } from '@/auth/auth-client';
 import { SinglePageView, type SinglePageFormat } from '@/common/SinglePageView';
@@ -382,7 +382,7 @@ export const TermsView = () => {
 
 		const termId = focusId;
 		let cancelled = false;
-		void termsApi.get(termId).then((res) => {
+		void termsSettled.get(termId).then((res) => {
 			if (cancelled || res.error || res.data == null) return;
 			setFocusedTermDetail(res.data);
 		});
@@ -394,7 +394,7 @@ export const TermsView = () => {
 	const fetchTermsPage = useCallback(
 		async (skip: number, limit: number) => {
 			const query = debouncedSearchQuery;
-			const res = await termsApi.list({
+			const res = await termsSettled.list({
 				...(query ? { query } : {}),
 				skip,
 				limit,
@@ -501,7 +501,7 @@ export const TermsView = () => {
 		setSqlAttrValidating(true);
 		setSqlAttrValidationMessage(null);
 		setSqlAttrSqlValidated(false);
-		const res = await sqlAttributesApi.validate({
+		const res = await sqlAttributesSettled.validate({
 			expression: trimmedSqlAttrSql,
 			term_id: focusId ?? undefined,
 		});
@@ -519,7 +519,7 @@ export const TermsView = () => {
 		if (!canCreateSqlAttr || focusId == null) return;
 		setSqlAttrSubmitting(true);
 		setSqlAttrSubmitError(null);
-		const res = await sqlAttributesApi.create({
+		const res = await sqlAttributesSettled.create({
 			name: trimmedSqlAttrName,
 			description: sqlAttrDescription.trim(),
 			expression: trimmedSqlAttrSql,
@@ -546,7 +546,7 @@ export const TermsView = () => {
 		if (deletingSqlAttr == null) return;
 		setDeletingSqlAttrBusy(true);
 		setDeleteSqlAttrError(null);
-		const res = await sqlAttributesApi.delete(deletingSqlAttr.id);
+		const res = await sqlAttributesSettled.delete(deletingSqlAttr.id);
 		setDeletingSqlAttrBusy(false);
 		if (res.error) {
 			setDeleteSqlAttrError(res.message ?? 'Failed to delete SQL attribute');
@@ -567,7 +567,7 @@ export const TermsView = () => {
 		expression: string;
 		termId: string;
 	}) => {
-		const res = await sqlAttributesApi.update(payload.id, {
+		const res = await sqlAttributesSettled.update(payload.id, {
 			name: payload.name,
 			description: payload.description,
 			expression: payload.expression,
@@ -613,7 +613,7 @@ export const TermsView = () => {
 		}
 
 		if (Object.keys(patch).length > 0) {
-			const res = await sqlAttributesApi.patch(focusedSqlAttr.id, patch);
+			const res = await sqlAttributesSettled.patch(focusedSqlAttr.id, patch);
 			if (res.error) {
 				return { error: true, message: res.message ?? 'Failed to update SQL attribute' };
 			}
@@ -690,7 +690,7 @@ export const TermsView = () => {
 		}
 
 		if (Object.keys(patch).length > 0) {
-			const res = await termsApi.updateColumnAttribute(focusId, focusedColAttr.id, patch);
+			const res = await termsSettled.updateColumnAttribute(focusId, focusedColAttr.id, patch);
 			if (res.error) {
 				return { error: true, message: res.message ?? 'Failed to update column attribute' };
 			}
@@ -761,7 +761,7 @@ export const TermsView = () => {
 		}
 
 		if (Object.keys(patch).length > 0) {
-			const res = await termsApi.update(focusId, patch);
+			const res = await termsSettled.update(focusId, patch);
 			if (res.error) {
 				return { error: true, message: res.message ?? 'Failed to update term' };
 			}
@@ -808,7 +808,7 @@ export const TermsView = () => {
 		if (focusId == null) return;
 		const payload =
 			id === 'name' ? { name_certified: certified } : { description_certified: certified };
-		const res = await termsApi.update(focusId, payload);
+		const res = await termsSettled.update(focusId, payload);
 		if (res.error) {
 			setWriteError(res.message ?? 'Failed to update certification');
 			return;
@@ -826,7 +826,7 @@ export const TermsView = () => {
 	// argument (name/description) from the composer control is ignored.
 	const handleColumnAttrCertificationChange = async (_id: string, certified: boolean) => {
 		if (focusId == null || focusedColAttr == null) return;
-		const res = await termsApi.updateColumnAttribute(focusId, focusedColAttr.id, {
+		const res = await termsSettled.updateColumnAttribute(focusId, focusedColAttr.id, {
 			certified,
 		});
 		if (res.error) {
@@ -850,7 +850,7 @@ export const TermsView = () => {
 
 	const handleSqlAttrCertificationChange = async (_id: string, certified: boolean) => {
 		if (focusedSqlAttr == null) return;
-		const res = await sqlAttributesApi.patch(focusedSqlAttr.id, { certified });
+		const res = await sqlAttributesSettled.patch(focusedSqlAttr.id, { certified });
 		if (res.error) {
 			setWriteError(res.message ?? 'Failed to update certification');
 			return;
@@ -873,7 +873,7 @@ export const TermsView = () => {
 	) => {
 		if (sectionId === 'column_attributes') {
 			if (focusId == null) return;
-			const res = await termsApi.updateColumnAttribute(focusId, rowId, { certified });
+			const res = await termsSettled.updateColumnAttribute(focusId, rowId, { certified });
 			if (res.error) {
 				setWriteError(res.message ?? 'Failed to update certification');
 				return;
@@ -887,7 +887,7 @@ export const TermsView = () => {
 			applyTermCertification(focusId, res.term_certification);
 			setSqlAttrsEpoch((prev) => prev + 1);
 		} else if (sectionId === 'sql_attributes') {
-			const res = await sqlAttributesApi.patch(rowId, { certified });
+			const res = await sqlAttributesSettled.patch(rowId, { certified });
 			if (res.error) {
 				setWriteError(res.message ?? 'Failed to update certification');
 				return;
@@ -935,7 +935,7 @@ export const TermsView = () => {
 		setSqlEditValidating(true);
 		setSqlEditValidationMessage(null);
 		setSqlEditValidated(false);
-		const res = await sqlAttributesApi.validate({
+		const res = await sqlAttributesSettled.validate({
 			expression: trimmedSqlEditValue,
 			term_id: focusId ?? undefined,
 			attribute_id: focusedSqlAttr?.id,
@@ -999,10 +999,10 @@ export const TermsView = () => {
 			// client treats a viewer the same as an admin here (no zone fetch,
 			// userZoneIds = null → all zones accessible).
 			const [res, tagOptions, ownerDirectory, termRes] = await Promise.all([
-				termsApi.getColumnAttributes(focusId),
+				termsSettled.getColumnAttributes(focusId),
 				fetchTagOptions(queryClient),
 				fetchOwnerDirectory(queryClient),
-				termsApi.get(focusId),
+				termsSettled.get(focusId),
 			]);
 			const attrs = res.error ? [] : (res.data ?? []);
 			const attr = attrs.find((a) => a.id === attrId);
@@ -1107,7 +1107,7 @@ export const TermsView = () => {
 	const getSqlAttributeSinglePage = useCallback(
 		async (attrId: string): Promise<SinglePageFormat> => {
 			const [res, tagOptions, ownerDirectory] = await Promise.all([
-				sqlAttributesApi.get(attrId),
+				sqlAttributesSettled.get(attrId),
 				fetchTagOptions(queryClient),
 				fetchOwnerDirectory(queryClient),
 			]);
@@ -1129,7 +1129,7 @@ export const TermsView = () => {
 				return prev.map((a) => (a.id === attr.id ? attr : a));
 			});
 
-			const termRes = await termsApi.get(attr.term_id);
+			const termRes = await termsSettled.get(attr.term_id);
 
 			return {
 				header: {
@@ -1188,9 +1188,9 @@ export const TermsView = () => {
 	const getSinglePage = useCallback(
 		async (termId: string): Promise<SinglePageFormat> => {
 			const [res, attrsRes, sqlAttrsRes, tagOptions, ownerDirectory] = await Promise.all([
-				termsApi.get(termId),
-				termsApi.getColumnAttributes(termId),
-				termsApi.getSqlAttributes(termId),
+				termsSettled.get(termId),
+				termsSettled.getColumnAttributes(termId),
+				termsSettled.getSqlAttributes(termId),
 				fetchTagOptions(queryClient),
 				fetchOwnerDirectory(queryClient),
 			]);
@@ -1446,7 +1446,7 @@ export const TermsView = () => {
 						}}
 						onSuggestDescription={async (sectionId) => {
 							if (sectionId !== 'description') return null;
-							const res = await sqlAttributesApi.suggestDescription(sqlAttrId);
+							const res = await sqlAttributesSettled.suggestDescription(sqlAttrId);
 							if (res.error) return null;
 							return res.data;
 						}}

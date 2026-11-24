@@ -12,17 +12,18 @@ import { EmptyState } from '@/common/EmptyState';
 import { Size, ButtonTheme } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { ToastVariant } from '@/enums/toast';
-import { ConnectionsInfoCardView } from '@/components/connectionsPage/ConnectionsInfoCardView';
-import { ConnectionModal } from '@/components/connectionsPage/ConnectionModal';
+import { ConnectionsInfoCardView } from '@components/connectionsPage/ConnectionsInfoCardView';
+import { ConnectionModal } from '@components/connectionsPage/ConnectionModal';
 import { ConfirmModal } from '@/common/modal';
 import { Toast } from '@/common/Toast';
 import { Icon, IconName } from '@/common/icons';
-import { connectionsApi } from '@/api/connections';
+import { plainError } from '@lib/failText';
 import {
 	connectionQueries,
+	connectionService,
 	invalidateConnectionList,
 	patchConnectionList,
-} from '@/lib/queries/connections';
+} from '@core/services/connections';
 import type { Connection } from '@/types/connection';
 
 export const ConnectionsView = () => {
@@ -84,10 +85,11 @@ export const ConnectionsView = () => {
 			),
 		);
 
-		const res = await connectionsApi.setSsoFederation(databaseName, enabled);
-		setSsoFederationPending(null);
-
-		if (res.error) {
+		try {
+			await connectionService.setSsoFederation(databaseName, enabled);
+			setSsoFederationPending(null);
+		} catch (failure) {
+			setSsoFederationPending(null);
 			// Revert optimistic update on failure.
 			await patchConnections((prev) =>
 				prev.map((c) =>
@@ -96,7 +98,7 @@ export const ConnectionsView = () => {
 						: c,
 				),
 			);
-			setSsoError(res.message ?? 'Failed to update connection.');
+			setSsoError(plainError(failure) || 'Failed to update connection.');
 		}
 	};
 
@@ -115,13 +117,14 @@ export const ConnectionsView = () => {
 		if (deletingConnection == null) return;
 		setDeleting(true);
 		setDeleteError(null);
-		const res = await connectionsApi.delete(deletingConnection);
-		setDeleting(false);
-
-		if (res.error) {
-			setDeleteError(res.message ?? 'Failed to delete connection.');
+		try {
+			await connectionService.delete(deletingConnection);
+		} catch (failure) {
+			setDeleting(false);
+			setDeleteError(plainError(failure) || 'Failed to delete connection.');
 			return;
 		}
+		setDeleting(false);
 
 		await patchConnections((prev) =>
 			prev.filter((c) => c.database_name !== deletingConnection),

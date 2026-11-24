@@ -5,7 +5,7 @@
    sign-off or approval; it is recorded with the person and the reason and shown to everyone who reviews the model. */
 
 import { useState } from 'react';
-import { fmtDate } from '@/components/packs/charts';
+import { fmtDate } from '@components/packs/charts';
 import styles from './insights.module.css';
 import base from './predict.module.css';
 

@@ -6,12 +6,13 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { safeNext } from '@/lib/safeNext';
+import { safeNext } from '@lib/safeNext';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
-import { authApi, type SsoProvider } from '@/api/auth';
+import { authService, type SsoProvider } from '@core/services/auth';
 import { useSession } from '@/auth/auth-client';
 import { resumeAuthorizeFromApp } from '@/auth/oauth-loopback';
+import { Role } from '@core/migration/access';
 
 import { LoginLoading } from './LoginLoading';
 
@@ -49,7 +50,7 @@ export const LoginForm = () => {
 			const session = await fetch('/api/auth/get-session', { cache: 'no-store' })
 				.then((r) => (r.ok ? r.json() : null))
 				.catch(() => null);
-			if (session?.user?.role === 'admin') destination = '/admin';
+			if (session?.user?.role === Role.Admin) destination = '/admin';
 		}
 		if (destination.startsWith('/api/')) {
 			void resumeAuthorizeFromApp(destination);
@@ -78,7 +79,7 @@ export const LoginForm = () => {
 	const { data: session, isPending: sessionPending } = useSession();
 
 	useEffect(() => {
-		authApi
+		authService
 			.listProviders()
 			.then(setProviders)
 			.finally(() => setProvidersLoaded(true));
@@ -208,7 +209,7 @@ export const LoginForm = () => {
 		event.preventDefault();
 		setSubmitting(true);
 		setError(null);
-		const result = await authApi.signInWithPassword(email, password);
+		const result = await authService.signInWithPassword(email, password);
 		if (result.error) {
 			setError(result.error.message ?? 'Invalid email or password.');
 			setSubmitting(false);
@@ -218,7 +219,7 @@ export const LoginForm = () => {
 	};
 
 	const handleSso = (providerId: string) => {
-		authApi.signInWithProvider(providerId, next);
+		authService.signInWithProvider(providerId, next);
 	};
 
 	// The password "backdoor" — reachable via /login?password (or the link

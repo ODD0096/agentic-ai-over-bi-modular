@@ -4,7 +4,7 @@
 
 import { withPermission } from '@/auth/with-auth';
 import { proxyToBackend } from '@/auth/proxy-backend';
-import { authorsRequested, withTagAuthors } from '@/lib/tagAuthors';
+import { authorsRequested, withTagAuthors } from '@lib/tagAuthors';
 
 // tagsApi.getById — one tag. What it labels is `targets/route.ts` beside this.
 //

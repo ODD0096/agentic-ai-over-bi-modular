@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2025-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { projectY } from '../geometry';
-import { toNumber } from '../parse';
-import { formatValueFull } from '../scale';
+import { projectY } from '@components/ResultChart/geometry';
+import { toNumber } from '@components/ResultChart/parse';
+import { formatValueFull } from '@components/ResultChart/scale';
 import { truncate, verticalAxis } from './axis';
 import type { Mark, RenderInput } from './types';
 

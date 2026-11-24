@@ -28,7 +28,7 @@ import { z } from 'zod';
 import type { ZodObject, ZodType } from 'zod';
 import { Node, Project, SyntaxKind } from 'ts-morph';
 import type { ObjectLiteralExpression, VariableStatement } from 'ts-morph';
-import type { OpenApiResponse, OpenApiRoute } from '../types/openapi';
+import type { OpenApiResponse, OpenApiRoute } from '@/types/openapi';
 
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'] as const;
 type HttpMethod = (typeof HTTP_METHODS)[number];

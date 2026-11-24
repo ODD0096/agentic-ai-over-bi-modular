@@ -4,7 +4,7 @@
    never a green "ok" when there is nothing). The value class of every series is said in words, so an actual, an
    approved budget, a draft, a simulation and an official forecast are never confused. */
 
-import { Info } from '@/components/work/InsightCards';
+import { Info } from '@components/work/InsightCards';
 import type { DataStatus, ValueClass, WidgetResult } from '@/types/widgets';
 import styles from './widgets.module.css';
 

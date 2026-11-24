@@ -7,7 +7,8 @@
 import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-import { rulesApi } from '@/api/rules';
+import { ruleService } from '@core/services/rules';
+import { plainError } from '@lib/failText';
 import { Placeholders } from '@/assets/images/placeholders';
 import { Button } from '@/common/Button';
 import { formatDate } from '@/common/date';
@@ -20,9 +21,9 @@ import { SearchInput } from '@/common/SearchInput';
 import { SkeletonRows } from '@/common/Skeleton';
 import { ButtonTheme, Size } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { useInfiniteList } from '@/hooks/useInfiniteList';
-import { useRulesChanged } from '@/hooks/useRulesChanged';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
+import { useInfiniteList } from '@hooks/useInfiniteList';
+import { useRulesChanged } from '@hooks/useRulesChanged';
 import type { Rule } from '@/types/rules';
 
 import { RuleInformationModal } from './RuleInformationModal';
@@ -109,14 +110,18 @@ export function RulesSettings() {
 
 	const fetchRulesPage = useCallback(
 		async (skip: number, limit: number) => {
-			const response = await rulesApi.getAll({
-				...(debouncedQuery ? { query: debouncedQuery } : {}),
-				skip,
-				limit,
-			});
-			setHasLoaded(true);
-			if (response.error) return { error: response.message ?? 'Failed to load rules.' };
-			return { items: response.data ?? [], total: response.total ?? 0 };
+			try {
+				const response = await ruleService.list({
+					...(debouncedQuery ? { query: debouncedQuery } : {}),
+					skip,
+					limit,
+				});
+				setHasLoaded(true);
+				return { items: response.data ?? [], total: response.total ?? 0 };
+			} catch (failure) {
+				setHasLoaded(true);
+				return { error: plainError(failure) || 'Failed to load rules.' };
+			}
 		},
 		[debouncedQuery],
 	);
@@ -163,13 +168,14 @@ export function RulesSettings() {
 		setRenamingSaving(true);
 		setRenameError(null);
 
-		const response = await rulesApi.update(renaming.id, { name: trimmedName });
-		setRenamingSaving(false);
-
-		if (response.error) {
-			setRenameError(response.message ?? 'Failed to rename rule.');
+		try {
+			await ruleService.update(renaming.id, { name: trimmedName });
+		} catch (failure) {
+			setRenamingSaving(false);
+			setRenameError(plainError(failure) || 'Failed to rename rule.');
 			return;
 		}
+		setRenamingSaving(false);
 
 		setRenaming(null);
 		// Re-read rather than write the new name into the card, even though the
@@ -184,13 +190,14 @@ export function RulesSettings() {
 		setDeleting(true);
 		setDeleteError(null);
 
-		const response = await rulesApi.delete(confirmDelete.id, { keepTags });
-		setDeleting(false);
-
-		if (response.error) {
-			setDeleteError(response.message ?? 'Failed to delete rule.');
+		try {
+			await ruleService.delete(confirmDelete.id, { keepTags });
+		} catch (failure) {
+			setDeleting(false);
+			setDeleteError(plainError(failure) || 'Failed to delete rule.');
 			return;
 		}
+		setDeleting(false);
 
 		setConfirmDelete(null);
 		// Re-read rather than drop the card locally: the delete changed how many

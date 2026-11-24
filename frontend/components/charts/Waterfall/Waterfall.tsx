@@ -5,7 +5,14 @@
 'use client';
 
 import { EmptyState } from '@/components/ui/EmptyState';
-import { PALETTE, NEGATIVE_COLOR, POSITIVE_COLOR, fmt, num, type Fmt } from '../shared';
+import {
+	PALETTE,
+	NEGATIVE_COLOR,
+	POSITIVE_COLOR,
+	fmt,
+	num,
+	type Fmt,
+} from '@/components/charts/shared';
 import { cn } from '@/core/utils/cn';
 import styles from './Waterfall.module.css';
 

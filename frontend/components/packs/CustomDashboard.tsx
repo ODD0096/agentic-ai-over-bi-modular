@@ -18,12 +18,12 @@ import {
 	type Target,
 	type Tile,
 } from './tiles';
-import { WidgetPicker } from '@/components/widgets/WidgetPicker';
-import { WidgetTileInspector } from '@/components/widgets/WidgetTileInspector';
+import { WidgetPicker } from '@components/widgets/WidgetPicker';
+import { WidgetTileInspector } from '@components/widgets/WidgetTileInspector';
 import { AnalyseModal, scopeLine } from './PackAnalysis';
 import { DashboardGrid, compact, readingOrder, type Box, type Layout } from './DashboardGrid';
 import styles from './packs.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 export type CustomSummary = {
 	id: number;

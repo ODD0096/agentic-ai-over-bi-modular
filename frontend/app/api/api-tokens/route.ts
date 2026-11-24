@@ -16,7 +16,7 @@ import {
 	toApiToken,
 	MAX_EXPIRES_IN_DAYS,
 	MAX_NAME_LENGTH,
-} from '@/lib/apiTokens';
+} from '@lib/apiTokens';
 
 const SECONDS_PER_DAY = 60 * 60 * 24;
 

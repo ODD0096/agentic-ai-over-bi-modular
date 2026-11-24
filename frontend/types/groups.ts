@@ -2,7 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 
 /** Longest group name the API accepts, counted after trimming. */
 export const MAX_GROUP_NAME_LENGTH = 100;

@@ -7,11 +7,11 @@
    .claude/skills/frontier-design-system. */
 
 import { useEffect, useState } from 'react';
-import { DotNumber } from '@/components/home/DotNumber';
-import h$ from '@/components/home/home.module.css';
-import { PageHeader } from '@/components/work/ui';
-import ws from '@/components/work/workspaces.module.css';
-import mb from '@/components/work/morningBrief.module.css';
+import { DotNumber } from '@components/home/DotNumber';
+import h$ from '@components/home/home.module.css';
+import { PageHeader } from '@components/work/ui';
+import ws from '@components/work/workspaces.module.css';
+import mb from '@components/work/morningBrief.module.css';
 import styles from './admin.module.css';
 import d from './designSystem.module.css';
 

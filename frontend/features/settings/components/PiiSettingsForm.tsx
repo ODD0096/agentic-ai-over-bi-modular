@@ -8,9 +8,9 @@
    The off state is stated plainly with its consequence and the recommendation, and one press switches it on. */
 
 import { useState } from 'react';
-import { piiDetectionApi } from '@/api/settings';
-import { PageHeader } from '@/components/work/ui';
-import styles from '@/components/admin/admin.module.css';
+import { piiDetectionService } from '@core/services/settings';
+import { PageHeader } from '@components/work/ui';
+import styles from '@components/admin/admin.module.css';
 
 export const PiiSettingsForm = ({ initialEnabled }: { initialEnabled: boolean }) => {
 	// Seeded from the server (see page.tsx) so the correct state renders on first paint.
@@ -25,7 +25,7 @@ export const PiiSettingsForm = ({ initialEnabled }: { initialEnabled: boolean })
 		setError(null);
 		setMessage(null);
 		try {
-			const result = await piiDetectionApi.setEnabled(next);
+			const result = await piiDetectionService.setEnabled(next);
 			setEnabled(result.enabled);
 			setMessage(
 				result.enabled

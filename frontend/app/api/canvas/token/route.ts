@@ -1,8 +1,8 @@
 // A collab token for one page: the API says whether this person may open (and change) it; the token
 // says so to the collab server, which accepts only this page and connects viewers read-only.
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
-import { collabToken, collabUrl } from '@/lib/canvas/token';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
+import { collabToken, collabUrl } from '@lib/canvas/token';
 
 export const dynamic = 'force-dynamic';
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';

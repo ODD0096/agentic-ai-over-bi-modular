@@ -7,11 +7,11 @@
    proves, else "unknown") and, per agent, what it can do and its limits (AI literacy). Every change asks for a reason
    and is audited. */
 
-import { PageHeader } from '@/components/work/ui';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
+import { PageHeader } from '@components/work/ui';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Agent = {
 	id: string;

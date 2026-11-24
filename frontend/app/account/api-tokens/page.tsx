@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { requireUser } from '@/auth/auth-guards';
 import { userCan } from '@/auth/permissions';
-import { ApiTokensView } from '@/components/apiTokensPage/ApiTokensView';
+import { ApiTokensView } from '@components/apiTokensPage/ApiTokensView';
 
 export const metadata: Metadata = {
 	title: 'API Tokens',

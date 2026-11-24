@@ -4,7 +4,7 @@
 
 import { userCan, type PermissionRequest } from '@/auth/permissions';
 import type { ResolvedUser } from '@/auth/resolve-user';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import { ComposerSectionKind } from '@/enums/datasources';
 import type { ComposerOwnerSection } from '@/types/composer-section';
 import type { Owner } from '@/types/owners';

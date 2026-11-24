@@ -5,8 +5,8 @@
    risks, measured data and validation method. Configure and Dismiss work from the card and from the sheet. */
 
 import { useEffect, useState } from 'react';
-import { monthYear } from '@/components/packs/charts';
-import { api } from '@/lib/predict/api';
+import { monthYear } from '@components/packs/charts';
+import { api } from '@lib/predict/api';
 import styles from './candidates.module.css';
 
 type Pretest = {

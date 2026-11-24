@@ -5,7 +5,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { distinctValueProbingApi, semanticCompilationApi } from '@/api/settings';
+import { distinctValueProbingService, semanticCompilationService } from '@core/services/settings';
 import { formatDate } from '@/common/date';
 import { Icon, IconName } from '@/common/icons';
 import { ConfirmModal } from '@/common/modal';
@@ -36,7 +36,7 @@ export const SemanticCompilationForm = ({
 	const [lastSuccessAt, setLastSuccessAt] = useState<string | null>(null);
 	const [lastFailureAt, setLastFailureAt] = useState<string | null>(null);
 	useEffect(() => {
-		semanticCompilationApi
+		semanticCompilationService
 			.getStatus()
 			.then((result) => {
 				setRunning(result.running);
@@ -63,7 +63,7 @@ export const SemanticCompilationForm = ({
 		setEnabled(next);
 
 		try {
-			const result = await semanticCompilationApi.setEnabled(next);
+			const result = await semanticCompilationService.setEnabled(next);
 			setEnabled(result.enabled);
 			setMessage(
 				result.enabled
@@ -75,7 +75,7 @@ export const SemanticCompilationForm = ({
 				// time this resolves the ingestion service has already inserted a
 				// history row and is very likely already running — refresh status
 				// so the section appears now instead of only on the next page load.
-				semanticCompilationApi
+				semanticCompilationService
 					.getStatus()
 					.then((status) => {
 						setRunning(status.running);
@@ -101,7 +101,7 @@ export const SemanticCompilationForm = ({
 		setProbingEnabled(next);
 
 		try {
-			const result = await distinctValueProbingApi.setEnabled(next);
+			const result = await distinctValueProbingService.setEnabled(next);
 			setProbingEnabled(result.enabled);
 			// No run is triggered: the flag is read at the start of each run, so
 			// say when it takes effect rather than implying something happened now.
@@ -125,7 +125,7 @@ export const SemanticCompilationForm = ({
 		// request only starts the reset. Nothing here depends on the response, so
 		// it is left unawaited and only a failure to reach the API is surfaced.
 		setMessage('Semantic layer reset started — it runs in the background.');
-		semanticCompilationApi.reset().catch(() => {
+		semanticCompilationService.reset().catch(() => {
 			setMessage(null);
 			setError('Failed to reset the semantic layer. Please try again.');
 		});

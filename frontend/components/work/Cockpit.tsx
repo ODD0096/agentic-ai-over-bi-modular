@@ -11,7 +11,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { itemLine, titleParts } from '@/components/home/titles';
+import { itemLine, titleParts } from '@components/home/titles';
 import type { Tab } from './ContextPanel';
 import { Sidekick } from './Sidekick';
 import { workApi } from './api';

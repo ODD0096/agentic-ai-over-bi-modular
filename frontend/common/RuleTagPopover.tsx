@@ -8,7 +8,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { tagsApi } from '@/api/tags';
 import { Button } from '@/common/Button';
 import { Icon, IconName } from '@/common/icons';
 import { Label } from '@/common/Label';
@@ -18,7 +17,8 @@ import { SkeletonBlock } from '@/common/Skeleton';
 import { MAX_TAG_NAME_LENGTH } from '@/constants/tags';
 import { ButtonTheme, Size } from '@/enums/button';
 import { SkeletonVariant } from '@/enums/skeleton';
-import { addTagToVocabulary, tagQueries } from '@/lib/queries/tags';
+import { addTagToVocabulary, tagQueries, tagService } from '@core/services/tags';
+import { plainError } from '@lib/failText';
 import type { RuleTagDraft } from '@/types/rules';
 import type { TagChip } from '@/types/tags';
 
@@ -140,14 +140,15 @@ const RuleTagForm = ({
 	const handleCreateTag = async () => {
 		if (!offerCreate || creating) return;
 		setCreating(true);
-		const response = await tagsApi.create({ name: trimmedSearch });
-		setCreating(false);
-
-		if (response.error) {
-			setWriteError(response.message ?? 'Failed to create tag.');
+		let created;
+		try {
+			created = (await tagService.create({ name: trimmedSearch })).data;
+		} catch (failure) {
+			setCreating(false);
+			setWriteError(plainError(failure) || 'Failed to create tag.');
 			return;
 		}
-		const created = response.data;
+		setCreating(false);
 		if (created == null) return;
 
 		setWriteError(null);

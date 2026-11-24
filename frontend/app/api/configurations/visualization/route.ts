@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/prisma';
-import { VISUALIZATION_ENABLED_KEY, isVisualizationEnabled } from '@/lib/configurations';
+import { getPrisma } from '@lib/prisma';
+import { VISUALIZATION_ENABLED_KEY, isVisualizationEnabled } from '@lib/configurations';
 import { withPermission } from '@/auth/with-auth';
 import { isPlatformAdmin } from '@/auth/platform-admin';
 import { platformAdminsOnly } from '@/auth/tenant-scope';

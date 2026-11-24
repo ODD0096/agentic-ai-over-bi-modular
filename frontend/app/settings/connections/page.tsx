@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { redirect } from 'next/navigation';
-import { ConnectionsView } from '@/components/connectionsPage/ConnectionsView';
-import { readConnectionsEnvSource } from '@/lib/server/connections';
+import { ConnectionsView } from '@components/connectionsPage/ConnectionsView';
+import { readConnectionsEnvSource } from '@lib/server/connections';
 
 export default async function ConnectionsSettingsPage() {
 	// Connections from CONNECTION_STRINGS are fixed by config and cannot be

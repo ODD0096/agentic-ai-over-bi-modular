@@ -1,5 +1,7 @@
 # Phase 8 — Feature migration as vertical slices
 
+**Progress (24 Nov 2026):** slice 1, Settings → Tags (`features/tags`), is done and verified (tsc, unit tests, build, 79 of 80 Playwright; the one failure is the `api-contract` baseline drifting on test-stack data). Next: the other Settings screens.
+
 **Goal:** move each feature area onto the new foundations in one pass per area, so a slice is either fully migrated
 or untouched, and the app works between slices.
 

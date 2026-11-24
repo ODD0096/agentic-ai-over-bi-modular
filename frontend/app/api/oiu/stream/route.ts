@@ -2,7 +2,7 @@
 // writes it. The client sends only the question, the message id, the answer's rows and its language;
 // the design skill and the checks live in the API (auto_ontology/server/ecl_dashboard/oiu.py).
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';

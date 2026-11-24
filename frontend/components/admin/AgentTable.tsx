@@ -4,7 +4,7 @@
    their module, each with what it may do and its runs over 30 days from ai_agent_run. The agent's person — a stable
    name and face from the agent figures — is `persona` (Admin → Agents uses it too). */
 
-import { AGENT_FIGURES, AgentAvatar } from '@/components/personal/agents';
+import { AGENT_FIGURES, AgentAvatar } from '@components/personal/agents';
 import styles from './admin.module.css';
 
 const when = (iso: string) =>

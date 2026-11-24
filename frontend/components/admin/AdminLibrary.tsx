@@ -5,14 +5,14 @@
    with the organisation's own versions). A tool is code; what it writes (content skill) and how it looks (format
    skill) come from skills. Every change asks for a reason and is kept in the audit trail. */
 
-import { PageHeader, humanize, moduleName } from '@/components/work/ui';
+import { PageHeader, humanize, moduleName } from '@components/work/ui';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
-import { MigrateOverrides, PromptRevisions, TopLayer } from '@/components/admin/AgentGovernance';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
+import { MigrateOverrides, PromptRevisions, TopLayer } from '@components/admin/AgentGovernance';
 import styles from './admin.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 /** Text for finance administrators: no internal decision references such as "(ADR-14)" (audit AD7). */
 const plain = (t: string | null | undefined): string =>

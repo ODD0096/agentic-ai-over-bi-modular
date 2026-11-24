@@ -2,7 +2,7 @@
    stated rate, USD-million charts are rescaled, and the method says which rate was used. The figures
    stay derived from the data (USD) by one multiplication, so the grounding of the text still holds. */
 
-import { convertDollars, type Money } from '@/lib/money';
+import { convertDollars, type Money } from '@lib/money';
 import type { ReportContent } from './types';
 
 function walk<T>(v: T, m: Money): T {

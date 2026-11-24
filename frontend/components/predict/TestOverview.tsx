@@ -6,7 +6,7 @@
    beyond picking the version and the baseline to compare with. */
 
 import { useEffect, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import styles from './testOverview.module.css';
 
 export type OverviewModel = {

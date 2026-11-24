@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { z } from 'zod';
-import { promptSchema } from '@/lib/openapiSchemas';
+import { promptSchema } from '@lib/openapiSchemas';
 import type { OpenApiRoute } from '@/types/openapi';
 
 export const openapi: OpenApiRoute = {

@@ -6,7 +6,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { fileSize } from '@/components/work/ExportFileCard';
+import { fileSize } from '@components/work/ExportFileCard';
 import styles from './canvas.module.css';
 
 type ExportRow = {

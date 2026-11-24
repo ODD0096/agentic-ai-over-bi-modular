@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/prisma';
-import { SQL_QUERY_TIMEOUT_SECONDS_KEY } from '@/lib/configurations';
+import { getPrisma } from '@lib/prisma';
+import { SQL_QUERY_TIMEOUT_SECONDS_KEY } from '@lib/configurations';
 import {
 	MAX_SQL_QUERY_TIMEOUT_SECONDS,
 	MIN_SQL_QUERY_TIMEOUT_SECONDS,
 	readSqlQueryTimeout,
-} from '@/lib/sqlQueryTimeout';
+} from '@lib/sqlQueryTimeout';
 import { withPermission } from '@/auth/with-auth';
 import { isPlatformAdmin } from '@/auth/platform-admin';
 import { platformAdminsOnly } from '@/auth/tenant-scope';

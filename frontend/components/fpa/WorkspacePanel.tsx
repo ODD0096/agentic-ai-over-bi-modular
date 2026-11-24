@@ -8,9 +8,9 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { StageLine } from '@/components/work/Stages';
-import type { Stage } from '@/components/work/types';
-import w from '@/components/work/work.module.css';
+import { StageLine } from '@components/work/Stages';
+import type { Stage } from '@components/work/types';
+import w from '@components/work/work.module.css';
 import { FpaError, actionKey, post } from './api';
 import s from './fpa.module.css';
 import { month } from './format';

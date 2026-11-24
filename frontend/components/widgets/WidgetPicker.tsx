@@ -13,8 +13,8 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getJson, sendJson } from '@/components/packs/tiles';
-import styles from '@/components/packs/packs.module.css';
+import { getJson, sendJson } from '@components/packs/tiles';
+import styles from '@components/packs/packs.module.css';
 import type {
 	Library,
 	ScopeOptions,
@@ -24,9 +24,9 @@ import type {
 } from '@/types/widgets';
 import { CATEGORY_TEXT, Controls, newKey, type Config } from './WidgetLibrary';
 import { WidgetRenderer } from './WidgetRenderer';
-import lib from '@/components/work/widgetLibrary.module.css';
+import lib from '@components/work/widgetLibrary.module.css';
 import w from './widgets.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 const API = '/api/widgets';
 

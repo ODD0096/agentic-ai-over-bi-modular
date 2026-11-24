@@ -5,10 +5,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { ChatMessage } from '@/types/chat';
-import { SaveToCanvas } from '@/components/canvas/CanvasContext';
-import { RateAnswer } from '@/components/chatPage/RateAnswer';
-import { PinToDashboard } from '@/components/chatPage/PinToDashboard';
-import { useAppName } from '@/lib/tenant/context';
+import { SaveToCanvas } from '@components/canvas/CanvasContext';
+import { RateAnswer } from '@components/chatPage/RateAnswer';
+import { PinToDashboard } from '@components/chatPage/PinToDashboard';
+import { useAppName } from '@lib/tenant/context';
 
 /** The answer as plain text: no chart or code fences, no markdown marks. */
 export function plainAnswer(content: string): string {

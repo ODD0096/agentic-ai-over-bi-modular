@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon, IconName } from '@/common/icons';
-import { useDashboardHome, useTenant } from '@/lib/tenant/context';
+import { useDashboardHome, useTenant } from '@lib/tenant/context';
 
 type NavItem = {
 	icon: IconName;

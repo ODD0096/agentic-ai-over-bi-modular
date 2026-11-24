@@ -5,7 +5,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AgentAvatar } from '@/components/personal/agents';
+import { AgentAvatar } from '@components/personal/agents';
 import { StepIcon } from './SidekickSteps';
 import S from './agentGrid.module.css';
 

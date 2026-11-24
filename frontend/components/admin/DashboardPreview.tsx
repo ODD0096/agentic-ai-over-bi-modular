@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
+import E from '@components/eclRiskPage/eclRisk.module.css';
 import {
 	getJson,
 	Kpis,
@@ -15,7 +15,7 @@ import {
 	type Glossary,
 	type Target,
 	type Tile,
-} from '@/components/packs/tiles';
+} from '@components/packs/tiles';
 import styles from './admin.module.css';
 
 type Dash = {

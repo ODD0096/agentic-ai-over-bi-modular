@@ -3,19 +3,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Suspense } from 'react';
+import { TagsScreen, TagsScreenSkeleton } from '@features/tags';
 
-import { TagsSettingsSkeleton, TagsSettingsView } from '@/features/settings/components/TagsSettingsView';
-
-/**
- * The view reads the open tag from `?focus=`, and `useSearchParams` has to sit
- * under a Suspense boundary — without one the search params are not available
- * to prerender and the build fails on this route. Same arrangement as
- * `app/terms/page.tsx`, which selects a term the same way.
- */
+/** `useSearchParams` (the open tag is `?focus=`) has to sit under a Suspense boundary, or the route cannot be prerendered. */
 export default function TagsSettingsPage() {
 	return (
-		<Suspense fallback={<TagsSettingsSkeleton />}>
-			<TagsSettingsView />
+		<Suspense fallback={<TagsScreenSkeleton />}>
+			<TagsScreen />
 		</Suspense>
 	);
 }

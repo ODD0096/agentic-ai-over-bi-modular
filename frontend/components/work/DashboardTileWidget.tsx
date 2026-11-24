@@ -7,10 +7,10 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import h$ from '@/components/home/home.module.css';
-import { TileBody, getJson, type Glossary, type Target, type Tile } from '@/components/packs/tiles';
+import h$ from '@components/home/home.module.css';
+import { TileBody, getJson, type Glossary, type Target, type Tile } from '@components/packs/tiles';
 import w from './work.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Dash = { title: string; tiles: Tile[]; glossary: Glossary[]; targets: Target[] };
 

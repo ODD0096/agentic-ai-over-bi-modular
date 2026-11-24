@@ -5,11 +5,11 @@
    Lower is better for WAPE, MAE and |bias|; for interval coverage the target is the interval's level (80%). */
 
 import { useEffect, useMemo, useState } from 'react';
-import shared from '@/components/packs/packs.module.css';
-import { api } from '@/lib/predict/api';
+import shared from '@components/packs/packs.module.css';
+import { api } from '@lib/predict/api';
 import styles from './insights.module.css';
 import base from './predict.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Run = {
 	run_id: string;

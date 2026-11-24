@@ -33,10 +33,33 @@ const routeAuthCoverage = {
 	},
 };
 
+// Imports use the layer aliases from tsconfig.json (@core, @config, @components, @features, @lib, @hooks, @test, and @/ for
+// everything else), never a `../` climb: an alias says which layer a file reaches into, a relative path hides it and breaks
+// when a file moves. Sibling imports (`./x`) stay, and stylesheets and SVGs keep their relative path.
+const aliasImports = {
+	files: ['**/*.{ts,tsx,mts}'],
+	rules: {
+		'no-restricted-imports': [
+			'error',
+			{
+				patterns: [
+					{
+						// any '../' import except a stylesheet or an SVG
+						regex: '^\\.\\./(?!.*\\.(css|svg)$)',
+						message:
+							'Use an alias import (@core, @config, @components, @features, @lib, @hooks, @test or @/) instead of a parent-relative path.',
+					},
+				],
+			},
+		],
+	},
+};
+
 const eslintConfig = defineConfig([
 	...nextVitals,
 	...nextTs,
 	routeAuthCoverage,
+	aliasImports,
 	globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', '.cache/**']),
 ]);
 

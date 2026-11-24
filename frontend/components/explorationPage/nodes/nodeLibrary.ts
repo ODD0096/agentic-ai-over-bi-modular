@@ -12,7 +12,7 @@
  * writes `public/nodes/<kind>.svg`, then add an entry to `NODE_LIBRARY` below (title + keywords).
  */
 
-import type { NodeType } from '../graph/nodeTypeColors';
+import type { NodeType } from '@components/explorationPage/graph/nodeTypeColors';
 
 export type NodeIconKind =
 	| 'cost_center'

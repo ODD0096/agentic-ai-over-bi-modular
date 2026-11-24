@@ -8,14 +8,14 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { BaselineCard } from '@/components/baseline/BaselinePanel';
-import { TargetCard } from '@/components/targets/TargetPanel';
-import { BudgetCard } from '@/components/budget/BudgetPanel';
+import { BaselineCard } from '@components/baseline/BaselinePanel';
+import { TargetCard } from '@components/targets/TargetPanel';
+import { BudgetCard } from '@components/budget/BudgetPanel';
 import { FinalReviewCard } from './FinalReviewCard';
-import { CockpitHost, useCockpit } from '@/components/work/Cockpit';
-import { Info } from '@/components/work/InsightCards';
-import { StageLine } from '@/components/work/Stages';
-import { ErrorBox, ReasonDialog, humanize, useLoad, when } from '@/components/work/ui';
+import { CockpitHost, useCockpit } from '@components/work/Cockpit';
+import { Info } from '@components/work/InsightCards';
+import { StageLine } from '@components/work/Stages';
+import { ErrorBox, ReasonDialog, humanize, useLoad, when } from '@components/work/ui';
 import { projectsApi, type Space, type Tab } from './api';
 import s from './projects.module.css';
 

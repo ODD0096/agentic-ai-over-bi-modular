@@ -2,8 +2,8 @@
    and the Project Space's reads. The organisation and the person come from the session on the server; nothing here
    sends an authority field. */
 
-import { call } from '@/components/work/api';
-import type { Stage } from '@/components/work/types';
+import { call } from '@components/work/api';
+import type { Stage } from '@components/work/types';
 
 export type ReadinessState =
 	| 'VERIFIED_READY'

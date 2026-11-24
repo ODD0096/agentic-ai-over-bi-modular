@@ -1,6 +1,6 @@
 /* What /api/agent-tasks returns (auto_ontology/server/ecl_dashboard/agent_tasks.py). */
 
-import type { AgentLook } from '@/components/personal/agents';
+import type { AgentLook } from '@components/personal/agents';
 
 export type Status = 'backlog' | 'todo' | 'in_progress' | 'in_review' | 'done' | 'canceled';
 export type RunState = 'idle' | 'queued' | 'running' | 'stopping' | 'failed';

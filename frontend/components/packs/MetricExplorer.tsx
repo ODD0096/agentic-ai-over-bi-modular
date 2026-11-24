@@ -16,8 +16,8 @@
    a rescaled driver line and a percentage change are arithmetic stated on the face. */
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api } from '@/lib/predict/api';
-import { uiLang } from '@/lib/i18n/lang';
+import { api } from '@lib/predict/api';
+import { uiLang } from '@lib/i18n/lang';
 import {
 	DriverAnalysis,
 	engineName,
@@ -28,7 +28,7 @@ import {
 	type Row,
 } from './charts';
 import styles from './packs.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 /** The dashboard a tile is drawn on, for a tile that reads its own analysis (PackDashboard provides it). */
 export const DashContext = createContext<{

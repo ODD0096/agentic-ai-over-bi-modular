@@ -4,13 +4,13 @@
    person's organisation. AI proposes candidates and prepares analyses; people decide. Which buttons work depends on the
    person's role, and the API enforces the same rules (separation of duties, approvals by tier, reasons). */
 
-import { prettyName, prettySource, withoutCodes } from '@/lib/predict/format';
+import { prettyName, prettySource, withoutCodes } from '@lib/predict/format';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { fmtDate, monthYear } from '@/components/packs/charts';
-import shared from '@/components/packs/packs.module.css';
-import { PageHeader } from '@/components/work/ui';
-import { api } from '@/lib/predict/api';
+import { fmtDate, monthYear } from '@components/packs/charts';
+import shared from '@components/packs/packs.module.css';
+import { PageHeader } from '@components/work/ui';
+import { api } from '@lib/predict/api';
 import { AcceptanceList, acceptanceSummary, type Criterion } from './Acceptance';
 import { CandidateGrid } from './CandidateCards';
 import { ConfigureForm } from './ConfigureForm';

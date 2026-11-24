@@ -6,7 +6,7 @@
 // answer, on a fixed rubric. FastAPI checks that the answer is the caller's own and records the judge's run.
 
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';
 

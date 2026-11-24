@@ -4,7 +4,7 @@
    Interactive (an interactive view written per answer). The same setting as Personalisation → Visuals. */
 
 import { useEffect, useRef, useState } from 'react';
-import { refreshPersonal, usePersonal } from '@/lib/personal/usePersonal';
+import { refreshPersonal, usePersonal } from '@lib/personal/usePersonal';
 
 const CHOICES = [
 	{ id: 'openui', name: 'Standard', text: 'Pages from checked components: cards, charts, tables. Fast and consistent.' },

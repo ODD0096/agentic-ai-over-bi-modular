@@ -1,5 +1,5 @@
-import { OrgAccounts } from '@/components/admin/OrgAccounts';
-import { DashboardsAdmin } from '@/components/packs/DashboardsAdmin';
+import { OrgAccounts } from '@components/admin/OrgAccounts';
+import { DashboardsAdmin } from '@components/packs/DashboardsAdmin';
 import { requireAdmin } from '@/auth/auth-guards';
 
 export default async function AdminPeoplePage() {

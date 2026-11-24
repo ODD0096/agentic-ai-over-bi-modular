@@ -7,9 +7,9 @@
    review" records a draft candidate in a project, the decision stays in Work. Long content scrolls inside its box. */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
-import { getJson, sendJson } from '@/components/packs/tiles';
-import { fmt, setMoneySymbol } from '@/components/packs/charts';
+import E from '@components/eclRiskPage/eclRisk.module.css';
+import { getJson, sendJson } from '@components/packs/tiles';
+import { fmt, setMoneySymbol } from '@components/packs/charts';
 import type {
 	Adjustment,
 	Baseline,
@@ -21,9 +21,9 @@ import type {
 	RunOut,
 	ScenarioRow,
 } from '@/types/simulation';
-import styles from '@/components/widgets/widgets.module.css';
+import styles from '@components/widgets/widgets.module.css';
 import type { ScopeOptions } from '@/types/widgets';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 const API = '/api/simulation/v1';
 type Tab = 'impact' | 'drivers' | 'risks';

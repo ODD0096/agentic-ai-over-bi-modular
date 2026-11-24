@@ -6,13 +6,13 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Dialog } from '@/components/fpa/ui';
-import styles from '@/components/admin/admin.module.css';
+import { Dialog } from '@components/fpa/ui';
+import styles from '@components/admin/admin.module.css';
 import { workApi, type MyWidgetsView } from './api';
 import { PrioritizationWidgets } from './PrioritizationColumn';
 import type { HomeOverview } from './types';
 import lib from './widgetLibrary.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 export function EditWidgetsDialog({
 	h,

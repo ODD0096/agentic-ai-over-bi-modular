@@ -3,7 +3,7 @@
 /* The Automation Center: reports on a schedule (AUT-01), alerts on thresholds (AUT-02), approved before
    they are delivered (AUT-03), every task in one overview (AUT-04) and an audit log (AUT-05). */
 
-import { ReportsView } from '@/components/packs/ReportsView';
+import { ReportsView } from '@components/packs/ReportsView';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ScheduleForm } from './ScheduleForm';
 import { TriggerForm } from './TriggerForm';
@@ -18,7 +18,7 @@ import type {
 	Task,
 	Trigger,
 } from './types';
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import styles from './automation.module.css';
 
 type Tab = 'tasks' | 'schedules' | 'triggers' | 'approvals' | 'reports' | 'audit';

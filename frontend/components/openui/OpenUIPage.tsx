@@ -7,7 +7,7 @@
 
 import { useMemo, useState } from 'react';
 import { Renderer, createLibrary, defineComponent, reactive, type ActionEvent, type Library } from '@openuidev/react-lang';
-import { buildLibrary } from '@/lib/openui/library';
+import { buildLibrary } from '@lib/openui/library';
 import { renderers } from './renderers';
 import styles from './openui.module.css';
 

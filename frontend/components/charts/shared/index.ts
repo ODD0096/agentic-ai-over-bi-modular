@@ -6,4 +6,4 @@ export { PALETTE, NEGATIVE_COLOR, POSITIVE_COLOR } from './palette';
 export { num, clamp, niceTicks } from './scales';
 export { fmt, axisLabels, setMoneySymbol, type Fmt } from './axis';
 export { Legend, useOff, type LegendItem } from './legend';
-export { useHoverTip, type TipContent, type TipRow } from '../HoverTip';
+export { useHoverTip, type TipContent, type TipRow } from '@/components/charts/HoverTip';

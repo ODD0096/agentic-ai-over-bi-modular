@@ -7,9 +7,9 @@
    Conflicts with other sources (the glossary, dashboard cards, measure files) are listed, never resolved here. */
 
 import { useCallback, useEffect, useState } from 'react';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
 import styles from './admin.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 type Summary = {
 	id: string;

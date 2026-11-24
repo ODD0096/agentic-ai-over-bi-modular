@@ -9,8 +9,8 @@
    or arithmetic on rows stated on the widget. */
 
 import { Fragment, useState, type ReactNode } from 'react';
-import { Columns, Waterfall, fmt, type Fmt, type Row } from '@/components/packs/charts';
-import type { Tile } from '@/components/packs/tiles';
+import { Columns, Waterfall, fmt, type Fmt, type Row } from '@components/packs/charts';
+import type { Tile } from '@components/packs/tiles';
 import { ScenarioPanel } from './ScenarioPanel';
 import {
 	BarRows,
@@ -35,7 +35,7 @@ import {
 } from './kit';
 import type { PopupSpec } from './Popup';
 import { BudgetFigures, BurnChart, BurnPopup, ForecastDetail, Gantt, LePopup } from './details';
-import c from '@/components/fpaCockpit/cockpit.module.css';
+import c from '@components/fpaCockpit/cockpit.module.css';
 
 export type BoardProps = { d: CockpitDash; open: (spec: PopupSpec) => void; scope: string };
 export type Board = { kpis: KpiItem[]; cards: ReactNode };

@@ -4,9 +4,9 @@
 
 import { randomUUID } from 'node:crypto';
 import { hashPassword } from 'better-auth/crypto';
-import { getPrisma } from '@/lib/prisma';
-import { Role } from '@/enums/auth';
-import { personName } from '@/lib/personName';
+import { getPrisma } from '@lib/prisma';
+import { Role } from '@core/migration/access';
+import { personName } from '@lib/personName';
 
 /**
  * Idempotently ensure the bootstrap admin account described by the

@@ -6,11 +6,6 @@
  * Re-exporting from @/components/icons.
  */
 import { iconRegistry } from '@/components/icons';
-export {
-	ChevronDown,
-	ChevronUp,
-	ChevronLeft,
-	ChevronRight,
-} from '@/components/icons';
+export { ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from '@/components/icons';
 export { iconRegistry } from '@/components/icons';
 export const Download = iconRegistry['download'];

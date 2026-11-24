@@ -5,11 +5,12 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { connectionsApi } from '@/api/connections';
+import { connectionService } from '@core/services/connections';
+import { plainError } from '@lib/failText';
 import { ModalWithSteps, type StepperFooterAction } from '@/common/modal';
-import { ConnectionConnectStep } from '@/components/connectionsPage/steps/ConnectionConnectStep';
-import { ConnectionSelectDataStep } from '@/components/connectionsPage/steps/ConnectionSelectDataStep';
-import { ConnectionTypeStep } from '@/components/connectionsPage/steps/ConnectionTypeStep';
+import { ConnectionConnectStep } from '@components/connectionsPage/steps/ConnectionConnectStep';
+import { ConnectionSelectDataStep } from '@components/connectionsPage/steps/ConnectionSelectDataStep';
+import { ConnectionTypeStep } from '@components/connectionsPage/steps/ConnectionTypeStep';
 import {
 	CONNECTION_EITHER_FIELDS,
 	connectionFieldsFor,
@@ -216,23 +217,19 @@ export const ConnectionModal = ({
 		setAlert(null);
 		setTestSuccessMessage(null);
 
-		const res = await connectionsApi.test(
-			buildConnection({ forTest: true }),
-			connection?.database_name,
-		);
+		let res;
+		try {
+			res = await connectionService.test(
+				buildConnection({ forTest: true }),
+				connection?.database_name,
+			);
+		} catch (failure) {
+			setTestingConnection(false);
+			setIsConnectionTested(false);
+			setAlert(plainError(failure) || 'Connection test failed.');
+			return;
+		}
 		setTestingConnection(false);
-
-		if ('error' in res && res.error) {
-			setIsConnectionTested(false);
-			setAlert(res.message ?? 'Connection test failed.');
-			return;
-		}
-
-		if (!('success' in res)) {
-			setIsConnectionTested(false);
-			setAlert('Connection test failed.');
-			return;
-		}
 
 		setIsConnectionTested(true);
 		setTestSuccessMessage('Connection successful.');
@@ -250,16 +247,17 @@ export const ConnectionModal = ({
 		setLoading(true);
 		setAlert(null);
 		const input = buildConnection();
-		const res =
-			connection == null
-				? await connectionsApi.create(input)
-				: await connectionsApi.update(connection.database_name, input);
-		setLoading(false);
-
-		if ('error' in res && res.error) {
-			setAlert(res.message ?? `Failed to ${editing ? 'update' : 'create'} the connection.`);
+		try {
+			if (connection == null) await connectionService.create(input);
+			else await connectionService.update(connection.database_name, input);
+		} catch (failure) {
+			setLoading(false);
+			setAlert(
+				plainError(failure) || `Failed to ${editing ? 'update' : 'create'} the connection.`,
+			);
 			return;
 		}
+		setLoading(false);
 
 		onConfirm();
 	}, [buildConnection, connection, editing, isConnectionTested, onConfirm]);

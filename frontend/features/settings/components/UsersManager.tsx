@@ -7,9 +7,15 @@
 import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from '@/auth/auth-client';
-import { Role } from '@/enums/auth';
-import { invitationsApi } from '@/api/invitations';
-import { usersApi, type AccountScope, type ListResult, type ScopedUser } from '@/api/users';
+import { Role } from '@core/migration/access';
+import { invitationService } from '@core/services/invitations';
+import {
+	userService,
+	type AccountScope,
+	type ListResult,
+	type ScopedUser,
+} from '@core/services/users';
+import { plainError } from '@lib/failText';
 import { Button, CopyButton } from '@/common/Button';
 import { formatDate } from '@/common/date';
 import { Icon, IconName } from '@/common/icons';
@@ -24,7 +30,7 @@ import { ConfirmModal } from '@/common/modal';
 import type { TableColumn } from '@/types/table';
 import type { UpdateUserInput } from '@/types/auth';
 import type { Invitation } from '@/types/invitation';
-import { invalidateOwners } from '@/lib/queries/owners';
+import { invalidateOwners } from '@core/services/owners';
 import { GroupsSection } from './GroupsSection';
 import { EditUserModal } from './EditUserModal';
 import { InviteUserModal, type InviteUserInput } from './InviteUserModal';
@@ -37,6 +43,19 @@ const invitationStatusLabel: Record<InvitationStatus, string> = {
 const invitationKindLabel: Record<InvitationKind, string> = {
 	[InvitationKind.Invite]: 'Invite',
 	[InvitationKind.Reset]: 'Reset password',
+};
+
+/** The invitations as the page reads them: an error is part of the result, so a failed read leaves the rest of the page standing. */
+type InvitationsResult =
+	| { invitations: Invitation[]; error: null }
+	| { invitations: []; error: string };
+
+const readInvitations = async (): Promise<InvitationsResult> => {
+	try {
+		return { invitations: (await invitationService.list()).invitations, error: null };
+	} catch (failure) {
+		return { invitations: [], error: plainError(failure) || 'Failed to load invitations.' };
+	}
 };
 
 const actionErrorMessage = (error: unknown, fallback: string): string => {
@@ -94,14 +113,12 @@ export const UsersManager = () => {
 				: null;
 
 	useEffect(() => {
-		void Promise.all([usersApi.list(scope), invitationsApi.list()]).then(
-			([listed, invited]) => {
-				applyListed(listed);
-				setError(listed.error ?? (invited.error ? (invited.message ?? null) : null));
-				if (!invited.error) setInvitations(invited.invitations);
-				setLoading(false);
-			},
-		);
+		void Promise.all([userService.list(scope), readInvitations()]).then(([listed, invited]) => {
+			applyListed(listed);
+			setError(listed.error ?? invited.error);
+			if (!invited.error) setInvitations(invited.invitations);
+			setLoading(false);
+		});
 	}, [scope]);
 
 	const runAction = async (id: string, action: () => Promise<{ error?: unknown }>) => {
@@ -113,7 +130,7 @@ export const UsersManager = () => {
 		} else {
 			await invalidateOwners(queryClient);
 		}
-		const listed = await usersApi.list(scope);
+		const listed = await userService.list(scope);
 		applyListed(listed);
 		if (listed.error) setError(listed.error);
 		setGroupsRefresh((current) => current + 1);
@@ -123,18 +140,19 @@ export const UsersManager = () => {
 	const inviteUser = async ({ email, name, role }: InviteUserInput) => {
 		setInviting(true);
 		setInviteError(null);
-		const result = await invitationsApi.create({ email, name, role });
-		if (result.error) {
-			setInviteError(result.message ?? 'Failed to invite the user.');
+		try {
+			await invitationService.create({ email, name, role });
+		} catch (failure) {
+			setInviteError(plainError(failure) || 'Failed to invite the user.');
 			setInviting(false);
 			return;
 		}
 		setInviteOpen(false);
 		setInviting(false);
-		const [listed, invited] = await Promise.all([usersApi.list(scope), invitationsApi.list()]);
+		const [listed, invited] = await Promise.all([userService.list(scope), readInvitations()]);
 		applyListed(listed);
 		if (listed.error) setError(listed.error);
-		if (invited.error) setError(invited.message ?? 'Failed to load invitations.');
+		if (invited.error) setError(invited.error);
 		else setInvitations(invited.invitations);
 	};
 
@@ -149,14 +167,14 @@ export const UsersManager = () => {
 		}
 		setEditing(true);
 		setEditError(null);
-		const result = await usersApi.update(user.id, input);
+		const result = await userService.update(user.id, input);
 		if (result.error) {
 			setEditError(actionErrorMessage(result.error, 'Failed to update the user.'));
 			setEditing(false);
 			return;
 		}
 		await invalidateOwners(queryClient);
-		const listed = await usersApi.list(scope);
+		const listed = await userService.list(scope);
 		if (listed.error) {
 			setError(listed.error);
 		} else {
@@ -172,7 +190,7 @@ export const UsersManager = () => {
 
 	const confirmDeleteUser = async () => {
 		if (!pendingDeleteUser) return;
-		await runAction(pendingDeleteUser.id, () => usersApi.remove(pendingDeleteUser.id));
+		await runAction(pendingDeleteUser.id, () => userService.remove(pendingDeleteUser.id));
 		setPendingDeleteUser(null);
 	};
 
@@ -180,19 +198,20 @@ export const UsersManager = () => {
 		void (async () => {
 			setBusyId(user.id);
 			setError(null);
-			const result = await invitationsApi.resetPassword(user.id);
-			if (result.error) {
-				setError(result.message ?? 'Failed to reset the password.');
+			try {
+				await invitationService.resetPassword(user.id);
+			} catch (failure) {
+				setError(plainError(failure) || 'Failed to reset the password.');
 				setBusyId(null);
 				return;
 			}
 			const [listed, invited] = await Promise.all([
-				usersApi.list(scope),
-				invitationsApi.list(),
+				userService.list(scope),
+				readInvitations(),
 			]);
 			applyListed(listed);
 			if (listed.error) setError(listed.error);
-			if (invited.error) setError(invited.message ?? 'Failed to load invitations.');
+			if (invited.error) setError(invited.error);
 			else setInvitations(invited.invitations);
 			setBusyId(null);
 		})();
@@ -202,9 +221,10 @@ export const UsersManager = () => {
 		void (async () => {
 			setBusyId(invitation.id);
 			setError(null);
-			const result = await invitationsApi.remove(invitation.id);
-			if (result.error) {
-				setError(result.message ?? 'Failed to delete the invitation.');
+			try {
+				await invitationService.remove(invitation.id);
+			} catch (failure) {
+				setError(plainError(failure) || 'Failed to delete the invitation.');
 				setBusyId(null);
 				return;
 			}

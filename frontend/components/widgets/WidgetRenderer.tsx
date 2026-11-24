@@ -5,10 +5,10 @@
    chart runtime of its own and no arithmetic: every figure is a row of the server result. A result without figures
    shows its status and reason instead. Modes change presentation only (compact / expanded / embedded). */
 
-import { ForecastWidget, type Kind, type WidgetData } from '@/components/predict/ForecastWidget';
-import { TileBody, type Tile } from '@/components/packs/tiles';
-import { setMoneySymbol, type Row } from '@/components/packs/charts';
-import { useTenant } from '@/lib/tenant/context';
+import { ForecastWidget, type Kind, type WidgetData } from '@components/predict/ForecastWidget';
+import { TileBody, type Tile } from '@components/packs/tiles';
+import { setMoneySymbol, type Row } from '@components/packs/charts';
+import { useTenant } from '@lib/tenant/context';
 import type { WidgetResult } from '@/types/widgets';
 import { WidgetStatus, hasFigures } from './WidgetStatus';
 import styles from './widgets.module.css';

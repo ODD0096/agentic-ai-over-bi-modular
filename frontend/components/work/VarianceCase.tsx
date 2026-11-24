@@ -5,7 +5,7 @@
    G1) or return. The screen shows only the steps the API says this person may take; the API checks them again. */
 
 import { useState } from 'react';
-import { Dialog } from '@/components/fpa/ui';
+import { Dialog } from '@components/fpa/ui';
 import { call } from './api';
 import { ErrorBox, useLoad } from './ui';
 import styles from './work.module.css';

@@ -9,23 +9,15 @@
    - Data scopes: which figures each person sees. A person without a scope sees none (a missing scope is a deny);
      nobody changes their own scope, the API refuses it. */
 
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import { useCallback, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { FpaError, fpa, post, put } from '@/components/fpa/api';
-import f from '@/components/fpa/fpa.module.css';
-import {
-	Dialog,
-	Loading,
-	Problem,
-	ReasonField,
-	Section,
-	Status,
-	useFpa,
-} from '@/components/fpa/ui';
-import { when } from '@/components/work/ui';
-import w from '@/components/work/work.module.css';
+import { FpaError, fpa, post, put } from '@components/fpa/api';
+import f from '@components/fpa/fpa.module.css';
+import { Dialog, Loading, Problem, ReasonField, Section, Status, useFpa } from '@components/fpa/ui';
+import { when } from '@components/work/ui';
+import w from '@components/work/work.module.css';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 // ------------------------------------------------------------------------------------------------ API shapes
 

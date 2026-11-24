@@ -4,7 +4,7 @@
 
 'use client';
 
-import { PALETTE, NEGATIVE_COLOR, num } from '../shared';
+import { PALETTE, NEGATIVE_COLOR, num } from '@/components/charts/shared';
 import { cn } from '@/core/utils/cn';
 import styles from './Sparkline.module.css';
 

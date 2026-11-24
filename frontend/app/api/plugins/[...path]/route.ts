@@ -1,7 +1,7 @@
 // Plugin actions: connect (sign in with the provider), disconnect, and the admin's app registration.
 import { NextResponse } from 'next/server';
 import { withPermission } from '@/auth/with-auth';
-import { appOrigin, callBackend, isAdmin, relay } from '../backend';
+import { appOrigin, callBackend, isAdmin, relay } from '@/app/api/plugins/backend';
 
 export const dynamic = 'force-dynamic';
 

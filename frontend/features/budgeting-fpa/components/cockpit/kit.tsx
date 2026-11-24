@@ -9,9 +9,9 @@
    row of a tile the API returned, or arithmetic on such rows stated on the widget. */
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { fmt, ToggleLegend, useOff, type Fmt, type Row } from '@/components/packs/charts';
-import type { Tile } from '@/components/packs/tiles';
-import c from '@/components/fpaCockpit/cockpit.module.css';
+import { fmt, ToggleLegend, useOff, type Fmt, type Row } from '@components/packs/charts';
+import type { Tile } from '@components/packs/tiles';
+import c from '@components/fpaCockpit/cockpit.module.css';
 
 export type CockpitDash = {
 	id: string;

@@ -7,36 +7,36 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Spinner } from '@nvidia/foundations-react-core';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useChat } from '@/lib/useChat';
+import { useChat } from '@lib/useChat';
 import type { Conversation } from '@/types/chat';
 import {
-	conversationsApi,
+	conversationService,
 	toConversation,
 	type ConversationSummary,
 	type ConversationDetail,
-} from '@/api/conversations';
-import { semanticCompilationApi } from '@/api/settings';
+} from '@core/services/conversations';
+import { semanticCompilationService } from '@core/services/settings';
 import { ChatSidebar } from './ChatSidebar';
 import { MessageList } from './MessageList';
 import { AgentWorkspace } from './AgentWorkspace';
 import { ChatInput } from './ChatInput';
 import { ChatSuggestions } from './ChatSuggestions';
-import { hasArabic } from '@/lib/i18n/lang';
+import { hasArabic } from '@lib/i18n/lang';
 import { SemanticNotReady } from './SemanticNotReady';
-import { MemoryNotice, type Learned } from '@/components/personal/MemoryNotice';
-import { CanvasProvider, CanvasToggle } from '@/components/canvas/CanvasContext';
+import { MemoryNotice, type Learned } from '@components/personal/MemoryNotice';
+import { CanvasProvider, CanvasToggle } from '@components/canvas/CanvasContext';
 import dynamic from 'next/dynamic';
 
 // the canvas editor (Tiptap and its extensions) is the heaviest part of the chat: loaded when the panel opens
 const CanvasPanel = dynamic(
-	() => import('@/components/canvas/CanvasPanel').then((m) => m.CanvasPanel),
+	() => import('@components/canvas/CanvasPanel').then((m) => m.CanvasPanel),
 	{
 		ssr: false,
 	},
 );
-import { VoiceMode } from '@/components/voice/VoiceMode';
-import { primeVoiceAudio } from '@/lib/voice/realtime/audio';
-import { Dictation } from '@/components/voice/Dictation';
+import { VoiceMode } from '@components/voice/VoiceMode';
+import { primeVoiceAudio } from '@lib/voice/realtime/audio';
+import { Dictation } from '@components/voice/Dictation';
 
 // v2 (product owner, 19 Nov 2026): the history starts closed; a person's choice to open it is remembered
 const HISTORY_KEY = 'ecl.chat.history.v2';
@@ -180,7 +180,7 @@ export const ChatView = () => {
 
 	const refreshConversations = useCallback(async () => {
 		try {
-			const summaries = await conversationsApi.list();
+			const summaries = await conversationService.list();
 			setConversations(
 				summaries.map((s: ConversationSummary) => ({
 					id: s.id,
@@ -202,7 +202,7 @@ export const ChatView = () => {
 		// try — the server still refuses a question without a semantic layer (409).
 		let cancelled = false;
 		const check = (attempt: number) =>
-			semanticCompilationApi
+			semanticCompilationService
 				.getStatus()
 				.then((res) => !cancelled && setSemanticReady(res.calculated))
 				.catch(() => {
@@ -229,7 +229,7 @@ export const ChatView = () => {
 
 		let active = true;
 		setMessageListLoading(true);
-		conversationsApi
+		conversationService
 			.get(focusId)
 			.then((detail: ConversationDetail) => {
 				if (!active) return;
@@ -299,7 +299,7 @@ export const ChatView = () => {
 			clearConversation();
 			setMessageListLoading(true);
 			try {
-				const detail: ConversationDetail = await conversationsApi.get(id);
+				const detail: ConversationDetail = await conversationService.get(id);
 				const conv = toConversation(detail);
 				loadedFocusRef.current = id;
 				setActiveConvId(id);
@@ -319,7 +319,7 @@ export const ChatView = () => {
 	const handleRename = useCallback(
 		async (id: string, title: string) => {
 			try {
-				await conversationsApi.rename(id, title);
+				await conversationService.rename(id, title);
 				await refreshConversations();
 			} catch {
 				// ignore
@@ -331,7 +331,7 @@ export const ChatView = () => {
 	const handleDelete = useCallback(
 		async (id: string) => {
 			try {
-				await conversationsApi.delete(id);
+				await conversationService.delete(id);
 				if (activeConvId === id) {
 					clearConversation();
 					setActiveConvId(null);
@@ -383,7 +383,7 @@ export const ChatView = () => {
 			if (!convId) {
 				try {
 					const title = text.slice(0, 50) || 'New conversation';
-					const created = await conversationsApi.create(title);
+					const created = await conversationService.create(title);
 					convId = created.id;
 					loadedFocusRef.current = convId;
 					setActiveConvId(convId);
@@ -524,7 +524,7 @@ export const ChatView = () => {
 								conversationId={async () => {
 									// a realtime call answers in this conversation; a new chat gets one first
 									if (activeConvId) return activeConvId;
-									const c = await conversationsApi.create('Voice call');
+									const c = await conversationService.create('Voice call');
 									// no URL change here: it would remount the chat (Suspense) and close the call
 									setActiveConvId(c.id);
 									loadedFocusRef.current = c.id;
@@ -533,7 +533,7 @@ export const ChatView = () => {
 								onRealtimeAnswer={() => {
 									const id = openRef.current;
 									if (!id) return;
-									void conversationsApi
+									void conversationService
 										.get(id)
 										.then((d: ConversationDetail) => {
 											if (openRef.current === id)

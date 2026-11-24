@@ -10,13 +10,13 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import { getJson, sendJson } from '@/components/packs/tiles';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
-import { WidgetStudio } from '@/components/predict/WidgetStudio';
+import { getJson, sendJson } from '@components/packs/tiles';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
+import { WidgetStudio } from '@components/predict/WidgetStudio';
 import type { AdminDefinition, AdminRegistry } from '@/types/widgets';
 import styles from './admin.module.css';
 import { WidgetPreviewGrid } from './WidgetPreviewGrid';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 const API = '/api/widgets';
 const key = () =>

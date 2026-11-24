@@ -1,7 +1,7 @@
 /* House style shared by the synthesis files (the same look as lib/report/deck.ts): violet, lime and ink on
    white, Arial (Arabic-capable, everywhere). Figures in Arabic files read as the app writes them. */
 
-import { arabicFigures } from '@/lib/report/arabic';
+import { arabicFigures } from '@lib/report/arabic';
 import type { SynthContent } from './types';
 
 export const C = {

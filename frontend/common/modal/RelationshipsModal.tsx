@@ -7,10 +7,10 @@
 import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 
-import { explorationApi } from '@/api/exploration';
-import { catalogNodeInfo } from '@/components/dataPage/catalog-node-utils';
+import { explorationSettled } from '@core/services/exploration';
+import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
 import { ExplorationLayer } from '@/enums/exploration';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
 import type { ExplorationNode } from '@/types/exploration';
 import type { TableColumn } from '@/types/table';
 import { Icon, IconName } from '@/common/icons';
@@ -20,7 +20,7 @@ import { SkeletonTable } from '@/common/Skeleton';
 import { Table } from '@/common/Table';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
-import { usePagination } from '@/hooks/usePagination';
+import { usePagination } from '@hooks/usePagination';
 import { Modal } from './Modal';
 
 type RelationshipsModalProps = {
@@ -71,7 +71,7 @@ export const RelationshipsModal = ({
 		const load = async () => {
 			setLoading(true);
 			setError(null);
-			const response = await explorationApi.getRelatedNodes(node.id, node.layer, {
+			const response = await explorationSettled.getRelatedNodes(node.id, node.layer, {
 				skip,
 				limit: pageSize,
 			});

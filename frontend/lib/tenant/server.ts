@@ -1,6 +1,6 @@
 // The signed-in person's organisation (tenant), read on the server from the API: the app name, wording and which
 // dashboards it has. Never another organisation's. Null when the person has no organisation (they see no data).
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 import type { Tenant } from './types';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';

@@ -2,14 +2,14 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 
 /** Key in the `configurations` table written by Settings > Agent Settings. */
 export const VISUALIZATION_ENABLED_KEY = 'visualization_enabled';
 
 /**
  * Key written by the SQL Query Timeout field on Settings > Agent Settings. Its
- * default, bounds and parser live in `@/lib/sqlQueryTimeout`, which is free of
+ * default, bounds and parser live in `@lib/sqlQueryTimeout`, which is free of
  * Prisma so the settings page and the OpenAPI generator can import them.
  */
 export const SQL_QUERY_TIMEOUT_SECONDS_KEY = 'sql_query_timeout_seconds';

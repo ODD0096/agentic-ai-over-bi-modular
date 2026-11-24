@@ -44,3 +44,10 @@ that later the facade fetches the policy from the backend and nothing else chang
 - [ ] No string literal role/resource/action in `components/`, `features/`, `app/` (outside `app/api`).
 - [ ] `getAccessPolicy` is the only reader of `policy.json`.
 - [ ] Admin and viewer smoke runs: same pages reachable, same buttons visible (a smoke run as each role, asserting the visible nav items and buttons by role/name).
+
+## Progress (24 Nov 2026) — done
+
+`frontend/core/migration/access/` holds `Role`, the `Resource` and `Action` constants, the permission vocabulary, `staticPolicy`, `getAccessPolicy()`, the pure `can()` and the browser `useCan` / `<Can>`;
+`MIGRATION.md` lists the steps to switch to a backend policy. `enums/auth.ts` is gone (21 importers moved). The server's `auth/auth-access.ts` builds its roles from the package.
+**Deviation:** `auth/access.json` was **not** moved. The Python API's `dev_tools/generate_permission_resource.py` and its packaging test read it as the source of truth; moving it would change backend
+tooling. The package wraps it instead. A test proves `can()` answers exactly what the server's `authorize()` answers for every role, resource and action. Two literal `'admin'` checks (login, org accounts) now use `Role.Admin`.

@@ -6,7 +6,7 @@ import { NextResponse } from 'next/server';
 import { withPermission } from '@/auth/with-auth';
 import { isPlatformAdmin } from '@/auth/platform-admin';
 import { platformAdminsOnly } from '@/auth/tenant-scope';
-import { deleteInvitation, InviteNotFoundError } from '@/lib/invitations';
+import { deleteInvitation, InviteNotFoundError } from '@lib/invitations';
 
 type Ctx = { params: Promise<{ token: string }> };
 

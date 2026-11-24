@@ -6,7 +6,7 @@
 // Disabled, both routes answer 404.
 import { withPublic } from '@/auth/with-auth';
 import { auth } from '@/auth/auth';
-import { quickLoginEnabled } from '@/lib/quickLogin';
+import { quickLoginEnabled } from '@lib/quickLogin';
 
 export const dynamic = 'force-dynamic';
 

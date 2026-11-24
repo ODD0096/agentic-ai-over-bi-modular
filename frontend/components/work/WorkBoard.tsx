@@ -19,7 +19,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { itemTitle } from '@/components/home/titles';
+import { itemTitle } from '@components/home/titles';
 import { ApprovalFactsView, DecideInPlace } from './ApprovalPanel';
 import { CockpitHost, useCockpit } from './Cockpit';
 import { workApi } from './api';

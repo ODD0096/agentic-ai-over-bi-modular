@@ -5,8 +5,8 @@
 // The client sends only what it wants (kind, request, ids, answer rows); it cannot set the prompt.
 import { withPermission } from '@/auth/with-auth';
 import { createLibrary, defineComponent, markReactive } from '@openuidev/lang-core';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
-import { answerPromptOptions, buildLibrary, dashboardPromptOptions, type Renderers } from '@/lib/openui/library';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
+import { answerPromptOptions, buildLibrary, dashboardPromptOptions, type Renderers } from '@lib/openui/library';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';

@@ -5,11 +5,19 @@
    its cash timing per entity. Finance sees aggregates; position and salary detail is for HR only. */
 
 import { useState } from 'react';
-import w from '@/components/work/work.module.css';
-import { FpaError, post } from '../api';
+import w from '@components/work/work.module.css';
+import { FpaError, post } from '@components/fpa/api';
 import s from '../fpa.module.css';
-import { money as fmtMoney, kUnit, lineLabel, moneyK, month, num, type Money } from '../format';
-import type { Context, Lines, Preview, Tile } from '../types';
+import {
+	money as fmtMoney,
+	kUnit,
+	lineLabel,
+	moneyK,
+	month,
+	num,
+	type Money,
+} from '@components/fpa/format';
+import type { Context, Lines, Preview, Tile } from '@components/fpa/types';
 import {
 	Card,
 	checkName,
@@ -23,7 +31,7 @@ import {
 	Status,
 	useFpa,
 	WorkspaceLink,
-} from '../ui';
+} from '@components/fpa/ui';
 
 type Row = {
 	period: string;

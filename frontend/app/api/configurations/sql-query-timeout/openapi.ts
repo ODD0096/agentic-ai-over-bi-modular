@@ -7,7 +7,7 @@ import {
 	DEFAULT_SQL_QUERY_TIMEOUT_SECONDS,
 	MAX_SQL_QUERY_TIMEOUT_SECONDS,
 	MIN_SQL_QUERY_TIMEOUT_SECONDS,
-} from '@/lib/sqlQueryTimeout';
+} from '@lib/sqlQueryTimeout';
 import type { OpenApiRoute } from '@/types/openapi';
 
 // Exported so route.ts enforces exactly what this spec advertises, rather than

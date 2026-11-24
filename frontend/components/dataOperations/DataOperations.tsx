@@ -10,12 +10,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { connectionsApi } from '@/api/connections';
-import { Dialog } from '@/components/fpa/ui';
-import { DotOrText } from '@/components/home/DotNumber';
+import { connectionService } from '@core/services/connections';
+import { plainError } from '@lib/failText';
+import { Dialog } from '@components/fpa/ui';
+import { DotOrText } from '@components/home/DotNumber';
 import { connectionFieldsFor, type ConnectionType } from '@/enums/connection';
 import type { ConnectionInput } from '@/types/connection';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import { CATALOGUE, GROUPS, MARKS, NEEDS, SQL_TYPES, type CatalogueEntry } from './catalogue';
 import { Close } from './Close';
 import { Demo } from './Demo';
@@ -802,12 +803,16 @@ function Setup({
 	const run = async (save: boolean) => {
 		setBusy(true);
 		setMsg(null);
-		const r = save ? await connectionsApi.create(input()) : await connectionsApi.test(input());
-		setBusy(false);
-		if ('error' in r && r.error) {
-			setMsg({ ok: false, text: r.message ?? 'The request failed.' });
+		let tested: string[] = [];
+		try {
+			if (save) await connectionService.create(input());
+			else tested = (await connectionService.test(input())).schemas;
+		} catch (failure) {
+			setBusy(false);
+			setMsg({ ok: false, text: plainError(failure) || 'The request failed.' });
 			return;
 		}
+		setBusy(false);
 		if (save) {
 			// the connection is the platform's now; it becomes one of this organisation's sources, then Discover
 			const db = (values.database ?? '').trim();
@@ -825,7 +830,7 @@ function Setup({
 			}
 		} else {
 			setTested(true);
-			const schemas = 'schemas' in r ? r.schemas : [];
+			const schemas = tested;
 			setMsg({
 				ok: true,
 				text: `The connection works${schemas.length ? `: ${schemas.length} schemas found` : ''}.`,

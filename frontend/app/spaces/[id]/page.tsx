@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { requireUser } from '@/auth/auth-guards';
-import { SpaceView } from '@/components/canvas/SpaceView';
+import { SpaceView } from '@components/canvas/SpaceView';
 
 export const metadata: Metadata = { title: 'Shared canvas' };
 

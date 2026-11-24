@@ -6,8 +6,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/react';
-import { AgentAvatar } from '@/components/personal/agents';
-import { canvasApi, colourOf, initials, timeAgo, type AgentInfo, type Comment, type MentionRef, type Person, type Thread } from '@/lib/canvas/api';
+import { AgentAvatar } from '@components/personal/agents';
+import { canvasApi, colourOf, initials, timeAgo, type AgentInfo, type Comment, type MentionRef, type Person, type Thread } from '@lib/canvas/api';
 import { markRange } from './extensions';
 import { removeMark, replaceAtMark, type Collab } from './CanvasEditor';
 import { mentionOptions, type MentionOption } from './mentions';

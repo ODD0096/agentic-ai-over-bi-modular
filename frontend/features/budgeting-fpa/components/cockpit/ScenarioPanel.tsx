@@ -9,11 +9,11 @@
    with the arithmetic (actual to date + model) stated on the panel. A what-if is never saved to a plan version. */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { engineName, fmt, type Row } from '@/components/packs/charts';
-import styles from '@/components/packs/packs.module.css';
+import { engineName, fmt, type Row } from '@components/packs/charts';
+import styles from '@components/packs/packs.module.css';
 import { LineChart, monthLabel, seriesOf, type Series } from './kit';
-import x from '@/components/fpaCockpit/scenario.module.css';
-import { plainError } from '@/lib/failText';
+import x from '@components/fpaCockpit/scenario.module.css';
+import { plainError } from '@lib/failText';
 
 type Driver = {
 	label: string;

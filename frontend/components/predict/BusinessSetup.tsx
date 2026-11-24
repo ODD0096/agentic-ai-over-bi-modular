@@ -5,7 +5,7 @@
    its target and drivers, and on the right the forecast profile and the one accountable owner. Read only: a
    specification is made in the deployment wizard and approved by an administrator (header action). */
 
-import { prettySource } from '@/lib/predict/format';
+import { prettySource } from '@lib/predict/format';
 import styles from './setup.module.css';
 
 type Spec = {

@@ -8,7 +8,7 @@
    Each reads the dashboard's detail tiles (detail: true in modules/fpa_cockpit/dashboards) and states its arithmetic. */
 
 import { useState } from 'react';
-import { fmt, type Row } from '@/components/packs/charts';
+import { fmt, type Row } from '@components/packs/charts';
 import {
 	BarRows,
 	EmptySlot,
@@ -25,7 +25,7 @@ import {
 	tone,
 	type CockpitDash,
 } from './kit';
-import c from '@/components/fpaCockpit/cockpit.module.css';
+import c from '@components/fpaCockpit/cockpit.module.css';
 
 const INK = '#1c1c1f';
 const YELLOW = '#e2c524';

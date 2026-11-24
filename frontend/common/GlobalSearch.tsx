@@ -6,11 +6,8 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-	globalSearchCountsFromResponse,
-	globalSearchItemsFromResponse,
-	searchApi,
-} from '@/api/search';
+import { searchService } from '@core/services/search';
+import { plainError } from '@lib/failText';
 import { Placeholders } from '@/assets/images/placeholders';
 import { EmptyState } from '@/common/EmptyState';
 import { searchObjectTypeFromHit } from '@/common/globalSearchMeta';
@@ -31,9 +28,9 @@ import {
 } from '@/constants/search';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { TextMatchOption } from '@/enums/search';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
 import type { GlobalSearchItem, GlobalSearchRequest } from '@/types/search';
-import { useAppName } from '@/lib/tenant/context';
+import { useAppName } from '@lib/tenant/context';
 
 // Widened past names on both counts, and not yet a choice on screen: the panel
 // offers no toggles, so these are what every search here runs with — and what
@@ -182,14 +179,22 @@ export const GlobalSearchModal = ({ open, onClose }: GlobalSearchModalProps) => 
 		if (!open || trimmedQuery.length < GLOBAL_SEARCH_MIN_QUERY_LENGTH) return;
 
 		const abort = new AbortController();
-		void searchApi
-			.globalSearch(globalSearchRequest(trimmedQuery, selectedTab), abort)
-			.then((response) => {
-				if (abort.signal.aborted) return;
-				setListError(response.error ? (response.message ?? 'Request failed') : null);
-				setItems(globalSearchItemsFromResponse(response));
-				setResultKey(`${trimmedQuery}::${selectedTab}`);
-			});
+		void searchService
+			.globalSearch(globalSearchRequest(trimmedQuery, selectedTab), abort.signal)
+			.then(
+				(response) => {
+					if (abort.signal.aborted) return;
+					setListError(null);
+					setItems(response.data);
+					setResultKey(`${trimmedQuery}::${selectedTab}`);
+				},
+				(failure) => {
+					if (abort.signal.aborted) return;
+					setListError(plainError(failure) || 'Request failed');
+					setItems([]);
+					setResultKey(`${trimmedQuery}::${selectedTab}`);
+				},
+			);
 
 		return () => abort.abort();
 	}, [open, trimmedQuery, selectedTab, attempt]);
@@ -198,20 +203,25 @@ export const GlobalSearchModal = ({ open, onClose }: GlobalSearchModalProps) => 
 		if (!open || trimmedQuery.length < GLOBAL_SEARCH_MIN_QUERY_LENGTH) return;
 
 		const abort = new AbortController();
-		void searchApi
+		void searchService
 			.globalSearchCount(
 				{
 					search_term: trimmedQuery,
 					text_match_option: TextMatchOption.Contains,
 					filters: DEFAULT_SEARCH_FILTERS,
 				},
-				abort,
+				abort.signal,
 			)
-			.then((response) => {
-				if (abort.signal.aborted || response.error) return;
-				setCounts(globalSearchCountsFromResponse(response));
-				setCountsKey(trimmedQuery);
-			});
+			.then(
+				(response) => {
+					if (abort.signal.aborted) return;
+					setCounts(response.data);
+					setCountsKey(trimmedQuery);
+				},
+				() => {
+					// the counts are an extra: a failed read leaves the tabs as they were
+				},
+			);
 
 		return () => abort.abort();
 	}, [open, trimmedQuery, attempt]);

@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { uiLang } from '@/lib/i18n/lang';
+import { uiLang } from '@lib/i18n/lang';
 import S from './suggest.module.css';
 import { AgentPicker } from './AgentPicker';
 import { AgentGrid, BAND_NOTE } from './AgentGrid';
-import { AGENT_FIGURES } from '@/components/personal/agents';
-import { usePersonal } from '@/lib/personal/usePersonal';
-import { useTenant } from '@/lib/tenant/context';
+import { AGENT_FIGURES } from '@components/personal/agents';
+import { usePersonal } from '@lib/personal/usePersonal';
+import { useTenant } from '@lib/tenant/context';
 
 type Starters = { questions: string[]; kind?: string };
 

@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import { withPermission } from '@/auth/with-auth';
-import { Role } from '@/enums/auth';
-import { analyticsSelect } from '@/lib/apiSelects';
+import { Role } from '@core/migration/access';
+import { analyticsSelect } from '@lib/apiSelects';
 import { callerTenantId, noOrganisation } from '@/auth/tenant-scope';
 
 // Analytics always cover a fixed trailing window; not configurable per-request.

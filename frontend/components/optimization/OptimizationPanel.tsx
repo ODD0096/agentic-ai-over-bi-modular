@@ -9,9 +9,9 @@
    reason. Long content scrolls inside its own box. */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
-import { getJson, sendJson } from '@/components/packs/tiles';
-import { fmt, setMoneySymbol } from '@/components/packs/charts';
+import E from '@components/eclRiskPage/eclRisk.module.css';
+import { getJson, sendJson } from '@components/packs/tiles';
+import { fmt, setMoneySymbol } from '@components/packs/charts';
 import type {
 	Brief,
 	Catalog,
@@ -22,8 +22,8 @@ import type {
 	OptState,
 	Validation,
 } from '@/types/optimization';
-import styles from '@/components/widgets/widgets.module.css';
-import { plainError } from '@/lib/failText';
+import styles from '@components/widgets/widgets.module.css';
+import { plainError } from '@lib/failText';
 
 const API = '/api/optimization/v1';
 const SIM = '/api/simulation/v1';

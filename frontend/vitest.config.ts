@@ -5,7 +5,15 @@
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 
-const alias = { '@': path.resolve(import.meta.dirname) };
+// The same aliases as tsconfig.json "paths". The specific ones come first: '@' alone would also match '@core/...'.
+const root = import.meta.dirname;
+const alias = [
+	...['core', 'config', 'components', 'features', 'lib', 'hooks', 'test'].map((dir) => ({
+		find: new RegExp(`^@${dir}/`),
+		replacement: `${path.resolve(root, dir)}/`,
+	})),
+	{ find: /^@\//, replacement: `${root}/` },
+];
 
 export default defineConfig({
 	test: {

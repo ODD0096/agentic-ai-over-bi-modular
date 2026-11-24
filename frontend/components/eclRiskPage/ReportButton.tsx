@@ -7,8 +7,8 @@
    (built here from the same content) is the other choice, and the fallback when the agent cannot finish. */
 
 import { useEffect, useRef, useState } from 'react';
-import { uiLang } from '@/lib/i18n/lang';
-import { usePersonal } from '@/lib/personal/usePersonal';
+import { uiLang } from '@lib/i18n/lang';
+import { usePersonal } from '@lib/personal/usePersonal';
 
 type Props = { region: string; product: string; period: 'mom' | 'qtd' | 'ytd' | string };
 type State =

@@ -7,10 +7,10 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useTenant } from '@/lib/tenant/context';
-import { PageHeader } from '@/components/work/ui';
+import { useTenant } from '@lib/tenant/context';
+import { PageHeader } from '@components/work/ui';
 import styles from './plugins.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 type Status = 'connected' | 'available' | 'needs_setup';
 type Database = {

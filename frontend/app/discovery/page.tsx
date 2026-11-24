@@ -2,7 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { DiscoveryView } from '@/components/discoveryPage';
+import { DiscoveryView } from '@components/discoveryPage';
 
 /**
  * `?q=` is how the top bar's search dialog hands a search over when somebody

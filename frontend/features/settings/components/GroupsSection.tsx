@@ -6,21 +6,22 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { groupsApi } from '@/api/groups';
+import { groupService } from '@core/services/groups';
+import { plainError } from '@lib/failText';
 import { Button } from '@/common/Button';
 import { Icon, IconName } from '@/common/icons';
 import { ConfirmModal, ModalCreateNewItem } from '@/common/modal';
 import { PopoverMenu } from '@/common/PopoverMenu';
 import { SkeletonTable } from '@/common/Skeleton';
 import { Table } from '@/common/Table';
-import { ColorPicker } from '@/components/settings/ColorPicker';
-import type { ColorOption } from '@/components/settings/ColorPicker';
+import { ColorPicker } from '@components/settings/ColorPicker';
+import type { ColorOption } from '@components/settings/ColorPicker';
 import { Size, ButtonTheme } from '@/enums/button';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import type { User } from '@/types/auth';
 import { MAX_GROUP_NAME_LENGTH, type Group } from '@/types/groups';
 import type { TableColumn } from '@/types/table';
-import { invalidateOwners } from '@/lib/queries/owners';
+import { invalidateOwners } from '@core/services/owners';
 
 const GROUP_COLORS: readonly ColorOption[] = [
 	{ value: '#0ea5e9', label: 'Sky', colorClass: 'bg-sky-500' },
@@ -68,9 +69,6 @@ const memberNames = (group: Group): string => {
 	return `${names.slice(0, 3).join(', ')} +${names.length - 3}`;
 };
 
-const messageOf = (result: { error?: boolean; message?: string }, fallback: string): string =>
-	result.message || fallback;
-
 type GroupsSectionProps = {
 	/** Accounts already loaded for the users table, offered as members. */
 	users: User[];
@@ -94,14 +92,15 @@ export const GroupsSection = ({ users, usersLoading, refreshToken }: GroupsSecti
 
 	const load = useCallback(async (isCurrent: () => boolean = () => true) => {
 		setLoading(true);
-		const result = await groupsApi.getAll();
-		if (!isCurrent()) return;
-		if (result.error) {
-			setLoadError(messageOf(result, 'Failed to load groups.'));
-			setGroups([]);
-		} else {
+		try {
+			const result = await groupService.list();
+			if (!isCurrent()) return;
 			setLoadError(null);
 			setGroups(result.data ?? []);
+		} catch (failure) {
+			if (!isCurrent()) return;
+			setLoadError(plainError(failure) || 'Failed to load groups.');
+			setGroups([]);
 		}
 		setLoading(false);
 	}, []);
@@ -183,13 +182,21 @@ export const GroupsSection = ({ users, usersLoading, refreshToken }: GroupsSecti
 			role: draft.role,
 			user_ids: draft.userIds.filter((id) => known.has(id) || stillMembers.has(id)),
 		};
-		const result =
-			draft.id == null
-				? await groupsApi.create(input)
-				: await groupsApi.update(draft.id, input);
+		let saved;
+		try {
+			saved = (
+				draft.id == null
+					? await groupService.create(input)
+					: await groupService.update(draft.id, input)
+			).data;
+		} catch (failure) {
+			setSaving(false);
+			setSubmitError(plainError(failure) || 'Could not save the group.');
+			return;
+		}
 		setSaving(false);
-		if (result.error || result.data == null) {
-			setSubmitError(messageOf(result, 'Could not save the group.'));
+		if (saved == null) {
+			setSubmitError('Could not save the group.');
 			return;
 		}
 		setDraft(null);
@@ -201,12 +208,14 @@ export const GroupsSection = ({ users, usersLoading, refreshToken }: GroupsSecti
 		if (pendingDelete == null) return;
 		setDeleting(true);
 		setDeleteError(null);
-		const result = await groupsApi.delete(pendingDelete.id);
-		setDeleting(false);
-		if (result.error) {
-			setDeleteError(messageOf(result, 'Could not delete the group.'));
+		try {
+			await groupService.delete(pendingDelete.id);
+		} catch (failure) {
+			setDeleting(false);
+			setDeleteError(plainError(failure) || 'Could not delete the group.');
 			return;
 		}
+		setDeleting(false);
 		setPendingDelete(null);
 		await load();
 		await invalidateOwners(queryClient);

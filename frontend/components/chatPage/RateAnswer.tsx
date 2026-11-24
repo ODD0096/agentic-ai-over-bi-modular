@@ -5,7 +5,7 @@
    message and person, editable later; every rating shows on Tests → User criteria. */
 
 import { useEffect, useState } from 'react';
-import { ScorePicker, useCriteria, type Scores } from '@/components/testsPage/rubric';
+import { ScorePicker, useCriteria, type Scores } from '@components/testsPage/rubric';
 import styles from './RateAnswer.module.css';
 
 type Rating = {

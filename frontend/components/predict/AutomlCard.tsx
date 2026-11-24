@@ -5,7 +5,7 @@
    the pre-test only when switched on, on a bounded number of origins. Everything shown comes from the API. */
 
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import { AUTOML_STATE } from './CandidateCards';
 import styles from './external.module.css';
 

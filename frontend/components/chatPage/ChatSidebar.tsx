@@ -19,7 +19,7 @@ import { SkeletonRows } from '@/common/Skeleton';
 import { ConfirmModal } from '@/common/modal';
 import { PopoverMenu, type PopoverMenuItem } from '@/common/PopoverMenu';
 import { Text } from '@/common/Text';
-import { useAppName } from '@/lib/tenant/context';
+import { useAppName } from '@lib/tenant/context';
 
 type ChatSidebarProps = {
 	conversations: Conversation[];

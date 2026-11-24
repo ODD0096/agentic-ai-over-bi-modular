@@ -6,14 +6,14 @@
 
 import { useCallback } from 'react';
 
-import { termsApi } from '@/api/terms';
+import { termsSettled } from '@core/services/terms';
 import { Icon, IconName } from '@/common/icons';
 import { Button } from '@/common/Button';
 import { EmptyState } from '@/common/EmptyState';
 import { InfiniteScroll } from '@/common/InfiniteScroll';
 import { Size, ButtonTheme } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
-import { useInfiniteList } from '@/hooks/useInfiniteList';
+import { useInfiniteList } from '@hooks/useInfiniteList';
 import { SkeletonSqlBlocks } from '@/common/Skeleton';
 import { SqlBlock } from '@/common/SqlBlock';
 import { Text } from '@/common/Text';
@@ -50,7 +50,7 @@ export const SqlAttributesModal = ({ term, onClose }: SqlAttributesModalProps) =
 	const fetchPage = useCallback(
 		async (skip: number, limit: number) => {
 			if (termId == null) return { items: [], total: 0 };
-			const response = await termsApi.getSqlAttributes(termId, { skip, limit });
+			const response = await termsSettled.getSqlAttributes(termId, { skip, limit });
 			if (response.error) {
 				return { error: response.message ?? 'Failed to load SQL attributes' };
 			}

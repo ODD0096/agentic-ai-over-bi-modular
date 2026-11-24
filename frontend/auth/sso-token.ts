@@ -25,7 +25,7 @@
 // admin signed in with email+password gets none — with the feature enabled the
 // chat request is refused rather than run under the connection's stored PAT.
 
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 
 /** Better Auth's providerId for local email+password accounts (never an SSO link). */
 const CREDENTIAL_PROVIDER = 'credential';

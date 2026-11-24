@@ -14,8 +14,8 @@
    on or off with a reason (the admin audit); the registry's prompt governance and the latest runs stay one click away.
    The pictures are the product owner's 3D figures (public/agents/). */
 
-import { AgentRegistry, PinnedRuns } from '@/components/admin/AgentGovernance';
-import { AGENT_FIGURES } from '@/components/personal/agents';
+import { AgentRegistry, PinnedRuns } from '@components/admin/AgentGovernance';
+import { AGENT_FIGURES } from '@components/personal/agents';
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { FlowExplorer } from './flow/FlowExplorer';
@@ -23,7 +23,7 @@ import { createPortal } from 'react-dom';
 import { type Agent as RegAgent } from './AgentTable';
 import { DataRightsPicker, VersionHistory } from './AgentDataRights';
 import S from './agentStudio.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type TeamTool = { name: string; capability: string; action: string; data: string };
 type TeamAgent = {

@@ -4,7 +4,7 @@
    space with colleagues, and adding a page to a (shared) space. */
 
 import { useEffect, useState } from 'react';
-import { AgentAvatar } from '@/components/personal/agents';
+import { AgentAvatar } from '@components/personal/agents';
 import {
 	canvasApi,
 	colourOf,
@@ -14,7 +14,7 @@ import {
 	type Person,
 	type Role,
 	type SpaceSummary,
-} from '@/lib/canvas/api';
+} from '@lib/canvas/api';
 import type { PresenceEntry, SaveState } from './CanvasEditor';
 import styles from './canvas.module.css';
 

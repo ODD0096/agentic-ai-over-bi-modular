@@ -6,7 +6,7 @@
    flow; it never enters a model by being proposed. Everything shown comes from the API (predict/external.py). */
 
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import styles from './external.module.css';
 
 type Provider = {

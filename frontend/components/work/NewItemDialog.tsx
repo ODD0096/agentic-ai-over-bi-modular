@@ -4,7 +4,7 @@
    process step, never from here. */
 
 import { useState } from 'react';
-import { Dialog } from '@/components/fpa/ui';
+import { Dialog } from '@components/fpa/ui';
 import { workApi } from './api';
 import type { Person, WorkItem } from './types';
 import { ErrorBox, day, personName } from './ui';

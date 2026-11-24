@@ -6,9 +6,9 @@
    "reviewing" with no place to act (the legacy FP&A workspace screen used to hold it). */
 
 import { useCallback, useEffect, useState } from 'react';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
-import { ReasonField } from '@/components/fpa/ui';
-import { call, idempotencyKey } from '@/components/work/api';
+import E from '@components/eclRiskPage/eclRisk.module.css';
+import { ReasonField } from '@components/fpa/ui';
+import { call, idempotencyKey } from '@components/work/api';
 
 type Finding = { claim?: string; severity?: string; evidence?: unknown };
 type Review = {

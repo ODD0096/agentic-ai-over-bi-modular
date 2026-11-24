@@ -7,14 +7,14 @@
 
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
-import { Bars, Donut } from '@/components/packs/charts';
-import { Info, InsightCardView, ShowAll } from '@/components/work/InsightCards';
-import { DotOrText } from '@/components/home/DotNumber';
-import { InsightModal } from '@/components/insight/InsightModal';
-import h$ from '@/components/home/home.module.css';
-import w from '@/components/work/work.module.css';
+import { Bars, Donut } from '@components/packs/charts';
+import { Info, InsightCardView, ShowAll } from '@components/work/InsightCards';
+import { DotOrText } from '@components/home/DotNumber';
+import { InsightModal } from '@components/insight/InsightModal';
+import h$ from '@components/home/home.module.css';
+import w from '@components/work/work.module.css';
 import s from './fpa.module.css';
-import { asOfDay } from '@/components/home/titles';
+import { asOfDay } from '@components/home/titles';
 import { monthYear, value as fmtValue, type Money } from './format';
 
 /** "Oct 2026" for a "2026-10" close; anything else as sent. */

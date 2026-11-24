@@ -5,13 +5,13 @@
    translation); a second click stops it. One voice for the page: starting one stops any other. */
 
 import { useEffect, useRef, useState } from 'react';
-import { uiLang } from '@/lib/i18n/lang';
-import { convertDollars } from '@/lib/money';
-import { usePersonal } from '@/lib/personal/usePersonal';
-import { spokenText } from '@/lib/voice/arabic';
-import { answerOnly } from '@/lib/voice/speakable';
-import { voiceProfile } from '@/lib/voice/dialect';
-import { speechOutput } from '@/lib/voice/engines';
+import { uiLang } from '@lib/i18n/lang';
+import { convertDollars } from '@lib/money';
+import { usePersonal } from '@lib/personal/usePersonal';
+import { spokenText } from '@lib/voice/arabic';
+import { answerOnly } from '@lib/voice/speakable';
+import { voiceProfile } from '@lib/voice/dialect';
+import { speechOutput } from '@lib/voice/engines';
 import { SpeakerIcon, StopIcon } from './icons';
 import styles from './voice.module.css';
 

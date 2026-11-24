@@ -4,10 +4,10 @@
 // sources and method); this route builds the deck from it (lib/report/deck.ts) and returns the file.
 // The reader's identity is forwarded so their own report skill and remembered chart preference apply.
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
-import { buildDeck } from '@/lib/report/deck';
-import { localizeReport } from '@/lib/report/money';
-import type { ReportContent } from '@/lib/report/types';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
+import { buildDeck } from '@lib/report/deck';
+import { localizeReport } from '@lib/report/money';
+import type { ReportContent } from '@lib/report/types';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';

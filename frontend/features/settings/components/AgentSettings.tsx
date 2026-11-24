@@ -5,7 +5,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { sqlQueryTimeoutApi, visualizationApi } from '@/api/settings';
+import { sqlQueryTimeoutService, visualizationService } from '@core/services/settings';
+import { plainError } from '@lib/failText';
 import { Button } from '@/common/Button';
 import { Toast } from '@/common/Toast';
 import { ButtonTheme, Size } from '@/enums/button';
@@ -15,7 +16,7 @@ import {
 	MAX_SQL_QUERY_TIMEOUT_SECONDS,
 	MIN_SQL_QUERY_TIMEOUT_SECONDS,
 	isValidSqlQueryTimeout,
-} from '@/lib/sqlQueryTimeout';
+} from '@lib/sqlQueryTimeout';
 
 export function AgentSettings() {
 	// Defaults to on (matches a missing `visualization_enabled` configuration)
@@ -35,15 +36,22 @@ export function AgentSettings() {
 
 	useEffect(() => {
 		let cancelled = false;
-		visualizationApi.get().then((res) => {
-			if (cancelled || res.error) return;
-			setVisualization(res.enabled);
-		});
-		sqlQueryTimeoutApi.get().then((res) => {
-			if (cancelled || res.error) return;
-			setTimeoutSeconds(res.seconds);
-			setTimeoutDraft(String(res.seconds));
-		});
+		// a failed read leaves the controls at their defaults
+		visualizationService.get().then(
+			(res) => {
+				if (cancelled) return;
+				setVisualization(res.enabled);
+			},
+			() => undefined,
+		);
+		sqlQueryTimeoutService.get().then(
+			(res) => {
+				if (cancelled) return;
+				setTimeoutSeconds(res.seconds);
+				setTimeoutDraft(String(res.seconds));
+			},
+			() => undefined,
+		);
 		return () => {
 			cancelled = true;
 		};
@@ -54,15 +62,15 @@ export function AgentSettings() {
 		setSavingTimeout(true);
 		setError(null);
 
-		const res = await sqlQueryTimeoutApi.set(draftSeconds);
-		setSavingTimeout(false);
-
-		if (res.error) {
-			setError(res.message ?? 'Failed to update setting. Please try again.');
-			return;
+		try {
+			const res = await sqlQueryTimeoutService.set(draftSeconds);
+			setSavingTimeout(false);
+			setTimeoutSeconds(res.seconds);
+			setTimeoutDraft(String(res.seconds));
+		} catch (failure) {
+			setSavingTimeout(false);
+			setError(plainError(failure) || 'Failed to update setting. Please try again.');
 		}
-		setTimeoutSeconds(res.seconds);
-		setTimeoutDraft(String(res.seconds));
 	};
 
 	const handleToggle = async () => {
@@ -72,12 +80,13 @@ export function AgentSettings() {
 		setError(null);
 		setVisualization(next);
 
-		const res = await visualizationApi.setEnabled(next);
-		setSaving(false);
-
-		if (res.error) {
+		try {
+			await visualizationService.setEnabled(next);
+			setSaving(false);
+		} catch (failure) {
+			setSaving(false);
 			setVisualization(!next); // roll back the optimistic update
-			setError(res.message ?? 'Failed to update setting. Please try again.');
+			setError(plainError(failure) || 'Failed to update setting. Please try again.');
 		}
 	};
 

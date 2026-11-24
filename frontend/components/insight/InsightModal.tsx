@@ -9,7 +9,7 @@
 import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
+import E from '@components/eclRiskPage/eclRisk.module.css';
 import M from './insightModal.module.css';
 
 export type ModalFinding = {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { requireUser } from '@/auth/auth-guards';
-import { PageView } from '@/components/canvas/PageView';
+import { PageView } from '@components/canvas/PageView';
 
 export const metadata: Metadata = { title: 'Page' };
 

@@ -5,7 +5,7 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
 import { requireAdmin } from '@/auth/auth-guards';
 import { ZonesSettings } from '@/features/settings/components/ZonesSettings';
-import { zoneQueries } from '@/lib/queries/zones';
+import { zoneQueries } from '@core/services/zones';
 import { readZones } from '@/lib/server/zones';
 
 const Page = async () => {

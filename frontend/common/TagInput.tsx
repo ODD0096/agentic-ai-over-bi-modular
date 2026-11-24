@@ -4,8 +4,4 @@
 
 'use client';
 
-export {
-	TagInput,
-	type TagInputProps,
-	type TagInputHandle,
-} from '@/components/ui/TagInput';
+export { TagInput, type TagInputProps, type TagInputHandle } from '@/components/ui/TagInput';

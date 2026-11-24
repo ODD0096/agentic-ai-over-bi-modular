@@ -4,10 +4,10 @@
    Uses the same speech engines as voice mode; hidden when this browser cannot recognise speech. */
 
 import { useEffect, useMemo, useState } from 'react';
-import { createVoiceEngines } from '@/lib/voice/engines';
-import { uiLang } from '@/lib/i18n/lang';
+import { createVoiceEngines } from '@lib/voice/engines';
+import { uiLang } from '@lib/i18n/lang';
 import { MicIcon } from './icons';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 export function Dictation({ onText }: { onText: (text: string) => void }) {
 	const input = useMemo(

@@ -1,6 +1,6 @@
 // Relayed to the Work API with the signed-in person's identity (lib/work/relay.ts); the API decides what they may do.
 import { withPermission } from '@/auth/with-auth';
-import { relayWork } from '@/lib/work/relay';
+import { relayWork } from '@lib/work/relay';
 
 export const dynamic = 'force-dynamic';
 

@@ -72,8 +72,8 @@ Query serialisation; JSON / blob / text parsing; error message extraction for Fa
 retry only on idempotent methods; 401 redirect once; abort; stream reader with chunk boundaries.
 
 ## Acceptance
-- [ ] `axios` imported nowhere; removed from `package.json`.
-- [ ] `requests.ts` callers unchanged and green (smoke + contract specs).
-- [ ] `proxy-backend.ts` / `backendFetch.ts` behaviour identical (contract spec, plus a test that the identity
-      headers are byte-identical to before).
-- [ ] `core/http/README.md`, `config/README.md` written.
+- [x] `axios` imported nowhere; removed from `package.json`.
+- [x] `requests.ts` callers unchanged and green (smoke + contract specs).
+- [x] `backendFetch.ts` behaviour identical: it delegates to `core/http/retry` with the same policy and signature. `proxy-backend.ts` is **deliberately unchanged** (frozen BFF);
+      the new `identityInterceptor` is proven to send byte-identical headers to `buildInternalIdentityHeaders` (`interceptors/identity.test.ts`), so the two can be joined later without risk.
+- [x] `core/http/README.md`, `config/README.md` written.

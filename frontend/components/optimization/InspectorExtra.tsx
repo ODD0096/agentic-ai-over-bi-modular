@@ -5,11 +5,11 @@
    a dashboard of its own), the Optimization Inspector for the OPT widgets and the Baseline Inspector for BASE-01…03. */
 
 import { useState } from 'react';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
-import { LatestBaselineInspector } from '@/components/baseline/BaselinePanel';
-import { LatestTargetInspector } from '@/components/targets/TargetPanel';
-import { LatestBudgetInspector } from '@/components/budget/BudgetPanel';
-import { SimulationPanel, simulationKind } from '@/components/simulation/SimulationPanel';
+import E from '@components/eclRiskPage/eclRisk.module.css';
+import { LatestBaselineInspector } from '@components/baseline/BaselinePanel';
+import { LatestTargetInspector } from '@components/targets/TargetPanel';
+import { LatestBudgetInspector } from '@components/budget/BudgetPanel';
+import { SimulationPanel, simulationKind } from '@components/simulation/SimulationPanel';
 import { OptimizationPanel, isOptimizationInspector } from './OptimizationPanel';
 
 export function InspectorExtra({ inspectorId }: { inspectorId: string }) {

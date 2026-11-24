@@ -8,9 +8,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Dialog } from '@/components/fpa/ui';
-import { AgentAvatar } from '@/components/personal/agents';
-import { ModelChain } from '@/components/predict/ModelChain';
+import { Dialog } from '@components/fpa/ui';
+import { AgentAvatar } from '@components/personal/agents';
+import { ModelChain } from '@components/predict/ModelChain';
 import type {
 	FlowEdge,
 	FlowEvents,
@@ -24,7 +24,7 @@ import type {
 	FlowView,
 } from '@/types/flow';
 import S from './flow.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 const API = '/api/admin/data-ops/flow';
 const COLLAPSE = 7; // nodes shown per stage before "+ n more"

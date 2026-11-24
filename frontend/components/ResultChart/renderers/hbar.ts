@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: Copyright (c) 2025-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { projectX } from '../geometry';
-import { GAIN, LOSS } from '../palette';
-import { toNumber } from '../parse';
-import { formatValue, formatValueFull } from '../scale';
+import { projectX } from '@components/ResultChart/geometry';
+import { GAIN, LOSS } from '@components/ResultChart/palette';
+import { toNumber } from '@components/ResultChart/parse';
+import { formatValue, formatValueFull } from '@components/ResultChart/scale';
 import { horizontalAxis, truncate } from './axis';
 import type { Mark, RenderInput } from './types';
 

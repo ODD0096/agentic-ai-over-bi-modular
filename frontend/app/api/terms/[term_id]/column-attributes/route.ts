@@ -4,7 +4,7 @@
 
 import { withPermission } from '@/auth/with-auth';
 import { proxyToBackend } from '@/auth/proxy-backend';
-import { withTagAuthors } from '@/lib/tagAuthors';
+import { withTagAuthors } from '@lib/tagAuthors';
 
 // termsApi.getColumnAttributes — ColumnAttribute nodes for one term (with
 // primary/referenced columns). Authors ride along so the side panel can name

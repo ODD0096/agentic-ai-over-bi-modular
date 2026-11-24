@@ -2,7 +2,7 @@
 // server (the state must belong to this signed-in person), then the person lands on Plugins again.
 import { NextResponse } from 'next/server';
 import { withPermission } from '@/auth/with-auth';
-import { appOrigin, callBackend } from '../backend';
+import { appOrigin, callBackend } from '@/app/api/plugins/backend';
 
 export const dynamic = 'force-dynamic';
 

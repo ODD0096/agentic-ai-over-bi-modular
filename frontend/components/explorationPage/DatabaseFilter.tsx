@@ -6,14 +6,14 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import { datasources } from '@/api/datasources';
+import { datasourcesSettled } from '@core/services/datasources';
 import { Button, SelectButton } from '@/common/Button';
 import { DataTreeSelect } from '@/common/DataTreeSelect';
 import { Icon, IconName } from '@/common/icons';
 import { Popover } from '@/common/Popover';
 import { ButtonTheme, SelectButtonTheme, Size } from '@/enums/button';
 import { PopoverAlign } from '@/enums/popover';
-import { useTenant } from '@/lib/tenant/context';
+import { useTenant } from '@lib/tenant/context';
 import type { Database } from '@/types/datasources';
 
 const DATABASE_SELECTION_NAME = 'exploration-database';
@@ -41,7 +41,7 @@ export const DatabaseFilter = ({ selected, onChange }: DatabaseFilterProps) => {
 
 	useEffect(() => {
 		let cancelled = false;
-		void datasources.getDBs().then((response) => {
+		void datasourcesSettled.getDBs().then((response) => {
 			if (cancelled) return;
 			setFailed(response.error === true);
 			setDatabases(response.data ?? []);

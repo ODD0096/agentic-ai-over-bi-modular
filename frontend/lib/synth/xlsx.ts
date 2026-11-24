@@ -4,7 +4,7 @@
    right to left. Every value comes from the synthesis content. */
 
 import ExcelJS from 'exceljs';
-import { deltaTone, isChange } from '@/lib/deltaTone';
+import { deltaTone, isChange } from '@lib/deltaTone';
 import { C, FONT, words } from './style';
 import type { SynthAnswer, SynthColumn, SynthContent } from './types';
 

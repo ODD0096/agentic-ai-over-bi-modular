@@ -8,13 +8,22 @@
    the same engine; an infeasible answer is shown as infeasible. */
 
 import { useMemo, useState } from 'react';
-import { LineChart } from '@/components/packs/charts';
-import w from '@/components/work/work.module.css';
-import { FpaError, post } from '../api';
+import { LineChart } from '@components/packs/charts';
+import w from '@components/work/work.module.css';
+import { FpaError, post } from '@components/fpa/api';
 import s from '../fpa.module.css';
-import { chartMoney, money as fmtMoney, month, num, pct, type Money } from '../format';
-import type { Context, Driver, Lines, Preview } from '../types';
-import { Card, Dialog, Loading, Problem, ReasonField, Section, Status, useFpa } from '../ui';
+import { chartMoney, money as fmtMoney, month, num, pct, type Money } from '@components/fpa/format';
+import type { Context, Driver, Lines, Preview } from '@components/fpa/types';
+import {
+	Card,
+	Dialog,
+	Loading,
+	Problem,
+	ReasonField,
+	Section,
+	Status,
+	useFpa,
+} from '@components/fpa/ui';
 
 type Saved = {
 	id: string;

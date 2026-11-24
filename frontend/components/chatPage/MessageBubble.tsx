@@ -4,22 +4,22 @@
 
 'use client';
 
-import { useReveal } from '@/lib/chat/useReveal';
+import { useReveal } from '@lib/chat/useReveal';
 import { useMemo } from 'react';
 import type { ChatMessage } from '@/types/chat';
 import { CopyButton } from '@/common/Button';
 import { formatDate } from '@/common/date';
-import { parseSqlResponse, type ParsedTable } from '@/lib/parseSqlResponse';
+import { parseSqlResponse, type ParsedTable } from '@lib/parseSqlResponse';
 import { SqlBlock } from '@/common/SqlBlock';
 import { DynamicTable } from './DynamicTable';
-import { columnLabel, formatValue } from '@/lib/chat/formatValue';
+import { columnLabel, formatValue } from '@lib/chat/formatValue';
 import { FormattedContent } from './FormattedContent';
 import { OpenUIAnswer, chartRows, chartTitle } from './OpenUIAnswer';
-import { DotBadge } from '@/components/personal/DotBadge';
-import { AnswerActions } from '@/components/chatPage/AnswerActions';
-import { ReadAloud } from '@/components/voice/ReadAloud';
-import { MakeTaskButton } from '@/components/tasks/MakeTaskButton';
-import { figureTitle, splitCheck } from '@/lib/chat/answerCheck';
+import { DotBadge } from '@components/personal/DotBadge';
+import { AnswerActions } from '@components/chatPage/AnswerActions';
+import { ReadAloud } from '@components/voice/ReadAloud';
+import { MakeTaskButton } from '@components/tasks/MakeTaskButton';
+import { figureTitle, splitCheck } from '@lib/chat/answerCheck';
 import type { AnswerCheck } from '@/types/chat';
 
 type SingleCellResult = { column: string; value: string };

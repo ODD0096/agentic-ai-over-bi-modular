@@ -7,14 +7,14 @@
 import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 
-import { datasources } from '@/api/datasources';
-import { explorationApi } from '@/api/exploration';
+import { datasourcesSettled } from '@core/services/datasources';
+import { explorationSettled } from '@core/services/exploration';
 import { Icon, IconName } from '@/common/icons';
 import { Button } from '@/common/Button';
 import { EmptyState } from '@/common/EmptyState';
 import { Size, ButtonTheme } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
 import type { Column } from '@/types/datasources';
 import type { TableExplorationDetails } from '@/types/exploration';
 import type { TableColumn } from '@/types/table';
@@ -23,7 +23,7 @@ import { SqlBlock } from '@/common/SqlBlock';
 import { Table } from '@/common/Table';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
-import { usePagination } from '@/hooks/usePagination';
+import { usePagination } from '@hooks/usePagination';
 import { Modal } from './Modal';
 
 export type DataDetailsType = 'columns' | 'queries' | 'terms';
@@ -72,7 +72,7 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 		const load = async () => {
 			setLoading(true);
 			setError(null);
-			const response = await datasources.getColumnsForTable(target.id, {
+			const response = await datasourcesSettled.getColumnsForTable(target.id, {
 				skip: columnsSkip,
 				limit: columnsPageSize,
 			});
@@ -99,7 +99,7 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 		const load = async () => {
 			setLoading(true);
 			setError(null);
-			const response = await explorationApi.getTableExplorationDetails(target.id, {
+			const response = await explorationSettled.getTableExplorationDetails(target.id, {
 				skip: termsPage.skip,
 				limit: termsPage.pageSize,
 			});

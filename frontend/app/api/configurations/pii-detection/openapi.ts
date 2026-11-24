@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { z } from 'zod';
-import { enabledFlagSchema } from '@/lib/openapiSchemas';
+import { enabledFlagSchema } from '@lib/openapiSchemas';
 import type { OpenApiRoute } from '@/types/openapi';
 
 // Exported so route.ts enforces exactly what this spec advertises, rather than

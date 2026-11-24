@@ -10,8 +10,8 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
-import { useHoverTip } from '@/components/charts/HoverTip';
-import { uiLang } from '@/lib/i18n/lang';
+import { useHoverTip } from '@components/charts/HoverTip';
+import { uiLang } from '@lib/i18n/lang';
 import {
 	CustomDashboard,
 	ComposeDialog,
@@ -19,11 +19,11 @@ import {
 	type CustomDash,
 } from './CustomDashboards';
 import styles from './eclRisk.module.css';
-import { useTenant } from '@/lib/tenant/context';
-import { deltaColor } from '@/lib/deltaTone';
+import { useTenant } from '@lib/tenant/context';
+import { deltaColor } from '@lib/deltaTone';
 import { ReportButton } from './ReportButton';
-import { usePersonal } from '@/lib/personal/usePersonal';
-import { failText, plainError } from '@/lib/failText';
+import { usePersonal } from '@lib/personal/usePersonal';
+import { failText, plainError } from '@lib/failText';
 
 // ---------------------------------------------------------------- types
 

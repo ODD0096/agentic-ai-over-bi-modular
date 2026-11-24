@@ -5,7 +5,7 @@
 import { Suspense } from 'react';
 
 import { SkeletonBlock, SkeletonRows } from '@/common/Skeleton';
-import { ChatView } from '@/components/chatPage';
+import { ChatView } from '@components/chatPage';
 import { SkeletonVariant } from '@/enums/skeleton';
 
 // ChatView reads `useSearchParams()`, so during static prerender Next.js

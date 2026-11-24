@@ -15,7 +15,7 @@
 // same way a browser or API-token request is.
 
 import { auth } from '@/auth/auth';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 
 // A Auto Ontology access token is opaque — random characters, no structure. An SSO id
 // token is a JWT: three dot-separated segments. Telling them apart by shape

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { DataOperations } from '@/components/dataOperations/DataOperations';
+import { DataOperations } from '@components/dataOperations/DataOperations';
 
 export const metadata: Metadata = {
 	title: 'Data Operations',

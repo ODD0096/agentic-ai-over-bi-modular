@@ -6,15 +6,15 @@
 import { withPermission } from '@/auth/with-auth';
 import type { ResolvedUser } from '@/auth/resolve-user';
 import { userCan } from '@/auth/permissions';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
-import { buildDeck } from '@/lib/report/deck';
-import { localizeReport } from '@/lib/report/money';
-import type { ReportContent } from '@/lib/report/types';
-import { buildDocx } from '@/lib/synth/docx';
-import { buildPptx } from '@/lib/synth/pptx';
-import { fileName } from '@/lib/synth/style';
-import type { SynthContent, SynthFormat } from '@/lib/synth/types';
-import { buildXlsx } from '@/lib/synth/xlsx';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
+import { buildDeck } from '@lib/report/deck';
+import { localizeReport } from '@lib/report/money';
+import type { ReportContent } from '@lib/report/types';
+import { buildDocx } from '@lib/synth/docx';
+import { buildPptx } from '@lib/synth/pptx';
+import { fileName } from '@lib/synth/style';
+import type { SynthContent, SynthFormat } from '@lib/synth/types';
+import { buildXlsx } from '@lib/synth/xlsx';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';

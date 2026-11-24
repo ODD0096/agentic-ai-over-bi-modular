@@ -4,7 +4,7 @@
 
 import { NextResponse } from 'next/server';
 import { withPublic } from '@/auth/with-auth';
-import { acceptInvitation } from '@/lib/invitations';
+import { acceptInvitation } from '@lib/invitations';
 
 type RouteContext = { params: Promise<{ token: string }> };
 

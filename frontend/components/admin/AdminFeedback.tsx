@@ -2,10 +2,10 @@
 
 /* Admin → Feedback: what people said about the chat's answers (thumbs, scores and comments), newest first. */
 
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import { useEffect, useState } from 'react';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Item = {
 	message_id: string;

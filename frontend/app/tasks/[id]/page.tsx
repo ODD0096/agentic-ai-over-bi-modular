@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { requireUser } from '@/auth/auth-guards';
-import { TaskPage } from '@/components/tasks/TaskPage';
+import { TaskPage } from '@components/tasks/TaskPage';
 
 export const metadata: Metadata = { title: 'Task' };
 

@@ -35,7 +35,9 @@ import { useTenant } from '@/lib/tenant/context';
 import { legacyFpaOn } from '@/lib/tenant/types';
 
 const CockpitDashboard = dynamic(() =>
-	import('@/features/budgeting-fpa/components/cockpit/CockpitDashboard').then((module) => module.CockpitDashboard),
+	import('@/features/budgeting-fpa/components/cockpit/CockpitDashboard').then(
+		(module) => module.CockpitDashboard,
+	),
 );
 
 // a module's own tools under its dashboard's tiles (Budgeting & FP&A), loaded only where they are used

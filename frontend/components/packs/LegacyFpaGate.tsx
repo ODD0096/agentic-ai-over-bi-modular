@@ -5,8 +5,8 @@
 // are kept and stay reachable through Projects.
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { useTenant } from '@/lib/tenant/context';
-import { legacyFpaOn } from '@/lib/tenant/types';
+import { useTenant } from '@lib/tenant/context';
+import { legacyFpaOn } from '@lib/tenant/types';
 import styles from './packs.module.css';
 
 export function LegacyFpaGate({ title, children }: { title: string; children: ReactNode }) {

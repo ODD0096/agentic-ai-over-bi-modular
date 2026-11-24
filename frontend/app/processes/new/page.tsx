@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { requireUser } from '@/auth/auth-guards';
-import { NewWorkflowPage } from '@/components/work/NewWorkflowWizard';
+import { NewWorkflowPage } from '@components/work/NewWorkflowWizard';
 
 export const metadata: Metadata = { title: 'New workflow' };
 

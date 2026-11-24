@@ -18,9 +18,12 @@ a violation, and is moved when its slice runs (Phase 8). Do not mix: a file is e
 - **Linting**: ESLint. Fix all lint errors; do not disable rules without a comment explaining why.
 - **Components**: Arrow function components. No class components.
 - **Types**: TypeScript strict mode. No `any` without a comment.
+- **Imports use aliases, never `../`** (enforced by ESLint). `@core/*` (http, services, query, store, i18n, theme, access, utils), `@config/*`,
+  `@components/*`, `@features/*`, `@lib/*`, `@hooks/*`, `@test/*`, and `@/*` for everything not yet moved (`common`, `api`, `types`, `enums`, `app`, `auth`).
+  Same-folder siblings (`./x`) are fine; stylesheets and SVGs keep their relative path. Add an alias in `tsconfig.json`, `vitest.config.ts` and `components.json` together.
 - **Calling the backend (target)**: components never call `fetch`, never build URLs, never set headers. A component uses a hook
-  (`useX` / `useXMutation`), the hook uses a service in `core/services`, the service uses `core/http`, endpoints and the API version
-  live in `config/api.ts`. **Until migrated**: use the `requests` wrapper in `api/requests.ts`, not axios directly.
+  (`useX` / `useXMutation`), the hook uses a service in `@core/services`, the service uses `@core/http`, endpoints and the API version
+  live in `@config/api`. A service throws an `ApiError`; it never returns `{ error: true }`. The top-level `api/` folder and axios are gone. Legacy screens that still branch on `res.error` call a transitional `*Settled` facade (`core/services/legacy.ts`, grep `Settled`) until their feature slice moves to `try/catch` or a hook (Phase 8). The feature-local `components/*/api.ts` files with their own fetch wrappers (`fpa`, `work`, `projects`, `tasks`) move to services in Phase 8.
 - **Generic components (target)**: one folder per component in `components/ui/<Name>/` with `Name.tsx`, `index.ts`,
   `Name.module.css`, `Name.test.tsx`. Import from the folder (`@/components/ui/Button`); no catch-all barrel. **Until
   migrated**: `common/` holds the shared components.

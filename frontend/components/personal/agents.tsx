@@ -3,7 +3,7 @@
 /* The agent's look: one of the 3D figures (the product owner's renders, cut out in public/agents/),
    or an uploaded picture. Small sizes use the head-and-shoulders crop, large ones the whole figure. */
 
-import { DotAvatar, type DotLook } from '@/components/dots/DotArt';
+import { DotAvatar, type DotLook } from '@components/dots/DotArt';
 
 export type AgentLook = { kind: 'figure'; id: string } | { kind: 'upload'; src: string } | DotLook;
 

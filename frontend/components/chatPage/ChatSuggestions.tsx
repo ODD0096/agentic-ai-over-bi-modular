@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChatMessage } from '@/types/chat';
-import { uiLang } from '@/lib/i18n/lang';
+import { uiLang } from '@lib/i18n/lang';
 import S from './suggest.module.css';
 
 type Props = {

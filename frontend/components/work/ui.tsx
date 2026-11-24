@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { WorkError } from './api';
 import type { Person, WorkItem } from './types';
 import styles from './work.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 /** The one page-header pattern for the app's pages (audit X5): a large light title in sentence case, one short muted
     line under it, and the page's actions on the right. Dashboards keep their own uppercase title (the one exception);

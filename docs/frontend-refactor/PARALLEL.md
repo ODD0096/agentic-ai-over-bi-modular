@@ -54,6 +54,16 @@ conflict), the Python backend.
 - No screenshots (owner decision): prove "the look did not change" with the token-parity test and by not editing component CSS beyond the phase.
 - Commit messages: concise, imperative, no `Co-Authored-By` trailer (repo rule).
 
+## Update for Gemini (24 Nov 2026): `main` now has the tags slice and i18n
+
+`main` = `refactor/frontend` = `b6bdcb0` adds `frontend/features/tags/**`, `frontend/core/i18n/**` (next-intl; namespaces `common`, `tags`) and thin `app/settings/tags/page.tsx`. Do this, in your worktree only:
+
+1. Commit your work, then `git merge main` (resolve conflicts on your side; you own `components/{ui,icons,charts,layout,motion}`, `common/`, `core/theme`).
+2. Inside `frontend/features/tags/components/**`, replace the `@/common/*` imports with your `@components/ui/*` equivalents (buttons, dialogs, tables, inputs) once they exist. Keep each component's behaviour, the English text and the `data-testid`/accessible names: `e2e/tests/tags-flow.spec.ts` clicks "Create New Tag", "Type Tag Name", "Create", `Actions for <name>`, "Rename Tag", "Save", "Delete Tag".
+3. Do not edit `core/i18n`, `core/store`, `core/services` or the `messages/*.json` files. If a UI component needs a new string, ask Claude to add the key (en and ar). UI components take their text as props; they never import messages.
+4. Do not edit the `<Can>` wrappers in the feature files: access is Claude's track.
+5. Each next slice (zones, connections, rules, users, tokens, semantic-input) will be built by Claude on the same pattern; after each lands on `main`, repeat steps 1 and 2 for it. Until a slice uses your components, the owner sees nothing from your work, so prioritise the components the next slices need: Button, Dialog, Table, Input, Select, Tabs, Badge, DropdownMenu.
+
 ## Shared test stack
 Docker project `fpa-refactor` (containers `fpar-*`): frontend :3100, backend :3101, Postgres :5433, Claude CLI bridge :8787.
 The frontend container is the **old** build. To see a branch's changes run your own `next start`/`next dev` on another port

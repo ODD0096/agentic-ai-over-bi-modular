@@ -8,10 +8,10 @@
    G2 and G3 are Work approvals bound to the exact candidate hash — nothing here approves or publishes a budget. */
 
 import { useCallback, useEffect, useState } from 'react';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
-import { Dialog, ReasonField } from '@/components/fpa/ui';
-import { fmt, setMoneySymbol } from '@/components/packs/charts';
-import { plainError } from '@/lib/failText';
+import E from '@components/eclRiskPage/eclRisk.module.css';
+import { Dialog, ReasonField } from '@components/fpa/ui';
+import { fmt, setMoneySymbol } from '@components/packs/charts';
+import { plainError } from '@lib/failText';
 import type {
 	ApprovalView,
 	Check,

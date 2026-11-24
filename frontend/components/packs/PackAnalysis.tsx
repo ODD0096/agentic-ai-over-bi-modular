@@ -10,12 +10,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
+import E from '@components/eclRiskPage/eclRisk.module.css';
 import P from './packs.module.css';
 import { Change, FitContext, PopupContext, fmt, fmtDate, type Fmt } from './charts';
-import { uiLang } from '@/lib/i18n/lang';
+import { uiLang } from '@lib/i18n/lang';
 import { TileBody, fq, getJson, sendJson, type Glossary, type Target, type Tile } from './tiles';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Graded = { text: string; grounded: boolean; ungrounded_numbers: string[] };
 type Insight = {

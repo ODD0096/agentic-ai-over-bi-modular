@@ -488,7 +488,7 @@ export type Notification = {
 
 export type HomeOverview = {
 	/** Budgeting & FP&A blocks, when the organisation uses the module */
-	fpa?: import('@/components/fpa/HomeBlocks').FpaHome | null;
+	fpa?: import('@components/fpa/HomeBlocks').FpaHome | null;
 	insights: Insight[];
 	by_module: Record<string, number>;
 	organisation: string;

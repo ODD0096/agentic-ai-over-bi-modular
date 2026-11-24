@@ -2,7 +2,7 @@
 
 /* Small pieces shared by the overview and the task: the assignee's avatar and the agent's run state. */
 
-import { AgentAvatar } from '@/components/personal/agents';
+import { AgentAvatar } from '@components/personal/agents';
 import { useEffect, useState } from 'react';
 import type { Expected, Task, TaskList } from './types';
 import styles from './tasks.module.css';

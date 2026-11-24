@@ -4,12 +4,12 @@
 // synthesis to the reader's report skill (auto_ontology/server/ecl_dashboard/synth.py); this route builds the file
 // from it (lib/synth) and returns it. The reader's identity is forwarded from the session, never from the browser.
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
-import { buildDocx } from '@/lib/synth/docx';
-import { buildPptx } from '@/lib/synth/pptx';
-import { fileName } from '@/lib/synth/style';
-import type { SynthContent, SynthFormat } from '@/lib/synth/types';
-import { buildXlsx } from '@/lib/synth/xlsx';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
+import { buildDocx } from '@lib/synth/docx';
+import { buildPptx } from '@lib/synth/pptx';
+import { fileName } from '@lib/synth/style';
+import type { SynthContent, SynthFormat } from '@lib/synth/types';
+import { buildXlsx } from '@lib/synth/xlsx';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';

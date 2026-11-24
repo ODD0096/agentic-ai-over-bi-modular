@@ -15,8 +15,8 @@
    The page stays hidden for a moment on first paint so English does not flash. */
 
 import { useEffect } from 'react';
-import type { Money } from '@/lib/money';
-import { loadPersonal } from '@/lib/personal/usePersonal';
+import type { Money } from '@lib/money';
+import { loadPersonal } from '@lib/personal/usePersonal';
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 // the reader's display currency (Personalization); amounts in the data are USD

@@ -9,9 +9,9 @@
 import { ExportFileCard, isExportFileRef } from './ExportFileCard';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BaselineTaskCard } from '@/components/baseline/BaselinePanel';
-import { TargetApprovalCard } from '@/components/targets/TargetPanel';
-import { BudgetTaskCard } from '@/components/budget/BudgetPanel';
+import { BaselineTaskCard } from '@components/baseline/BaselinePanel';
+import { TargetApprovalCard } from '@components/targets/TargetPanel';
+import { BudgetTaskCard } from '@components/budget/BudgetPanel';
 import { ContextPanel, type Tab } from './ContextPanel';
 import { WorkError, idempotencyKey, workApi } from './api';
 import { StepForm } from './StepForm';

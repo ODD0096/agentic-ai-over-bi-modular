@@ -4,13 +4,14 @@
    slightly lighter sheet). No dashboards here: the organisation's settings, its people, who sees which dashboard, how
    the platform is used and what people said about it. The app itself is one click away ("Open Frontier Finance"). */
 
-import { useTenant } from '@/lib/tenant/context';
-import { legacyFpaOn } from '@/lib/tenant/types';
+import { useTenant } from '@lib/tenant/context';
+import { legacyFpaOn } from '@lib/tenant/types';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { signOut } from '@/auth/auth-client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FrontierLogo } from '@/components/brand/FrontierLogo';
+import { FrontierLogo } from '@components/brand/FrontierLogo';
+import { usePreferences } from '@core/store';
 import { adminNavActiveGroup, adminNavGroups, adminNavItemOn } from './adminNav';
 import styles from './admin.module.css';
 
@@ -83,9 +84,7 @@ export function AdminShell({
 	email,
 	connectionsEnvManaged,
 	platformAdmin = false,
-	initialTheme = 'dark',
 }: {
-	initialTheme?: 'dark' | 'light';
 	children: ReactNode;
 	organisation: string;
 	label: string | null;
@@ -96,14 +95,10 @@ export function AdminShell({
 	const pathname = usePathname() ?? '';
 	const tenant = useTenant();
 	const [signingOut, setSigningOut] = useState(false);
-	// from the server (the layout read the cookie), so the first render matches on both sides
-	const [theme, setTheme] = useState<'dark' | 'light'>(initialTheme);
-	const toggleTheme = () => {
-		const next = theme === 'dark' ? 'light' : 'dark';
-		document.cookie = `ff_theme=${next}; path=/; max-age=31536000; samesite=lax`;
-		document.documentElement.dataset.theme = next;
-		setTheme(next);
-	};
+	// the preferences store starts from what the layout read in the cookie, so the first render matches on both sides
+	const theme = usePreferences((s) => s.theme);
+	const setTheme = usePreferences((s) => s.setTheme);
+	const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 	const leave = async () => {
 		setSigningOut(true);
 		await signOut();

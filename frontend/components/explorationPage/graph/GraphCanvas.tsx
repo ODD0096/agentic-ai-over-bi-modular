@@ -24,8 +24,16 @@ import { ExplorationLayer } from '@/enums/exploration';
 import type { ExplorationGraph } from '@/types/exploration';
 import { NODE_TYPE_ACCENT_COLOR } from './nodeTypeColors';
 import type { NodeType } from './nodeTypeColors';
-import { nodeImageUrl, preloadNodeLibrary, resolveNodeIcon } from '../nodes/nodeLibrary';
-import type { NodeIconKind, NodeImageState, NodeImageTheme } from '../nodes/nodeLibrary';
+import {
+	nodeImageUrl,
+	preloadNodeLibrary,
+	resolveNodeIcon,
+} from '@components/explorationPage/nodes/nodeLibrary';
+import type {
+	NodeIconKind,
+	NodeImageState,
+	NodeImageTheme,
+} from '@components/explorationPage/nodes/nodeLibrary';
 
 export type HoveredNode = {
 	id: string;

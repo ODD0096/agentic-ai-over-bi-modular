@@ -21,7 +21,7 @@ import {
 	type ComposerCertification,
 } from '@/types/composer-section';
 import { CertificationStatus } from '@/enums/certification';
-import { fieldStatus } from '@/lib/certification';
+import { fieldStatus } from '@lib/certification';
 import { CertificationBadge } from '@/common/CertificationBadge';
 import { CertificationSelect } from '@/common/CertificationSelect';
 import { EmptyState } from '@/common/EmptyState';
@@ -30,14 +30,14 @@ import { TagInput } from '@/common/TagInput';
 import { Table } from '@/common/Table';
 import { Text } from '@/common/Text';
 import { SqlBlock } from '@/common/SqlBlock';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
-import { datasources } from '@/api/datasources';
-import type { NodePatch } from '@/api/types';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
+import { datasourcesSettled } from '@core/services/datasources';
+import type { NodePatch } from '@core/services/datasources';
 import type { TermZone } from '@/types/terms';
 import { OwnerLabel } from '@/common/OwnerLabel';
 import { OwnersSelect } from '@/common/OwnersSelect';
-import { ownerChoices } from '@/lib/owners';
-import { ownerQueries } from '@/lib/queries/owners';
+import { ownerChoices } from '@lib/owners';
+import { ownerQueries } from '@core/services/owners';
 import type { Owner } from '@/types/owners';
 import { SidePanel, type SidePanelBulk } from '@/common/SidePanel';
 import { Toast } from '@/common/Toast';
@@ -111,7 +111,7 @@ export type SinglePageComposerProps = {
 	};
 	entityUpdatingProperties?: Record<string, string | string[]>;
 	isEditingMode?: boolean;
-	/** Saves pending field edits. Overrides the default `datasources.updateNode` path used for catalog nodes. */
+	/** Saves pending field edits. Overrides the default `datasourcesSettled.updateNode` path used for catalog nodes. */
 	onPatchEdits?: (
 		edits: Record<string, ComposerEditValue>,
 	) => Promise<{ error?: boolean; message?: string }>;
@@ -1044,7 +1044,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 			setSaveError(null);
 			const res = onPatchEdits
 				? await onPatchEdits(edits)
-				: await datasources.updateNode(entityId, edits as NodePatch);
+				: await datasourcesSettled.updateNode(entityId, edits as NodePatch);
 			setSaving(false);
 
 			if (res.error) {

@@ -7,7 +7,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
+import E from '@components/eclRiskPage/eclRisk.module.css';
 import type { WidgetResult, WidgetSummary } from '@/types/widgets';
 import { WidgetRenderer } from './WidgetRenderer';
 import { STATUS_TEXT, VALUE_CLASS_TEXT, hasFigures } from './WidgetStatus';

@@ -4,8 +4,4 @@
 
 'use client';
 
-export {
-	PopoverMenu,
-	type PopoverMenuItem,
-	type PopoverMenuProps,
-} from '@/components/ui/Popover';
+export { PopoverMenu, type PopoverMenuItem, type PopoverMenuProps } from '@/components/ui/Popover';

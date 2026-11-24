@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Scorecard, UserCriteriaView, type RatedRun } from './UserCriteria';
 import { SkillTests } from './SkillTests';
 import styles from './tests.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 type Kind = 'chat' | 'tile' | 'kpi';
 type Check = { name: string; pass: boolean; detail: string };

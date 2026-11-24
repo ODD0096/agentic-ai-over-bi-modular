@@ -12,15 +12,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { setMoneySymbol } from '@/components/packs/charts';
-import { DashboardSwitcher, type SwitcherItem } from '@/components/packs/DashboardSwitcher';
-import { ExportMenu } from '@/components/packs/ExportMenu';
-import type { Catalog } from '@/components/packs/tiles';
+import { setMoneySymbol } from '@components/packs/charts';
+import { DashboardSwitcher, type SwitcherItem } from '@components/packs/DashboardSwitcher';
+import { ExportMenu } from '@components/packs/ExportMenu';
+import type { Catalog } from '@components/packs/tiles';
 import { BoardView } from './boards';
 import { monthLabel, type CockpitDash } from './kit';
-import { dashboardQuery, usePrefetchLikelyNext } from '@/components/packs/prefetch';
+import { dashboardQuery, usePrefetchLikelyNext } from '@components/packs/prefetch';
 import { Popup, prefetchStoredInsights, type PopupSpec } from './Popup';
-import c from '@/components/fpaCockpit/cockpit.module.css';
+import c from '@components/fpaCockpit/cockpit.module.css';
 
 export function CockpitChips({
 	catalog,

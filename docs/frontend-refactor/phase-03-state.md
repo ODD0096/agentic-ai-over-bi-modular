@@ -42,3 +42,13 @@ Each store: actions change state; persisted keys write the right cookie; hydrato
 - [ ] `zustand` added; stores in place; theme/language/zoom/text/currency read from `preferences.store` everywhere.
 - [ ] No hydration warnings (dev console), no theme or language flash (the first server-rendered HTML already carries `data-theme`, `data-zoom`, `data-text`, `lang` and `dir`).
 - [ ] `core/store/README.md` documents the table above.
+
+## Progress (24 Nov 2026) — partly done
+
+**Done:** `core/store/` with a per-request `preferences` store (theme, zoom, text size, language) provided from the root layout, which feeds it the values it already read from the cookies. `UserMenu`,
+`LanguageToggle` and `AdminShell` use it; the duplicated cookie-and-`<html>` code (theme and language were each written in two places) is gone, and the `initialTheme` prop with it. Tests: the store
+(6) and a browser flow (`preferences-flow.spec.ts`: instant apply, cookie, reload, language to right-to-left).
+
+**Not done (per slice, Phase 8):** the other 14 files that read and write `localStorage` by hand (chat history flag, tasks view, canvas width, Studio help, data-tree open state, renderer map and so on) are
+feature-local and move with their slices onto a persisted store; the display-currency preference (`CurrencyLayer`, `lib/personal`) moves with the Phase 7 formatters; the 5 remaining React contexts stay
+contexts (they inject dependencies, not state that changes often).

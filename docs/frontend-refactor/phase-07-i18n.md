@@ -1,5 +1,7 @@
 # Phase 7 — Localisation provider
 
+**Progress (24 Nov 2026):** `core/i18n` (next-intl, cookie `ecl_lang`, namespaces `common` and `tags`, en+ar parity test) is in place and used by the tags slice. Other namespaces arrive with their slices; `ArabicLayer` is retired once a screen is fully catalogued.
+
 **Goal:** every interface string comes from a typed catalogue; English and Arabic are first-class; numbers, dates and
 money are formatted in one place; no magic strings.
 

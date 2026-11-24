@@ -9,7 +9,7 @@ import { Spinner } from '@nvidia/foundations-react-core';
 import { CertificationBadge, CERTIFICATION_LABEL } from '@/common/CertificationBadge';
 import { PopoverMenu } from '@/common/PopoverMenu';
 import { Icon, IconName } from '@/common/icons';
-import { fieldStatus } from '@/lib/certification';
+import { fieldStatus } from '@lib/certification';
 
 export type CertificationSelectProps = {
 	/** Current value of the single boolean flag this control edits. */

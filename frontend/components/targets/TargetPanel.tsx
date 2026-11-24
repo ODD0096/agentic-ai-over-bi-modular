@@ -8,10 +8,10 @@
    G1 itself is a Work approval bound to the exact content hash — nothing here approves a budget. */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import E from '@/components/eclRiskPage/eclRisk.module.css';
-import { Dialog, ReasonField } from '@/components/fpa/ui';
-import { Bars, fmt, setMoneySymbol, type Row } from '@/components/packs/charts';
-import { plainError } from '@/lib/failText';
+import E from '@components/eclRiskPage/eclRisk.module.css';
+import { Dialog, ReasonField } from '@components/fpa/ui';
+import { Bars, fmt, setMoneySymbol, type Row } from '@components/packs/charts';
+import { plainError } from '@lib/failText';
 import type {
 	Allocation,
 	ApprovalView,

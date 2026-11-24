@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { z } from 'zod';
-import { conversationSchema, errorSchema, messageSchema } from '@/lib/openapiSchemas';
+import { conversationSchema, errorSchema, messageSchema } from '@lib/openapiSchemas';
 import type { OpenApiRoute } from '@/types/openapi';
 
 // Every method scopes the lookup by `userId`, so another user's conversation is

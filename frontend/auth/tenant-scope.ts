@@ -1,7 +1,7 @@
 // The caller's organisation, for the frontend's own tables (roadmap spec 0.3). The backend decides it (tenancy):
 // the frontend asks with the signed identity and never takes an organisation from the browser.
 import { NextResponse } from 'next/server';
-import { getTenant } from '@/lib/tenant/server';
+import { getTenant } from '@lib/tenant/server';
 
 export async function callerTenantId(userId: string): Promise<string | null> {
 	return (await getTenant(userId))?.tenant_id ?? null;

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Icon, IconName } from '@/common/icons';
-import { groupColorClass } from '@/lib/owners';
+import { groupColorClass } from '@lib/owners';
 import type { Owner } from '@/types/owners';
 
 type OwnerLabelOwner = Pick<Owner, 'name' | 'kind' | 'color'>;

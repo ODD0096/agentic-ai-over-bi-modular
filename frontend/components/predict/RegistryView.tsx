@@ -6,8 +6,8 @@
    deploying and rolling back happen in the approval center, with a named person and a reason. */
 
 import { useCallback, useEffect, useState } from 'react';
-import shared from '@/components/packs/packs.module.css';
-import { api } from '@/lib/predict/api';
+import shared from '@components/packs/packs.module.css';
+import { api } from '@lib/predict/api';
 import base from './predict.module.css';
 import cand from './candidates.module.css';
 

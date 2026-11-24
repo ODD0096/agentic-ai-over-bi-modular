@@ -10,13 +10,13 @@
    /api/fpa-cockpit/planner (rows and stated arithmetic); a what-if is never written to a plan version. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api } from '@/lib/predict/api';
-import { Dialog } from '@/components/fpa/ui';
-import { ModelChain } from '@/components/predict/ModelChain';
+import { api } from '@lib/predict/api';
+import { Dialog } from '@components/fpa/ui';
+import { ModelChain } from '@components/predict/ModelChain';
 import { engineName, fmt, LineChart, type Row } from './charts';
 import S from '../chatPage/suggest.module.css';
 import styles from './packs.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Driver = {
 	label: string;

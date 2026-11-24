@@ -6,12 +6,12 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/react';
-import { canvasApi, CanvasError, type PageDetail, type Person } from '@/lib/canvas/api';
+import { canvasApi, CanvasError, type PageDetail, type Person } from '@lib/canvas/api';
 import { CanvasEditor, type Collab, type PresenceEntry, type SaveState } from './CanvasEditor';
 import { CommentsPanel, type PendingThread } from './CommentsPanel';
 import { AddToSpaceDialog, Presence, SaveBadge, ShareDialog } from './PageBits';
 import styles from './canvas.module.css';
-import { ExportMenu } from '@/components/canvas/ExportMenu';
+import { ExportMenu } from '@components/canvas/ExportMenu';
 
 export function PageView({ id }: { id: number }) {
 	const [detail, setDetail] = useState<PageDetail | null>(null);

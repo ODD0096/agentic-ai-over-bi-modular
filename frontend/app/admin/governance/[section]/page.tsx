@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { GovernanceFrame } from '@/components/admin/governance/GovernanceFrame';
-import { GOV_SECTIONS, govSection } from '@/components/admin/governance/sections';
+import { GovernanceFrame } from '@components/admin/governance/GovernanceFrame';
+import { GOV_SECTIONS, govSection } from '@components/admin/governance/sections';
 
 // Admin → Governance → one of the five destinations after the overview; the sub-sections are page-level tabs (?tab=).
 export function generateStaticParams() {

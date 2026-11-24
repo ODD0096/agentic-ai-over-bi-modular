@@ -8,7 +8,7 @@
    measure, unit, fmt, better, o, x, actual, plan. */
 
 import { useState } from 'react';
-import { DotOrText } from '@/components/home/DotNumber';
+import { DotOrText } from '@components/home/DotNumber';
 import { fmt, LineChart, type Fmt, type Row } from './charts';
 import styles from './packs.module.css';
 

@@ -10,9 +10,9 @@
    claims is not supported by this build, so the page says how roles and organisations are decided instead. */
 
 import { useState } from 'react';
-import { authApi, type SsoProvider } from '@/api/auth';
-import { PageHeader } from '@/components/work/ui';
-import styles from '@/components/admin/admin.module.css';
+import { authService, type SsoProvider } from '@core/services/auth';
+import { PageHeader } from '@components/work/ui';
+import styles from '@components/admin/admin.module.css';
 
 // Only one provider is supported; its id is a fixed constant. It's the DB key
 // and the providerId segment of the native callback (/api/auth/sso/callback/sso).
@@ -60,13 +60,13 @@ export const SsoConfigForm = ({
 		setSubmitting(true);
 		setError(null);
 		setMessage(null);
-		const discovered = await authApi.discover(issuer);
+		const discovered = await authService.discover(issuer);
 		if (discovered.error !== null) {
 			setError(discovered.error);
 			setSubmitting(false);
 			return;
 		}
-		const result = await authApi.register({
+		const result = await authService.register({
 			providerId: SSO_PROVIDER_ID,
 			issuer,
 			clientId,
@@ -80,13 +80,13 @@ export const SsoConfigForm = ({
 		}
 		setMessage('SSO provider saved. Test it below before telling people to use it.');
 		setClientSecret('');
-		setProviders(await authApi.listProviders());
+		setProviders(await authService.listProviders());
 	};
 
 	const runTest = async () => {
 		if (!provider) return;
 		setTest({ state: 'running' });
-		const found = await authApi.discover(provider.issuer);
+		const found = await authService.discover(provider.issuer);
 		if (found.error !== null) {
 			setTest({ state: 'failed', message: found.error });
 			return;
@@ -108,7 +108,7 @@ export const SsoConfigForm = ({
 		if (!provider) return;
 		setDeleting(true);
 		setError(null);
-		const result = await authApi.deleteProvider(provider.provider_id);
+		const result = await authService.deleteProvider(provider.provider_id);
 		setDeleting(false);
 		if (result.error) {
 			setError(result.error.message ?? 'Failed to delete the SSO provider.');
@@ -117,7 +117,7 @@ export const SsoConfigForm = ({
 		setConfirmDelete('');
 		setTest({ state: 'idle' });
 		setMessage('SSO provider deleted. People sign in with their password again.');
-		setProviders(await authApi.listProviders());
+		setProviders(await authService.listProviders());
 	};
 
 	return (

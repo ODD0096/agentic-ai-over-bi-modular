@@ -1,6 +1,6 @@
 // The organisation's registered agents and their runs (every member), relayed with the signed-in person's identity.
 import { withPermission } from '@/auth/with-auth';
-import { relayWork } from '@/lib/work/relay';
+import { relayWork } from '@lib/work/relay';
 
 export const dynamic = 'force-dynamic';
 

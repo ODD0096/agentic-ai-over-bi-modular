@@ -18,8 +18,16 @@ import '@xyflow/react/dist/style.css';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { workApi } from '../api';
-import { ErrorBox, PageHeader, ReasonDialog, humanize, moduleName, useLoad, when } from '../ui';
+import { workApi } from '@components/work/api';
+import {
+	ErrorBox,
+	PageHeader,
+	ReasonDialog,
+	humanize,
+	moduleName,
+	useLoad,
+	when,
+} from '@components/work/ui';
 
 /** A template's name for people: its title, never its snake_case code (audit AD7). */
 const nameOf = (name: unknown, code: unknown): string => {

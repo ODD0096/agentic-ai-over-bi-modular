@@ -20,7 +20,7 @@ import type {
 	StepView,
 	WorkItem,
 } from './types';
-import { failText } from '@/lib/failText';
+import { failText } from '@lib/failText';
 
 /** Admin → AI Cockpit: the Prioritization column's widget catalogue (what the organisation may use) and its list. */
 export type MyWidgetsView = {

@@ -18,7 +18,7 @@
  * reason: the row stores an id, and only the User table knows the name.
  */
 
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import { userCan } from '@/auth/permissions';
 import { PROXY_CACHE_CONTROL } from '@/auth/proxy-backend';
 import type { ResolvedUser } from '@/auth/resolve-user';

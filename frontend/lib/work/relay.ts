@@ -3,7 +3,7 @@
 // and sends nothing else about them: what they may do is decided by the API from its own Work roles, never from the
 // login role, chat:use or anything the browser sends (spec §11, AC-18).
 import type { ResolvedUser } from '@/auth/resolve-user';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';
 

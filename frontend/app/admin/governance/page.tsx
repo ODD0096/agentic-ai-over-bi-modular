@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { PageHeader } from '@/components/work/ui';
-import { GovernanceCrumb, NotBuilt } from '@/components/admin/governance/GovernanceFrame';
-import { GOV_SECTIONS } from '@/components/admin/governance/sections';
-import styles from '@/components/admin/admin.module.css';
+import { PageHeader } from '@components/work/ui';
+import { GovernanceCrumb, NotBuilt } from '@components/admin/governance/GovernanceFrame';
+import { GOV_SECTIONS } from '@components/admin/governance/sections';
+import styles from '@components/admin/admin.module.css';
 
 // Admin → Governance → Governance Overview. The control centre of PROMPT 02 (counts and attention items from read-only
 // aggregators) is not built: this page names the five areas and what each covers, and shows no figure.

@@ -5,8 +5,8 @@
    version wins. Each new version needs a reason and is audited; the API checks that the caller administers this
    organisation. */
 
-import { PageHeader } from '@/components/work/ui';
-import { MorningBriefPrompt } from '@/components/work/MorningBriefPrompt';
+import { PageHeader } from '@components/work/ui';
+import { MorningBriefPrompt } from '@components/work/MorningBriefPrompt';
 import styles from './admin.module.css';
 
 export function AdminMorningBrief() {
