@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "title": "ECL exception review",
+  "required": ["portfolio_scope", "trigger", "materiality"],
+  "properties": {
+    "portfolio_scope": {"type": "string", "title": "Portfolio scope", "description": "Which part of the portfolio (product, region or segment)", "minLength": 3, "maxLength": 160},
+    "trigger": {"type": "string", "title": "What triggered the review", "enum": ["ECL increase", "Stage 2 migration", "Stage 3 migration", "Coverage drop", "Other"]},
+    "materiality": {"type": "string", "title": "Materiality", "enum": ["low", "medium", "high", "critical"]},
+    "note": {"type": "string", "title": "Note", "format": "textarea", "maxLength": 2000}
+  }
+}

@@ -1,0 +1,167 @@
+part: cockpit  # Budgeting & FP&A, the FP&A cockpit's part of the contract (data/contract.cockpit.yaml)
+# Data & Configuration: loads from the source systems, data freshness and the mapping onto the planning model. Change
+# requests, flagged postings, the delegation of authority and the AI acceptance rate live where they are acted on
+# (Budget Control, Performance & Variance) since the screen audit of 20 Nov 2026.
+id: fpa-data
+title: Data & Configuration
+subtitle: Loads from the source systems, how current each source's data is, and the mapping onto the planning model
+question: Did every source load, and what is not mapped?
+# The tiles sit on the fit grid like the other dashboards, so the page never scrolls (review, 19 Nov 2026: this
+# page still scrolled, with Flagged postings below the fold). `fit` is the rows' heights as fractions;
+# each tile says its row and how many columns it takes.
+fit: [1, 1]
+# loads of the last 31 days and the mapping as it stands: the period and the filters change nothing here (screen
+# audit, 20 Nov 2026), so neither is offered and the window is named instead
+fixed_period: true
+filters: []
+window_label: Loads of the last 31 days · the mapping rules as they stand today
+# the header's status badges, the same on every cockpit dashboard (screen audit, 20 Nov 2026, priority 2): the close
+# of the last month in the data (open: that month's figures are preliminary; the newest interval close, workflow W3, is
+# the close of the last month loaded), when the data last loaded, and the forecast version in force with its status
+badges:
+- label: Close status
+  sql: |
+    WITH c AS (
+      SELECT project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked
+        FROM process_task WHERE workflow_id = 'W3' GROUP BY project_id, project_name
+       ORDER BY max(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT CASE WHEN c.done = c.n THEN to_char(:asof::date, 'FMMonth YYYY') || ' closed'
+                ELSE to_char(:asof::date, 'FMMonth YYYY') || ' preliminary · close ' || c.done || ' of ' || c.n || ' steps'
+                     || CASE WHEN c.blocked THEN ', blocked' ELSE '' END END AS value,
+           CASE WHEN c.done = c.n THEN 'plain' ELSE 'warn' END AS tone
+      FROM c
+- label: Data freshness
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load
+                   ORDER BY source_system, started_at DESC)
+    SELECT 'Data loaded ' || to_char((SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded'), 'DD Mon HH24:MI')
+           || CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0
+                   THEN ' · ' || count(*) FILTER (WHERE load_status <> 'Succeeded') || ' source not current' ELSE '' END AS value,
+           CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0 THEN 'warn' ELSE 'plain' END AS tone
+      FROM last
+- label: Forecast
+  sql: |
+    SELECT 'Forecast ' || vname.le
+           || CASE WHEN vname.le_status <> 'published' THEN ' · last published ' || coalesce(
+                (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+                    AND status = 'published' ORDER BY status_date DESC LIMIT 1), 'none') ELSE '' END AS value,
+           'plain' AS tone
+      FROM vname
+tiles:
+- id: kpis
+  type: kpis
+  cards: [Loads succeeded, Failed loads, Source systems]
+  sql: |
+    WITH l AS (SELECT * FROM data_load WHERE started_at > (SELECT max(started_at) FROM data_load) - INTERVAL '31 days'),
+    last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load ORDER BY source_system, started_at DESC)
+    -- the age of the newest successful load as the figure, its time below (review, 19 Nov 2026: the card showed "—"
+    -- beside a tile where every source had succeeded)
+    SELECT 'Last successful load' AS label,
+           round((extract(epoch FROM now() - (SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded')) / 3600)::numeric, 1) AS value,
+           'hours ago' AS unit, 'number1' AS format, 'down' AS better,
+           'hours from the newest load that succeeded to now' AS how,
+           (SELECT to_char(max(started_at), 'DD-Mon HH24:MI') FROM data_load WHERE load_status = 'Succeeded') || ' · ' || (SELECT count(*) FROM last) || ' sources' AS sub
+    UNION ALL SELECT 'Loads succeeded', count(*) FILTER (WHERE load_status = 'Succeeded')::numeric / nullif(count(*), 0), '%', 'pct', 'up', 'loads in the last 31 days that succeeded', NULL FROM l
+    UNION ALL SELECT 'Failed loads', count(*) FILTER (WHERE load_status = 'Failed'), 'loads', 'number', 'down', 'failed loads in the last 31 days', NULL FROM l
+    UNION ALL SELECT 'Source systems', (SELECT count(*) FROM last), 'sources', 'number', 'up', 'source systems with loads',
+           (SELECT count(*) FROM last WHERE load_status = 'Succeeded') || ' current'
+    UNION ALL SELECT 'Unmapped records', (SELECT sum(unmapped_records) FROM mapping_rule), 'records', 'number', 'down', 'records no mapping rule places',
+           (SELECT count(*) FROM mapping_rule WHERE unmapped_records > 0) || ' of ' || (SELECT count(*) FROM mapping_rule) || ' rules'
+- id: integrations
+  row: 1
+  cols: 4.4
+  type: table
+  title: Integration health
+  subtitle: Every source system, those with a failed load in the last 31 days first; the latest load, its state and the failures (screen audit, 20 Nov 2026 - the failing source was cut off)
+  all_rows: true
+  columns:
+  - {key: source_system, label: Source}
+  - {key: last_load, label: Last load}
+  - {key: load_status, label: State}
+  - {key: failed_31d, label: Failed, 31 days, format: number}
+  - {key: records_loaded, label: Records, format: number, wide: true}
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, started_at, load_status, records_loaded
+                    FROM data_load ORDER BY source_system, started_at DESC),
+    f AS (SELECT source_system, count(*) FILTER (WHERE load_status <> 'Succeeded') AS failed FROM data_load
+           WHERE started_at > (SELECT max(started_at) FROM data_load) - INTERVAL '31 days' GROUP BY 1)
+    SELECT l.source_system, to_char(l.started_at, 'DD-Mon HH24:MI') AS last_load, l.load_status, coalesce(f.failed, 0) AS failed_31d, l.records_loaded
+      FROM last l LEFT JOIN f USING (source_system)
+     ORDER BY l.load_status = 'Succeeded', coalesce(f.failed, 0) DESC, l.source_system
+- id: records
+  row: 1
+  cols: 4
+  type: line
+  title: Records loaded per day
+  subtitle: The six sources added up, per day, last 31 days
+  format: number
+  x_type: day
+  sql: |
+    SELECT started_at::date AS x, 'Records' AS series, sum(records_loaded) AS value FROM data_load
+     WHERE started_at > (SELECT max(started_at) FROM data_load) - INTERVAL '31 days' GROUP BY 1 ORDER BY 1
+- id: success
+  row: 1
+  cols: 3.6
+  type: bars
+  title: Load success by source
+  subtitle: Share of loads that succeeded, last 31 days
+  format: pct
+  better: up
+  sql: |
+    SELECT source_system AS label, count(*) FILTER (WHERE load_status = 'Succeeded')::numeric / count(*) AS value FROM data_load
+     WHERE started_at > (SELECT max(started_at) FROM data_load) - INTERVAL '31 days' GROUP BY 1 ORDER BY 2
+- id: mapping
+  row: 2
+  cols: 3.8
+  type: table
+  title: Mapping coverage
+  subtitle: Records mapped onto the planning model, by rule
+  columns:
+  - {key: rule_name, label: Rule}
+  - {key: source_system, label: Source}
+  - {key: mapped_records, label: Mapped, format: number}
+  - {key: unmapped_records, label: Not mapped, format: number}
+  - {key: coverage, label: Coverage, format: pct2}
+  sql: |
+    SELECT rule_name, source_system, mapped_records, unmapped_records,
+           mapped_records::numeric / nullif(mapped_records + unmapped_records, 0) AS coverage
+      FROM mapping_rule ORDER BY unmapped_records DESC
+- id: freshness
+  row: 2
+  cols: 3.4
+  type: table
+  all_rows: true
+  title: Data freshness by source
+  subtitle: The last month with actual figures in each part of the data, against the last month the dashboards report (the as-of month)
+  columns:
+  - {key: data, label: Data}
+  - {key: last_month, label: Last month}
+  - {key: state, label: State}
+  sql: |
+    WITH x AS (
+      SELECT 1 AS o, 'General ledger (ERP)' AS data, (SELECT max(fiscal_period) FROM gl_line) AS m
+      UNION ALL SELECT 2, 'Capex actuals (projects)', (SELECT max(fiscal_period) FROM capex_monthly WHERE actual_usd_m IS NOT NULL)
+      UNION ALL SELECT 3, 'Production (historian)', (SELECT max(fiscal_period) FROM production_monthly WHERE actual_volume IS NOT NULL)
+      UNION ALL SELECT 4, 'Market prices', (SELECT max(price_month) FROM market_price)
+      UNION ALL SELECT 5, 'Headcount (HR)', (SELECT max(headcount_month) FROM headcount)
+      UNION ALL SELECT 6, 'Commitments (procurement)', (SELECT date_trunc('month', max(document_date))::date FROM commitment_document))
+    SELECT data, to_char(m, 'Mon YYYY') AS last_month,
+           CASE WHEN m >= date_trunc('month', :asof::date) THEN 'Current' ELSE 'Behind by ' || ((extract(year FROM age(date_trunc('month', :asof::date), m)) * 12
+                + extract(month FROM age(date_trunc('month', :asof::date), m)))::int) || ' month(s)' END AS state
+      FROM x ORDER BY o
+- id: failures
+  row: 2
+  cols: 3.6
+  type: table
+  title: Failed loads
+  subtitle: Every load that did not succeed in the last 31 days, with the source's error message
+  empty: No load failed in the last 31 days.
+  columns:
+  - {key: source_system, label: Source}
+  - {key: started, label: When}
+  - {key: error_message, label: Error, wrap: true}
+  sql: |
+    SELECT source_system, to_char(started_at, 'DD-Mon HH24:MI') AS started, coalesce(error_message, load_status) AS error_message
+      FROM data_load WHERE load_status <> 'Succeeded' AND started_at > (SELECT max(started_at) FROM data_load) - INTERVAL '31 days'
+     ORDER BY started_at DESC

@@ -1,0 +1,158 @@
+# W07 · Peer benchmarking review — 4 stages, optional (spec v2.0 F3; only when peer benchmarking is on). Facts come from
+# official filings with their provenance; extractions are never certified automatically; an amended filing makes the
+# published snapshot stale while the old one stays reproducible.
+id: fpa_w07_peer_review
+title: Peer benchmarking review
+module_id: budgeting_fpa
+template_key: W07
+description: Select the peer universe, ingest annual reports, normalise and validate KPIs, approve and publish.
+output: A reviewed peer basket, definitions and a frozen benchmark snapshot.
+startable_by:
+- strategy_analyst
+- fpa_analyst
+- head_fpa
+data_needs:
+- pl_actual
+- bs_balance
+artifact_kind: peer_basket
+steps:
+- key: start
+  type: START
+  next: universe
+- key: universe
+  type: HUMAN_FORM
+  stage: Select peer universe
+  title: Select the peer universe
+  assignee:
+    role: strategy_analyst
+  form: forms/w07-universe.schema.json
+  due_in_days: 5
+  next: universe_gate
+- key: universe_gate
+  type: HUMAN_APPROVAL
+  stage: Select peer universe
+  title: G1 · Peer eligibility
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G1
+    name: Peer eligibility
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_peer_basket_defined
+    rework: universe
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Eligible
+    next: ingest
+  - key: send_back
+    title: Send back for rework
+    next: universe
+    rework: true
+- key: ingest
+  type: HUMAN_FORM
+  stage: Ingest annual reports
+  title: Ingest the annual reports
+  assignee:
+    role: data_steward
+  form: forms/w07-ingest.schema.json
+  due_in_days: 5
+  next: ingest_gate
+- key: ingest_gate
+  type: HUMAN_APPROVAL
+  stage: Ingest annual reports
+  title: G2 · Source completeness and rights
+  assignee:
+    role: strategy_analyst
+  gate:
+    id: G2
+    name: Source completeness and rights
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_peer_sources_licensed
+    hard_controls:
+    - fpa_peer_sources_licensed
+    rework: ingest
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Sources complete
+    next: normalize
+  - key: send_back
+    title: Send back for rework
+    next: ingest
+    rework: true
+- key: normalize
+  type: HUMAN_FORM
+  stage: Normalize & validate KPIs
+  title: Normalise and validate the KPIs
+  assignee:
+    role: strategy_analyst
+  form: forms/w07-normalize.schema.json
+  due_in_days: 5
+  next: normalize_gate
+- key: normalize_gate
+  type: HUMAN_APPROVAL
+  stage: Normalize & validate KPIs
+  title: G3 · Reviewed facts
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G3
+    name: Reviewed facts
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_peer_reviewed_only
+    - fpa_peer_min_count
+    hard_controls:
+    - fpa_peer_reviewed_only
+    rework: normalize
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Facts reviewed
+    next: publish_gate
+  - key: send_back
+    title: Send back for rework
+    next: normalize
+    rework: true
+- key: publish_gate
+  type: HUMAN_APPROVAL
+  stage: Head approve & publish
+  title: G4 · Approve and publish the benchmark
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G4
+    name: Approve and publish the benchmark
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_peer_reviewed_only
+    - fpa_peer_sources_licensed
+    - fpa_peer_min_count
+    hard_controls:
+    - fpa_peer_reviewed_only
+    - fpa_peer_sources_licensed
+    rework: normalize
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Publish the benchmark
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: normalize
+    rework: true
+- key: done
+  type: END

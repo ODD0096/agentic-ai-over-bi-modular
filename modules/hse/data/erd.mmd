@@ -1,0 +1,40 @@
+erDiagram
+  division ||--o{ facility : "division_id"
+  facility ||--o{ flaring_daily : "facility_id"
+  facility ||--o{ emission_estimate : "facility_id"
+  facility {
+    text facility_id PK
+    text division_id
+  }
+  emission_estimate {
+    date emission_month
+    text facility_id
+    text emission_source
+    number tco2e
+  }
+  flaring_daily {
+    date flare_date
+    text facility_id
+    number flared_mscf
+    number routine_flared_mscf
+    number non_routine_flared_mscf
+  }
+  safety_event {
+    text event_id PK
+    date event_date
+    text event_type
+    text severity
+  }
+  worked_hours {
+    date hours_month
+    number worked_hours
+  }
+  production_daily {
+    date prod_date
+    number oil_bbl
+    number gas_mscf
+  }
+  division {
+    text division_id PK
+    text division_name
+  }

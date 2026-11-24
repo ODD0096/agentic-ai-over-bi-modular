@@ -1,0 +1,468 @@
+part: cockpit  # Budgeting & FP&A, the FP&A cockpit's part of the contract (data/contract.cockpit.yaml)
+# Performance & Variance: budget vs actual vs forecast, down to the GL line.
+# Variance Engine code review (2026-11-20 16:55 UTC; OPEN findings):
+# docs/reviews/2026-11-20T1655Z-variance-engine-review.md
+id: fpa-performance
+title: Performance & Variance
+subtitle: Budget vs actual vs forecast, down to the GL line
+question: Which variances matter, why, and are they explained?
+# The D2 reference (owner, 18 Nov 2026: the HTML and the photos lead): five figures, then the variance tree, the
+# month's budget-to-actual columns and EBITDA by month; anomalies and unit costs; commentary across the width. On the
+# fit grid below the KPI row (no page scroll).
+fit: [5, 4.4]
+# the header's status badges, the same on every cockpit dashboard (screen audit, 20 Nov 2026, priority 2): the close
+# of the last month in the data (open: that month's figures are preliminary; the newest interval close, workflow W3, is
+# the close of the last month loaded), when the data last loaded, and the forecast version in force with its status
+badges:
+- label: Close status
+  sql: |
+    WITH c AS (
+      SELECT project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked
+        FROM process_task WHERE workflow_id = 'W3' GROUP BY project_id, project_name
+       ORDER BY max(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT CASE WHEN c.done = c.n THEN to_char(:asof::date, 'FMMonth YYYY') || ' closed'
+                ELSE to_char(:asof::date, 'FMMonth YYYY') || ' preliminary · close ' || c.done || ' of ' || c.n || ' steps'
+                     || CASE WHEN c.blocked THEN ', blocked' ELSE '' END END AS value,
+           CASE WHEN c.done = c.n THEN 'plain' ELSE 'warn' END AS tone
+      FROM c
+- label: Data freshness
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load
+                   ORDER BY source_system, started_at DESC)
+    SELECT 'Data loaded ' || to_char((SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded'), 'DD Mon HH24:MI')
+           || CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0
+                   THEN ' · ' || count(*) FILTER (WHERE load_status <> 'Succeeded') || ' source not current' ELSE '' END AS value,
+           CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0 THEN 'warn' ELSE 'plain' END AS tone
+      FROM last
+- label: Forecast
+  sql: |
+    SELECT 'vs Forecast: ' || coalesce(vname.laf, 'no approved forecast')
+           || CASE WHEN vname.le_status NOT IN ('published', 'approved', 'locked') THEN ' · newer draft ' || vname.le ELSE '' END
+           AS value,
+           CASE WHEN vname.laf IS NULL THEN 'warn' ELSE 'plain' END AS tone
+      FROM vname
+tiles:
+- id: kpis
+  type: kpis
+  cards: [EBITDA, Revenue, Opex]
+  # each figure opens its pop-up: the months behind the gap, the variances, the anomalies
+  opens: {"Actual vs budget, last month": investigation, "Actual vs budget, period": drivers, Material variances: commentary, Without accepted commentary: commentary, Anomalies flagged: anom,
+          Suggested fixes accepted: anom}
+  sql: |
+    WITH a AS (
+      SELECT sum(pl_amount_usd_m) FILTER (WHERE fiscal_period BETWEEN :cur_start AND :cur_end) AS ebitda,
+             sum(pl_amount_usd_m) FILTER (WHERE fiscal_period BETWEEN :prev_start AND :prev_end) AS ebitda_prev,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Revenue' AND fiscal_period BETWEEN :cur_start AND :cur_end) AS rev,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Revenue' AND fiscal_period BETWEEN :prev_start AND :prev_end) AS rev_prev,
+             -sum(pl_amount_usd_m) FILTER (WHERE pl_line IN ('Operating cost', 'G&A') AND fiscal_period BETWEEN :cur_start AND :cur_end) AS opex,
+             -sum(pl_amount_usd_m) FILTER (WHERE pl_line IN ('Operating cost', 'G&A') AND fiscal_period BETWEEN :prev_start AND :prev_end) AS opex_prev,
+             sum(pl_amount_usd_m) FILTER (WHERE fiscal_period = date_trunc('month', :cur_end::date)) AS m_act
+        FROM gl),
+    b AS (
+      SELECT sum(pl_amount_usd_m) FILTER (WHERE fiscal_period BETWEEN :cur_start AND :cur_end) AS bud,
+             sum(pl_amount_usd_m) FILTER (WHERE fiscal_period = date_trunc('month', :cur_end::date)) AS m_bud
+        FROM pl, ver WHERE version_id = ver.bud),
+    -- the commentary of the last month in the data: every driver commented on, the material ones (above the
+    -- organisation's absolute materiality, Admin → Modules, default USD 5 m; VE-P1-03) counted
+    -- (screen audit, 20 Nov 2026: "12" beside a list of 13 without saying why)
+    vc AS (
+      SELECT count(*) FILTER (WHERE abs(amount_usd_m) > :materiality_abs_usd_m) AS n, count(*) AS n_all,
+             sum(abs(amount_usd_m)) FILTER (WHERE abs(amount_usd_m) > :materiality_abs_usd_m) AS gross,
+             count(*) FILTER (WHERE abs(amount_usd_m) > :materiality_abs_usd_m AND commentary_status <> 'Accepted') AS open_n
+        FROM variance_commentary WHERE fiscal_period = date_trunc('month', :cur_end::date) AND (:entity = 'all' OR entity_id = :entity)),
+    fp AS (SELECT count(*) AS n, sum(amount_usd_m) AS usd FROM flagged_posting
+            WHERE flag_status = 'Open' AND (:entity = 'all' OR entity_id = :entity)),
+    ai AS (SELECT count(*) FILTER (WHERE resolution = 'Suggestion accepted') AS ok, count(*) AS n,
+                  count(*) FILTER (WHERE resolution = 'Overridden') AS over
+             FROM flagged_posting WHERE resolution IS NOT NULL AND (:entity = 'all' OR entity_id = :entity))
+    SELECT 'Actual vs budget, last month' AS label, a.m_act - b.m_bud AS value, NULL::numeric AS prev, NULL AS vs, 'USD m' AS unit, 'number' AS format, 'up' AS better, 'EBITDA of the last closed month minus its budget' AS how,
+           to_char(round(a.m_act::numeric, 0), 'FM999,999') || ' vs ' || to_char(round(b.m_bud::numeric, 0), 'FM999,999') || ' budget' AS sub,
+           'EBITDA, ' || to_char(date_trunc('month', :cur_end::date), 'Mon YY') || ' · ' || CASE WHEN a.m_act >= b.m_bud THEN 'favourable' ELSE 'unfavourable' END AS tag FROM a, b
+    UNION ALL SELECT 'Actual vs budget, period', a.ebitda - b.bud, NULL, NULL, 'USD m', 'number', 'up', 'EBITDA of the period minus its budget',
+           to_char(round(a.ebitda::numeric, 0), 'FM999,999') || ' vs ' || to_char(round(b.bud::numeric, 0), 'FM999,999') || ' budget',
+           'EBITDA · ' || CASE WHEN a.ebitda >= b.bud THEN 'favourable' ELSE 'unfavourable' END FROM a, b
+    UNION ALL SELECT 'Material variances', vc.n, NULL, NULL, 'variances', 'number', 'down', 'commented variances above USD ' || rtrim(to_char(:materiality_abs_usd_m::numeric, 'FM999990.##'), '.') || ' m in the last month',
+           'of ' || vc.n_all || ' commented · USD ' || round(coalesce(vc.gross, 0)::numeric, 0) || ' m gross' || CASE WHEN :region <> 'all' THEN ' · all regions' ELSE '' END,
+           to_char(date_trunc('month', :cur_end::date), 'Mon YY') || ' · above USD ' || rtrim(to_char(:materiality_abs_usd_m::numeric, 'FM999990.##'), '.') || ' m' FROM vc
+    UNION ALL SELECT 'Without accepted commentary', vc.open_n, NULL, NULL, 'variances', 'number', 'down', 'material variances whose commentary is not accepted', 'blocks the interval approval' || CASE WHEN :region <> 'all' THEN ' · all regions' ELSE '' END,
+           to_char(date_trunc('month', :cur_end::date), 'Mon YY') FROM vc
+    UNION ALL SELECT 'Anomalies flagged', fp.n, NULL, NULL, 'postings', 'number', 'down', 'open flagged postings', 'USD ' || round(coalesce(fp.usd, 0)::numeric, 1) || ' m' || CASE WHEN :region <> 'all' THEN ' · all regions' ELSE '' END, 'open today' FROM fp
+    -- moved here from Data & Configuration (screen audit, 20 Nov 2026: an off-topic tile there): how often a person
+    -- took the suggested fix of a flagged posting; the register does not record whether a rule, a model or a person
+    -- flagged it or wrote the fix, so nothing here says "AI" (VE-P1-04)
+    UNION ALL SELECT 'Suggested fixes accepted', ai.ok::numeric / nullif(ai.n, 0), NULL, NULL, '%', 'pct', 'up',
+           'flagged postings whose suggested fix a person accepted, of all settled (the rest were overridden with a reason) · who flagged them is not recorded',
+           ai.ok || ' of ' || ai.n || ' settled · ' || ai.over || ' overridden' || CASE WHEN :region <> 'all' THEN ' · all regions' ELSE '' END, 'flagged postings settled' FROM ai
+- id: tree
+  row: 1
+  cols: 1.15
+  type: tree
+  title: Variance tree
+  subtitle: The period, actual against budget, the prior year or the forecast (the last approved one, never a working draft), in each metric's own unit · pick the metric · open a node for its cost centres, assets and GL accounts
+  format: number
+  better: up
+  # the comparison is chosen on the tile (owner, 19 Nov 2026): vs budget (default), vs prior year, vs forecast
+  compare: [{key: vs_budget, label: vs Budget}, {key: vs_prior, label: vs Prior year}, {key: vs_forecast, label: vs Approved forecast}]
+  # the metric too (owner, 19 Nov 2026: "add metric here"): EBITDA and each P&L line, the first three shown, the rest added;
+  # not only USD (owner, 19 Nov 2026): volumes by asset in their own unit and the EBITDA margin in percentage points, each
+  # row carrying its unit (rows: … unit, fmt)
+  metrics_shown: 3
+  # how the tree is calculated (kept outside the SQL, which the read-only guard limits to 20,000 characters):
+  # a comparison with no row is missing (NULL), never 0: a node with a missing line shows "not available" and
+  # says how many lines are missing; a real 0.0 row stays a 0 (VE-P0-07). No actual posting in a closed month is 0.
+  # the metrics: EBITDA (every P&L line) and each P&L line on its own, in P&L order
+  # the largest GL accounts per cost centre FOR EACH comparison (VE-P0-04): an account is shown under a comparison
+  # when it is among that comparison's four largest (or its comparison is missing, so the gap is visible); the rest
+  # of the cost centre is one "Other accounts" row per comparison, so every cost centre adds up
+  # always the four largest per comparison, also when they are all 0 (business review FF-V-02: a forecast view of
+  # only "Other accounts 0" told nothing)
+  # volumes by asset, in the asset's own unit: a rate (kboe/d, kbbl/d, MMscfd) averaged over the period, a quantity
+  # (ML) summed; the plan is the asset's planned volume; no forecast of volumes in the plan versions
+  # the EBITDA margin by segment: EBITDA over revenue, actual minus the comparison in percentage points
+  # the rest of each cost centre, one row per comparison with how many accounts it holds, so the accounts shown under
+  # a comparison add up to the cost centre (drawn last, in grey)
+  sql: |
+    WITH a AS (SELECT cc.entity_id, g.cost_centre_id, g.account_id, g.pl_line, sum(g.pl_amount_usd_m) AS act
+                 FROM gl g JOIN cc USING (cost_centre_id) WHERE g.fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1, 2, 3, 4),
+         py AS (SELECT cc.entity_id, g.cost_centre_id, g.account_id, g.pl_line, sum(g.pl_amount_usd_m) AS py
+                 FROM gl g JOIN cc USING (cost_centre_id)
+                WHERE g.fiscal_period BETWEEN (:cur_start::date - INTERVAL '1 year') AND (:cur_end::date - INTERVAL '1 year') GROUP BY 1, 2, 3, 4),
+         pv AS (SELECT cc.entity_id, p.cost_centre_id, p.account_id, p.pl_line,
+                       sum(p.pl_amount_usd_m) FILTER (WHERE p.version_id = ver.bud) AS bud,
+                       sum(p.pl_amount_usd_m) FILTER (WHERE p.version_id = ver.laf) AS fc
+                  FROM pl p JOIN cc USING (cost_centre_id), ver
+                 WHERE p.version_id IN (ver.bud, ver.laf) AND p.fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1, 2, 3, 4),
+         k AS (SELECT entity_id, cost_centre_id, account_id, pl_line FROM a UNION SELECT entity_id, cost_centre_id, account_id, pl_line FROM py
+               UNION SELECT entity_id, cost_centre_id, account_id, pl_line FROM pv),
+         x0 AS (SELECT k.*, coalesce(a.act, 0) AS act, pv.bud, py.py, pv.fc
+                 FROM k LEFT JOIN a USING (entity_id, cost_centre_id, account_id, pl_line) LEFT JOIN py USING (entity_id, cost_centre_id, account_id, pl_line)
+                 LEFT JOIN pv USING (entity_id, cost_centre_id, account_id, pl_line)),
+         mt AS (SELECT 'EBITDA' AS metric, NULL AS line, 0 AS mo
+                UNION ALL SELECT pl_line, pl_line, CASE pl_line WHEN 'Revenue' THEN 1 WHEN 'Operating cost' THEN 3 WHEN 'Cost of sales' THEN 4 ELSE 5 END
+                  FROM (SELECT DISTINCT pl_line FROM x0) l),
+         x AS (SELECT mt.metric, mt.mo, x0.* FROM x0 JOIN mt ON mt.line IS NULL OR mt.line = x0.pl_line),
+         acc AS (SELECT metric, mo, entity_id, cost_centre_id, account_id, sum(act) AS act,
+                        CASE WHEN bool_and(bud IS NOT NULL) THEN sum(bud) END AS bud,
+                        CASE WHEN bool_and(py IS NOT NULL) THEN sum(py) END AS py,
+                        CASE WHEN bool_and(fc IS NOT NULL) THEN sum(fc) END AS fc
+                   FROM x GROUP BY 1, 2, 3, 4, 5),
+         rk AS (SELECT acc.*,
+                       row_number() OVER (PARTITION BY metric, cost_centre_id ORDER BY abs(act - bud) DESC NULLS FIRST) AS rb,
+                       row_number() OVER (PARTITION BY metric, cost_centre_id ORDER BY abs(act - py) DESC NULLS FIRST) AS rp,
+                       row_number() OVER (PARTITION BY metric, cost_centre_id ORDER BY abs(act - fc) DESC NULLS FIRST) AS rf
+                  FROM acc),
+         shw AS (SELECT rk.*, rb <= 4 AS sb, rp <= 4 AS sp, rf <= 4 AS sf FROM rk),
+         vm AS (SELECT * FROM (VALUES ('field', 'Production volume', 2), ('refinery', 'Refinery throughput', 6),
+                                      ('retail', 'Retail sales', 7), ('gas_plant', 'Gas throughput', 8)) v(asset_type, metric, mo)),
+         va AS (SELECT vm.metric, vm.mo, s.entity_id, s.asset_id, s.asset_name, max(s.volume_unit) AS unit,
+                       CASE WHEN max(s.volume_unit) = 'ML' THEN 1.0 ELSE 1.0 / nullif(sum(p.d) FILTER (WHERE p.fiscal_period BETWEEN :cur_start AND :cur_end), 0) END AS kc,
+                       CASE WHEN max(s.volume_unit) = 'ML' THEN 1.0 ELSE 1.0 / nullif(sum(p.d) FILTER (WHERE p.fiscal_period BETWEEN (:cur_start::date - INTERVAL '1 year') AND (:cur_end::date - INTERVAL '1 year')), 0) END AS kp,
+                       sum(p.actual_volume * p.w) FILTER (WHERE p.fiscal_period BETWEEN :cur_start AND :cur_end) AS act,
+                       sum(p.plan_volume * p.w) FILTER (WHERE p.fiscal_period BETWEEN :cur_start AND :cur_end) AS bud,
+                       sum(p.actual_volume * p.w) FILTER (WHERE p.fiscal_period BETWEEN (:cur_start::date - INTERVAL '1 year') AND (:cur_end::date - INTERVAL '1 year')) AS py
+                  FROM asset s JOIN vm USING (asset_type)
+                  JOIN (SELECT m.*, x.d, CASE WHEN a.volume_unit = 'ML' THEN 1 ELSE x.d END AS w FROM production_monthly m JOIN asset a USING (asset_id),
+                        LATERAL (SELECT extract(day FROM (m.fiscal_period + INTERVAL '1 month - 1 day')) AS d) x) p USING (asset_id)
+                 WHERE (:entity = 'all' OR s.entity_id = :entity) AND (:region = 'all' OR s.region_id = :region)
+                 GROUP BY 1, 2, 3, 4, 5),
+         vv AS (SELECT metric, mo, entity_id, asset_id, asset_name, unit, (act - bud) * kc AS vb, act * kc - py * kp AS vp FROM va),
+         mg AS (SELECT entity_id, sum(act) AS e_a,
+                       CASE WHEN bool_and(bud IS NOT NULL) THEN sum(bud) END AS e_b,
+                       CASE WHEN bool_and(py IS NOT NULL) THEN sum(py) END AS e_p,
+                       CASE WHEN bool_and(fc IS NOT NULL) THEN sum(fc) END AS e_f,
+                       sum(act) FILTER (WHERE pl_line = 'Revenue') AS r_a,
+                       CASE WHEN bool_and(bud IS NOT NULL) FILTER (WHERE pl_line = 'Revenue') THEN sum(bud) FILTER (WHERE pl_line = 'Revenue') END AS r_b,
+                       CASE WHEN bool_and(py IS NOT NULL) FILTER (WHERE pl_line = 'Revenue') THEN sum(py) FILTER (WHERE pl_line = 'Revenue') END AS r_p,
+                       CASE WHEN bool_and(fc IS NOT NULL) FILTER (WHERE pl_line = 'Revenue') THEN sum(fc) FILTER (WHERE pl_line = 'Revenue') END AS r_f
+                  FROM x0 GROUP BY 1)
+    SELECT x.metric, x.mo, x.metric || '|e:' || e.entity_id AS id, NULL AS parent, 0 AS level, e.entity_short_name AS label,
+           CASE WHEN bool_and(x.bud IS NOT NULL) THEN sum(x.act - x.bud) END AS value, CASE WHEN bool_and(x.bud IS NOT NULL) THEN sum(x.act - x.bud) END AS vs_budget, CASE WHEN bool_and(x.py IS NOT NULL) THEN sum(x.act - x.py) END AS vs_prior, CASE WHEN bool_and(x.fc IS NOT NULL) THEN sum(x.act - x.fc) END AS vs_forecast,
+           'USD m' AS unit, 'number' AS fmt, NULL::boolean AS show_vs_budget, NULL::boolean AS show_vs_prior, NULL::boolean AS show_vs_forecast, count(*) FILTER (WHERE x.bud IS NULL) AS miss_vs_budget, count(*) FILTER (WHERE x.py IS NULL) AS miss_vs_prior, count(*) FILTER (WHERE x.fc IS NULL) AS miss_vs_forecast, count(*) AS n_lines
+      FROM x JOIN legal_entity e USING (entity_id) GROUP BY 1, 2, 3, 4, 5, 6
+    UNION ALL
+    SELECT x.metric, x.mo, x.metric || '|c:' || c.cost_centre_id, x.metric || '|e:' || c.entity_id, 1, c.cost_centre_name,
+           CASE WHEN bool_and(x.bud IS NOT NULL) THEN sum(x.act - x.bud) END, CASE WHEN bool_and(x.bud IS NOT NULL) THEN sum(x.act - x.bud) END, CASE WHEN bool_and(x.py IS NOT NULL) THEN sum(x.act - x.py) END, CASE WHEN bool_and(x.fc IS NOT NULL) THEN sum(x.act - x.fc) END, 'USD m', 'number', NULL, NULL, NULL, count(*) FILTER (WHERE x.bud IS NULL) AS miss_vs_budget, count(*) FILTER (WHERE x.py IS NULL) AS miss_vs_prior, count(*) FILTER (WHERE x.fc IS NULL) AS miss_vs_forecast, count(*)
+      FROM x JOIN cost_centre c USING (cost_centre_id) GROUP BY 1, 2, 3, 4, 5, 6
+    UNION ALL
+    SELECT shw.metric, shw.mo, shw.metric || '|a:' || shw.cost_centre_id || ':' || shw.account_id, shw.metric || '|c:' || shw.cost_centre_id, 2,
+           shw.account_id || ' ' || g.account_name, shw.act - shw.bud, shw.act - shw.bud, shw.act - shw.py, shw.act - shw.fc, 'USD m', 'number',
+           shw.sb, shw.sp, shw.sf, (shw.bud IS NULL)::int, (shw.py IS NULL)::int, (shw.fc IS NULL)::int, 1
+      FROM shw JOIN gl_account g USING (account_id) WHERE shw.sb OR shw.sp OR shw.sf
+    UNION ALL
+    SELECT metric, mo, metric || '|o:' || cost_centre_id || ':' || c.k, metric || '|c:' || cost_centre_id, 2,
+           'Other accounts (' || count(*) || ')', sum(c.v), sum(c.v) FILTER (WHERE c.k = 'b'), sum(c.v) FILTER (WHERE c.k = 'p'),
+           sum(c.v) FILTER (WHERE c.k = 'f'), 'USD m', 'number', c.k = 'b', c.k = 'p', c.k = 'f', 0, 0, 0, count(*)
+      FROM shw, LATERAL (VALUES ('b', act - bud, sb), ('p', act - py, sp), ('f', act - fc, sf)) c(k, v, shown)
+     WHERE NOT c.shown GROUP BY metric, mo, cost_centre_id, c.k
+    UNION ALL
+    SELECT vv.metric, vv.mo, vv.metric || '|e:' || e.entity_id, NULL, 0, e.entity_short_name,
+           sum(vv.vb), sum(vv.vb), sum(vv.vp), NULL, max(vv.unit), 'number1', NULL, NULL, NULL, 0, 0, count(*), count(*)
+      FROM vv JOIN legal_entity e USING (entity_id) GROUP BY 1, 2, 3, 4, 5, 6
+    UNION ALL
+    SELECT vv.metric, vv.mo, vv.metric || '|s:' || vv.asset_id, vv.metric || '|e:' || vv.entity_id, 1, vv.asset_name,
+           vv.vb, vv.vb, vv.vp, NULL, vv.unit, 'number1', NULL, NULL, NULL, 0, 0, 1, 1
+      FROM vv
+    UNION ALL
+    SELECT 'EBITDA margin', 9, 'EBITDA margin|e:' || e.entity_id, NULL, 0, e.entity_short_name,
+           100 * (mg.e_a / nullif(mg.r_a, 0) - mg.e_b / nullif(mg.r_b, 0)), 100 * (mg.e_a / nullif(mg.r_a, 0) - mg.e_b / nullif(mg.r_b, 0)),
+           100 * (mg.e_a / nullif(mg.r_a, 0) - mg.e_p / nullif(mg.r_p, 0)), 100 * (mg.e_a / nullif(mg.r_a, 0) - mg.e_f / nullif(mg.r_f, 0)),
+           'pp', 'number1', NULL, NULL, NULL, (mg.e_b IS NULL)::int, (mg.e_p IS NULL)::int, (mg.e_f IS NULL)::int, 1
+      FROM mg JOIN legal_entity e USING (entity_id) WHERE mg.r_a IS NOT NULL
+    ORDER BY 2, 5, 7
+- id: decomp
+  row: 1
+  cols: 1.1
+  type: waterfall_cols
+  title: Last month, budget to actual
+  subtitle: EBITDA of the last month in the data (preliminary while its close is open), by P&L line, USD m
+  format: number
+  sql: |
+    WITH x AS (
+      SELECT coalesce(a.pl_line, b.pl_line) AS pl_line, coalesce(a.act, 0) AS act, coalesce(b.bud, 0) AS bud
+        FROM (SELECT pl_line, sum(pl_amount_usd_m) AS act FROM gl WHERE fiscal_period = date_trunc('month', :cur_end::date) GROUP BY 1) a
+        FULL JOIN (SELECT pl_line, sum(pl_amount_usd_m) AS bud FROM pl, ver WHERE version_id = ver.bud AND fiscal_period = date_trunc('month', :cur_end::date) GROUP BY 1) b
+        USING (pl_line))
+    SELECT 'Budget' AS step, sum(bud) AS value, 'start' AS kind, 0 AS o FROM x
+    UNION ALL SELECT pl_line, act - bud, 'delta', 1 FROM x
+    UNION ALL SELECT 'Actual', sum(act), 'end', 2 FROM x
+    ORDER BY o, step
+- id: drivers
+  row: 1
+  cols: 1
+  type: waterfall_cols
+  title: EBITDA vs budget by driver
+  subtitle: "The period, budget to actual EBITDA, USD m: volume = each segment's budget revenue × (its volume against plan − 1) (Upstream the fields, Refining & Marketing the refineries, Midstream the gas plant); price and margin = the rest of the revenue gap; cost inflation = the Opex budget × (the cost index against the plan's index − 1); other Opex, cost of sales. No FX split: revenue is booked in USD only"
+  format: number
+  sql: |
+    WITH a AS (SELECT entity_id, pl_line, sum(pl_amount_usd_m) AS v FROM gl WHERE fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1, 2),
+    b AS (SELECT entity_id, pl_line, sum(pl_amount_usd_m) AS v FROM pl, ver WHERE version_id = ver.bud AND fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1, 2),
+    e AS (SELECT entity_id,
+                 coalesce(sum(a.v) FILTER (WHERE pl_line = 'Revenue'), 0) AS a_rev, coalesce(sum(b.v) FILTER (WHERE pl_line = 'Revenue'), 0) AS b_rev,
+                 coalesce(sum(a.v) FILTER (WHERE pl_line IN ('Operating cost', 'G&A')), 0) AS a_opx,
+                 coalesce(sum(b.v) FILTER (WHERE pl_line IN ('Operating cost', 'G&A')), 0) AS b_opx,
+                 coalesce(sum(a.v) FILTER (WHERE pl_line = 'Cost of sales'), 0) AS a_cos, coalesce(sum(b.v) FILTER (WHERE pl_line = 'Cost of sales'), 0) AS b_cos
+            FROM a FULL JOIN b USING (entity_id, pl_line) GROUP BY 1),
+    -- each segment's own volume against plan over the period (volume × days, so a rate weighs by its month's length)
+    v AS (SELECT s.entity_id, sum(p.actual_volume * extract(day FROM (p.fiscal_period + INTERVAL '1 month - 1 day')))
+                   / nullif(sum(p.plan_volume * extract(day FROM (p.fiscal_period + INTERVAL '1 month - 1 day'))), 0) AS ratio
+            FROM production_monthly p JOIN asset s USING (asset_id)
+            JOIN legal_entity le ON le.entity_id = s.entity_id
+           WHERE p.fiscal_period BETWEEN :cur_start AND :cur_end
+             AND (:entity = 'all' OR s.entity_id = :entity) AND (:region = 'all' OR s.region_id = :region)
+             AND s.asset_type = CASE le.segment WHEN 'Upstream' THEN 'field' WHEN 'Downstream' THEN 'refinery' ELSE 'gas_plant' END
+           GROUP BY 1),
+    ci AS (SELECT avg(cost_inflation_index) / nullif(avg(plan_cost_inflation_index), 0) AS ratio FROM cost_index
+            WHERE index_month BETWEEN :cur_start AND :cur_end),
+    x AS (SELECT sum(e.b_rev + e.b_opx + e.b_cos) AS bud, sum(e.a_rev + e.a_opx + e.a_cos) AS act,
+                 sum(e.b_rev * (coalesce(v.ratio, 1) - 1)) AS vol,
+                 sum(e.a_rev - e.b_rev - e.b_rev * (coalesce(v.ratio, 1) - 1)) AS price,
+                 sum(e.b_opx) * (max(ci.ratio) - 1) AS infl,
+                 sum(e.a_opx - e.b_opx) - coalesce(sum(e.b_opx) * (max(ci.ratio) - 1), 0) AS opx_other,
+                 sum(e.a_cos - e.b_cos) AS cos
+            FROM e LEFT JOIN v USING (entity_id), ci)
+    SELECT 'Budget' AS step, bud AS value, 'start' AS kind, 0 AS o FROM x
+    UNION ALL SELECT 'Volume', vol, 'delta', 1 FROM x
+    UNION ALL SELECT 'Price and margin', price, 'delta', 2 FROM x
+    UNION ALL SELECT 'Cost inflation', infl, 'delta', 3 FROM x
+    UNION ALL SELECT 'Other Opex (unexplained)', opx_other, 'residual', 4 FROM x
+    UNION ALL SELECT 'Cost of sales', cos, 'delta', 5 FROM x
+    UNION ALL SELECT 'Actual', act, 'end', 6 FROM x
+    ORDER BY o
+- id: trend
+  detail: true
+  type: line
+  title: EBITDA by month
+  subtitle: Budget vs actual, USD m
+  format: number
+  dashed: [Budget]
+  sql: |
+    SELECT fiscal_period AS x, 'Actual' AS series, sum(pl_amount_usd_m) AS value FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y GROUP BY 1
+    UNION ALL
+    SELECT fiscal_period, 'Budget', sum(pl_amount_usd_m) FROM pl, ver, fy WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y GROUP BY 1
+    ORDER BY 1, 2
+- id: anom
+  row: 2
+  cols: 1.6
+  type: exceptions
+  title: Anomalies and misclassification
+  subtitle: "Flagged postings in the finance register, risk score 0–1 · loaded with the data: whether a rule, a model or a person flagged each one is not recorded in the source, so none is shown as found by AI"
+  columns:
+  - {key: flag_id, label: Reference, wide: true}
+  - {key: flag_description, label: Finding, width: 38%}
+  - {key: amount_usd_m, label: USD m, format: number1}
+  - {key: risk_score, label: Risk, format: number2}
+  - {key: suggested_action, label: Suggested fix}
+  sql: |
+    SELECT flag_id, flag_description || CASE WHEN :region <> 'all' THEN ' · all regions' ELSE '' END AS flag_description, amount_usd_m, risk_score, suggested_action FROM flagged_posting
+     WHERE flag_status = 'Open' AND (:entity = 'all' OR entity_id = :entity) ORDER BY risk_score DESC
+- id: unit
+  row: 2
+  cols: 1
+  type: bullet
+  title: Lifting cost per field
+  subtitle: Upstream lifting cost per boe by field, the period, actual vs plan (marker), USD/boe
+  format: number2
+  better: down
+  sql: |
+    WITH cost AS (
+      SELECT cc.asset_id, -sum(g.pl_amount_usd_m) FILTER (WHERE g.pl_line = 'Operating cost') AS act
+        FROM gl g JOIN cc USING (cost_centre_id) WHERE g.fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1),
+    pcost AS (
+      SELECT cc.asset_id, -sum(p.pl_amount_usd_m) FILTER (WHERE p.pl_line = 'Operating cost') AS bud
+        FROM pl p JOIN cc USING (cost_centre_id), ver WHERE p.version_id = ver.bud AND p.fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1),
+    vol AS (
+      SELECT asset_id, sum(actual_volume * extract(day FROM (fiscal_period + INTERVAL '1 month - 1 day'))) AS act_kboe,
+             sum(plan_volume * extract(day FROM (fiscal_period + INTERVAL '1 month - 1 day'))) AS plan_kboe
+        FROM production_monthly WHERE fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1)
+    SELECT a.asset_name AS label, cost.act * 1000 / nullif(vol.act_kboe, 0) AS actual, pcost.bud * 1000 / nullif(vol.plan_kboe, 0) AS plan,
+           'USD/boe' AS unit
+      FROM asset a JOIN cost USING (asset_id) JOIN pcost USING (asset_id) JOIN vol USING (asset_id)
+     WHERE a.asset_type = 'field' ORDER BY 1
+- id: commentary
+  row: 2
+  cols: 1.3
+  type: commentary
+  title: Variance commentary
+  subtitle: "The last month in the data, every driver commented on, USD m; commentary carries no region, so under a region filter it is the commentary of all regions; the drivers of each P&L line add up to its variance · above the organisation's materiality (Admin → Modules, default USD 5 m) is material (the KPI counts those; a smaller driver is listed, not counted) · accepted commentary appears as text; who accepted it and when is not recorded in the source"
+  format: number
+  sql: |
+    SELECT variance_line AS line, amount_usd_m AS amount, commentary_status AS status,
+           CASE WHEN commentary_status = 'Accepted' THEN commentary_text ELSE 'Awaiting accepted commentary · owner ' || owner_name END
+             || CASE WHEN abs(amount_usd_m) <= :materiality_abs_usd_m THEN ' · not material (USD ' || rtrim(to_char(:materiality_abs_usd_m::numeric, 'FM999990.##'), '.') || ' m or less)' ELSE '' END
+             || CASE WHEN :region <> 'all' THEN ' · all regions' ELSE '' END AS text
+      FROM variance_commentary WHERE fiscal_period = date_trunc('month', :cur_end::date) AND (:entity = 'all' OR entity_id = :entity)
+     ORDER BY abs(amount_usd_m) DESC
+# detail tiles (detail: true): drawn only inside a card's pop-up in the cockpit, never as a card of their own
+- id: investigation
+  type: variance_investigation
+  detail: true
+  title: Variance Investigation · Upstream EBITDA
+  subtitle: The last closed month, budget to actual, split into price, volume, lifting cost and other, by field, USD m
+  format: number
+  # the D2 reference's investigation pop-up (owner, 19 Nov 2026: "the HTML and the photos lead"). Price and volume are
+  # the standard split of the revenue gap: volume = (actual − plan volume) × the budget's revenue per boe, price = the
+  # rest of the revenue gap; lifting cost = operating cost against budget; other = what is left of the EBITDA gap.
+  # The warehouse holds no FX split, so FX is not shown as a driver.
+  # The four checks of the side panel (VE-P0-08) are graded apart, from rows the bridge does not make: 'check' rows
+  # count the fields in scope against those the bridge could split (a field without actual, budget or volume drops out
+  # of the joins), and sum the ledger and the budget of the same fields directly, so the bridge is tied to the ledger
+  # independently of its own arithmetic; a missing input fails the check, never passes it as zero. The fields left out
+  # are named; the unexplained remainder (Other) is graded against the organisation's materiality (% of the budget).
+  sql: |
+    WITH m AS (SELECT date_trunc('month', :cur_end::date)::date AS m),
+    f AS (SELECT a.asset_id, a.asset_name, c.cost_centre_id FROM asset a JOIN cc c ON c.asset_id = a.asset_id
+           JOIN legal_entity e ON e.entity_id = c.entity_id WHERE a.asset_type = 'field' AND e.segment = 'Upstream'),
+    act AS (SELECT f.asset_id, sum(g.pl_amount_usd_m) AS ebitda, sum(g.pl_amount_usd_m) FILTER (WHERE g.pl_line = 'Revenue') AS rev,
+                   sum(g.pl_amount_usd_m) FILTER (WHERE g.pl_line = 'Operating cost') AS opex
+              FROM gl g JOIN f USING (cost_centre_id), m WHERE g.fiscal_period = m.m GROUP BY 1),
+    bud AS (SELECT f.asset_id, sum(p.pl_amount_usd_m) AS ebitda, sum(p.pl_amount_usd_m) FILTER (WHERE p.pl_line = 'Revenue') AS rev,
+                   sum(p.pl_amount_usd_m) FILTER (WHERE p.pl_line = 'Operating cost') AS opex
+              FROM pl p JOIN f USING (cost_centre_id), ver, m WHERE p.version_id = ver.bud AND p.fiscal_period = m.m GROUP BY 1),
+    -- the volumes of the same Upstream fields as the EBITDA above (kboe/d × the month's days = kboe); never a refinery's
+    -- kbbl/d or retail's ML, and the entity and region filters apply through f (VE-P0-01, VE-P0-05)
+    vol AS (SELECT asset_id, actual_volume * extract(day FROM (fiscal_period + INTERVAL '1 month - 1 day')) AS va,
+                   plan_volume * extract(day FROM (fiscal_period + INTERVAL '1 month - 1 day')) AS vp
+              FROM production_monthly, m WHERE fiscal_period = m.m AND asset_id IN (SELECT asset_id FROM f)),
+    x AS (SELECT a.asset_id, (SELECT asset_name FROM asset WHERE asset_id = a.asset_id) AS asset, a.ebitda AS e_a, b.ebitda AS e_b,
+                 (v.va - v.vp) * b.rev / nullif(v.vp, 0) AS volume,
+                 (a.rev - b.rev) - (v.va - v.vp) * b.rev / nullif(v.vp, 0) AS price,
+                 a.opex - b.opex AS lifting
+            FROM act a JOIN bud b USING (asset_id) JOIN vol v USING (asset_id)),
+    y AS (SELECT *, (e_a - e_b) - price - volume - lifting AS other FROM x),
+    tr AS (SELECT g.fiscal_period AS x, sum(g.pl_amount_usd_m) AS a FROM gl g JOIN f USING (cost_centre_id), fy
+            WHERE extract(year FROM g.fiscal_period) = fy.y AND g.fiscal_period <= :cur_end GROUP BY 1),
+    tb AS (SELECT p.fiscal_period AS x, sum(p.pl_amount_usd_m) AS b FROM pl p JOIN f USING (cost_centre_id), ver, fy
+            WHERE p.version_id = ver.bud AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period <= :cur_end GROUP BY 1),
+    -- the KPI that opens this pop-up is the EBITDA of everything in the filter; the investigation explains its Upstream
+    -- fields: both, so the pop-up can say which share it explains (VE-P0-06)
+    sc AS (SELECT (SELECT sum(g.pl_amount_usd_m) FROM gl g, m WHERE g.fiscal_period = m.m) AS all_a,
+                  (SELECT sum(p.pl_amount_usd_m) FROM pl p, ver, m WHERE p.version_id = ver.bud AND p.fiscal_period = m.m) AS all_b),
+    km AS (SELECT
+             (SELECT sum(e_a) FROM y) AS e_a, (SELECT sum(e_b) FROM y) AS e_b,
+             (SELECT sum(g.pl_amount_usd_m) FROM gl g JOIN f USING (cost_centre_id), m WHERE g.fiscal_period = (m.m - INTERVAL '1 year')::date) AS e_py,
+             (SELECT sum(p.pl_amount_usd_m) FROM pl p JOIN f USING (cost_centre_id), ver, m WHERE p.version_id = ver.laf AND p.fiscal_period = m.m) AS e_fc,
+             (SELECT sum(va) FROM vol) AS va, (SELECT sum(vp) FROM vol) AS vp,
+             (SELECT sum(rev) FROM act) AS r_a, (SELECT sum(rev) FROM bud) AS r_b,
+             (SELECT sum(opex) FROM act) AS o_a, (SELECT sum(opex) FROM bud) AS o_b),
+    ck AS (SELECT (SELECT count(DISTINCT asset_id) FROM f) AS n_f,
+             (SELECT count(*) FROM y WHERE price IS NOT NULL AND volume IS NOT NULL AND lifting IS NOT NULL) AS n_y,
+             (SELECT string_agg(DISTINCT a.asset_name, ', ') FROM f JOIN asset a USING (asset_id)
+               WHERE f.asset_id NOT IN (SELECT asset_id FROM y WHERE price IS NOT NULL AND volume IS NOT NULL AND lifting IS NOT NULL)) AS left_out,
+             (SELECT sum(g.pl_amount_usd_m) FROM gl g JOIN f USING (cost_centre_id), m WHERE g.fiscal_period = m.m) AS l_a,
+             (SELECT sum(p.pl_amount_usd_m) FROM pl p JOIN f USING (cost_centre_id), ver, m WHERE p.version_id = ver.bud AND p.fiscal_period = m.m) AS l_b)
+    SELECT 'bridge' AS part, 'Budget' AS label, sum(e_b) AS value, 'start' AS kind, NULL::numeric AS a, NULL::numeric AS b, NULL::numeric AS py, NULL::numeric AS fc, 0 AS o FROM y
+    UNION ALL SELECT 'bridge', 'Price', sum(price), 'delta', NULL, NULL, NULL, NULL, 1 FROM y
+    UNION ALL SELECT 'bridge', 'Volume', sum(volume), 'delta', NULL, NULL, NULL, NULL, 2 FROM y
+    UNION ALL SELECT 'bridge', 'Lifting cost', sum(lifting), 'delta', NULL, NULL, NULL, NULL, 3 FROM y
+    UNION ALL SELECT 'bridge', 'Unexplained', sum(other), 'residual', NULL, NULL, NULL, NULL, 4 FROM y
+    UNION ALL SELECT 'bridge', 'Actual', sum(e_a), 'end', NULL, NULL, NULL, NULL, 5 FROM y
+    UNION ALL SELECT 'asset', asset || '|Price', price, NULL, NULL, NULL, NULL, NULL, 10 FROM y
+    UNION ALL SELECT 'asset', asset || '|Volume', volume, NULL, NULL, NULL, NULL, NULL, 11 FROM y
+    UNION ALL SELECT 'asset', asset || '|Lifting cost', lifting, NULL, NULL, NULL, NULL, NULL, 12 FROM y
+    UNION ALL SELECT 'asset', asset || '|Unexplained', other, NULL, NULL, NULL, NULL, NULL, 13 FROM y
+    UNION ALL SELECT 'asset', asset || '|Total variance', e_a - e_b, NULL, NULL, NULL, NULL, NULL, 14 FROM y
+    UNION ALL SELECT 'trend', to_char(tr.x, 'YYYY-MM-DD'), NULL, NULL, tr.a, tb.b, NULL, NULL, 20 FROM tr LEFT JOIN tb USING (x)
+    UNION ALL SELECT 'scope', 'All segments in the filter · EBITDA · USD m', NULL, NULL, all_a, all_b, NULL, NULL, 25 FROM sc
+    UNION ALL SELECT 'scope', 'Upstream fields · EBITDA · USD m', NULL, NULL, e_a, e_b, NULL, NULL, 26 FROM km
+    UNION ALL SELECT 'check', 'Fields with actual, budget and volume', n_y, left_out, n_y, n_f, NULL, NULL, 27 FROM ck
+    UNION ALL SELECT 'check', 'Materiality · USD m', :materiality_pct * abs(e_b) / 100, NULL, :materiality_pct, NULL, NULL, NULL, 29 FROM km
+    UNION ALL SELECT 'check', 'Ledger · Upstream fields · EBITDA · USD m', NULL, NULL, l_a, l_b, NULL, NULL, 28 FROM ck
+    UNION ALL SELECT 'metric', 'Upstream EBITDA · USD m', NULL, NULL, e_a, e_b, e_py, e_fc, 30 FROM km
+    UNION ALL SELECT 'metric', 'Upstream revenue · USD m', NULL, NULL, r_a, r_b, NULL, NULL, 31 FROM km
+    UNION ALL SELECT 'metric', 'Production · kboe · last month', NULL, NULL, va, vp, NULL, NULL, 32 FROM km
+    UNION ALL SELECT 'metric', 'Lifting cost · USD per boe · last month', NULL, NULL, -o_a * 1000 / nullif(va, 0), -o_b * 1000 / nullif(vp, 0), NULL, NULL, 33 FROM km
+    ORDER BY o, label
+- id: trend_full
+  type: line
+  detail: true
+  title: EBITDA by month · detail
+  subtitle: Actual, the model's forecast for the open months (not approved), the budget, finance's forecast and the year before, USD m
+  format: number
+  sql: |
+    SELECT fiscal_period AS x, 'Actual' AS series, sum(pl_amount_usd_m) AS value FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y GROUP BY 1
+    UNION ALL
+    SELECT fiscal_period, (SELECT bud FROM vname), sum(pl_amount_usd_m) FROM pl, ver, fy
+     WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y GROUP BY 1
+    UNION ALL
+    SELECT fiscal_period, 'Forecast (' || (SELECT le FROM vname) || ')', sum(pl_amount_usd_m) FROM pl, ver, fy
+     WHERE version_id = ver.le AND extract(year FROM fiscal_period) = fy.y AND fiscal_period > :asof GROUP BY 1
+    UNION ALL
+    SELECT (fiscal_period + INTERVAL '1 year')::date, 'Actual ' || (fy.y - 1), sum(pl_amount_usd_m) FROM gl, fy
+     WHERE extract(year FROM fiscal_period) = fy.y - 1 GROUP BY 1, fy.y
+    UNION ALL
+    SELECT date_trunc('month', target_date)::date, 'Forecast (engine)', predicted_value FROM approved_forecast
+     WHERE prediction = 'Group EBITDA' AND :entity = 'all' AND :region = 'all' AND target_date > :asof
+       AND forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Group EBITDA')
+    ORDER BY 1, 2
+- id: drivers_ai
+  detail: true
+  type: driver_analysis
+  title: Driver analysis · EBITDA
+  subtitle: "Which drivers move EBITDA, by period: correlation (Pearson r, best lag 0–2 months, t-test) and the driver model's sensitivity (±1 sd)"
+  format: number
+  sql: |
+    WITH m AS (SELECT fiscal_period AS mth, sum(pl_amount_usd_m) AS y FROM gl WHERE fiscal_period <= :cur_end GROUP BY 1),
+    d AS (
+      SELECT price_month AS mth, 'Brent' AS drv, brent_usd_bbl AS v FROM mkt.market_price_monthly
+      UNION ALL SELECT price_month, '3-2-1 crack', crack_321_usd_bbl FROM mkt.market_price_monthly
+      UNION ALL SELECT price_month, 'Gas price', gas_price_usd_mmbtu FROM mkt.market_price_monthly
+      UNION ALL SELECT index_month, 'Cost inflation', cost_inflation_index FROM mkt.cost_index_monthly
+      UNION ALL SELECT index_month, 'Rig services index', rig_services_index FROM mkt.cost_index_monthly
+      UNION ALL SELECT period_month, 'Upstream production', production_kboe_d FROM fpa_series.upstream_production_monthly
+      UNION ALL SELECT period_month, 'USD/EUR', usd_eur FROM fpa_series.usd_eur_monthly
+      UNION ALL SELECT date_trunc('month', business_date)::date, 'Uptime', avg(uptime_pct) FROM daily_feed.uptime_daily GROUP BY 1),
+    w AS (SELECT * FROM (VALUES ('6 months', 6), ('12 months', 12), ('24 months', 24), ('All months', 999)) t(win, n)),
+    pairs AS (
+      SELECT w.win, w.n AS wn, lg.lag, d.drv, m.y, d.v
+        FROM w CROSS JOIN generate_series(0, 2) AS lg(lag)
+        JOIN m ON m.mth > (date_trunc('month', :cur_end::date) - make_interval(months => w.n))
+        JOIN d ON d.mth = (m.mth - make_interval(months => lg.lag))::date),
+    c AS (SELECT win, wn, drv, lag, corr(y, v) AS r, count(*) AS n FROM pairs GROUP BY 1, 2, 3, 4 HAVING count(*) >= 5),
+    best AS (SELECT DISTINCT ON (win, drv) * FROM c WHERE r IS NOT NULL ORDER BY win, drv, abs(r) DESC)
+    SELECT 'corr' AS kind, win AS "window", wn AS o, drv AS driver, lag, r AS value, n,
+           r * sqrt((n - 2) / nullif(1 - r * r, 0)) AS t
+      FROM best
+    UNION ALL
+    SELECT 'sens', 'All months', 999, driver_label, NULL, effect_plus_1sd, NULL, NULL FROM driver_sensitivity WHERE prediction = 'Group EBITDA'
+    ORDER BY 1, 3, 6 DESC

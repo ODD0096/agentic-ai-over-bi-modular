@@ -1,0 +1,42 @@
+# The Operations module's registered metrics (spec 1.2); the keys are explained in modules/executive/metrics.yaml.
+metrics:
+  production_oil:
+    name: Oil production
+    synonyms: [oil, oil output, crude production, olieproductie, production de pétrole, إنتاج النفط, النفط]
+    description: Oil and condensate at the wellhead, as an average per day.
+    entity: production_daily
+    expression: sum(oil_bbl)
+    time_column: prod_date
+    time_basis: flow
+    period_dates: day
+    per_day: true
+    unit: quantity
+    unit_label: bbl/d
+    grain: day
+    higher_is_better: true
+    dimensions:
+      field: {column: field_name, via: {entity: field, key: field_id}}
+      division: {column: division_id, via: {entity: field, key: field_id}}
+      well: {column: well_name, via: {entity: well, key: well_id}}
+    source: Oil and condensate at the wellhead from the daily production records; gas is never added without the BOE factor.
+    shown_on: [field-well/kpis/Oil]
+  gas_production:
+    name: Gas production
+    synonyms: [gas, gas output, gasproductie, production de gaz, إنتاج الغاز, الغاز]
+    description: Gas at the wellhead in MMscf, as an average per day.
+    entity: production_daily
+    expression: sum(gas_mscf) / 1000
+    time_column: prod_date
+    time_basis: flow
+    period_dates: day
+    per_day: true
+    unit: quantity
+    unit_label: MMscf/d
+    grain: day
+    higher_is_better: true
+    dimensions:
+      field: {column: field_name, via: {entity: field, key: field_id}}
+      division: {column: division_id, via: {entity: field, key: field_id}}
+      well: {column: well_name, via: {entity: well, key: well_id}}
+    source: Wellhead gas from the daily production records, Mscf divided by 1,000.
+    shown_on: [field-well/kpis/Gas]

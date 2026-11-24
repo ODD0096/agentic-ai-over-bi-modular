@@ -1,0 +1,609 @@
+# The canonical widget definitions of Step 02 §5.1 (thirteen) plus the six of Decision Optimization (spec 02 §9.1),
+# shipped as templates (revision 1 of each logical id).
+#
+# A template is immutable code: an organisation's own revisions start at 2 (registry.py). `lifecycle` is the honest
+# initial state: `published` only where an allowlisted provider exists and wraps an existing engine; definition-only
+# entries stay `draft` (not discoverable in the user Widget Library, visible in Admin → Widgets). Registered ≠
+# operational ≠ certified: a published widget still returns NOT_READY when its data or artifact is missing.
+#
+# Filter value lists that mirror legacy tiles (FIN-01 `kpi`, FIN-02..04 `view`) are checked against the code that
+# computes them by tests (widgets/tests/test_migration.py), so they cannot drift.
+templates:
+  - lifecycle: published
+    definition:
+      logical_id: FIN-01
+      display_name: Financial KPI
+      description: One headline figure with its comparison, read from the FP&A finance views and the metric registry.
+      business_question: What is this figure for the period, and how does it compare with its reference?
+      category: financial_kpi
+      requires_module: budgeting_fpa
+      provider: {kind: finance_view, ref: fpa.kpi}
+      visualization: {kind: kpi}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}, {metric_id: ebitda_margin}, {metric_id: cash}]
+      required_data_product_refs: [{product_id: finance.actuals}, {product_id: finance.plan}]
+      dimensions: [legal_entity, business_unit, fiscal_period]
+      filter_schema:
+        kpi:
+          type: enum
+          label: Figure
+          required: true
+          default: revenue_period
+          values: [revenue_period, ebitda_period, revenue_fy, ebitda_fy, ebitda_margin, min_cash, target_gap, approved,
+                   booked, committed, available, open_cases, reconciled]
+        entity: {type: scope_entity, label: Entity, default: all}
+        unit: {type: scope_unit, label: Business unit, default: all}
+        period: {type: enum, label: Period, default: ytd, values: [month, qtd, ytd, year]}
+      time_basis: mixed
+      status_policy: {value_classes: [ACTUAL, APPROVED_BUDGET, OFFICIAL_FORECAST, DRAFT, CALCULATED]}
+      inspector_contract: {id: kpi_inspector, tabs: [definition, trend, contribution, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.actuals, finance.plan, metric_registry]
+      tags: [kpi, headline, revenue, ebitda, budget]
+      synonyms: [headline figure, key figure, kpi tile]
+      release: P0 registry + adapter
+      max_runtime_ms: 30000  # the working forecast's engine runs (three statements, scenarios) on a cold start
+  - lifecycle: published
+    definition:
+      logical_id: FIN-02
+      display_name: Financial Trend
+      description: A monthly trend of revenue, EBITDA or cash against the approved budget, last year or the forecast.
+      business_question: How did revenue, EBITDA or cash move month by month against the selected reference?
+      category: performance
+      requires_module: budgeting_fpa
+      provider: {kind: finance_view, ref: fpa.trend}
+      visualization: {kind: line}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}, {metric_id: cash}]
+      required_data_product_refs: [{product_id: finance.actuals}, {product_id: finance.plan}]
+      dimensions: [legal_entity, business_unit, fiscal_period]
+      filter_schema:
+        view:
+          type: enum
+          label: Trend
+          required: true
+          default: revenue_months
+          values: [revenue_months, ebitda_months, revenue_path, ebitda_path, cash_path, official_forecast]
+        entity: {type: scope_entity, label: Entity, default: all}
+        unit: {type: scope_unit, label: Business unit, default: all}
+        period: {type: enum, label: Period, default: ytd, values: [month, qtd, ytd, year]}
+        forecast_spec_id: {type: int, label: Forecast}
+      time_basis: flow
+      status_policy: {value_classes: [ACTUAL, APPROVED_BUDGET, OFFICIAL_FORECAST, DRAFT, CALCULATED]}
+      inspector_contract: {id: trend_inspector, tabs: [comparison, time_basis, source, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.actuals, finance.plan, forecast_runs]
+      tags: [trend, revenue, ebitda, cash, forecast, budget]
+      synonyms: [time series, monthly trend, revenue trend, ebitda trend]
+      release: P0 registry + adapter
+      max_runtime_ms: 30000  # the working forecast's engine runs (three statements, scenarios) on a cold start
+  - lifecycle: published
+    definition:
+      logical_id: FIN-03
+      display_name: Variance Bridge
+      description: The bridge from budget to actual EBITDA by P&L line, and the open material variance cases.
+      business_question: Which lines explain the gap between budget and actual, and which variances are still open?
+      category: performance
+      requires_module: budgeting_fpa
+      provider: {kind: finance_view, ref: fpa.variance}
+      visualization: {kind: waterfall}
+      required_metric_refs: [{metric_id: ebitda}, {metric_id: revenue}, {metric_id: cost_of_sales},
+                             {metric_id: personnel_cost}, {metric_id: opex}]
+      required_data_product_refs: [{product_id: finance.actuals}, {product_id: finance.plan}]
+      dimensions: [legal_entity, business_unit, fiscal_period]
+      filter_schema:
+        view: {type: enum, label: View, required: true, default: ebitda_bridge, values: [ebitda_bridge, open_cases]}
+        entity: {type: scope_entity, label: Entity, default: all}
+        unit: {type: scope_unit, label: Business unit, default: all}
+        period: {type: enum, label: Period, default: ytd, values: [month, qtd, ytd, year]}
+      time_basis: flow
+      status_policy: {value_classes: [ACTUAL, APPROVED_BUDGET, CALCULATED]}
+      inspector_contract: {id: variance_inspector, tabs: [decomposition, exceptions, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.actuals, finance.plan]
+      tags: [variance, bridge, ebitda, budget]
+      synonyms: [budget to actual, waterfall, variance analysis]
+      release: P0 registry + adapter
+  - lifecycle: published
+    definition:
+      logical_id: FIN-04
+      display_name: Entity / BU Contribution
+      description: Each business unit's EBITDA against budget, or the budget still available per business unit.
+      business_question: Which business units contribute most, and which are furthest from budget?
+      category: performance
+      requires_module: budgeting_fpa
+      provider: {kind: finance_view, ref: fpa.contribution}
+      visualization: {kind: columns}
+      required_metric_refs: [{metric_id: ebitda}]
+      required_data_product_refs: [{product_id: finance.actuals}, {product_id: finance.plan}]
+      dimensions: [legal_entity, business_unit, fiscal_period]
+      filter_schema:
+        view: {type: enum, label: View, required: true, default: ebitda_by_unit,
+               values: [ebitda_by_unit, available_by_unit]}
+        entity: {type: scope_entity, label: Entity, default: all}
+        unit: {type: scope_unit, label: Business unit, default: all}
+        period: {type: enum, label: Period, default: ytd, values: [month, qtd, ytd, year]}
+      time_basis: mixed
+      status_policy: {value_classes: [ACTUAL, APPROVED_BUDGET, CALCULATED]}
+      inspector_contract: {id: entity_drilldown, tabs: [ranking, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.actuals, finance.plan]
+      tags: [business unit, entity, contribution, ebitda, available budget]
+      synonyms: [bu ranking, ebitda by unit, budget by unit]
+      release: P0 registry + adapter
+  - lifecycle: draft
+    definition:
+      logical_id: AI-01
+      display_name: Digital Diagnostics
+      description: Grounded findings that explain a finance widget's movement; every figure checked against its rows.
+      business_question: What explains this movement, and what should be investigated?
+      category: ai_insight
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: analysis.diagnostics}
+      visualization: {kind: insight}
+      required_data_product_refs: [{product_id: finance.actuals}]
+      filter_schema:
+        view: {type: enum, label: Explains, default: revenue_months,
+               values: [revenue_months, ebitda_months, ebitda_bridge, ebitda_by_unit]}
+      time_basis: none
+      status_policy: {value_classes: [AI_EXPLANATION]}
+      inspector_contract: {id: ai_investigation, tabs: [findings, hypotheses, evidence]}
+      allowed_placements: [dashboard, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      ai_label_policy: llm_explanation
+      tags: [ai, diagnostics, explanation]
+      synonyms: [ai insights, analyse]
+      release: P0 adapter; new agent later (Step 03)
+  - lifecycle: draft
+    definition:
+      logical_id: FIN-05
+      display_name: Financial Statement Explorer
+      description: P&L, balance sheet and cash flow from the three-statement engine, with their integrity checks.
+      business_question: How do the statements tie, and what is in each line?
+      category: financial_model
+      requires_module: budgeting_fpa
+      provider: {kind: contract_only, ref: contract.only}
+      visualization: {kind: table}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}, {metric_id: net_profit}, {metric_id: cash}]
+      time_basis: mixed
+      status_policy: {value_classes: [ACTUAL, DRAFT, OFFICIAL_FORECAST]}
+      inspector_contract: {id: statement_inspector, tabs: [pl, bs, cf, checks]}
+      permission_policy: {require: ["fpa:read"]}
+      tags: [statements, p&l, balance sheet, cash flow]
+      release: P1 definition only
+  - lifecycle: published
+    definition:
+      logical_id: PLAN-01
+      display_name: Target Comparison
+      description: The headline targets of the latest target package against the prior approved budget or prior-year actual, closing cash against the latest closed month; a target stays proposed until the Head of FP&A approves it at G1.
+      business_question: How far are the proposed targets from a valid basis, and what is still qualified?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: targets.comparison}
+      visualization: {kind: bar}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}, {metric_id: cash}]
+      required_data_product_refs: [{product_id: finance.actuals}]
+      filter_schema:
+        comparison: {type: enum, label: Compared with, default: budget, values: [budget, prior_year]}
+      time_basis: mixed
+      status_policy: {value_classes: [DRAFT, APPROVED_TARGET, APPROVED_BUDGET, ACTUAL]}
+      inspector_contract: {id: target_inspector, tabs: [targets, comparisons, allocation, controls, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.actuals, finance.plan]
+      tags: [targets, baseline, g1]
+      synonyms: [target comparison, fy targets]
+      release: P0 target processing (Step 06)
+  - lifecycle: published
+    definition:
+      logical_id: PLAN-02
+      display_name: Driver Library & Impact
+      description: Planning drivers with their unit, valid range and engine binding on the frozen simulation baseline; a preview never changes a plan.
+      business_question: Which drivers move the plan, and which have no engine path to the statements?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: simulation.drivers}
+      visualization: {kind: table}
+      required_data_product_refs: [{product_id: finance.plan}]
+      dimensions: [legal_entity]
+      filter_schema:
+        entity: {type: scope_entity, label: Entity, default: all}
+        view: {type: enum, label: Drivers, default: bound, values: [bound, all]}
+      time_basis: flow
+      status_policy: {value_classes: [DRAFT, SIMULATION]}
+      inspector_contract: {id: driver_inspector, tabs: [definition, ranges, impact, dependencies]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [drivers, assumptions, simulation]
+      synonyms: [driver library, assumptions]
+      release: P0 simulation façade (spec 01 SIM-G)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: PLAN-03
+      display_name: Scenario Comparison
+      description: Each scenario's current revision against the frozen simulation baseline, keyed by scenario id (simulations, compared not ranked).
+      business_question: What do the scenarios do to EBITDA, profit and cash against the same baseline?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: simulation.compare}
+      visualization: {kind: bar}
+      required_metric_refs: [{metric_id: ebitda}]
+      required_data_product_refs: [{product_id: finance.plan}]
+      dimensions: [legal_entity]
+      filter_schema:
+        kpi: {type: enum, label: Figure, default: ebitda, values: [ebitda, revenue, net_profit, closing_cash, min_closing_cash]}
+        entity: {type: scope_entity, label: Entity, default: all}
+      time_basis: flow
+      status_policy: {value_classes: [SIMULATION, DRAFT, OFFICIAL_FORECAST]}
+      inspector_contract: {id: scenario_inspector, tabs: [comparison, sensitivity, constraints]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [scenario, simulation, ebitda]
+      synonyms: [what if, scenarios]
+      release: P0 simulation façade (spec 01 SIM-G)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: RISK-01
+      display_name: Sensitivity / Tornado
+      description: The latest recorded one-way sensitivity on the frozen simulation baseline, largest swing first.
+      business_question: Which driver shocks move the plan most?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: simulation.sensitivity}
+      visualization: {kind: bar}
+      required_data_product_refs: [{product_id: finance.plan}]
+      filter_schema:
+        kpi: {type: enum, label: Figure, default: ebitda, values: [ebitda, revenue, closing_cash, net_profit, min_closing_cash]}
+      time_basis: flow
+      status_policy: {value_classes: [SIMULATION]}
+      inspector_contract: {id: sensitivity_inspector, tabs: [tornado, two_way, stress, monte_carlo]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [sensitivity, tornado, risk, simulation]
+      synonyms: [tornado, what moves the plan]
+      release: P0 simulation façade (spec 01 SIM-G)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: PLAN-04
+      display_name: Target Allocation
+      description: One group target of the latest target package allocated to the business units, tying to the group to the cent (signed amounts for EBITDA, an explicit adjustment when any).
+      business_question: How is the group target split across the business units, and on which basis?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: targets.allocation}
+      visualization: {kind: bar}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}]
+      dimensions: [business_unit]
+      filter_schema:
+        kpi: {type: enum, label: Target, default: revenue, values: [revenue, ebitda, capex]}
+      time_basis: flow
+      status_policy: {value_classes: [DRAFT, APPROVED_TARGET]}
+      inspector_contract: {id: allocation_inspector, tabs: [allocation, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [targets, allocation]
+      synonyms: [target allocation, business unit targets]
+      release: P0 target processing (Step 06)
+  - lifecycle: draft
+    definition:
+      logical_id: AI-02
+      display_name: AI Decision Insights
+      description: Grounded options and recommendations from a decision package; a person decides.
+      business_question: What are the options for this decision, and what does the evidence say?
+      category: ai_insight
+      requires_module: budgeting_fpa
+      provider: {kind: contract_only, ref: contract.only}
+      visualization: {kind: insight}
+      time_basis: none
+      status_policy: {value_classes: [AI_EXPLANATION]}
+      inspector_contract: {id: ai_recommendation, tabs: [options, evidence]}
+      allowed_placements: [task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      ai_label_policy: llm_explanation
+      tags: [ai, decision]
+      release: P1 definition only; agents later
+  - lifecycle: published
+    definition:
+      logical_id: GOV-01
+      display_name: Financial Evidence
+      description: The registered metrics in force with their version, owner, source tables and lineage limits.
+      business_question: Which approved definition and source is behind each figure?
+      category: control_evidence
+      module_namespace: shared
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: evidence.metrics}
+      visualization: {kind: evidence}
+      required_data_product_refs: [{product_id: finance.actuals}]
+      filter_schema:
+        metrics:
+          type: enum
+          label: Metrics
+          default: all
+          values: [all, revenue, cost_of_sales, gross_profit, personnel_cost, opex, ebitda, ebitda_margin,
+                   depreciation, ebit, net_profit, cash, net_debt]
+      time_basis: none
+      status_policy: {value_classes: [CALCULATED]}
+      inspector_contract: {id: evidence_lineage, tabs: [source, lineage, controls, access]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [metric_registry]
+      tags: [evidence, lineage, metrics, governance]
+      synonyms: [metric definitions, provenance]
+      release: P0 evidence contract
+  # Decision Optimization (spec 02 §9.1, slice O6): read the latest optimization run and its independently verified
+  # options; the Optimization Inspector opens from their pop-up (inspector id optimization_inspector).
+  - lifecycle: published
+    definition:
+      logical_id: OPT-01
+      display_name: Decision Trade-offs
+      description: No action and the independently verified liquidity options of the latest optimization run, with net cash, EBITDA change and levers moved.
+      business_question: Which verified options keep cash above the floors, and what does each give up?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: optimization.tradeoffs}
+      visualization: {kind: table}
+      time_basis: mixed
+      status_policy: {value_classes: [SIMULATION]}
+      inspector_contract: {id: optimization_inspector, tabs: [options, constraints, impact, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read", "fpa:optimization:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [optimization, liquidity, decision, simulation]
+      synonyms: [optimize, optimise, liquidity options, cash protection]
+      release: P0 decision optimization (spec 02 O6)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: OPT-02
+      display_name: Constraint Headroom
+      description: Lowest month-end cash above each entity's floor for the selected verified option, against no action.
+      business_question: How much room does each entity keep above its cash floor?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: optimization.headroom}
+      visualization: {kind: bar}
+      time_basis: snapshot
+      status_policy: {value_classes: [SIMULATION]}
+      inspector_contract: {id: optimization_inspector, tabs: [constraints, options, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read", "fpa:optimization:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [optimization, cash floor, headroom]
+      release: P0 decision optimization (spec 02 O6)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: OPT-03
+      display_name: Intervention Mix
+      description: Capex deferred and discretionary opex reduced per entity in the selected verified option (deferrals move timing; they are not added to reductions).
+      business_question: Which levers does the option move, and where?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: optimization.mix}
+      visualization: {kind: bar}
+      time_basis: flow
+      status_policy: {value_classes: [SIMULATION]}
+      inspector_contract: {id: optimization_inspector, tabs: [levers, options, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read", "fpa:optimization:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [optimization, capex, opex, levers]
+      release: P0 decision optimization (spec 02 O6)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: OPT-04
+      display_name: Optimization Impact
+      description: Group P&L, cash and balance-sheet effects of the selected verified option against no action, over the covered fiscal-year months.
+      business_question: What does the option do to EBITDA, profit and cash?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: optimization.impact}
+      visualization: {kind: table}
+      time_basis: mixed
+      status_policy: {value_classes: [SIMULATION]}
+      inspector_contract: {id: optimization_inspector, tabs: [impact, options, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read", "fpa:optimization:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [optimization, impact, statements]
+      release: P0 decision optimization (spec 02 O6)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: OPT-05
+      display_name: Optimization Evidence
+      description: The independent verification receipt of the selected option control by control, with solver, engine and input hashes.
+      business_question: Which controls did the option pass, and on which exact sources?
+      category: control_evidence
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: optimization.evidence}
+      visualization: {kind: table}
+      time_basis: none
+      status_policy: {value_classes: [CALCULATED]}
+      inspector_contract: {id: optimization_inspector, tabs: [evidence, options]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read", "fpa:optimization:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [optimization, evidence, verification]
+      release: P0 decision optimization (spec 02 O6)
+      max_runtime_ms: 30000
+  - lifecycle: published
+    definition:
+      logical_id: AIOPT-01
+      display_name: AI Decision Advisor
+      description: At most three evidenced implications of the selected verified option from the deterministic advisor pack; abstains while the option is qualified.
+      business_question: What should the decision owner weigh before deciding?
+      category: ai_insight
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: optimization.advisor}
+      visualization: {kind: table}
+      time_basis: none
+      status_policy: {value_classes: [CALCULATED]}
+      inspector_contract: {id: optimization_inspector, tabs: [advisor, options, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read", "fpa:optimization:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [optimization, ai, decision]
+      release: P0 decision optimization (spec 02 O6; spec id AI-OPT-01)
+      max_runtime_ms: 30000
+  # Financial Baseline (Step 05 §10, slice P0-F): read the latest stored baseline package; nothing is computed in the
+  # widget. The Baseline Inspector opens from their pop-up (inspector id baseline_inspector).
+  - lifecycle: published
+    definition:
+      logical_id: BASE-01
+      display_name: Financial Baseline
+      description: Closed year-to-date revenue, EBITDA, operating costs, net profit and cash of the latest financial baseline against the approved budget or the same months last year.
+      business_question: What happened up to the cutoff, and how does it compare with the budget or last year?
+      category: financial_kpi
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: baseline.kpis}
+      visualization: {kind: kpi}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}, {metric_id: net_profit}, {metric_id: cash}]
+      required_data_product_refs: [{product_id: finance.actuals}]
+      filter_schema:
+        comparison: {type: enum, label: Compared with, default: budget, values: [budget, prior_year]}
+      time_basis: mixed
+      status_policy: {value_classes: [ACTUAL, APPROVED_BUDGET]}
+      inspector_contract: {id: baseline_inspector, tabs: [overview, kpis, bridge, controls, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.actuals, finance.plan]
+      tags: [baseline, actuals, ytd, revenue, ebitda]
+      synonyms: [financial baseline, closed actuals, ytd baseline]
+      release: P0 financial baseline (Step 05 P0-F)
+  - lifecycle: published
+    definition:
+      logical_id: BASE-02
+      display_name: Baseline Controls
+      description: The deterministic data and finance controls of the latest financial baseline, hard ones first, with what each found.
+      business_question: Which checks does the baseline pass, and what blocks it?
+      category: control_evidence
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: baseline.controls}
+      visualization: {kind: table}
+      required_data_product_refs: [{product_id: finance.actuals}]
+      time_basis: none
+      status_policy: {value_classes: [CALCULATED]}
+      inspector_contract: {id: baseline_inspector, tabs: [controls, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.actuals]
+      tags: [baseline, controls, data quality, evidence]
+      release: P0 financial baseline (Step 05 P0-F)
+  - lifecycle: published
+    definition:
+      logical_id: BASE-03
+      display_name: Baseline Diagnostics
+      description: Computed findings of the latest financial baseline — control failures, material variances, volume and price, driver movements, anomalies — with hypotheses labelled.
+      business_question: What moved, where, and what still needs evidence?
+      category: ai_insight
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: baseline.diagnostics}
+      visualization: {kind: table}
+      required_data_product_refs: [{product_id: finance.actuals}]
+      time_basis: none
+      status_policy: {value_classes: [CALCULATED]}
+      inspector_contract: {id: baseline_inspector, tabs: [diagnostics, evidence]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      ai_label_policy: deterministic
+      refresh_dependencies: [finance.actuals, finance.plan]
+      tags: [baseline, diagnostics, variance, drivers]
+      release: P0 financial baseline (Step 05 P0-F)
+  - lifecycle: published
+    definition:
+      logical_id: PLAN-05
+      display_name: Submission Gap
+      description: Each business unit's latest budget against its approved target (EBITDA or revenue); a unit without a submission has no gap, a waived unit stays outside the submitted total.
+      business_question: Which business units' budgets meet their approved targets, and which are missing?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: budget.gap}
+      visualization: {kind: bar}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}]
+      required_data_product_refs: [{product_id: finance.plan}]
+      dimensions: [business_unit]
+      filter_schema:
+        kpi: {type: enum, label: Measure, default: ebitda, values: [ebitda, revenue]}
+      time_basis: flow
+      status_policy: {value_classes: [DRAFT, APPROVED_TARGET]}
+      inspector_contract: {id: budget_inspector, tabs: [units, exceptions, gates]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [budget, submissions, targets, gap]
+      synonyms: [submission gap, budget gap, budget vs target by unit]
+      release: P0 budget submissions (Step 07)
+  - lifecycle: published
+    definition:
+      logical_id: PLAN-08
+      display_name: Budget vs Approved Targets
+      description: The calculated budget candidate (units accepted at G2) against the approved targets of the same units; targets of waived units stay uncovered and are not compared.
+      business_question: Does the accepted budget meet the approved targets on a comparable basis?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: budget.vs_target}
+      visualization: {kind: bar}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}]
+      required_data_product_refs: [{product_id: finance.plan}]
+      time_basis: flow
+      status_policy: {value_classes: [DRAFT, APPROVED_TARGET]}
+      inspector_contract: {id: budget_inspector, tabs: [gates, units]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [budget, targets, g3]
+      synonyms: [budget vs target, target to budget]
+      release: P0 budget submissions (Step 07)
+  - lifecycle: published
+    definition:
+      logical_id: PLAN-09
+      display_name: Monthly Budget Phasing
+      description: The calculated budget candidate's monthly revenue or EBITDA, January to December of the fiscal year; the bridge months before it are never part of the year.
+      business_question: How is the budget phased over the twelve months?
+      category: planning
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: budget.phasing}
+      visualization: {kind: bar}
+      required_metric_refs: [{metric_id: revenue}, {metric_id: ebitda}]
+      required_data_product_refs: [{product_id: finance.plan}]
+      filter_schema:
+        kpi: {type: enum, label: Measure, default: ebitda, values: [ebitda, revenue]}
+      time_basis: flow
+      status_policy: {value_classes: [DRAFT]}
+      inspector_contract: {id: budget_inspector, tabs: [gates]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [budget, phasing, monthly]
+      synonyms: [budget phasing, monthly budget]
+      release: P0 budget submissions (Step 07)
+  - lifecycle: published
+    definition:
+      logical_id: CTRL-04
+      display_name: Budget Validation
+      description: The G3 calculation run's controls, hard ones first — tie-outs, calendar, consolidation, waivers and whether the statements of this exact budget are verified (never shown as passed when they are not).
+      business_question: Which financial-consistency checks does the budget draft pass, and what is not verified?
+      category: control_evidence
+      requires_module: budgeting_fpa
+      provider: {kind: derived_server_result, ref: budget.validation}
+      visualization: {kind: table}
+      required_data_product_refs: [{product_id: finance.plan}]
+      time_basis: none
+      status_policy: {value_classes: [CALCULATED]}
+      inspector_contract: {id: budget_inspector, tabs: [gates]}
+      allowed_placements: [dashboard, project_reference, task_evidence]
+      permission_policy: {require: ["fpa:read"]}
+      refresh_dependencies: [finance.plan]
+      tags: [budget, controls, g3, evidence]
+      release: P0 budget submissions (Step 07)

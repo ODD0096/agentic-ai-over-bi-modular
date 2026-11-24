@@ -1,0 +1,17 @@
+# Supply chain: a placeholder module (product owner, 8 Nov 2026) — it works and serves Azirra Basin Energy's
+# dashboards today, and its contents will be reworked. Switched on per organisation (Admin → Modules); an organisation
+# binds its own tables onto the data contract in data/bindings/<tenant>.yaml.
+id: supply_chain
+title: Supply chain
+status: deprecated  # owner, 20 Nov 2026: only Budgeting & FP&A stays active; listed in the Agent Store as deprecated
+functions: [supply_chain, operations]
+description: Inventory, cargoes, pipeline balance and supplier reliability.
+
+# the dashboards in the order the switcher shows them
+dashboards: [supply-chain]
+
+# the division filter on the contract's division entity (value = id, label = name)
+filters:
+  - {id: division, label: Division, all_label: All divisions, entity: division, value: division_id, label_column: division_name}
+
+asof_sql: SELECT max(inventory_date) AS asof FROM storage_inventory_daily

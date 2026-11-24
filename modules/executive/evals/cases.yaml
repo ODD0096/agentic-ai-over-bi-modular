@@ -1,0 +1,20 @@
+# Eval cases for the Executive overview module, run per organisation:
+#   python -m modules._platform.evals.run executive --tenant demo_mena_energy_001
+# figure: a dashboard figure against an independent query on the contract; analysis: grounded and judged (rubric.yaml)
+cases:
+- id: revenue
+  kind: figure
+  dashboard: executive
+  tile: kpis
+  label: Revenue
+  expected_sql: SELECT sum(allocated_revenue_usd) FROM revenue_allocation_monthly WHERE revenue_month BETWEEN :cur_start AND :cur_end AND field_id IN (SELECT field_id FROM field)
+- id: operating-costs
+  kind: figure
+  dashboard: executive
+  tile: kpis
+  label: Operating costs
+  expected_sql: SELECT sum(amount_usd) FROM operating_cost_monthly WHERE cost_month BETWEEN :cur_start AND :cur_end
+- id: kpis-analysis
+  kind: analysis
+  dashboard: executive
+  tile: kpis

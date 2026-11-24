@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "title": "Baselines and models",
+  "required": [
+    "comparison"
+  ],
+  "properties": {
+    "comparison": {
+      "type": "string",
+      "title": "Candidates compared with the seasonal-naive baseline (WAPE, bias, coverage)",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 3000
+    },
+    "model_note": {
+      "type": "string",
+      "title": "Note",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "comparison",
+    "model_note"
+  ]
+}

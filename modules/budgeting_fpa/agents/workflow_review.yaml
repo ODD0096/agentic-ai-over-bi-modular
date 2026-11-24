@@ -1,0 +1,15 @@
+# The final agent review after every gate of an FP&A workspace (auto_ontology/server/work/gate_review.py runs it): it
+# reads the frozen version decided on, the deterministic control results and the decision, and returns structured
+# findings citing that evidence. It verifies and proposes; it never approves, publishes or changes a figure, and the
+# server's policy — not this agent — decides whether the gate passes (spec v2.0 G1-G3).
+figure: aisha
+role: Independent FP&A reviewer checking a gate decision for the FP&A Head
+provider: openai
+model: sonnet-cli
+max_tokens: 2500
+prompts: [gate_final_review]
+skills: [finance_verification]
+tools:
+  - {name: gate_candidate, authority: read, description: The frozen version the gate decided on and its totals}
+  - {name: control_results, authority: read, description: The deterministic controls run on that version}
+  - {name: review_findings, authority: propose, description: Structured findings for the FP&A Head}

@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto('http://localhost:3000/login');
+await p.request.post('http://localhost:3000/api/dev-login', { data: { key: 'cvn_cfo' }, headers: { Origin: 'http://localhost:3000' } });
+await p.goto('http://localhost:3000/dashboards/fpa-budget-control'); await p.waitForTimeout(9000);
+await p.getByRole('button', { name: /Analyse/ }).first().click(); await p.waitForTimeout(4000);
+await p.screenshot({ path: process.argv[2] });
+await p.goto('http://localhost:3000/exploration'); await p.waitForTimeout(10000);
+await p.screenshot({ path: process.argv[3] });
+await b.close();

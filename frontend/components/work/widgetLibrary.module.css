@@ -1,0 +1,140 @@
+/* The widget library pop-up: a gallery of live previews on the left, the person's column on the right */
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+	gap: clamp(16px, 2vw, 28px);
+	min-height: 0;
+}
+.library,
+.column {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.h {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+.grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 14px;
+}
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border-radius: 22px;
+	background: rgba(255, 255, 255, 0.7);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow: 0 14px 30px -20px rgba(20, 20, 30, 0.3);
+}
+.cardOn {
+	outline: 2px solid var(--ff-accent, #f2dc3b);
+	outline-offset: -2px;
+}
+/* the live preview: the real widget, scaled down and not clickable */
+.preview {
+	height: 150px;
+	overflow: hidden;
+	border-radius: 16px;
+	background: #e3e3e6;
+	position: relative;
+	pointer-events: none;
+	-webkit-mask-image: linear-gradient(180deg, #000 80%, transparent);
+	mask-image: linear-gradient(180deg, #000 80%, transparent);
+}
+.previewInner {
+	width: 160%;
+	transform: scale(0.625);
+	transform-origin: top left;
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.cardPicked {
+	outline: 2px solid var(--ff-title, #1c1c1f);
+	outline-offset: -2px;
+}
+/* the card's face picks the widget (its filters open under "Your dashboard") */
+.pick {
+	all: unset;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	cursor: pointer;
+	border-radius: 16px;
+}
+.pick:focus-visible {
+	outline: 2px solid var(--ff-accent, #f2dc3b);
+	outline-offset: 2px;
+}
+.colList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-height: 40vh;
+	overflow-y: auto;
+}
+.colList > li {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	padding: 10px 12px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.7);
+	font-size: 0.9rem;
+}
+.colList > li > span {
+	color: var(--ff-fg-muted);
+	font-variant-numeric: tabular-nums;
+}
+.filters {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.55);
+}
+:global([data-theme='dark']) .colList > li,
+:global([data-theme='dark']) .filters {
+	background: rgba(255, 255, 255, 0.06);
+}
+.meta {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	font-size: 0.82rem;
+}
+.meta span {
+	color: var(--ff-fg-muted);
+	line-height: 1.4;
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+:global([data-theme='dark']) .card {
+	background: rgba(46, 48, 54, 0.7);
+	border-color: rgba(255, 255, 255, 0.09);
+}
+:global([data-theme='dark']) .preview {
+	background: #0d0e10;
+}
+@media (max-width: 760px) {
+	.layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

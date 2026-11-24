@@ -1,0 +1,133 @@
+# Budgeting & FP&A (owner's spec v2.0, 12 Nov 2026; docs/fpa/): budgeting, forecasting, scenarios, workforce,
+# drivers, budget control, actuals & variance and peer benchmarking as ONE module, switched on per organisation
+# (Admin → Modules) and governed by typed, versioned FP&A settings (Admin → FP&A settings).
+#
+# Its dashboards are served by the platform's dashboard engine like every other dashboard (the same switcher, tiles,
+# interactive charts and Analyse pop-up), with tiles computed in code from the FP&A views (provider: fpa →
+# auto_ontology/server/fpa/tiles.py) instead of SQL; the module's tools sit under the tiles (screens: stateful).
+# Its workspaces are Work processes (processes/W01..W07) with a final agent review after every gate. An organisation binds its own
+# warehouse tables onto the data contract in data/bindings/<tenant>.yaml; the calculation engine is engine/.
+id: budgeting_fpa
+title: Budgeting & FP&A  # one package since 20 Nov 2026: the FP&A cockpit is its cockpit part; id budgeting_fpa kept (bindings, W01–W07, audit)
+implements: ["01.01 Budgeting", "01.02 Forecasting", "01.03 Performance management", "01.04 Scenarios",
+      "01.05 Workforce planning", "01.06 Capital expenditure"]
+functions: [finance, executive]
+description: Governed budgeting, forecasting, scenarios, workforce, control, variance and peer benchmarking.
+screens: stateful
+provider: fpa
+# One package for two kinds of source data (owner, 20 Nov 2026: the FP&A cockpit merged into Budgeting & FP&A, one
+# module and one engine): the contract's main part `ledger` (data/contract.yaml: general ledger, balance sheet,
+# purchasing chain) feeds the planning engine and its code-computed dashboards; the part `cockpit`
+# (data/contract.cockpit.yaml: GL lines in USD m, plans, commitments, capex, operations, markets, forecasts) feeds the
+# SQL dashboards fpa-*. An organisation's binding names the parts it provides; it sees what those parts can fill.
+contract_part: ledger
+provider_part: ledger
+
+# the dashboards in the order the overview, the tab strip and the arrows show them (Admin may reorder or hide)
+dashboards: [planning, budget_control, actuals_variance, peer_benchmarking,
+             fpa-executive, fpa-performance, fpa-statements, fpa-forecast, fpa-scenarios, fpa-budget-control, fpa-cycle, fpa-data]
+dashboard_meta:
+  planning:
+    title: Planning
+    route: /dashboards/planning
+    question: Where will the year land against budget, and what moves it?
+    tabs: [Budget, Forecast, Scenarios, Workforce, Drivers]
+  budget_control:
+    title: Budget Control
+    route: /dashboards/budget-control
+    question: How much budget is still available after actuals and commitments?
+  actuals_variance:
+    title: Actuals & Variance
+    route: /dashboards/actuals-variance
+    question: Which material variances are open, and what explains them?
+  peer_benchmarking:
+    title: Peer Benchmarking
+    route: /dashboards/peer-benchmarking
+    question: How do we compare with reviewed peers on reported KPIs?
+
+periods:
+  - {value: month, label: Month}
+  - {value: quarter, label: Quarter}
+  - {value: ytd, label: Year to date}
+  - {value: year, label: Year}
+default_period: month
+
+# the numeric thresholds Admin → Modules edits (the governance policy is the typed FP&A settings)
+settings:
+  materiality_pct: {label: Materiality (% of budget), default: 5, min: 0, max: 100}
+  # the absolute materiality a variance must exceed to need commentary (VE-P1-03: no longer a fixed USD 5 m in the SQL)
+  materiality_abs_usd_m: {label: Materiality (USD m), unit: amount, default: 5, min: 0, max: 1000}
+  near_exhausted_pct: {label: Budget near exhausted (% used), default: 90, min: 50, max: 100}
+
+# The module's features (owner, 20 Nov 2026: "a module package like the others, with its own agents, features and
+# dashboards that can be switched on and off"), by their feature code (modules/_platform/catalogue.yaml): each one has its
+# dashboards and its one agent (a Chief of Staff specialist, harness/sidekick/team.py STORE_PLACE). An administrator
+# switches a feature off for the organisation in Admin → Modules: its dashboards leave the switcher and its agent is
+# not called. Dashboards and agents named by no feature work across the module (the cockpit overview, process control
+# and data health; Mariam, Nour, the work preparer and reviewer, the scenario chat).
+features:
+  - {code: "01.01", name: Budgeting, dashboards: [fpa-budget-control, planning, budget-control], agent: budget_control}
+  - {code: "01.02", name: Forecasting, dashboards: [fpa-forecast], agent: planning_forecasting}
+  - {code: "01.03", name: Performance Analysis, dashboards: [fpa-statements, fpa-performance, actuals-variance, peer-benchmarking], agent: variance_commentary}
+  - {code: "01.04", name: Scenarios & Strategy, dashboards: [fpa-scenarios], agent: scenario_planning}
+  - {code: "01.05", name: Workforce Planning, dashboards: []}
+  - {code: "01.06", name: Project & CapEx Planning, dashboards: []}
+
+# what the dashboards of each part share: their periods, filters, the as-of date and the CTEs every tile reads (the
+# cockpit part's, moved from modules/fpa_cockpit/module.yaml on 20 Nov 2026)
+parts:
+  cockpit:
+    title: FP&A cockpit
+    periods:
+    - value: mom
+      label: Month
+    - value: ytd
+      label: YTD
+    default_period: ytd
+    filters:
+    - id: entity
+      label: Entity
+      all_label: All entities
+      entity: legal_entity
+      value: entity_id
+      label_column: entity_name
+    - id: region
+      label: Region
+      all_label: All regions
+      entity: region
+      value: region_id
+      label_column: region_name
+    asof_sql: SELECT (date_trunc('month', max(fiscal_period)) + INTERVAL '1 month - 1 day')::date AS asof FROM gl_line
+    # ver.laf is the forecast every variance compares with (owner decision 22 Nov 2026, VE-P1-01): the last approved
+    # one, never a working draft; vname.laf is how users know it, "Last Approved Forecast (Sept)", by the month it was
+    # approved. vname: one version vocabulary on every dashboard (screen audit, 20 Nov 2026) — a forecast by its code
+    # and status, "LE-10 (working)" against "LE-09 (published)"; a budget by its name, "Budget FY26 v4". (Comments
+    # stay out of the SQL: every tile is composed with it and must fit the read-only guard.)
+    with: |
+      cc AS (
+        SELECT * FROM cost_centre
+         WHERE (:entity = 'all' OR entity_id = :entity) AND (:region = 'all' OR region_id = :region)),
+      gl AS (
+        SELECT g.*, cc.entity_id, cc.region_id FROM gl_line g JOIN cc USING (cost_centre_id)),
+      pl AS (
+        SELECT p.*, cc.entity_id, cc.region_id FROM plan_line p JOIN cc USING (cost_centre_id)),
+      fy AS (SELECT extract(year FROM :cur_end::date)::int AS y),
+      ver AS (
+        SELECT
+          (SELECT version_id FROM plan_version, fy WHERE version_type = 'budget' AND fiscal_year = fy.y
+            ORDER BY status_date DESC LIMIT 1) AS bud,
+          (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+            ORDER BY status_date DESC LIMIT 1) AS le,
+          (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+            ORDER BY status_date DESC OFFSET 1 LIMIT 1) AS le_prev,
+          (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+              AND status IN ('published', 'approved', 'locked')
+            ORDER BY status_date DESC LIMIT 1) AS laf),
+      vname AS (
+        SELECT (SELECT version_name FROM plan_version WHERE version_id = ver.bud) AS bud,
+               (SELECT version_id || ' (' || status || ')' FROM plan_version WHERE version_id = ver.le) AS le,
+               (SELECT version_id || ' (' || status || ')' FROM plan_version WHERE version_id = ver.le_prev) AS le_prev,
+               (SELECT status FROM plan_version WHERE version_id = ver.le) AS le_status,
+               (SELECT 'Last Approved Forecast (' || CASE WHEN extract(month FROM status_date) = 9 THEN 'Sept'
+                       ELSE to_char(status_date, 'Mon') END || ')' FROM plan_version WHERE version_id = ver.laf) AS laf
+          FROM ver)

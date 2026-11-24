@@ -1,0 +1,104 @@
+# Fields and wells: tiles on the Operations module's contract (moved from Azirra's pack, 8 Nov 2026).
+id: field-well
+title: Fields and wells
+tiles:
+- id: kpis
+  type: kpis
+  cards:
+  - Oil
+  - Well uptime
+  metrics:
+  - production_oil
+  sql: |
+    WITH fld AS (SELECT field_id FROM field WHERE (:division = 'all' OR division_id = :division)),
+    p AS (SELECT * FROM production_daily WHERE field_id IN (SELECT field_id FROM fld) AND prod_date BETWEEN :prev_start AND :cur_end)
+    SELECT 'Oil' AS label, {{metric:production_oil}} AS value, {{metric_prev:production_oil}} AS prev, 'bbl/d' AS unit, 'number' AS format, 'up' AS better, 'production_oil' AS metric_id, 'average per day' AS how
+    UNION ALL SELECT 'Gas', {{metric:gas_production}}, {{metric_prev:gas_production}}, 'MMscf/d', 'number1', 'up', 'gas_production', 'average per day, wellhead'
+    UNION ALL SELECT 'Producing wells', count(DISTINCT well_id) FILTER (WHERE prod_date = :cur_end AND hours_on > 0),
+           count(DISTINCT well_id) FILTER (WHERE prod_date = :prev_end AND hours_on > 0), 'wells', 'number', 'up', NULL, 'on the last day of the period' FROM p
+    UNION ALL SELECT 'Well uptime', sum(hours_on) FILTER (WHERE prod_date >= :cur_start) / nullif(24.0 * count(*) FILTER (WHERE prod_date >= :cur_start), 0),
+           sum(hours_on) FILTER (WHERE prod_date <= :prev_end) / nullif(24.0 * count(*) FILTER (WHERE prod_date <= :prev_end), 0), '%', 'pct', 'up', NULL, 'hours on ÷ 24 h per well-day' FROM p
+    UNION ALL SELECT 'Unplanned shut-in days', count(*) FILTER (WHERE prod_date >= :cur_start AND well_status = 'shut_in_unplanned'),
+           count(*) FILTER (WHERE prod_date <= :prev_end AND well_status = 'shut_in_unplanned'), 'well-days', 'number', 'down', 'unplanned_downtime', 'days a well was shut in, unplanned' FROM p
+- id: decline
+  type: line
+  span: 2
+  title: Oil production by field
+  subtitle: Monthly average, bbl/d
+  format: number
+  metrics:
+  - production_oil
+  sql: |
+    SELECT date_trunc('month', p.prod_date)::date AS x, f.field_name AS series,
+           sum(p.oil_bbl) / count(DISTINCT p.prod_date) AS value
+    FROM production_daily p JOIN field f USING (field_id)
+    WHERE (:division = 'all' OR f.division_id = :division) AND p.prod_date BETWEEN :trend_start AND :cur_end
+    GROUP BY 1, 2 ORDER BY 1, 2
+- id: uptime_heatmap
+  type: heatmap
+  span: 2
+  title: Well uptime by field and month
+  subtitle: Hours on ÷ 24 h per well-day, last 12 months
+  format: pct
+  better: up
+  sql: |
+    SELECT f.field_name AS row, date_trunc('month', p.prod_date)::date AS col,
+           sum(p.hours_on) / nullif(24.0 * count(*), 0) AS value
+    FROM production_daily p JOIN field f USING (field_id)
+    WHERE (:division = 'all' OR f.division_id = :division) AND p.prod_date > (:cur_end - INTERVAL '12 months')::date AND p.prod_date <= :cur_end
+    GROUP BY 1, 2 ORDER BY 1, 2
+- id: decliners
+  type: bars
+  title: Largest well declines
+  subtitle: Change in boe/d against the previous period (oil + gas ÷ 6)
+  format: number
+  better: up
+  sql: |
+    WITH w AS (SELECT w.well_name, f.field_name,
+                      sum(p.oil_bbl + p.gas_mscf / 6) FILTER (WHERE p.prod_date BETWEEN :cur_start AND :cur_end) / (:cur_end - :cur_start + 1) AS cur,
+                      sum(p.oil_bbl + p.gas_mscf / 6) FILTER (WHERE p.prod_date BETWEEN :prev_start AND :prev_end) / (:prev_end - :prev_start + 1) AS prev
+               FROM production_daily p JOIN well w USING (well_id) JOIN field f ON f.field_id = w.field_id
+               WHERE (:division = 'all' OR f.division_id = :division) AND p.prod_date BETWEEN :prev_start AND :cur_end GROUP BY 1, 2)
+    SELECT well_name || ' · ' || field_name AS label, cur - prev AS value, cur AS current
+    FROM w WHERE prev > 0 ORDER BY cur - prev LIMIT 8
+- id: downtime_pareto
+  type: pareto
+  title: Well downtime by cause
+  subtitle: Unplanned hours, this period
+  format: number
+  metrics:
+  - unplanned_downtime
+  sql: |
+    SELECT d.cause AS label, sum(d.duration_hours) AS value
+    FROM downtime_event d JOIN well w USING (well_id) JOIN field f ON f.field_id = w.field_id
+    WHERE d.downtime_category = 'unplanned' AND d.start_date BETWEEN :cur_start AND :cur_end AND (:division = 'all' OR f.division_id = :division)
+    GROUP BY 1 ORDER BY 2 DESC
+- id: well_watchlist
+  type: table
+  title: Lowest uptime wells
+  subtitle: This period
+  columns:
+  - key: well_name
+    label: Well
+  - key: field_name
+    label: Field
+  - key: lift_method
+    label: Lift
+  - key: uptime
+    label: Uptime
+    format: pct
+  - key: unplanned_days
+    label: Unplanned days
+    format: number
+  - key: oil_bpd
+    label: Oil
+    format: number
+    unit: bbl/d
+  sql: |
+    SELECT w.well_name, f.field_name, upper(left(w.lift_method, 1)) || replace(substr(w.lift_method, 2), '_', ' ') AS lift_method,
+           sum(p.hours_on) / nullif(24.0 * count(*), 0) AS uptime,
+           count(*) FILTER (WHERE p.well_status = 'shut_in_unplanned') AS unplanned_days,
+           sum(p.oil_bbl) / (:cur_end - :cur_start + 1) AS oil_bpd
+    FROM production_daily p JOIN well w USING (well_id) JOIN field f ON f.field_id = w.field_id
+    WHERE p.prod_date BETWEEN :cur_start AND :cur_end AND (:division = 'all' OR f.division_id = :division)
+    GROUP BY 1, 2, 3 ORDER BY uptime LIMIT 8

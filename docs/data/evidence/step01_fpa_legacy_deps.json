@@ -1,0 +1,432 @@
+{
+ "git_commit": "8b510b7230dd8f17d3f4827cc6f52c7aceb33b8b",
+ "items": [
+  {
+   "id": "UX-01",
+   "item": "frontend/app/dashboards/planning/",
+   "disposition": "DEPRECATE",
+   "to": "widget-first Planning & Decision Intelligence dashboard (Step 08)",
+   "gate": "parity, deep links and access verified (L-04, L-05, L-09)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/fpa/home.py",
+    "auto_ontology/server/fpa/overview.py",
+    "frontend/components/fpa/DashboardFrame.tsx",
+    "frontend/components/fpa/PeerBenchmarking.tsx",
+    "frontend/components/fpa/WorkspacePanel.tsx",
+    "modules/budgeting_fpa/module.yaml",
+    "scripts/fpa_visual_clip.js",
+    "scripts/fpa_visual_shots.js"
+   ],
+   "consumer_areas": {
+    "frontend/components/fpa": 3,
+    "auto_ontology/server/fpa": 2,
+    "scripts": 2,
+    "modules/budgeting_fpa": 1
+   }
+  },
+  {
+   "id": "UX-02",
+   "item": "frontend/app/dashboards/budget-control/",
+   "disposition": "DEPRECATE",
+   "to": "Performance & Control \u2192 Budget Control widgets",
+   "gate": "commitment figures and drill-downs reconcile (L-06)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/fpa/overview.py",
+    "frontend/components/fpa/DashboardFrame.tsx",
+    "frontend/components/fpa/WorkspacePanel.tsx",
+    "modules/budgeting_fpa/module.yaml",
+    "scripts/fpa_visual_clip.js",
+    "scripts/fpa_visual_shots.js"
+   ],
+   "consumer_areas": {
+    "frontend/components/fpa": 2,
+    "scripts": 2,
+    "auto_ontology/server/fpa": 1,
+    "modules/budgeting_fpa": 1
+   }
+  },
+  {
+   "id": "UX-03",
+   "item": "frontend/app/dashboards/actuals-variance/",
+   "disposition": "DEPRECATE",
+   "to": "Performance & Control \u2192 Performance / Diagnostics",
+   "gate": "parity, variance-case links, permissions",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/fpa/home.py",
+    "auto_ontology/server/fpa/overview.py",
+    "frontend/components/fpa/DashboardFrame.tsx",
+    "frontend/components/fpa/WorkspacePanel.tsx",
+    "modules/budgeting_fpa/module.yaml",
+    "scripts/fpa_visual_clip.js",
+    "scripts/fpa_visual_shots.js"
+   ],
+   "consumer_areas": {
+    "auto_ontology/server/fpa": 2,
+    "frontend/components/fpa": 2,
+    "scripts": 2,
+    "modules/budgeting_fpa": 1
+   }
+  },
+  {
+   "id": "UX-04",
+   "item": "frontend/app/dashboards/peer-benchmarking/",
+   "disposition": "DEPRECATE",
+   "to": "peer widgets / specialist view",
+   "gate": "peer review, evidence and access kept",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/fpa/overview.py",
+    "frontend/components/fpa/DashboardFrame.tsx",
+    "frontend/components/fpa/WorkspacePanel.tsx",
+    "modules/budgeting_fpa/module.yaml",
+    "scripts/fpa_visual_clip.js",
+    "scripts/fpa_visual_shots.js"
+   ],
+   "consumer_areas": {
+    "frontend/components/fpa": 2,
+    "scripts": 2,
+    "auto_ontology/server/fpa": 1,
+    "modules/budgeting_fpa": 1
+   }
+  },
+  {
+   "id": "UX-05",
+   "item": "frontend/components/fpa/Overview.tsx (FP&A All dashboards)",
+   "disposition": "DEPRECATE",
+   "to": "shared All dashboards (packs/AllDashboards.tsx) + Widget Library",
+   "gate": "the CLAUDE.md hard rule keeps All dashboards first for every organisation (L-04)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/app/dashboards/page.tsx"
+   ],
+   "consumer_areas": {
+    "frontend/app/dashboards": 1
+   }
+  },
+  {
+   "id": "UX-06",
+   "item": "frontend/components/fpa/HomeBlocks.tsx",
+   "disposition": "DEPRECATE",
+   "to": "shared Home insights from registered widgets and Work",
+   "gate": "cases, KPI values, scoped links kept",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/components/work/HomeCockpit.tsx",
+    "frontend/components/work/PrioritizationColumn.tsx",
+    "frontend/components/work/types.ts"
+   ],
+   "consumer_areas": {
+    "frontend/components/work": 3
+   }
+  },
+  {
+   "id": "UX-07",
+   "item": "frontend/components/fpa/Wizard.tsx",
+   "disposition": "DEPRECATE",
+   "to": "shared Project Space + Task Cockpit",
+   "gate": "W01\u2013W07 create/start proven (L-02)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/components/work/Projects.tsx"
+   ],
+   "consumer_areas": {
+    "frontend/components/work": 1
+   }
+  },
+  {
+   "id": "UX-08",
+   "item": "frontend/components/fpa/WorkspacePanel.tsx",
+   "disposition": "DEPRECATE",
+   "to": "shared Project Space",
+   "gate": "artifact references and permissions kept (L-02, L-03)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/components/work/Projects.tsx"
+   ],
+   "consumer_areas": {
+    "frontend/components/work": 1
+   }
+  },
+  {
+   "id": "UX-09",
+   "item": "frontend/components/fpa/Workbench.tsx",
+   "disposition": "DEPRECATE",
+   "to": "widget placements in Project Space",
+   "gate": "inline planning edits keep their audit (L-10)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/components/packs/PackDashboard.tsx"
+   ],
+   "consumer_areas": {
+    "frontend/components/packs": 1
+   }
+  },
+  {
+   "id": "UX-10",
+   "item": "frontend/components/fpa/planning/ (Planning tabs)",
+   "disposition": "DEPRECATE",
+   "to": "frontend/components/widgets/ + inspectors",
+   "gate": "every capability mapped (L-05)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/fpa/router.py"
+   ],
+   "consumer_areas": {
+    "auto_ontology/server/fpa": 1
+   }
+  },
+  {
+   "id": "UX-11",
+   "item": "frontend/components/fpa/{BudgetControl,ActualsVariance,PeerBenchmarking,DashboardFrame}",
+   "disposition": "DEPRECATE",
+   "to": "Widget Library",
+   "gate": "every KPI/visual mapped or retired on purpose (L-05)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [],
+   "consumer_areas": {}
+  },
+  {
+   "id": "UX-12",
+   "item": "frontend/app/admin/fpa/",
+   "disposition": "DEPRECATE",
+   "to": "Admin \u2192 Finance settings / Widget Registry / Agents & Policies",
+   "gate": "settings and approvals unchanged",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/components/admin/AdminShell.tsx",
+    "scripts/fpa_visual_shots.js"
+   ],
+   "consumer_areas": {
+    "frontend/components/admin": 1,
+    "scripts": 1
+   }
+  },
+  {
+   "id": "UX-13",
+   "item": "frontend/components/fpa/{ui,types,format,embed}.tsx|ts + fpa.module.css (shared primitives)",
+   "disposition": "EXTRACT before any deletion",
+   "to": "a neutral shared UI package (Dialog, formatting, styles)",
+   "gate": "no non-FP&A file imports from components/fpa/ (L-04)",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/components/admin/AdminFpa.tsx",
+    "frontend/components/packs/AllDashboards.tsx",
+    "frontend/components/work/EditWidgetsDialog.tsx",
+    "frontend/components/work/NewItemDialog.tsx",
+    "frontend/components/work/Projects.tsx"
+   ],
+   "consumer_areas": {
+    "frontend/components/work": 3,
+    "frontend/components/admin": 1,
+    "frontend/components/packs": 1
+   }
+  },
+  {
+   "id": "API-01",
+   "item": "/api/fpa/* (frontend proxy + auto_ontology/server/fpa/router.py)",
+   "disposition": "ADAPT (compatibility router)",
+   "to": "versioned finance domain APIs + compatibility router",
+   "gate": "consumer graph + backward-compat tests",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/__main__.py",
+    "frontend/components/fpa/api.ts",
+    "scripts/fpa_visual_shots.js"
+   ],
+   "consumer_areas": {
+    "auto_ontology/server/__main__.py": 1,
+    "frontend/components/fpa": 1,
+    "scripts": 1
+   }
+  },
+  {
+   "id": "API-02",
+   "item": "frontend/components/fpa/api.ts (client)",
+   "disposition": "ADAPT",
+   "to": "generated client of the versioned APIs",
+   "gate": "no consumer left on the old client",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "frontend/components/admin/AdminFpa.tsx"
+   ],
+   "consumer_areas": {
+    "frontend/components/admin": 1
+   }
+  },
+  {
+   "id": "TILE-01",
+   "item": "auto_ontology/server/fpa/tiles.py (provider tiles)",
+   "disposition": "ADAPT",
+   "to": "shared Widget Registry and placement registry (Step 02)",
+   "gate": "registry returns equal governed results",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/packs/dashboards.py",
+    "auto_ontology/server/work/gate_review.py",
+    "auto_ontology/server/work/items.py",
+    "auto_ontology/server/work/templates.py",
+    "modules/budgeting_fpa/tests/test_fpa_dashboards.py"
+   ],
+   "consumer_areas": {
+    "auto_ontology/server/work": 3,
+    "auto_ontology/server/packs": 1,
+    "modules/budgeting_fpa": 1
+   }
+  },
+  {
+   "id": "MOD-01",
+   "item": "module id budgeting_fpa",
+   "disposition": "KEEP as adapter (R-06)",
+   "to": "kept until every reference has a tested successor",
+   "gate": "L-02, L-03, L-10",
+   "state": "ACTIVE_LEGACY",
+   "exists": true,
+   "consumers": [
+    "auto_ontology/server/fpa/admin.py",
+    "auto_ontology/server/fpa/control.py",
+    "auto_ontology/server/fpa/controls.py",
+    "auto_ontology/server/fpa/data.py",
+    "auto_ontology/server/fpa/model.py",
+    "auto_ontology/server/fpa/overview.py",
+    "auto_ontology/server/fpa/peers.py",
+    "auto_ontology/server/fpa/plans.py",
+    "auto_ontology/server/fpa/scenarios.py",
+    "auto_ontology/server/fpa/scope.py",
+    "auto_ontology/server/fpa/seed.py",
+    "auto_ontology/server/fpa/tiles.py",
+    "auto_ontology/server/fpa/variance.py",
+    "auto_ontology/server/fpa/workforce.py",
+    "auto_ontology/server/fpa/workspaces.py",
+    "auto_ontology/server/metrics/tests/test_registry.py",
+    "auto_ontology/server/packs/library.py",
+    "auto_ontology/server/tenancy.py",
+    "auto_ontology/server/tests/test_agents_registry.py",
+    "auto_ontology/server/tests/test_module_settings_units.py",
+    "auto_ontology/server/work/gate_review.py",
+    "auto_ontology/server/work/items.py",
+    "auto_ontology/server/work/runtime.py",
+    "auto_ontology/server/work/templates.py",
+    "auto_ontology/server/work/tests/test_gate_review.py",
+    "auto_ontology/server/work/widgets.py",
+    "frontend/app/dashboards/page.tsx",
+    "frontend/components/admin/AdminLibrary.tsx",
+    "frontend/components/fpa/HomeBlocks.tsx",
+    "frontend/components/packs/PackDashboard.tsx",
+    "frontend/components/work/NewWorkflowWizard.tsx",
+    "frontend/components/work/Projects.tsx",
+    "frontend/components/work/ui.tsx",
+    "scripts/cockpit_demo_setup.py",
+    "scripts/fpa_demo_setup.py"
+   ],
+   "consumer_areas": {
+    "auto_ontology/server/fpa": 15,
+    "auto_ontology/server/work": 6,
+    "frontend/components/work": 3,
+    "auto_ontology/server/tests": 2,
+    "scripts": 2,
+    "auto_ontology/server/metrics": 1,
+    "auto_ontology/server/packs": 1,
+    "auto_ontology/server/tenancy.py": 1,
+    "frontend/app/dashboards": 1,
+    "frontend/components/admin": 1,
+    "frontend/components/fpa": 1,
+    "frontend/components/packs": 1
+   }
+  }
+ ],
+ "keep": [
+  {
+   "path": "modules/budgeting_fpa/engine/",
+   "what": "finance engines",
+   "exists": true
+  },
+  {
+   "path": "modules/budgeting_fpa/data/contract.yaml",
+   "what": "data contract (19 entities)",
+   "exists": true
+  },
+  {
+   "path": "modules/budgeting_fpa/data/bindings/",
+   "what": "tenant bindings",
+   "exists": true
+  },
+  {
+   "path": "modules/budgeting_fpa/processes/",
+   "what": "W01\u2013W07 process templates",
+   "exists": true
+  },
+  {
+   "path": "modules/budgeting_fpa/metrics.yaml",
+   "what": "registered FP&A metrics",
+   "exists": true
+  },
+  {
+   "path": "auto_ontology/server/fpa/data.py",
+   "what": "contract reader (compatibility adapter)",
+   "exists": true
+  },
+  {
+   "path": "auto_ontology/server/fpa/store.py",
+   "what": "fpa_* store",
+   "exists": true
+  },
+  {
+   "path": "auto_ontology/server/fpa/controls.py",
+   "what": "hard gate controls",
+   "exists": true
+  },
+  {
+   "path": "auto_ontology/server/work/",
+   "what": "Work runtime, gates, ledger",
+   "exists": true
+  },
+  {
+   "path": "auto_ontology/server/metrics/",
+   "what": "metric registry",
+   "exists": true
+  },
+  {
+   "path": "frontend/components/packs/DashboardGrid.tsx",
+   "what": "shared dashboard grid",
+   "exists": true
+  },
+  {
+   "path": "frontend/components/packs/CustomDashboard.tsx",
+   "what": "custom dashboards",
+   "exists": true
+  },
+  {
+   "path": "frontend/components/predict/ForecastWidget.tsx",
+   "what": "forecast widget",
+   "exists": true
+  }
+ ],
+ "process_templates_module_id": {
+  "W01_annual_budget.yaml": "budgeting_fpa",
+  "W02_forecast_cycle.yaml": "budgeting_fpa",
+  "W03_budget_control.yaml": "budgeting_fpa",
+  "W04_monthly_reporting.yaml": "budgeting_fpa",
+  "W05_investment_project.yaml": "budgeting_fpa",
+  "W06_workforce_plan.yaml": "budgeting_fpa",
+  "W07_peer_benchmarking_review.yaml": "budgeting_fpa"
+ }
+}

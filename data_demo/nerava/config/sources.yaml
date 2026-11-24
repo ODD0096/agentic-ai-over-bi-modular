@@ -1,0 +1,86 @@
+# Source registry for NEG-DEMO. All paths are relative to the tenant runtime root
+# (<runtime>/NEG-DEMO/<profile>/). Nothing outside that root is read or written.
+sources:
+  SRC-ERP:
+    name: Finance ERP (SAP-like, fictional)
+    owner: PER-FIN-CTRL
+    kind: sqlite
+    path: sources/erp/erp.sqlite
+    cadence: daily postings + month-end close
+    freshness_sla_hours: 30
+    extract: {mode: incremental, watermark: changed_at}
+    contract: config/data_contracts/SRC-ERP.yaml
+  SRC-PROC:
+    name: Procurement system (fictional)
+    owner: PER-FIN-CTRL
+    kind: sqlite
+    path: sources/proc/proc.sqlite
+    cadence: daily
+    freshness_sla_hours: 30
+    extract: {mode: incremental, watermark: changed_at}
+    contract: config/data_contracts/SRC-PROC.yaml
+  SRC-HR:
+    name: HR system monthly drops (CSV + Parquet, versioned)
+    owner: PER-FPA-MGR
+    kind: file_drop
+    path: sources/hr/drops
+    cadence: monthly (working day 3)
+    freshness_sla_hours: 1080   # 45 days
+    extract: {mode: new_files}
+    contract: config/data_contracts/SRC-HR.yaml
+  SRC-PROD:
+    name: Production historian (Parquet time series)
+    owner: PER-BU-HEAD
+    kind: file_drop
+    path: sources/prod
+    cadence: daily (D-1 06:00)
+    freshness_sla_hours: 54
+    extract: {mode: new_files}
+    contract: config/data_contracts/SRC-PROD.yaml
+  SRC-CAPEX:
+    name: Project / AFE system (fictional)
+    owner: PER-BU-HEAD
+    kind: sqlite
+    path: sources/capex/capex.sqlite
+    cadence: daily
+    freshness_sla_hours: 54
+    extract: {mode: incremental, watermark: changed_at}
+    contract: config/data_contracts/SRC-CAPEX.yaml
+  SRC-JV:
+    name: JV operator monthly packages (CSV + XLSX)
+    owner: PER-FIN-CTRL
+    kind: file_drop
+    path: sources/jv/packages
+    cadence: monthly (operator, ~day 10)
+    freshness_sla_hours: 1080
+    extract: {mode: new_files}
+    contract: config/data_contracts/SRC-JV.yaml
+  SRC-MKT:
+    name: Market data feed (versioned JSON snapshots)
+    owner: PER-FPA-MGR
+    kind: file_drop
+    path: sources/mkt/snapshots
+    cadence: daily snapshot + planning decks on publication
+    freshness_sla_hours: 96
+    deck_max_age_days: 120
+    extract: {mode: new_files}
+    contract: config/data_contracts/SRC-MKT.yaml
+  SRC-COMM:
+    name: Commercial & refinery system (fictional)
+    owner: PER-BU-HEAD
+    kind: sqlite
+    path: sources/comm/comm.sqlite
+    cadence: daily
+    freshness_sla_hours: 54
+    extract: {mode: incremental, watermark: changed_at}
+    contract: config/data_contracts/SRC-COMM.yaml
+  SRC-DOC:
+    name: Document store (local directory + metadata table)
+    owner: PER-INT-AUD
+    kind: doc_store
+    path: sources/doc
+    meta: sources/doc/doc_meta.sqlite
+    cadence: on event
+    freshness_sla_hours: 2160
+    extract: {mode: incremental, watermark: changed_at}
+    contract: config/data_contracts/SRC-DOC.yaml

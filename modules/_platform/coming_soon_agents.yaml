@@ -1,0 +1,555 @@
+# Agents that do not exist yet, listed as "Coming soon" (owner, 20 Nov 2026: "put the new agents of the
+# modules in as coming soon with their name"). One per product-catalogue feature without an agent, and the
+# functional agents of the Agent Studio reference (docs/specs/agent-studio.tsx, concept agents). Name, role,
+# purpose and portrait come from that reference where it has one; `derived: true` marks what is not in it
+# (a role and purpose written from the feature name, or a name changed because the reference reuses names).
+# None of these can run: the registry lists them with status coming_soon and the AI gate refuses them.
+# Generated once by a script from those two sources; edit by hand from here on.
+agents:
+  - id: budgeting_fpa.01_05_agent
+    name: "Hana"
+    role: "Workforce Planning Agent"
+    purpose: "Will prepare analyses and proposals for Workforce Planning in Budgeting & FP&A, for a person to decide."
+    module: budgeting_fpa
+    feature: "01.05"
+    portrait: portrait-00
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: budgeting_fpa.01_06_agent
+    name: "Raj"
+    role: "CapEx & Investment Advisor"
+    purpose: "Evaluates investment alternatives and prepares AFE approval briefs."
+    module: budgeting_fpa
+    feature: "01.06"
+    portrait: portrait-01
+    authority: propose
+    source: "concept.fpa.capex"
+  - id: revenue_commercial.02_01_agent
+    name: "Tariq"
+    role: "Revenue Planning Agent"
+    purpose: "Will prepare analyses and proposals for Revenue Planning in Revenue & Commercial, for a person to decide."
+    module: revenue_commercial
+    feature: "02.01"
+    portrait: portrait-02
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: revenue_commercial.02_02_agent
+    name: "Chen"
+    role: "Pricing & Margin Advisor"
+    purpose: "Reviews pricing, margins and commercial trade-offs."
+    module: revenue_commercial
+    feature: "02.02"
+    portrait: portrait-06
+    authority: propose
+    source: "concept.commercial.pricing"
+  - id: revenue_commercial.02_03_agent
+    name: "Leo"
+    role: "Sales Planning Advisor"
+    purpose: "Supports sales targets and GTM planning."
+    module: revenue_commercial
+    feature: "02.03"
+    portrait: portrait-11
+    authority: propose
+    source: "concept.commercial.sales"
+  - id: revenue_commercial.02_04_agent
+    name: "Sofia"
+    role: "Commercial Finance Analyst"
+    purpose: "Analyzes revenue growth, pipeline and commercial performance."
+    module: revenue_commercial
+    feature: "02.04"
+    portrait: portrait-05
+    authority: propose
+    source: "concept.commercial.analyst"
+  - id: cost_profitability.03_01_agent
+    name: "Zayd"
+    role: "OpEx & Expense Planning Agent"
+    purpose: "Will prepare analyses and proposals for OpEx & Expense Planning in Cost & Profitability, for a person to decide."
+    module: cost_profitability
+    feature: "03.01"
+    portrait: portrait-03
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: cost_profitability.03_02_agent
+    name: "Lina"
+    role: "Spend & Vendor Analyst"
+    purpose: "Identifies spend concentrations and vendor risks."
+    module: cost_profitability
+    feature: "03.02"
+    portrait: portrait-05
+    authority: propose
+    source: "concept.cost.spend"
+    derived: true
+  - id: cost_profitability.03_03_agent
+    name: "Mei"
+    role: "Allocation Advisor"
+    purpose: "Reviews allocation assumptions, chargebacks and controls."
+    module: cost_profitability
+    feature: "03.03"
+    portrait: portrait-09
+    authority: propose
+    source: "concept.cost.allocations"
+  - id: cost_profitability.03_04_agent
+    name: "Karim"
+    role: "Product Costing Agent"
+    purpose: "Will prepare analyses and proposals for Product Costing in Cost & Profitability, for a person to decide."
+    module: cost_profitability
+    feature: "03.04"
+    portrait: portrait-06
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: cost_profitability.03_05_agent
+    name: "Nia"
+    role: "Cost & Profitability Analyst"
+    purpose: "Explains costs, profitability and cost-to-serve."
+    module: cost_profitability
+    feature: "03.05"
+    portrait: portrait-08
+    authority: propose
+    source: "concept.cost.analyst"
+  - id: record_to_report.04_01_agent
+    name: "Dina"
+    role: "GL Analyzer & Accounting Agent"
+    purpose: "Will prepare analyses and proposals for GL Analyzer & Accounting in Record-to-Report, for a person to decide."
+    module: record_to_report
+    feature: "04.01"
+    portrait: portrait-08
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: record_to_report.04_02_agent
+    name: "Samir"
+    role: "Accruals & Deferrals Agent"
+    purpose: "Will prepare analyses and proposals for Accruals & Deferrals in Record-to-Report, for a person to decide."
+    module: record_to_report
+    feature: "04.02"
+    portrait: portrait-09
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: record_to_report.04_03_agent
+    name: "Rania"
+    role: "Fixed Assets Agent"
+    purpose: "Will prepare analyses and proposals for Fixed Assets in Record-to-Report, for a person to decide."
+    module: record_to_report
+    feature: "04.03"
+    portrait: portrait-10
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: record_to_report.04_04_agent
+    name: "Hadi"
+    role: "Lease Accounting Agent"
+    purpose: "Will prepare analyses and proposals for Lease Accounting in Record-to-Report, for a person to decide."
+    module: record_to_report
+    feature: "04.04"
+    portrait: portrait-11
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: record_to_report.04_05_agent
+    name: "Martin"
+    role: "Close & Reconciliation Analyst"
+    purpose: "Explains close exceptions and reconciliation evidence."
+    module: record_to_report
+    feature: "04.05"
+    portrait: portrait-15
+    authority: propose
+    source: "concept.r2r.close"
+  - id: record_to_report.04_06_agent
+    name: "Amal"
+    role: "Journal Management Agent"
+    purpose: "Will prepare analyses and proposals for Journal Management in Record-to-Report, for a person to decide."
+    module: record_to_report
+    feature: "04.06"
+    portrait: portrait-12
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: record_to_report.04_07_agent
+    name: "Bilal"
+    role: "Intercompany Accounting Agent"
+    purpose: "Will prepare analyses and proposals for Intercompany Accounting in Record-to-Report, for a person to decide."
+    module: record_to_report
+    feature: "04.07"
+    portrait: portrait-13
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: record_to_report.04_08_agent
+    name: "Priya"
+    role: "Consolidation Analyst"
+    purpose: "Reviews intercompany movements and consolidated outcomes."
+    module: record_to_report
+    feature: "04.08"
+    portrait: portrait-12
+    authority: propose
+    source: "concept.r2r.consolidation"
+  - id: record_to_report.04_09_agent
+    name: "Yuna"
+    role: "Financial Reporting Analyst"
+    purpose: "Prepares disclosure narrative and reporting drafts."
+    module: record_to_report
+    feature: "04.09"
+    portrait: portrait-13
+    authority: propose
+    source: "concept.r2r.disclosure"
+  - id: order_to_cash.05_01_agent
+    name: "Reem"
+    role: "Customer & Contract Operations Agent"
+    purpose: "Will prepare analyses and proposals for Customer & Contract Operations in Order-to-Cash, for a person to decide."
+    module: order_to_cash
+    feature: "05.01"
+    portrait: portrait-14
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: order_to_cash.05_02_agent
+    name: "Ziad"
+    role: "Billing Agent"
+    purpose: "Will prepare analyses and proposals for Billing in Order-to-Cash, for a person to decide."
+    module: order_to_cash
+    feature: "05.02"
+    portrait: portrait-15
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: order_to_cash.05_03_agent
+    name: "Farah"
+    role: "Receivables Analyst"
+    purpose: "Reviews AR aging, collections and cash application."
+    module: order_to_cash
+    feature: "05.03"
+    portrait: portrait-05
+    authority: propose
+    source: "concept.o2c.ar"
+    derived: true
+  - id: order_to_cash.05_04_agent
+    name: "Emma"
+    role: "Collections Advisor"
+    purpose: "Prioritizes overdue balances and draft follow-ups."
+    module: order_to_cash
+    feature: "05.04"
+    portrait: portrait-03
+    authority: propose
+    source: "concept.o2c.collections"
+  - id: order_to_cash.05_05_agent
+    name: "Nabil"
+    role: "Cash Application Agent"
+    purpose: "Will prepare analyses and proposals for Cash Application in Order-to-Cash, for a person to decide."
+    module: order_to_cash
+    feature: "05.05"
+    portrait: portrait-00
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: order_to_cash.05_06_agent
+    name: "Daniel"
+    role: "Credit Loss Reviewer"
+    purpose: "Examines credit-loss evidence and exceptions."
+    module: order_to_cash
+    feature: "05.06"
+    portrait: portrait-10
+    authority: propose
+    source: "concept.o2c.loss"
+  - id: procure_to_pay.06_01_agent
+    name: "Yasmin"
+    role: "Spend Control Advisor"
+    purpose: "Reviews commitments, vendor budgets and spend leakage."
+    module: procure_to_pay
+    feature: "06.01"
+    portrait: portrait-01
+    authority: propose
+    source: "concept.p2p.spend"
+    derived: true
+  - id: procure_to_pay.06_02_agent
+    name: "Adel"
+    role: "Supplier Management Agent"
+    purpose: "Will prepare analyses and proposals for Supplier Management in Procure-to-Pay, for a person to decide."
+    module: procure_to_pay
+    feature: "06.02"
+    portrait: portrait-02
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: procure_to_pay.06_03_agent
+    name: "Huda"
+    role: "Invoice Processing Agent"
+    purpose: "Will prepare analyses and proposals for Invoice Processing in Procure-to-Pay, for a person to decide."
+    module: procure_to_pay
+    feature: "06.03"
+    portrait: portrait-03
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: procure_to_pay.06_04_agent
+    name: "Imran"
+    role: "Invoice Matching Agent"
+    purpose: "Triage invoices and 3-way match exceptions without issuing payments."
+    module: procure_to_pay
+    feature: "06.04"
+    portrait: portrait-01
+    authority: propose
+    source: "concept.p2p.matching"
+    derived: true
+  - id: procure_to_pay.06_05_agent
+    name: "Malik"
+    role: "Procurement & AP Analyst"
+    purpose: "Explains purchase commitments, invoices and payables."
+    module: procure_to_pay
+    feature: "06.05"
+    portrait: portrait-05
+    authority: propose
+    source: "concept.p2p.ap"
+    derived: true
+  - id: procure_to_pay.06_06_agent
+    name: "Sana"
+    role: "Payment Preparation Agent"
+    purpose: "Will prepare analyses and proposals for Payment Preparation in Procure-to-Pay, for a person to decide."
+    module: procure_to_pay
+    feature: "06.06"
+    portrait: portrait-06
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: procure_to_pay.06_07_agent
+    name: "Jamal"
+    role: "Reconciliation & Performance Agent"
+    purpose: "Will prepare analyses and proposals for Reconciliation & Performance in Procure-to-Pay, for a person to decide."
+    module: procure_to_pay
+    feature: "06.07"
+    portrait: portrait-08
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: cash_treasury.07_01_agent
+    name: "Dalia"
+    role: "Cash Visibility Agent"
+    purpose: "Will prepare analyses and proposals for Cash Visibility in Cash & Treasury, for a person to decide."
+    module: cash_treasury
+    feature: "07.01"
+    portrait: portrait-09
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: cash_treasury.07_02_agent
+    name: "Fadi"
+    role: "Treasury & Liquidity Analyst"
+    purpose: "Supports liquidity, cash forecasting and funding intelligence."
+    module: cash_treasury
+    feature: "07.02"
+    portrait: portrait-02
+    authority: propose
+    source: "concept.treasury.liquidity"
+    derived: true
+  - id: cash_treasury.07_03_agent
+    name: "Mona"
+    role: "Working Capital Advisor"
+    purpose: "Explores working-capital and cash conversion opportunities."
+    module: cash_treasury
+    feature: "07.03"
+    portrait: portrait-09
+    authority: propose
+    source: "concept.treasury.working"
+    derived: true
+  - id: cash_treasury.07_04_agent
+    name: "Hassan"
+    role: "Funding & Debt Agent"
+    purpose: "Will prepare analyses and proposals for Funding & Debt in Cash & Treasury, for a person to decide."
+    module: cash_treasury
+    feature: "07.04"
+    portrait: portrait-10
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: cash_treasury.07_05_agent
+    name: "Arthur"
+    role: "FX & Funding Advisor"
+    purpose: "Analyzes FX and interest-rate scenarios."
+    module: cash_treasury
+    feature: "07.05"
+    portrait: portrait-15
+    authority: propose
+    source: "concept.treasury.fx"
+  - id: cash_treasury.07_06_agent
+    name: "Lubna"
+    role: "Treasury Operations Agent"
+    purpose: "Will prepare analyses and proposals for Treasury Operations in Cash & Treasury, for a person to decide."
+    module: cash_treasury
+    feature: "07.06"
+    portrait: portrait-11
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: risk_tax_compliance.08_01_agent
+    name: "Walid"
+    role: "Financial Risk Agent"
+    purpose: "Will prepare analyses and proposals for Financial Risk in Risk, Tax & Compliance, for a person to decide."
+    module: risk_tax_compliance
+    feature: "08.01"
+    portrait: portrait-12
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: risk_tax_compliance.08_02_agent
+    name: "Ruba"
+    role: "Risk & Controls Analyst"
+    purpose: "Explains risk controls, exceptions and missing evidence."
+    module: risk_tax_compliance
+    feature: "08.02"
+    portrait: portrait-02
+    authority: propose
+    source: "concept.risk.controls"
+    derived: true
+  - id: risk_tax_compliance.08_03_agent
+    name: "Sami"
+    role: "Fraud & Anomaly Investigation Agent"
+    purpose: "Will prepare analyses and proposals for Fraud & Anomaly Investigation in Risk, Tax & Compliance, for a person to decide."
+    module: risk_tax_compliance
+    feature: "08.03"
+    portrait: portrait-13
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: risk_tax_compliance.08_04_agent
+    name: "Layla"
+    role: "Tax & Regulation Analyst"
+    purpose: "Prepares controlled tax and regulatory research drafts."
+    module: risk_tax_compliance
+    feature: "08.04"
+    portrait: portrait-14
+    authority: propose
+    source: "concept.risk.tax"
+  - id: risk_tax_compliance.08_05_agent
+    name: "Nadia"
+    role: "Country & Regulatory Packs Agent"
+    purpose: "Will prepare analyses and proposals for Country & Regulatory Packs in Risk, Tax & Compliance, for a person to decide."
+    module: risk_tax_compliance
+    feature: "08.05"
+    portrait: portrait-14
+    authority: propose
+    source: "derived from the feature name"
+    derived: true
+  - id: risk_tax_compliance.08_06_agent
+    name: "Ayman"
+    role: "Audit & Assurance Reviewer"
+    purpose: "Reviews evidence and audit trail integrity."
+    module: risk_tax_compliance
+    feature: "08.06"
+    portrait: portrait-10
+    authority: propose
+    source: "concept.risk.audit"
+    derived: true
+  - id: industry_extensions.09_01_agent
+    name: "Joud"
+    role: "Supply Chain & IBP Analyst"
+    purpose: "Explores supply, demand and inventory trade-offs."
+    module: industry_extensions
+    feature: "09.01"
+    portrait: portrait-08
+    authority: propose
+    source: "concept.industry.ibp"
+    derived: true
+  - id: industry_extensions.09_02_agent
+    name: "Basma"
+    role: "Retail Finance Analyst"
+    purpose: "Supports retail margin, inventory and store performance."
+    module: industry_extensions
+    feature: "09.02"
+    portrait: portrait-13
+    authority: propose
+    source: "concept.industry.retail"
+    derived: true
+  - id: industry_extensions.09_03_agent
+    name: "Ghassan"
+    role: "Public Finance Analyst"
+    purpose: "Prepares public-programme budget and grant analysis."
+    module: industry_extensions
+    feature: "09.03"
+    portrait: portrait-15
+    authority: propose
+    source: "concept.industry.public"
+    derived: true
+  - id: functional.ontology
+    name: "Maha"
+    role: "Ontology & Semantic Layer"
+    purpose: "Connects business concepts, measures and tables."
+    module: functional
+    feature: null
+    portrait: portrait-06
+    authority: propose
+    source: "concept.functional.ontology"
+    derived: true
+  - id: functional.bi
+    name: "Rami"
+    role: "BI & KPI Intelligence"
+    purpose: "Turns trusted metrics into comparative analysis."
+    module: functional
+    feature: null
+    portrait: portrait-03
+    authority: propose
+    source: "concept.functional.bi"
+    derived: true
+  - id: functional.predictive
+    name: "Suha"
+    role: "Predictive Intelligence & Risk"
+    purpose: "Explains forecasts, model risk, drift and suitability."
+    module: functional
+    feature: null
+    portrait: portrait-05
+    authority: propose
+    source: "concept.functional.predictive"
+    derived: true
+  - id: functional.driver
+    name: "Anwar"
+    role: "Driver Intelligence"
+    purpose: "Checks business drivers, attribution and source lineage."
+    module: functional
+    feature: null
+    portrait: portrait-15
+    authority: propose
+    source: "concept.functional.driver"
+    derived: true
+  - id: functional.scenario
+    name: "Ghada"
+    role: "Scenario & Optimization"
+    purpose: "Coordinates scenario comparison and constrained options."
+    module: functional
+    feature: null
+    portrait: portrait-02
+    authority: propose
+    source: "concept.functional.scenario"
+    derived: true
+  - id: functional.knowledge
+    name: "Munir"
+    role: "Document & Company Brain"
+    purpose: "Extracts evidence and reasons across authorized documents."
+    module: functional
+    feature: null
+    portrait: portrait-12
+    authority: propose
+    source: "concept.functional.knowledge"
+    derived: true
+  - id: functional.verification
+    name: "Wafa"
+    role: "Financial Verification"
+    purpose: "Checks financial facts, sources, periods and totals."
+    module: functional
+    feature: null
+    portrait: portrait-15
+    authority: propose
+    source: "concept.functional.verification"
+    derived: true
+  - id: functional.eval
+    name: "Kamal"
+    role: "Evaluation & Governance"
+    purpose: "Checks agent quality, access policies and evaluation outcomes."
+    module: functional
+    feature: null
+    portrait: portrait-13
+    authority: propose
+    source: "concept.functional.eval"
+    derived: true

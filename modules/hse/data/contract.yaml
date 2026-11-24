@@ -1,0 +1,94 @@
+# The data the Health, safety and environment module reads. An organisation's binding provides each entity as a SQL CTE with at least
+# these columns; the module's dashboards read nothing else. Column meanings are read from the column names
+# (Azirra's warehouse carries no column comments); refine them when the module is reworked.
+entities:
+  facility:
+    description: Facility.
+    key: facility_id
+    columns:
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      division_id:
+        type: text
+        meaning: Division (identifier)
+  emission_estimate:
+    description: Emission estimate.
+    columns:
+      emission_month:
+        type: date
+        meaning: Emission month (first day)
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      emission_source:
+        type: text
+        meaning: Emission source
+      tco2e:
+        type: number
+        meaning: Tonnes co2e
+  flaring_daily:
+    description: Flaring daily.
+    columns:
+      flare_date:
+        type: date
+        meaning: Flare date
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      flared_mscf:
+        type: number
+        meaning: Flared, Mscf
+      routine_flared_mscf:
+        type: number
+        meaning: Routine flared, Mscf
+      non_routine_flared_mscf:
+        type: number
+        meaning: Non routine flared, Mscf
+  safety_event:
+    description: Safety event.
+    key: event_id
+    columns:
+      event_id:
+        type: text
+        meaning: Event (identifier)
+      event_date:
+        type: date
+        meaning: Event date
+      event_type:
+        type: text
+        meaning: Event type
+      severity:
+        type: text
+        meaning: Severity
+  worked_hours:
+    description: Worked hours.
+    columns:
+      hours_month:
+        type: date
+        meaning: Hours month (first day)
+      worked_hours:
+        type: number
+        meaning: Worked, hours
+  production_daily:
+    description: Production daily.
+    columns:
+      prod_date:
+        type: date
+        meaning: Prod date
+      oil_bbl:
+        type: number
+        meaning: Oil, barrels
+      gas_mscf:
+        type: number
+        meaning: Gas, Mscf
+  division:
+    description: Division.
+    key: division_id
+    columns:
+      division_id:
+        type: text
+        meaning: Division (identifier)
+      division_name:
+        type: text
+        meaning: Division name

@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "title": "Reconciliation and assessment",
+  "required": [
+    "matched",
+    "assessment"
+  ],
+  "properties": {
+    "matched": {
+      "type": "boolean",
+      "title": "PR, PO, receipts and invoices were matched"
+    },
+    "assessment": {
+      "type": "string",
+      "title": "Assessment (free budget, policy, double counting)",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 3000
+    }
+  },
+  "x-order": [
+    "matched",
+    "assessment"
+  ]
+}

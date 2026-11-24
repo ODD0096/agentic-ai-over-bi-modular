@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "title": "Calculation and reconciliation",
+  "required": [
+    "calculation_run",
+    "gap_explanation"
+  ],
+  "properties": {
+    "calculation_run": {
+      "type": "boolean",
+      "title": "The budget was calculated with the planning engine"
+    },
+    "gap_explanation": {
+      "type": "string",
+      "title": "Gap between top-down targets and bottom-up submissions",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 3000
+    }
+  },
+  "x-order": [
+    "calculation_run",
+    "gap_explanation"
+  ]
+}

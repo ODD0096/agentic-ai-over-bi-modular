@@ -1,0 +1,51 @@
+# The Supply chain module's registered metrics (spec 1.2); the keys are explained in modules/executive/metrics.yaml.
+metrics:
+  inventory:
+    name: Crude inventory
+    synonyms: [crude in tanks, stock, tank inventory, closing stock, voorraad, stocks, المخزون, مخزون النفط]
+    description: Closing barrels in the tanks on the last day of the period.
+    entity: storage_inventory_daily
+    expression: sum(closing_bbl)
+    time_column: inventory_date
+    time_basis: snapshot
+    period_dates: day
+    unit: quantity
+    unit_label: bbl
+    grain: day
+    higher_is_better: null
+    dimensions:
+      facility: {column: facility_name, via: {entity: facility, key: facility_id}}
+      division: {column: division_id, via: {entity: facility, key: facility_id}}
+    source: Opening plus receipts minus dispatched minus losses equals closing; a balance on a day, never summed over days.
+    shown_on: [supply-chain/kpis/Crude in tanks]
+  pipeline_loss:
+    name: Pipeline loss
+    synonyms: [pipeline losses, transport loss, leidingverlies, pertes de pipeline, فاقد خطوط الأنابيب]
+    description: Measured loss divided by the barrels shipped through the pipelines.
+    entity: pipeline_transfer
+    expression: sum(measured_loss_bbl) / nullif(sum(shipped_bbl), 0)
+    time_column: transfer_date
+    time_basis: flow
+    period_dates: day
+    unit: percent
+    grain: day
+    higher_is_better: false
+    dimensions: {}
+    source: Measured loss over shipped volume per pipeline transfer.
+    shown_on: [supply-chain/kpis/Pipeline loss]
+  procurement_spend:
+    name: Procurement spend
+    synonyms: [purchasing spend, purchase orders value, inkoopuitgaven, dépenses d'achat, الإنفاق على المشتريات]
+    description: The USD value of the purchase orders by order date.
+    entity: procurement_order
+    expression: sum(amount_usd)
+    time_column: order_date
+    time_basis: flow
+    period_dates: day
+    unit: currency
+    currency: USD
+    grain: day
+    higher_is_better: null
+    dimensions:
+      supplier: {column: supplier_name, via: {entity: supplier, key: supplier_id}}
+    source: The purchase orders' USD amount by order date.

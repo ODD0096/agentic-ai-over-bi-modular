@@ -1,0 +1,195 @@
+# W06 · Workforce plan (Personeelsplan) — 4 stages, spec v2.0 F3. Finance sees aggregates; individual salaries stay with
+# HR (fpa:hr:detail). HR consent (G3b) is independent of the FP&A Head's business approval. No hire happens without HR.
+id: fpa_w06_workforce_plan
+title: Workforce plan
+module_id: budgeting_fpa
+template_key: W06
+description: Reconcile positions, plan cost and staffing, approve, hand over to HR.
+output: An approved staffing and FTE financial plan, with HR actions by HR.
+startable_by:
+- hr_partner
+- fpa_analyst
+- head_fpa
+data_needs:
+- headcount_monthly
+- position
+artifact_kind: workforce_plan
+steps:
+- key: start
+  type: START
+  next: positions
+- key: positions
+  type: HUMAN_FORM
+  stage: Reconcile positions
+  title: Reconcile the positions
+  assignee:
+    role: hr_partner
+  form: forms/w06-positions.schema.json
+  due_in_days: 3
+  next: positions_gate
+- key: positions_gate
+  type: HUMAN_APPROVAL
+  stage: Reconcile positions
+  title: G1 · Data and HR check
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G1
+    name: Data and HR check
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_fte_rollforward
+    - fpa_hr_privacy
+    - fpa_positions_consistent
+    hard_controls:
+    - fpa_fte_rollforward
+    - fpa_hr_privacy
+    rework: positions
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Positions accepted
+    next: cost
+  - key: send_back
+    title: Send back for rework
+    next: positions
+    rework: true
+- key: cost
+  type: HUMAN_FORM
+  stage: Plan cost & staffing
+  title: Plan cost and staffing
+  assignee:
+    role: fpa_analyst
+  form: forms/w06-cost.schema.json
+  due_in_days: 5
+  next: cost_gate
+- key: cost_gate
+  type: HUMAN_APPROVAL
+  stage: Plan cost & staffing
+  title: G2 · Financial calculation
+  assignee:
+    role: financial_controller
+  gate:
+    id: G2
+    name: Financial calculation
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_fte_rollforward
+    - fpa_hr_privacy
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    hard_controls:
+    - fpa_fte_rollforward
+    - fpa_hr_privacy
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    rework: cost
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Calculation accepted
+    next: approve_gate
+  - key: send_back
+    title: Send back for rework
+    next: cost
+    rework: true
+- key: approve_gate
+  type: HUMAN_APPROVAL
+  stage: Head approval
+  title: G3 · FP&A Head approval
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G3
+    name: FP&A Head approval
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_fte_rollforward
+    - fpa_hr_privacy
+    hard_controls:
+    - fpa_fte_rollforward
+    - fpa_hr_privacy
+    rework: cost
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Approve the plan
+    next: hrconsent_gate
+  - key: send_back
+    title: Send back for rework
+    next: cost
+    rework: true
+- key: hrconsent_gate
+  type: HUMAN_APPROVAL
+  stage: Head approval
+  title: G3b · HR consent
+  assignee:
+    role: hr_partner
+  gate:
+    id: G3b
+    name: HR consent
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_hr_privacy
+    hard_controls:
+    - fpa_hr_privacy
+    rework: cost
+    independent_signoff: true
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: HR consents
+    next: handover
+  - key: send_back
+    title: Send back for rework
+    next: cost
+    rework: true
+- key: handover
+  type: HUMAN_FORM
+  stage: HR handover
+  title: Hand the approved positions to HR
+  assignee:
+    role: hr_partner
+  form: forms/w06-handover.schema.json
+  due_in_days: 5
+  next: handover_gate
+- key: handover_gate
+  type: HUMAN_APPROVAL
+  stage: HR handover
+  title: G4 · Handover acknowledged
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G4
+    name: Handover acknowledged
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_hr_privacy
+    hard_controls:
+    - fpa_hr_privacy
+    rework: handover
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Acknowledged
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: handover
+    rework: true
+- key: done
+  type: END

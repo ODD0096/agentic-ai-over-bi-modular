@@ -1,0 +1,301 @@
+# SPDX-FileCopyrightText: Copyright (c) 2024-2026, NVIDIA CORPORATION & AFFILIATES.
+# All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# One stack, whichever checkout runs it (AI Finance Cockpit or ~/tools/auto-ontology): the project name fixes the
+# volume, network and container names, so the database volumes are the same from either folder.
+name: auto-ontology
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: postgres
+    restart: unless-stopped
+    # every organisation's warehouse keeps a small read-only pool; 100 (the default) is too few for the demo stack
+    command: ["postgres", "-c", "max_connections=300"]
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DATABASE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+
+  auto-ontology:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: auto-ontology:latest
+    container_name: auto-ontology
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      # In-network port; POSTGRES_PORT in .env is the host-side mapping.
+      POSTGRES_PORT: "5432"
+      INGESTION_SERVICE_URL: http://ingestion-service:3002
+      MLFLOW_TRACKING_URI: http://mlflow:5000/mlflow
+      AUTOML_URL: http://automl:8080
+    networks: [default, automl]
+    volumes:
+      # Predictive Intelligence: datasets, model artifacts and MLflow runs survive rebuilds
+      - predict_data:/data/predict
+    depends_on:
+      postgres:
+        condition: service_started
+      # Without this the backend starts before Alembic has run and 500s
+      # (UndefinedTable) on every catalog call. auto-ontology-migrate waits for
+      # `service_healthy`, a stronger gate than this service's
+      # `service_started`, so the backend would otherwise always win the race.
+      auto-ontology-migrate:
+        condition: service_completed_successfully
+      ingestion-service:
+        condition: service_started
+
+  # AutoML worker (ADR-0002): AutoGluon TimeSeries, reachable only from the backend on an internal network (no route
+  # out), no credentials, read-only filesystem with scratch in /tmp, unprivileged, capped CPU and memory.
+  automl:
+    build:
+      context: workers/automl
+    image: frontier-automl:0.1.0
+    container_name: automl
+    restart: unless-stopped
+    networks: [automl]
+    read_only: true
+    tmpfs: ["/tmp:size=2g"]
+    user: "10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 4
+    mem_limit: 6g
+    pids_limit: 512
+    environment:
+      AUTOML_TIME_LIMIT: "60"
+
+  # MLflow: experiments, runs, the model registry and their screens (reached through the app at /mlflow)
+  mlflow:
+    build:
+      context: deploy/mlflow
+    image: frontier-mlflow:3.18.0
+    container_name: mlflow
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      GIT_PYTHON_REFRESH: quiet
+    volumes:
+      - mlflow_data:/data/mlflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ingestion-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: auto-ontology:latest
+    container_name: auto-ontology-ingestion-service
+    restart: unless-stopped
+    command: ["ingestion_service"]
+    ports:
+      - "127.0.0.1:3002:3002"
+    # The image healthcheck targets the backend (:3001/api/health/live); the
+    # ingestion service serves its own on :3002. Liveness, not /health — that
+    # one probes Postgres, and a container healthcheck gated on a dependency
+    # marks this unhealthy over a blip a restart cannot fix.
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:3002/health/live', timeout=3).status == 200 else 1)\"",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    depends_on:
+      postgres:
+        condition: service_started
+      auto-ontology-migrate:
+        condition: service_completed_successfully
+
+  # One-shot Job: apply the backend's Alembic migrations, which own the
+  # `public` schema (catalog + semantic tier). Separate from frontend-migrate
+  # because the two own different schemas: Alembic owns `public`, Prisma owns
+  # `frontend`, and Alembic's autogenerate is filtered to its own so it can
+  # never propose dropping a Prisma table. Ordering between the two does not
+  # matter.
+  auto-ontology-migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: auto-ontology:latest
+    container_name: auto-ontology-migrate
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    command: ["migrate"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # One-shot Job: sync the Postgres schema from prisma/schema.prisma via
+  # prisma/migrate.sh (mirrors the Helm `frontend-migrate` hook). The wrapper
+  # empties conversation_analytics IFF it predates the required user_id column,
+  # then runs `prisma db push` without --accept-data-loss, so it still refuses
+  # to drop tables outside the Prisma schema.
+  frontend-migrate:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        PYTHON_API_URL: ${PYTHON_API_URL:-http://auto-ontology:3001}
+    image: auto-ontology-frontend:latest
+    container_name: auto-ontology-frontend-migrate
+    working_dir: /app/migrate
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    command: ["sh", "prisma/migrate.sh"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  auto-ontology-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        PYTHON_API_URL: ${PYTHON_API_URL:-http://auto-ontology:3001}
+    image: auto-ontology-frontend:latest
+    container_name: auto-ontology-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - .env
+    environment:
+      PYTHON_API_URL: ${PYTHON_API_URL:-http://auto-ontology:3001}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      # Dagster's web UI, embedded in Admin → Data operations → Orchestration: served by this app under /dagster,
+      # behind its sign-in and for platform administrators only (app/dagster/[[...path]]/route.ts)
+      DAGSTER_INTERNAL_URL: http://dagster-webserver:3070
+    depends_on:
+      # Healthy (not just started): the frontend's seed-admin syncs the admin
+      # user to the backend at boot and fails if :3001 isn't accepting yet.
+      auto-ontology:
+        condition: service_healthy
+      frontend-migrate:
+        condition: service_completed_successfully
+
+  # Live collaboration for ECL Narrator pages (Hocuspocus over WebSocket; Yjs state in ecl_narrator.page).
+  # Bound to loopback: browsers on this machine connect to ws://localhost:1234 with a token from the web app.
+  collab:
+    build:
+      context: ./collab
+      dockerfile: Dockerfile
+    image: ecl-narrator-collab:latest
+    container_name: ecl-narrator-collab
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1234:1234"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      COLLAB_DATABASE: ecl_narrator
+    depends_on:
+      postgres:
+        condition: service_started
+
+  # Dagster for Admin → Data operations (owner, 20 Nov 2026): the web UI (asset graph, runs, checks) and the daemon
+  # (schedules). The web UI has no sign-in of its own: it is not published on the host; browsers reach it only through
+  # the app under /dagster (platform administrators). Same code as the backend (auto_ontology.data_ops); runs, events and schedules in Postgres
+  # database "dagster". Built after auto-ontology:latest (orchestration/dagster/Dockerfile).
+  dagster-webserver:
+    build:
+      context: .
+      dockerfile: orchestration/dagster/Dockerfile
+    image: frontier-dagster:latest
+    container_name: dagster-webserver
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3070/dagster/server_info', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    # only what the pipelines read (Postgres, the stored connections and their key): no model keys, auth secrets or
+    # demo passwords from .env reach the orchestrator
+    environment: &dagster_env
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DATABASE: ${POSTGRES_DATABASE}
+      CONNECTION_STRINGS: ${CONNECTION_STRINGS:-}
+      CONNECTION_ENCRYPTION_KEY: ${CONNECTION_ENCRYPTION_KEY}
+      INGESTION_SERVICE_URL: http://ingestion-service:3002
+    depends_on:
+      postgres:
+        condition: service_started
+  dagster-daemon:
+    image: frontier-dagster:latest
+    container_name: dagster-daemon
+    restart: unless-stopped
+    command: ["dagster-daemon", "run", "-w", "/opt/dagster/home/workspace.yaml"]
+    healthcheck:
+      disable: true
+    environment: *dagster_env
+    depends_on:
+      dagster-webserver:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  predict_data:
+  mlflow_data:
+
+networks:
+  default: {}
+  automl:
+    internal: true

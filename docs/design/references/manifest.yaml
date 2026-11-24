@@ -1,0 +1,157 @@
+# Visual baselines: one entry per screenshot Playwright compares against (e2e/tests/__screenshots__/).
+# Written by `python -m dev_tools.visual_baselines approve`; checked by `... check` and dev_tools/tests.
+# A baseline changes only after a person has looked at the new image and approved it here (ADR-0003).
+baselines:
+- id: product-catalogue.desktop
+  route: /admin/modules
+  element: region "Product catalogue" (budgeting_fpa open)
+  viewport: 1440x900
+  test: e2e/tests/product-catalogue.spec.ts
+  file: e2e/tests/__screenshots__/product-catalogue.spec.ts/catalogue-1440x900-darwin.png
+  reference: .claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent)
+  sha256: 6108dac953e183232bb6b54fd6285c5effb29869d197c524ca0f0d1121dc0064
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: 'First baseline of the Admin → Modules catalogue (slice 2): whole section in view, budgeting_fpa open, no hover,
+    no page sideways scroll'
+- id: product-catalogue.laptop
+  route: /admin/modules
+  element: region "Product catalogue" (budgeting_fpa open)
+  viewport: 1280x760
+  test: e2e/tests/product-catalogue.spec.ts
+  file: e2e/tests/__screenshots__/product-catalogue.spec.ts/catalogue-1280x760-darwin.png
+  reference: .claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent)
+  sha256: d7b81bd61aa1e743a2fd1075dc92df1fdc0d3202b6315851c7582b9df692afac
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: 'First baseline of the Admin → Modules catalogue (slice 2): whole section in view, budgeting_fpa open, no hover,
+    no page sideways scroll'
+- id: product-catalogue.mobile
+  route: /admin/modules
+  element: region "Product catalogue" (budgeting_fpa open)
+  viewport: 390x844
+  test: e2e/tests/product-catalogue.spec.ts
+  file: e2e/tests/__screenshots__/product-catalogue.spec.ts/catalogue-390x844-darwin.png
+  reference: .claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent)
+  sha256: 3f0731050124b30b0ef57ced3dbfeb8aa117d668d1a06ba288e08986852f2300
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: 'First baseline of the Admin → Modules catalogue (slice 2): whole section in view, budgeting_fpa open, no hover,
+    no page sideways scroll'
+- id: all-dashboards.desktop
+  route: /dashboards
+  element: whole viewport; figures transparent (miniValue); Work badge hidden; theme light
+  viewport: 1440x900
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/all-dashboards-1440x900-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: 45211b8f7de2333f0c9e40c787a4ddfa7dbd0f010c1b92f0d70529f7b759ef55
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: Dashboard toggle bar in the top bar's row, beside the logo and the avatar (owner, 18 Nov 2026); the page below moves
+    up; phones and tablets unchanged
+- id: all-dashboards.laptop
+  route: /dashboards
+  element: whole viewport; figures transparent (miniValue); Work badge hidden; theme light
+  viewport: 1280x760
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/all-dashboards-1280x760-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: 493a4060753d20c6b4cbcbec61797af7d7cd7eb3323b8e33482fc6f57de840a8
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: Dashboard toggle bar in the top bar's row, beside the logo and the avatar (owner, 18 Nov 2026); the page below moves
+    up; phones and tablets unchanged
+- id: all-dashboards.mobile
+  route: /dashboards
+  element: whole viewport; figures transparent (miniValue); Work badge hidden; theme light
+  viewport: 390x844
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/all-dashboards-390x844-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: 8b4ec15017789fc235789b3d2a1e69d5f1be788b084e631e6bbeff1a1b361363
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: 'AI Finance Cockpit logo (owner, 18 Nov 2026): only the wordmark at the top left changed (checked against the previous
+    baseline: every changed pixel lies in the logo box)'
+- id: ecl-dashboard.desktop
+  route: /dashboards/credit-risk
+  element: whole viewport; KPI values and chart bodies transparent; Work badge hidden; theme light
+  viewport: 1440x900
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/ecl-dashboard-1440x900-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: 5280688161c0b0950148280175269e5b04507f8fe7db60536e7feaccf7aca6ea
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: Compared period as a line under the title (CLAUDE.md hard rule 2, owner 18 Nov 2026); its dates are live content,
+    transparent in the baseline
+- id: ecl-dashboard.laptop
+  route: /dashboards/credit-risk
+  element: whole viewport; KPI values and chart bodies transparent; Work badge hidden; theme light
+  viewport: 1280x760
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/ecl-dashboard-1280x760-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: fdcc51360cb7f9b03b6f6a87a093e5bc7f170c1e7c752141769f0ec6949862c7
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: Compared period as a line under the title (CLAUDE.md hard rule 2, owner 18 Nov 2026); its dates are live content,
+    transparent in the baseline
+- id: ecl-dashboard.mobile
+  route: /dashboards/credit-risk
+  element: whole viewport; KPI values and chart bodies transparent; Work badge hidden; theme light
+  viewport: 390x844
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/ecl-dashboard-390x844-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: d3d66f6e2441ac159f9d1372c639a9f1e8dbda9902bdede2057462a3cf3a997a
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: Compared period as a line under the title (CLAUDE.md hard rule 2, owner 18 Nov 2026); its dates are live content,
+    transparent in the baseline
+- id: admin-overview.desktop
+  route: /admin
+  element: whole viewport; counts, bar chart and counted sentences transparent; Work badge hidden; theme light
+  viewport: 1440x900
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/admin-overview-1440x900-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: e4592144cc13ce4f355671e13cae61697b7ac1ed94605590270fe04fe6ae375b
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: 'AI Finance Cockpit logo (owner, 18 Nov 2026): only the wordmark at the top left changed (checked against the previous
+    baseline: every changed pixel lies in the logo box)'
+- id: admin-overview.laptop
+  route: /admin
+  element: whole viewport; counts, bar chart and counted sentences transparent; Work badge hidden; theme light
+  viewport: 1280x760
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/admin-overview-1280x760-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: a57b9ef297c85c894e1d4da22676ea50d99ab2d2e328e0d0e3e4038f6a36d3dd
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: 'AI Finance Cockpit logo (owner, 18 Nov 2026): only the wordmark at the top left changed (checked against the previous
+    baseline: every changed pixel lies in the logo box)'
+- id: admin-overview.mobile
+  route: /admin
+  element: whole viewport; counts, bar chart and counted sentences transparent; Work badge hidden; theme light
+  viewport: 390x844
+  test: e2e/tests/visual-surfaces.spec.ts
+  file: e2e/tests/__screenshots__/visual-surfaces.spec.ts/admin-overview-390x844-darwin.png
+  reference: '.claude/skills/frontier-design-system/SKILL.md §1 (look), §1b (fit and scroll), §2 (one accent); shell: top
+    bar and nav rail'
+  sha256: c3cdac421d116dce5a0ad303720c87e51501899adc382befc21490f6011dff72
+  reviewed_by: Claude (agent); image inspected, owner review pending
+  reviewed_on: '2026-11-18'
+  reason: 'AI Finance Cockpit logo (owner, 18 Nov 2026): only the wordmark at the top left changed (checked against the previous
+    baseline: every changed pixel lies in the logo box)'

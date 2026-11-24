@@ -1,0 +1,8 @@
+# Writes a report from saved answers on a canvas page, in the module's terms (ecl_dashboard/synth.py runs it).
+role: Credit risk reporting analyst
+provider: openai
+model: opus-cli
+max_tokens: 4096
+prompts: [report_domain, report_names, report_owners, report_arabic]
+tools:
+  - {name: saved_answers, authority: read, description: The answers and notes on the page}

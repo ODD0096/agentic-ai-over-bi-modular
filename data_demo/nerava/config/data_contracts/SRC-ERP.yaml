@@ -1,0 +1,677 @@
+# Data contract for SRC-ERP (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-ERP
+schema_version: '1'
+owner_persona: PER-FIN-CTRL
+format: sqlite
+refresh: daily postings + month-end close (working day 6)
+freshness_sla_hours: 30
+label: SYNTHETIC DEMO
+notes: SAP-like field names (fictional). Amounts are positive with debit/credit indicator shkzg (S=debit, H=credit). dmbe2 is the group (USD)
+  amount translated at the dated market rate kursf (USD per transaction-currency unit).
+tables:
+  t001:
+    grain: one company code
+    primary_key: &id001
+    - bukrs
+    dedup: latest changed_at per primary key wins
+    columns:
+      bukrs:
+        type: TEXT
+      butxt:
+        type: TEXT
+      land1:
+        type: TEXT
+      waers:
+        type: TEXT
+      ktopl:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id001
+    mappings:
+      bukrs: map_entity
+  ska1:
+    grain: one GL account of chart NEGC
+    primary_key: &id002
+    - saknr
+    dedup: latest changed_at per primary key wins
+    columns:
+      saknr:
+        type: TEXT
+      txt50:
+        type: TEXT
+      xbilk:
+        type: INTEGER
+      ktopl:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id002
+    mappings:
+      saknr: map_account
+  csks:
+    grain: one cost centre
+    primary_key: &id003
+    - kostl
+    dedup: latest changed_at per primary key wins
+    columns:
+      kostl:
+        type: TEXT
+      bukrs:
+        type: TEXT
+      ktext:
+        type: TEXT
+      datab:
+        type: TEXT
+      datbi:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id003
+    effective_date: datab..datbi
+    mappings:
+      kostl: map_cost_centre
+  cepc:
+    grain: one profit centre
+    primary_key: &id004
+    - prctr
+    dedup: latest changed_at per primary key wins
+    columns:
+      prctr:
+        type: TEXT
+      bukrs:
+        type: TEXT
+      ktext:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id004
+    mappings:
+      prctr: map_profit_centre
+  mara:
+    grain: one material/product
+    primary_key: &id005
+    - matnr
+    dedup: latest changed_at per primary key wins
+    columns:
+      matnr:
+        type: TEXT
+      maktx:
+        type: TEXT
+      meins:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id005
+    mappings:
+      matnr: map_product
+      meins: map_unit
+  lfa1:
+    grain: one vendor (incl. intercompany vendors IC<bukrs>)
+    primary_key: &id006
+    - lifnr
+    dedup: latest changed_at per primary key wins
+    columns:
+      lifnr:
+        type: TEXT
+      name1:
+        type: TEXT
+      land1:
+        type: TEXT
+      vbund:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id006
+    mappings:
+      lifnr: map_supplier
+  kna1:
+    grain: one customer (incl. intercompany customers)
+    primary_key: &id007
+    - kunnr
+    dedup: latest changed_at per primary key wins
+    columns:
+      kunnr:
+        type: TEXT
+      name1:
+        type: TEXT
+      land1:
+        type: TEXT
+      vbund:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id007
+    mappings:
+      kunnr: map_customer
+  fiscal_periods:
+    grain: one fiscal period (calendar months)
+    primary_key: &id008
+    - gjahr
+    - monat
+    dedup: latest changed_at per primary key wins
+    columns:
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      period_start:
+        type: TEXT
+      period_end:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id008
+  bkpf:
+    grain: one accounting document header
+    primary_key:
+    - bukrs
+    - belnr
+    - gjahr
+    dedup: latest changed_at per primary key wins
+    columns:
+      bukrs:
+        type: TEXT
+      belnr:
+        type: TEXT
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      budat:
+        type: TEXT
+      bldat:
+        type: TEXT
+      blart:
+        type: TEXT
+      waers:
+        type: TEXT
+      xblnr:
+        type: TEXT
+      bktxt:
+        type: TEXT
+      cpudt:
+        type: TEXT
+      usnam:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null:
+    - bukrs
+    - belnr
+    - gjahr
+    - monat
+    - budat
+    - blart
+    - waers
+    - xblnr
+    - cpudt
+    effective_date: budat
+  bseg:
+    grain: one GL line item
+    primary_key:
+    - bukrs
+    - belnr
+    - gjahr
+    - buzei
+    dedup: latest changed_at per primary key wins
+    columns:
+      bukrs:
+        type: TEXT
+      belnr:
+        type: TEXT
+      gjahr:
+        type: INTEGER
+      buzei:
+        type: INTEGER
+      hkont:
+        type: TEXT
+      shkzg:
+        type: TEXT
+      wrbtr:
+        type: REAL
+      waers:
+        type: TEXT
+      dmbtr:
+        type: REAL
+      hwaer:
+        type: TEXT
+      dmbe2:
+        type: REAL
+      kursf:
+        type: REAL
+      kostl:
+        type: TEXT
+      prctr:
+        type: TEXT
+      vbund:
+        type: TEXT
+      lifnr:
+        type: TEXT
+      kunnr:
+        type: TEXT
+      projk:
+        type: TEXT
+      menge:
+        type: REAL
+      meins:
+        type: TEXT
+      matnr:
+        type: TEXT
+      zuonr:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null:
+    - bukrs
+    - belnr
+    - gjahr
+    - buzei
+    - hkont
+    - shkzg
+    - wrbtr
+    - waers
+    - dmbtr
+    - hwaer
+    - dmbe2
+    - kursf
+    measures:
+      wrbtr:
+        currency_column: waers
+        sign_column: shkzg
+      dmbtr:
+        currency_column: hwaer
+        sign_column: shkzg
+      dmbe2:
+        currency: USD
+        sign_column: shkzg
+      menge:
+        unit_column: meins
+    effective_date: bkpf.budat
+    allowed_values:
+      shkzg:
+      - S
+      - H
+    mappings:
+      bukrs: map_entity
+      hkont: map_account
+      kostl: map_cost_centre
+      prctr: map_profit_centre
+      lifnr: map_supplier
+      kunnr: map_customer
+      projk: map_wbs
+      matnr: map_product
+      meins: map_unit
+      vbund: map_entity
+  tb_balances:
+    grain: period movements per company code, year, period and account
+    primary_key: &id009
+    - bukrs
+    - gjahr
+    - monat
+    - hkont
+    dedup: latest changed_at per primary key wins
+    columns:
+      bukrs:
+        type: TEXT
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      hkont:
+        type: TEXT
+      hwaer:
+        type: TEXT
+      debit_lc:
+        type: REAL
+      credit_lc:
+        type: REAL
+      debit_usd:
+        type: REAL
+      credit_usd:
+        type: REAL
+      line_count:
+        type: INTEGER
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id009
+    measures:
+      debit_lc:
+        currency_column: hwaer
+      credit_lc:
+        currency_column: hwaer
+      debit_usd:
+        currency: USD
+      credit_usd:
+        currency: USD
+  period_status:
+    grain: one fiscal period's close status (inert record)
+    primary_key: &id010
+    - gjahr
+    - monat
+    dedup: latest changed_at per primary key wins
+    columns:
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      status:
+        type: TEXT
+      closed_at:
+        type: TEXT
+      accepted_at:
+        type: TEXT
+      accepted_by_persona:
+        type: TEXT
+      close_version:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id010
+    allowed_values:
+      status:
+      - open
+      - closed
+  close_versions:
+    grain: one locked actuals version per closed period
+    primary_key: &id011
+    - close_version
+    dedup: 'immutable: a changed checksum is an error'
+    columns:
+      close_version:
+        type: TEXT
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      accepted_at:
+        type: TEXT
+      checksum:
+        type: TEXT
+      line_count:
+        type: INTEGER
+      status:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id011
+  close_reconciliations:
+    grain: one close reconciliation item
+    primary_key: &id012
+    - recon_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      recon_id:
+        type: TEXT
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      bukrs:
+        type: TEXT
+      kind:
+        type: TEXT
+      partner_bukrs:
+        type: TEXT
+      difference_usd:
+        type: REAL
+      status:
+        type: TEXT
+      explanation:
+        type: TEXT
+      evidence_doc:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id012
+    measures:
+      difference_usd:
+        currency: USD
+  plan_versions:
+    grain: one plan version (register)
+    primary_key: &id013
+    - version
+    dedup: latest changed_at per primary key wins
+    columns:
+      version:
+        type: TEXT
+      kind:
+        type: TEXT
+      fiscal_year:
+        type: INTEGER
+      status:
+        type: TEXT
+      locked:
+        type: INTEGER
+      approved_at:
+        type: TEXT
+      approver_persona:
+        type: TEXT
+      cutover:
+        type: TEXT
+      deck_id:
+        type: TEXT
+      checksum:
+        type: TEXT
+      row_count:
+        type: INTEGER
+      description:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id013
+    allowed_values:
+      status:
+      - approved
+      - superseded
+      - working
+  plan_lines:
+    grain: one plan amount per version/company/period/account/cost object/currency
+    primary_key:
+    - version
+    - line_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      version:
+        type: TEXT
+      line_no:
+        type: INTEGER
+      bukrs:
+        type: TEXT
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      hkont:
+        type: TEXT
+      kostl:
+        type: TEXT
+      prctr:
+        type: TEXT
+      projk:
+        type: TEXT
+      plan_ccy:
+        type: TEXT
+      amount_txn:
+        type: REAL
+      plan_rate:
+        type: REAL
+      amount_usd:
+        type: REAL
+      amount_lc:
+        type: REAL
+      hwaer:
+        type: TEXT
+      menge:
+        type: REAL
+      meins:
+        type: TEXT
+      matnr:
+        type: TEXT
+      note:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null:
+    - version
+    - line_no
+    - bukrs
+    - gjahr
+    - monat
+    - hkont
+    - plan_ccy
+    - amount_txn
+    - plan_rate
+    - amount_usd
+    measures:
+      amount_txn:
+        currency_column: plan_ccy
+      amount_usd:
+        currency: USD
+      amount_lc:
+        currency_column: hwaer
+      menge:
+        unit_column: meins
+    mappings:
+      bukrs: map_entity
+      hkont: map_account
+      kostl: map_cost_centre
+      prctr: map_profit_centre
+      projk: map_wbs
+      matnr: map_product
+  plan_targets:
+    grain: one approved target per version/company/metric
+    primary_key: &id014
+    - version
+    - bukrs
+    - metric
+    dedup: latest changed_at per primary key wins
+    columns:
+      version:
+        type: TEXT
+      bukrs:
+        type: TEXT
+      metric:
+        type: TEXT
+      value:
+        type: REAL
+      unit:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id014
+    measures:
+      value:
+        unit_column: unit
+  plan_submissions:
+    grain: one budget submission event (inert history)
+    primary_key: &id015
+    - submission_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      submission_id:
+        type: TEXT
+      version:
+        type: TEXT
+      kostl:
+        type: TEXT
+      seq:
+        type: INTEGER
+      submitted_at:
+        type: TEXT
+      status:
+        type: TEXT
+      reason:
+        type: TEXT
+      owner_persona:
+        type: TEXT
+      reviewer_persona:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id015
+  budget_transfers:
+    grain: one in-year budget transfer (approved history or candidate; inert)
+    primary_key: &id016
+    - transfer_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      transfer_id:
+        type: TEXT
+      version:
+        type: TEXT
+      from_kostl:
+        type: TEXT
+      to_kostl:
+        type: TEXT
+      hkont:
+        type: TEXT
+      amount_usd:
+        type: REAL
+      status:
+        type: TEXT
+      requested_at:
+        type: TEXT
+      decided_at:
+        type: TEXT
+      approver_persona:
+        type: TEXT
+      doa_rule:
+        type: TEXT
+      reason:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id016
+    measures:
+      amount_usd:
+        currency: USD
+  variance_comments:
+    grain: one variance comment (template draft or owner comment; not AI)
+    primary_key: &id017
+    - comment_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      comment_id:
+        type: TEXT
+      gjahr:
+        type: INTEGER
+      monat:
+        type: INTEGER
+      bukrs:
+        type: TEXT
+      mgmt_line:
+        type: TEXT
+      kind:
+        type: TEXT
+      author_persona:
+        type: TEXT
+      comment_text:
+        type: TEXT
+      source_refs:
+        type: TEXT
+      generated_by:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id017

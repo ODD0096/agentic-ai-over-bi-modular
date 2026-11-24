@@ -1,0 +1,87 @@
+{
+  "approved_at": "2026-10-16",
+  "approved_by_persona": "PER-CFO",
+  "as_of": "2026-10-09",
+  "deck_id": "PD27-BASE",
+  "effective_from": "2026-10-15",
+  "label": "SYNTHETIC DEMO",
+  "points": [
+    {
+      "period": "2027",
+      "series": "BRT_DTD",
+      "unit": "USD/BBL",
+      "value": 80.0
+    },
+    {
+      "period": "2027",
+      "series": "FX_EURUSD",
+      "unit": "USD/EUR",
+      "value": 1.16
+    },
+    {
+      "period": "2027",
+      "series": "FX_GBPUSD",
+      "unit": "USD/GBP",
+      "value": 1.36
+    },
+    {
+      "period": "2027",
+      "series": "FX_AEDUSD",
+      "unit": "USD/AED",
+      "value": 0.27229408
+    },
+    {
+      "period": "2027",
+      "series": "FX_OMRUSD",
+      "unit": "USD/OMR",
+      "value": 2.60078023
+    },
+    {
+      "period": "2027",
+      "series": "FX_QARUSD",
+      "unit": "USD/QAR",
+      "value": 0.27472527
+    },
+    {
+      "period": "2027",
+      "series": "OSP_ALPHA-BLEND",
+      "unit": "USD/BBL",
+      "value": 0.8
+    },
+    {
+      "period": "2027",
+      "series": "OSP_BRAVO-OFFSHORE",
+      "unit": "USD/BBL",
+      "value": 0.4
+    },
+    {
+      "period": "2027",
+      "series": "OSP_OMAN-C",
+      "unit": "USD/BBL",
+      "value": -0.7
+    },
+    {
+      "period": "2027",
+      "series": "OSP_QJV-CONDENSATE",
+      "unit": "USD/BBL",
+      "value": -1.4
+    },
+    {
+      "period": "2027",
+      "series": "OSP_UJV-LIGHT",
+      "unit": "USD/BBL",
+      "value": 1.1
+    },
+    {
+      "period": "2027",
+      "series": "GAS_CONTRACT_ADJ",
+      "unit": "USD/MMBTU",
+      "value": 0.0
+    }
+  ],
+  "published_at": "2026-10-16T08:00:00Z",
+  "purpose": "planning 2027",
+  "scenario": "BASE",
+  "status": "approved",
+  "version": 2
+}

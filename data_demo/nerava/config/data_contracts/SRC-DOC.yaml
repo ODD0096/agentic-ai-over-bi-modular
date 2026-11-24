@@ -1,0 +1,67 @@
+# Data contract for SRC-DOC (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-DOC
+schema_version: '1'
+owner_persona: PER-INT-AUD
+format: doc_store
+refresh: on event
+freshness_sla_hours: 2160
+label: SYNTHETIC DEMO
+notes: Files under store/; sha256 in the metadata must match the file bytes.
+tables:
+  documents:
+    grain: one document version
+    primary_key: &id001
+    - doc_id
+    - version
+    dedup: latest changed_at per primary key wins
+    columns:
+      doc_id:
+        type: TEXT
+      version:
+        type: INTEGER
+      doc_type:
+        type: TEXT
+      title:
+        type: TEXT
+      file_path:
+        type: TEXT
+      sha256:
+        type: TEXT
+      size_bytes:
+        type: INTEGER
+      created_at:
+        type: TEXT
+      effective_date:
+        type: TEXT
+      status:
+        type: TEXT
+      label:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id001
+  document_links:
+    grain: one link from a document version to a source record
+    primary_key: &id002
+    - doc_id
+    - version
+    - source_id
+    - ref_type
+    - ref
+    dedup: latest changed_at per primary key wins
+    columns:
+      doc_id:
+        type: TEXT
+      version:
+        type: INTEGER
+      source_id:
+        type: TEXT
+      ref_type:
+        type: TEXT
+      ref:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id002

@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "Benefits tracking",
+  "required": [
+    "actual_vs_case"
+  ],
+  "properties": {
+    "actual_vs_case": {
+      "type": "string",
+      "title": "Actuals against the business case",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 4000
+    }
+  },
+  "x-order": [
+    "actual_vs_case"
+  ]
+}

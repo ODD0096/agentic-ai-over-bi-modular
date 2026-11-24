@@ -1,0 +1,21 @@
+# The business functions, and the order modules are listed in (Admin → Modules). Every module is a folder in modules/
+# (module.yaml, its data contract and bindings, dashboards, agents, prompts, skills, evals, tests); an organisation's
+# admin switches modules on and decides which business functions see which dashboard.
+functions:
+  - {id: executive, label: Executive}
+  - {id: finance, label: Finance}
+  - {id: risk, label: Risk}
+  - {id: operations, label: Operations}
+  - {id: commercial, label: Commercial}
+  - {id: supply_chain, label: Supply chain}
+  - {id: hse, label: "Health, safety and environment"}
+
+modules:
+  # the order only; title, functions and description come from modules/<id>/module.yaml
+  - {id: executive}
+  - {id: credit_risk}
+  - {id: operations}
+  - {id: commercial}
+  - {id: supply_chain}
+  - {id: hse}
+  - {id: fpa_v3}

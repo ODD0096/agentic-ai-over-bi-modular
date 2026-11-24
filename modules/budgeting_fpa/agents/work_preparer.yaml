@@ -1,0 +1,12 @@
+# Prepares an FP&A decision in Work (auto_ontology/server/work/prework.py runs it): facts citing governed sources,
+# one option per route of the step. It reads and proposes; it never changes a figure.
+figure: omar
+role: FP&A analyst preparing a gate decision for the FP&A Head
+provider: openai
+model: sonnet-cli
+max_tokens: 3000
+prompts: [work_prepare]
+tools:
+  - {name: dashboard_facts, authority: read, description: The governed figures of the module}
+  - {name: documents, authority: read, description: Passages of the organisation's documents the owner may read}
+  - {name: decision_package, authority: propose, description: Facts and options for the person who decides}

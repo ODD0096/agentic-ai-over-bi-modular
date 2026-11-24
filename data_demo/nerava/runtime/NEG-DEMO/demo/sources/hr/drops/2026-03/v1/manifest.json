@@ -1,0 +1,14 @@
+{
+  "delivered_at": "2026-04-03T09:00:00Z",
+  "drop_id": "HRDROP-2026-03-v1",
+  "files": {
+    "headcount.csv": "3c8c19a70092cfbbf289b8e62f9d159c032fc7181ec8fc000c4f7aec0b5aa049",
+    "movements.csv": "c52a865f2f8e88217911c7f6e7869ad7e74554301444b62da7ce0d9ce428f678",
+    "payroll_actual.csv": "45734167daf69dfc4ffa695c628fbec62ef7a586fbb595ed5c0827b53c8d571b",
+    "payroll_plan.csv": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e",
+    "positions.parquet": "7929c787ddacfbb7bfacab41a173159adbf1bb69beaecea0b03ab08c9d96e097"
+  },
+  "label": "SYNTHETIC DEMO",
+  "period": "2026-03",
+  "version": 1
+}

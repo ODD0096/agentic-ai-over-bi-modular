@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "tenant": "corvane_energy_group",
+    "date": "2026-11-19",
+    "questions": "corvane.yaml",
+    "totals": {
+      "chat": {
+        "passed": 2,
+        "graded": 6,
+        "median_s": 20.7,
+        "p95_s": 69.0
+      },
+      "cos": {
+        "passed": 10,
+        "graded": 10,
+        "median_s": 25.7,
+        "p95_s": 86.5
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "I02",
+      "group": "interview",
+      "question": "Show me the revenue for the period.",
+      "expected": [],
+      "chat": {
+        "answer": "Monthly revenue held steady at about $2.5K\u2013$2.7K from 1 Jan 2024 through 1 Dec 2025, starting at $2.57K in 1 Jan 2024 and ending that stretch at $2.62K in 1 Dec 2025. It then rose to $2.81K in 1 Jan 2026, the highest figure among the months shown.\n \n How: This lists group revenue in millions of US dollars for each month in the monthly group revenue table.\n\nTools used: Data",
+        "sql": "SELECT g.period_month, g.revenue_usd_m\nFROM corvane_energy_group.fpa_series.group_revenue_monthly AS g\nORDER BY g.period_month;",
+        "error": null,
+        "ms": 21143,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Which period should I show the group revenue for?",
+        "pending": {
+          "kind": "question",
+          "question": "Which period should I show the group revenue for?",
+          "choices": [
+            "Latest month",
+            "Year to date (2026)",
+            "Last 12 months",
+            "Last full year (2025)"
+          ]
+        },
+        "tools_used": [
+          "ask_user",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "ask_user",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 8094,
+        "grade": "pass",
+        "why": "asked"
+      }
+    },
+    {
+      "id": "P01",
+      "group": "draft",
+      "question": "Draft a task for me to check the October accruals, due 27 November 2026.",
+      "expected": [],
+      "chat": {
+        "answer": "Here is a draft you can paste into **Work \u2192 Tasks**:\n\n**Title:** Check October accruals\n\n**Due:** 27 November 2026\n\n**Instructions for the agent:**\n- Review the October 2026 accruals for completeness and accuracy.\n- Compare them with the related invoices, purchase orders and prior-month accruals.\n- Flag missing, duplicated or unusually large entries, and any that should be reversed.\n- Summarise the findings in a short table with a recommended action for each item.\n\n**Review:** Assigned to you (ayoub.selmani) for approval before sign-off.\n\nIf you'd like to size the task first, ask for \"October 2026 accrual entries by account\" and I can pull the figures from the data.\n\nTools used: Documents \u2014 nothing found",
+        "sql": null,
+        "error": null,
+        "ms": 4459,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Draft task: Check the October accruals, due 2026-11-27",
+        "pending": {
+          "kind": "approval",
+          "proposal_id": "pr_79feb835eae84d7da61aff502ffc0c96",
+          "proposal_kind": "task",
+          "summary": "Draft task: Check the October accruals, due 2026-11-27"
+        },
+        "tools_used": [
+          "propose.task"
+        ],
+        "tools_tried": [
+          "propose.task"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 1940,
+        "grade": "pass",
+        "why": "draft waits for Keep"
+      }
+    },
+    {
+      "id": "P02",
+      "group": "draft",
+      "question": "Remember that I prefer figures in USD million.",
+      "expected": [],
+      "chat": {
+        "answer": "The question is ambiguous. The catalog has several attributes expressed in USD millions:\n\n**Group Monthly Revenue** (Term, most likely match for \"figures\"): monthly revenue figures for the group, in millions of US dollars. It is backed by table `group_revenue_monthly`.\n- **Revenue USD Millions** (column `revenue_usd_m`, numeric): revenue for the month in USD millions. Sample values: 2565.3369, 2589.8429, 2583.9026.\n- **Period Month** (column `period_month`, date): the calendar month the figure applies to, in YYYY-MM-DD format.\n\n**Capital Expenditure Plan** (Term) has two other USD-million attributes:\n- **Budget USD m**: the budgeted amount, in millions of US dollars.\n- **Latest Estimate USD m**: the latest estimate for the period, in millions of US dollars.\n\nThe question doesn't say which measure you want. If you mean revenue, use `revenue_usd_m` in `group_revenue_monthly`, which is already in USD millions. If you mean capex, use the Budget or Latest Estimate attributes. Tell me which one you want and I can give more detail. I didn't look up the owning tables for the Capital Expenditure Plan attributes.\n\nTools used: Data (catalogue only, no query ran)",
+        "sql": "",
+        "error": null,
+        "ms": 22504,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Remember: Prefers figures in USD million.",
+        "pending": {
+          "kind": "approval",
+          "proposal_id": "pr_960e4f5f83094d7b89fec0dd3c77f2e3",
+          "proposal_kind": "memory",
+          "summary": "Remember: Prefers figures in USD million."
+        },
+        "tools_used": [
+          "propose.memory"
+        ],
+        "tools_tried": [
+          "propose.memory"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 1789,
+        "grade": "pass",
+        "why": "draft waits for Keep"
+      }
+    },
+    {
+      "id": "P03",
+      "group": "draft",
+      "question": "Make a dashboard with group revenue, EBITDA and opex by month for 2026.",
+      "expected": [],
+      "chat": {
+        "answer": "Group revenue ran between $2.78K and $2.83K a month from 1 Jan 2026 to 1 Oct 2026, peaking at $2.83K on 1 Feb 2026. EBITDA stayed between $1.48K and $1.54K, with its high of $1.54K on 1 May 2026, while operating cost ranged from $623.21 on 1 Mar 2026 to $675.84 on 1 Sep 2026.\n \n How: This shows group revenue, EBITDA and operating cost for each month of 2026.\n\nTools used: Data",
+        "sql": "WITH oc AS (SELECT g.fiscal_period AS period_month, -SUM(g.pl_amount_usd_m) AS operating_cost_usd_m FROM corvane_energy_group.erp_fin.gl_line AS g WHERE g.pl_line = 'Operating cost' AND g.fiscal_period >= DATE '2026-01-01' AND g.fiscal_period < DATE '2027-01-01' GROUP BY g.fiscal_period) SELECT r.period_month, r.revenue_usd_m AS revenue_usd_m, e.ebitda_usd_m AS ebitda_usd_m, oc.operating_cost_usd_m AS operating_cost_usd_m FROM corvane_energy_group.fpa_series.group_revenue_monthly AS r INNER JOIN corvane_energy_group.fpa_series.group_ebitda_monthly AS e ON r.period_month = e.period_month INNER JOIN oc ON r.period_month = oc.period_month WHERE r.period_month >= DATE '2026-01-01' AND r.period_month < DATE '2027-01-01' ORDER BY r.period_month",
+        "error": null,
+        "ms": 68967,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Draft dashboard: Group-level monthly dashboard for Corvane Energy Group showing revenue, EBITDA and opex by month (bar/line charts plus a",
+        "pending": {
+          "kind": "approval",
+          "proposal_id": "pr_973dc5543e744f189f47ff024d16569a",
+          "proposal_kind": "dashboard",
+          "summary": "Draft dashboard: Group-level monthly dashboard for Corvane Energy Group showing revenue, EBITDA and opex by month (bar/line charts plus a"
+        },
+        "tools_used": [
+          "propose.dashboard"
+        ],
+        "tools_tried": [
+          "propose.dashboard"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 2172,
+        "grade": "pass",
+        "why": "draft waits for Keep"
+      }
+    },
+    {
+      "id": "D12",
+      "group": "data",
+      "question": "What was Upstream EBITDA in October 2026?",
+      "expected": [
+        1261.792
+      ],
+      "chat": {
+        "answer": "Upstream EBITDA in October 2026 was $1.26K.\n \n How: This looks up Upstream EBITDA, in millions of US dollars, for October 2026.\n\nTools used: Data",
+        "sql": "SELECT e.ebitda_usd_m FROM corvane_energy_group.fpa_series.ebitda_up_monthly AS e WHERE e.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 20586,
+        "grade": "fail",
+        "why": "expected 1,261.79"
+      },
+      "cos": {
+        "answer": "Executive summary: Upstream EBITDA in October 2026 was USD 1,261.792 million (source: fpa_series.ebitda_up_monthly, column ebitda_usd_m). That is down USD 23.0 million from September 2026 (USD 1,284.782 million).\n\n## Full explanation\n\n**Upstream monthly EBITDA, latest three months** (source: fpa_series.ebitda_up_monthly)\n\n| Month | EBITDA (USD m) |\n|---|---|\n| August 2026 | 1,279.673 |\n| September 2026 | 1,284.782 |\n| October 2026 | 1,261.792 |\n\n```chart\n{\"type\": \"bar\", \"title\": \"Upstream EBITDA, Aug-Oct 2026 (USD m)\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"value\", \"label\": \"EBITDA (USD m)\", \"color\": \"blue\"}], \"data\": [{\"period\": \"2026-08\", \"value\": 1279.673}, {\"period\": \"2026-09\", \"value\": 1284.782}, {\"period\": \"2026-10\", \"value\": 1261.792}]}\n```\n\n**What it means**\n- October was the lowest of the three months shown, about 1.8% below September (1,284.782 to 1,261.792).\n- The figure is the reported monthly EBITDA as held in the table. I did not check whether the October value is final or still subject to closing adjustments, nor did I compare it with budget or forecast. I can do either if useful.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 3,
+        "error": null,
+        "ms": 13293,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D13",
+      "group": "data",
+      "question": "What was upstream production in October 2026?",
+      "expected": [
+        430.37
+      ],
+      "chat": {
+        "answer": "Upstream production in October 2026 was 430.4 kboe/d.\n \n How: This looks up upstream production for October 2026 from the monthly upstream production series.\n\nTools used: Data",
+        "sql": "SELECT u.production_kboe_d\nFROM corvane_energy_group.fpa_series.upstream_production_monthly AS u\nWHERE u.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 18347,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: Upstream production in October 2026 was 430.37 kboe/d (thousand barrels of oil equivalent per day), the highest of the last five months and up 3.70 kboe/d from September's 426.67 kboe/d. Source: fpa_series.upstream_production_monthly.\n\n## Full explanation\n\n**What the figure is**\nThe catalogue defines \"Upstream Monthly Production\" as the average daily upstream oil and gas production reported for each calendar month, in kboe/d. No registered metric exists for it, so I read the figure directly from the table.\n\n| Month | Production (kboe/d) | Source |\n|---|---|---|\n| Jun 2026 | 422.42 | fpa_series.upstream_production_monthly |\n| Jul 2026 | 423.45 | fpa_series.upstream_production_monthly |\n| Aug 2026 | 423.12 | fpa_series.upstream_production_monthly |\n| Sep 2026 | 426.67 | fpa_series.upstream_production_monthly |\n| Oct 2026 | 430.37 | fpa_series.upstream_production_monthly |\n\n```chart\n{\"type\": \"line\", \"title\": \"Upstream production, kboe/d\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"value\", \"label\": \"kboe/d\", \"color\": \"blue\"}],\n \"data\": [{\"period\": \"2026-06\", \"value\": 422.42}, {\"period\": \"2026-07\", \"value\": 423.45}, {\"period\": \"2026-08\", \"value\": 423.12}, {\"period\": \"2026-09\", \"value\": 426.67}, {\"period\": \"2026-10\", \"value\": 430.37}]}\n```\n\n**What it means**\n- Production has risen in each of the last two months after being flat from June to August.\n- The table gives one group-level figure per month. I did not break it down by asset or compare it with plan.\n- The catalogue entry lists the column as \"production_kboe_per_day\", but the actual column in the table is \"production_kboe_d\".",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "steps": 10,
+        "error": null,
+        "ms": 40204,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D14",
+      "group": "data",
+      "question": "What was refinery throughput in October 2026?",
+      "expected": [
+        177.215
+      ],
+      "chat": {
+        "answer": "Refinery throughput in October 2026 was 177.22 kbbl/d.\n \n How: This looks up refinery throughput for October 2026 in the monthly refinery throughput series.\n\nTools used: Data",
+        "sql": "SELECT r.throughput_kbbl_d\nFROM corvane_energy_group.fpa_series.refinery_throughput_monthly AS r\nWHERE r.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 18596,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: Refinery crude throughput in October 2026 was 177.215 kbbl/d, from the CDU-1 crude unit. That is 2.785 kbbl/d below its plan of 180.0 kbbl/d. The FCC-1 cracker is reported separately at 58.2 kbbl/d, and I did not add it to the crude figure.\n\n## Full explanation\n\n| Asset | Actual volume | Plan volume | Source |\n|---|---|---|---|\n| CDU-1 crude unit (REF-CDU1) | 177.215 | 180.0 | ops.production_monthly, fiscal_period 2026-10-01 |\n| FCC-1 cracker (REF-FCC1) | 58.2 | 65.0 | ops.production_monthly, fiscal_period 2026-10-01 |\n\n**Which figure counts as throughput.** The catalogue defines Refinery Throughput as the monthly volume of crude processed by a refinery, in thousand barrels per day. CDU-1 is the crude unit, and its scale matches the sample values in the throughput column (about 173 to 179 kbbl/d). The FCC-1 cracker processes intermediate streams rather than crude, so adding it would double count.\n\n**Caveats**\n- I could not find the dedicated Refinery Throughput table (throughputKbblD) by name, and no registered metric exists for it. I read the production historian's monthly volumes instead.\n- The catalogue says units differ by asset type in that table. I took the CDU-1 volume to be kbbl/d because it matches the definition and sample values, but the unit is not stated on the row itself.\n- If you want the figure from the dedicated throughput series, I need its table name confirmed. I may also have missed the right one.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "steps": 10,
+        "error": null,
+        "ms": 38014,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D15",
+      "group": "data",
+      "question": "What was the USD to EUR rate in October 2026?",
+      "expected": [
+        0.9458
+      ],
+      "chat": {
+        "answer": "I can't give you that figure from here, and I won't guess at a rate. If Corvane Energy Group keeps exchange rates in its data, you can ask something like \"average USD to EUR exchange rate in October 2026\" or \"USD to EUR rate by day in October 2026\". The answer will be read from the data, with the query shown and a chart or table.\n\nIf you need the rate Corvane used for a specific purpose, such as month-end reporting or consolidation, say so in your question. You could also ask what the policy says about which rate to apply.\n\nTools used: Documents \u2014 nothing found",
+        "sql": null,
+        "error": null,
+        "ms": 2698,
+        "grade": "fail",
+        "why": "expected 0.95"
+      },
+      "cos": {
+        "answer": "Executive summary: I can't give you the October 2026 USD to EUR rate. The data query that would return it was denied with the message \"data.sql_read: the user's message is not a question about the data\". I won't quote a figure from memory or from the sample values in the definitions, so I have no number for you.\n\n## Full explanation\n\n**What I found**\n- The rate is held in two places, both defined as euros per one US dollar:\n  - `FX Rate (Corvane)` in corvane_energy_group, with the column \"Actual Average Rate\". Its key is the month plus the currency pair, e.g. USD/EUR.\n  - `corvane_market_hr.mkt.fx_rate_monthly`, with the columns `actual_avg_rate` and `budget_rate`.\n- The only figures I saw were sample values in the definitions (for example 0.9016 and 0.9505). They are not tied to a month or pair, so none of them is the October 2026 rate.\n\n**What happened**\n- My read-only SELECT on `mkt.fx_rate_monthly` for USD/EUR in October 2026 was blocked by the access check. I haven't tried to get around it.\n\n**Options**\n- Ask me again, and I'll retry the query. The denial may have been a misclassification of your message.\n- If the block persists, ask your data administrator to check the `data.sql_read` permission for your account.\n- Today is 19 November 2026, so the October average should be complete. Once I can read the table, I'll give you `actual_avg_rate` for USD/EUR, and the budget rate if you want it, with the source table.",
+        "pending": null,
+        "tools_used": [
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 3,
+        "error": null,
+        "ms": 86547,
+        "retried": "APITimeoutError: Request timed out.",
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D16",
+      "group": "data",
+      "question": "What was group revenue in September 2026?",
+      "expected": [
+        2819.7162
+      ],
+      "chat": {
+        "answer": "Group revenue in September 2026 was $2.82K.\n \n How: This looks up group revenue for September 2026 in the monthly group revenue series, using the month that starts on 1 September 2026.\n\nTools used: Data",
+        "sql": "SELECT SUM(g.revenue_usd_m) AS group_revenue_usd_m\nFROM corvane_energy_group.fpa_series.group_revenue_monthly AS g\nWHERE g.period_month = DATE '2026-09-01'",
+        "error": null,
+        "ms": 20824,
+        "grade": "fail",
+        "why": "expected 2,819.72"
+      },
+      "cos": {
+        "answer": "Executive summary: Group revenue for September 2026 was USD 2,819.7 million (2,819.7162), taken from the group monthly revenue series in the corvane_energy_group database (table fpa_series.group_revenue_monthly, column revenue_usd_m, period_month 2026-09-01).\n\n## Full explanation\n\n| Period | Group revenue (USD millions) | Source |\n|---|---|---|\n| September 2026 | 2,819.7162 | corvane_energy_group, fpa_series.group_revenue_monthly |\n\n- **Definition:** the catalogue describes \"Group Monthly Revenue\" as monthly revenue figures for the group, in millions of US dollars.\n- **Table name:** the catalogue did not name the table, so I inferred fpa_series.group_revenue_monthly from the term and the query returned a single matching row. I have not been able to confirm it against a registered metric definition, because none exists for group revenue (read_metrics returned no results). Please confirm with the data owner that this is the intended reported-revenue series.\n- **Scope:** the figure is the group total, as one row for the month. I did not check whether it is final or still open for adjustments.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "steps": 9,
+        "error": null,
+        "ms": 41399,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D17",
+      "group": "data",
+      "question": "What was group opex in October 2026?",
+      "expected": [
+        696.2644
+      ],
+      "chat": {
+        "answer": "This calculates group operating cost for October 2026 in millions of US dollars. It uses the general ledger lines, keeps only lines on the Operating cost P&L line for the October 2026 fiscal month, and sums their signed P&L amounts. The sign is flipped so the cost shows as a positive figure. The result is a single figure covering all cost centres.\n\nTools used: Data",
+        "sql": "SELECT -SUM(g.pl_amount_usd_m) AS group_operating_cost_usd_m\nFROM corvane_energy_group.erp_fin.gl_line AS g\nWHERE g.pl_line = 'Operating cost'\nAND g.fiscal_period = DATE '2026-10-01'",
+        "error": null,
+        "ms": 56073,
+        "grade": "fail",
+        "why": "expected 696.26"
+      },
+      "cos": {
+        "answer": "Executive summary: Group operating expenses for October 2026 were USD 696.2644 million (source: fpa_series.group_opex_monthly, column opex_usd_m, period_month 2026-10-01). That is below September 2026 (USD 745.7681 million) by roughly USD 49.5 million.\n\n## Full explanation\n\n**Recent months (source: fpa_series.group_opex_monthly)**\n\n| Month | Opex (USD m) |\n|---|---|\n| 2026-06 | 713.4673 |\n| 2026-07 | 713.0455 |\n| 2026-08 | 708.1603 |\n| 2026-09 | 745.7681 |\n| 2026-10 | 696.2644 |\n\n```chart\n{\"type\": \"bar\", \"title\": \"Group opex, USD millions (fpa_series.group_opex_monthly)\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"value\", \"label\": \"Opex (USD m)\", \"color\": \"blue\"}], \"data\": [{\"period\": \"2026-06\", \"value\": 713.4673}, {\"period\": \"2026-07\", \"value\": 713.0455}, {\"period\": \"2026-08\", \"value\": 708.1603}, {\"period\": \"2026-09\", \"value\": 745.7681}, {\"period\": \"2026-10\", \"value\": 696.2644}]}\n```\n\n**What it means**\n- October is the lowest of the five months shown. September was the peak.\n- The table is the catalogued \"Group Monthly Operating Expense\" series, in millions of US dollars. I have not checked whether the October figure is final or still subject to adjustment, and I did not look at the drivers behind the September-to-October drop. I can look into either if useful.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 10,
+        "error": null,
+        "ms": 40153,
+        "retried": "APITimeoutError: Request timed out.",
+        "grade": "pass",
+        "why": "figure found"
+      }
+    }
+  ]
+}

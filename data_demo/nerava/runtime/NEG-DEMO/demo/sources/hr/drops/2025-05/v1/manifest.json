@@ -1,0 +1,14 @@
+{
+  "delivered_at": "2025-06-03T09:00:00Z",
+  "drop_id": "HRDROP-2025-05-v1",
+  "files": {
+    "headcount.csv": "59f5662f2b6ba64f8b8db5fbb284806b9f7c3fdbef9f1d8a4400338736d800e2",
+    "movements.csv": "f8ca738ba850d8dddd19b5cc50fd49b79a3e990bf5c96542ca76395911ae429d",
+    "payroll_actual.csv": "f20787b14668512620ebf6b69279ac981f4f6448c97d21f34ba4034ef2b57dd6",
+    "payroll_plan.csv": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe",
+    "positions.parquet": "73fabf8e6b497224ea2bcce250ebe1e27a6cc643c99cf5c64efd127345f937d8"
+  },
+  "label": "SYNTHETIC DEMO",
+  "period": "2025-05",
+  "version": 1
+}

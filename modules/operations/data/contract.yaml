@@ -1,0 +1,218 @@
+# The data the Operations module reads. An organisation's binding provides each entity as a SQL CTE with at least
+# these columns; the module's dashboards read nothing else. Column meanings are read from the column names
+# (Azirra's warehouse carries no column comments); refine them when the module is reworked.
+entities:
+  downtime_event:
+    description: Downtime event.
+    key: downtime_id
+    columns:
+      downtime_id:
+        type: text
+        meaning: Downtime (identifier)
+      equipment_id:
+        type: text
+        meaning: Equipment (identifier)
+      well_id:
+        type: text
+        meaning: Well (identifier)
+      start_date:
+        type: date
+        meaning: Start date
+      duration_hours:
+        type: number
+        meaning: Duration, hours
+      downtime_category:
+        type: text
+        meaning: Downtime category
+      cause:
+        type: text
+        meaning: Cause
+  equipment:
+    description: Equipment.
+    key: equipment_id
+    columns:
+      equipment_id:
+        type: text
+        meaning: Equipment (identifier)
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      equipment_class:
+        type: text
+        meaning: Equipment class
+      equipment_name:
+        type: text
+        meaning: Equipment name
+  facility:
+    description: Facility.
+    key: facility_id
+    columns:
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      facility_name:
+        type: text
+        meaning: Facility name
+      facility_type:
+        type: text
+        meaning: Facility type
+      division_id:
+        type: text
+        meaning: Division (identifier)
+  maintenance_work_order:
+    description: Maintenance work order.
+    key: work_order_id
+    columns:
+      work_order_id:
+        type: text
+        meaning: Work order (identifier)
+      equipment_id:
+        type: text
+        meaning: Equipment (identifier)
+      well_id:
+        type: text
+        meaning: Well (identifier)
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      work_type:
+        type: text
+        meaning: Work type
+      due_date:
+        type: date
+        meaning: Due date
+      start_date:
+        type: date
+        meaning: Start date
+      completed_date:
+        type: date
+        meaning: Completed date
+      status:
+        type: text
+        meaning: Status
+  flaring_daily:
+    description: Flaring daily.
+    columns:
+      flare_date:
+        type: date
+        meaning: Flare date
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      non_routine_flared_mscf:
+        type: number
+        meaning: Non routine flared, Mscf
+  gas_throughput_daily:
+    description: Gas throughput daily.
+    columns:
+      flow_date:
+        type: date
+        meaning: Flow date
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      inlet_mmscf:
+        type: number
+        meaning: Inlet, MMscf
+      fuel_gas_mmscf:
+        type: number
+        meaning: Fuel gas, MMscf
+      shrinkage_mmscf:
+        type: number
+        meaning: Shrinkage, MMscf
+      flared_mmscf:
+        type: number
+        meaning: Flared, MMscf
+      sales_gas_mmscf:
+        type: number
+        meaning: Sales gas, MMscf
+      available_capacity_mmscf_d:
+        type: number
+        meaning: Available capacity, MMscf per day
+      nameplate_capacity_mmscf_d:
+        type: number
+        meaning: Nameplate capacity, MMscf per day
+      compressor_available_hours:
+        type: number
+        meaning: Compressor available, hours
+      compressor_calendar_hours:
+        type: integer
+        meaning: Compressor calendar, hours
+  sensor_reading:
+    description: Sensor reading.
+    columns:
+      reading_time_utc:
+        type: timestamp
+        meaning: Reading time, UTC
+      equipment_id:
+        type: text
+        meaning: Equipment (identifier)
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      vibration_mm_s:
+        type: number
+        meaning: Vibration, mm/s
+  field:
+    description: Field.
+    key: field_id
+    columns:
+      field_id:
+        type: text
+        meaning: Field (identifier)
+      field_name:
+        type: text
+        meaning: Field name
+      division_id:
+        type: text
+        meaning: Division (identifier)
+  production_daily:
+    description: Production daily.
+    columns:
+      well_id:
+        type: text
+        meaning: Well (identifier)
+      field_id:
+        type: text
+        meaning: Field (identifier)
+      prod_date:
+        type: date
+        meaning: Prod date
+      oil_bbl:
+        type: number
+        meaning: Oil, barrels
+      gas_mscf:
+        type: number
+        meaning: Gas, Mscf
+      hours_on:
+        type: number
+        meaning: Hours on
+      well_status:
+        type: text
+        meaning: Well status
+  well:
+    description: Well.
+    key: well_id
+    columns:
+      well_id:
+        type: text
+        meaning: Well (identifier)
+      field_id:
+        type: text
+        meaning: Field (identifier)
+      well_name:
+        type: text
+        meaning: Well name
+      lift_method:
+        type: text
+        meaning: Lift method
+  division:
+    description: Division.
+    key: division_id
+    columns:
+      division_id:
+        type: text
+        meaning: Division (identifier)
+      division_name:
+        type: text
+        meaning: Division name

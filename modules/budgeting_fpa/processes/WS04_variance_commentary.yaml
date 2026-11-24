@@ -1,0 +1,111 @@
+# W4 · Variance & Commentary — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: Actuals accepted (W3.4). Frequency: Monthly. Outcome: Accepted commentary per material variance.
+# Rules: Every material variance needs accepted commentary before the interval is approved; commentary without a source link is not accepted.
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws04_variance_commentary
+title: Variance & Commentary
+module_id: budgeting_fpa
+template_key: WS4
+family: budgeting_fpa_workspaces
+description: 'Trigger: Actuals accepted (W3.4). Frequency: Monthly. Outcome: Accepted commentary per material variance.'
+output: Accepted commentary per material variance
+startable_by:
+- fpa_analyst
+- head_fpa
+steps:
+- key: start
+  type: START
+  next: worklist
+- key: worklist
+  stage: Variance worklist
+  title: Variance worklist
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Selects and ranks the variances above materiality.'
+  type: HUMAN_FORM
+  form: &id001
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: detail
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: detail
+  stage: Variance detail
+  title: Variance detail
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Decomposes by driver, flags misclassification.'
+  type: HUMAN_FORM
+  form: *id001
+  next: draft
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: draft
+  stage: Draft commentary
+  title: Draft commentary
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: The Variance & Commentary Agent drafts what changed, why, temporary or structural, full-year
+    effect and action, with citations.'
+  type: HUMAN_FORM
+  form: *id001
+  next: owner
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: owner
+  stage: Budget owner input
+  title: Budget owner input
+  assignee:
+    role: budget_owner
+  due_in_days: 3
+  type: HUMAN_FORM
+  form: *id001
+  next: accept
+- key: accept
+  stage: Accept commentary
+  title: G1 · Accept; feeds W5 and W7
+  assignee:
+    role: head_fpa
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Checks the text against the numbers.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Accept; feeds W5 and W7
+    postgate_review: required
+    agent: workflow_review
+    rework: draft
+  routes:
+  - key: approve
+    title: Accept
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: draft
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: done
+  type: END

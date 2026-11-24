@@ -1,0 +1,34 @@
+# Scenario definitions (data). Fixture B uses the three 2027 planning decks; the batch calculation lives in
+# analytics/scenario.py and reads every input from the canonical layer. No optimiser, no typed outcomes.
+scenarios:
+  - id: SCN-2027-LOW
+    name: Brent low case 2027
+    deck_id: PD27-LOW
+    plan_version: BUD-2027-WRK
+    capex_deferral_rule: "if Brent < 70 USD/bbl defer 25% of discretionary 2027 capex (EXPANSION/SUSTAINING AFEs + unapproved envelope)"
+    sensitivities:
+      - {driver: BRENT, shock: "+1 USD/bbl", measure: oil revenue, method: "net sold oil bbl x 1"}
+  - id: SCN-2027-BASE
+    name: Brent base case 2027
+    deck_id: PD27-BASE
+    plan_version: BUD-2027-WRK
+    capex_deferral_rule: "none (Brent >= 70)"
+    sensitivities:
+      - {driver: BRENT, shock: "+1 USD/bbl", measure: oil revenue, method: "net sold oil bbl x 1"}
+  - id: SCN-2027-HIGH
+    name: Brent high case 2027
+    deck_id: PD27-HIGH
+    plan_version: BUD-2027-WRK
+    capex_deferral_rule: "none (Brent >= 70)"
+    sensitivities:
+      - {driver: BRENT, shock: "+1 USD/bbl", measure: oil revenue, method: "net sold oil bbl x 1"}
+assumptions:
+  cash_tax_rate_on_ebitda: 0.12        # simplified cash tax for the scenario script (statutory tax is out of scope)
+  working_capital_days_change: 0       # no working-capital swing assumed in the scenario
+  covenant_max_net_debt_to_ebitda: 3.0
+  discretionary_capex_types: [EXPANSION, SUSTAINING]   # plus the unapproved 2027 capital envelope (plan capex lines without WBS)
+  planned_shareholder_distribution_usd: 2.0e9          # 2027 treasury planning input (no payment is executed anywhere)
+  deferral_threshold_brent: 70.0
+  deferral_share: 0.25
+  reforecast_trigger_usd_bbl: 5.0
+  reforecast_trigger_days: 20

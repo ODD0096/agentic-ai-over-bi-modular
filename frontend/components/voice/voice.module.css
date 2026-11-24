@@ -1,0 +1,539 @@
+/* Voice mode in the ECL Narrator house style (violet, lime, ink; light). Logical properties: in Arabic
+   the agent stands on the right; on a phone it takes the top quarter. */
+.voice {
+	--violet: var(--ff-accent);
+	--lime: var(--ff-lime);
+	--ink: var(--ff-fg);
+	--muted: var(--ff-fg-muted);
+	--line: var(--ff-border);
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	display: grid;
+	grid-template-columns: minmax(240px, 25%) minmax(0, 1fr);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	font-family: var(--font-ff), 'Inter Tight', system-ui, sans-serif;
+	animation: voiceIn 0.22s ease-out;
+}
+@keyframes voiceIn {
+	from {
+		opacity: 0;
+		transform: scale(0.99);
+	}
+}
+
+/* ---- the agent's quarter ---- */
+.stageCol {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px 16px;
+	background: radial-gradient(
+		120% 70% at 50% 30%,
+		var(--ff-surface) 0%,
+		var(--ff-accent-soft) 55%,
+		var(--ff-accent-soft) 100%
+	);
+	border-inline-end: 1px solid var(--ff-accent-border);
+	overflow: hidden;
+	cursor: default;
+}
+.stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+}
+.stageFigure {
+	position: relative;
+	width: min(100%, 58vh, 340px);
+	aspect-ratio: 1;
+}
+.ring {
+	position: absolute;
+	inset-inline: 10%;
+	bottom: 2%;
+	height: 16%;
+	border-radius: 50%;
+	background: radial-gradient(
+		closest-side,
+		color-mix(in srgb, var(--ff-accent) 35%, transparent),
+		color-mix(in srgb, var(--ff-accent) 0%, transparent)
+	);
+	transition:
+		opacity 0.12s linear,
+		transform 0.12s linear;
+}
+.stage[data-state='speaking'] .ring {
+	background: radial-gradient(
+		closest-side,
+		color-mix(in srgb, var(--ff-lime) 55%, transparent),
+		color-mix(in srgb, var(--ff-lime) 0%, transparent)
+	);
+}
+.breathe,
+.sway,
+.bob {
+	position: absolute;
+	inset: 0;
+	transform-origin: 50% 92%;
+}
+.breathe {
+	animation: breathe 3.8s ease-in-out infinite;
+}
+.sway {
+	animation: sway 7s ease-in-out infinite;
+	transition: transform 0.4s ease;
+}
+.lean {
+	transform: rotate(-2.2deg) translateX(-2%);
+}
+.bob {
+	transition: transform 0.08s linear;
+}
+@keyframes breathe {
+	50% {
+		transform: scale(1.012, 1.018);
+	}
+}
+@keyframes sway {
+	25% {
+		transform: rotate(-1deg);
+	}
+	75% {
+		transform: rotate(1deg);
+	}
+}
+.figureBox {
+	position: absolute;
+	inset: 0;
+}
+.figureImg,
+.face {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	user-select: none;
+	pointer-events: none;
+}
+.figureImg {
+	object-fit: contain;
+	filter: drop-shadow(0 18px 24px rgba(60, 0, 140, 0.16));
+}
+.pictureBox {
+	position: absolute;
+	inset: 12%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.08s linear;
+}
+.lid {
+	transform-box: fill-box;
+	transform-origin: 50% 0%;
+	transform: scaleY(0);
+	animation: blink 5.2s infinite;
+}
+.lid:nth-of-type(2) {
+	animation-delay: 0.02s;
+}
+@keyframes blink {
+	0%,
+	93%,
+	100% {
+		transform: scaleY(0);
+	}
+	95.5% {
+		transform: scaleY(1);
+	}
+}
+.mouthOn {
+	opacity: 1;
+	transition: opacity 0.06s linear;
+}
+.mouthOff {
+	opacity: 0;
+	transition: opacity 0.12s linear;
+}
+.thought {
+	position: absolute;
+	top: 4%;
+	inset-inline-end: 6%;
+	display: flex;
+	gap: 5px;
+	padding: 9px 12px;
+	border-radius: 999px;
+	background: var(--ff-surface);
+	box-shadow: 0 6px 18px rgba(60, 0, 140, 0.14);
+	z-index: 2;
+}
+.thought i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--violet);
+	animation: dot 1.1s ease-in-out infinite;
+}
+.thought i:nth-child(2) {
+	animation-delay: 0.15s;
+}
+.thought i:nth-child(3) {
+	animation-delay: 0.3s;
+}
+@keyframes dot {
+	50% {
+		opacity: 0.25;
+		transform: translateY(-3px);
+	}
+}
+.stageName {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+}
+.stageName b {
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+}
+.statusDot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ff-track);
+}
+.stage[data-state='listening'] .statusDot {
+	background: var(--violet);
+	animation: dot 1.2s ease-in-out infinite;
+}
+.stage[data-state='thinking'] .statusDot {
+	background: #8b5cf6;
+	animation: dot 0.8s ease-in-out infinite;
+}
+.stage[data-state='speaking'] .statusDot {
+	background: var(--lime);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ff-lime) 30%, transparent);
+}
+
+/* ---- the conversation ---- */
+.talk {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+.talkHead {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 20px;
+}
+.live {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ff-accent-text);
+}
+.liveDot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #e5484d;
+	animation: dot 1.6s ease-in-out infinite;
+}
+.timer {
+	font-variant-numeric: tabular-nums;
+	color: var(--ff-fg-muted);
+	font-size: 0.86rem;
+}
+.iconBtn {
+	margin-inline-start: auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	cursor: pointer;
+}
+.transcript {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 12px max(20px, 6%) 24px;
+	scroll-behavior: smooth;
+}
+.transcript > :first-child {
+	margin-top: auto;
+}
+.you {
+	align-self: flex-end;
+	max-width: min(80%, 620px);
+	margin: 0;
+	padding: 10px 16px;
+	border-radius: 22px 22px 6px 22px;
+	background: var(--ff-accent-soft);
+	color: var(--ff-fg);
+	font-size: 1.05rem;
+	line-height: 1.45;
+}
+html[dir='rtl'] .you {
+	border-radius: 22px 22px 22px 6px;
+}
+.interim {
+	color: #8a8496;
+	background: var(--ff-accent-soft);
+}
+.agentLine {
+	margin: 0;
+	max-width: 760px;
+	font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+	line-height: 1.5;
+	letter-spacing: -0.005em;
+}
+.caret {
+	display: inline-block;
+	width: 0.5em;
+	height: 1em;
+	margin-inline-start: 4px;
+	vertical-align: -0.12em;
+	border-radius: 2px;
+	background: var(--lime);
+	animation: dot 0.9s ease-in-out infinite;
+}
+.thinking {
+	display: flex;
+	gap: 6px;
+	margin: 0;
+}
+.thinking span {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #c9b8f5;
+	animation: dot 1s ease-in-out infinite;
+}
+.thinking span:nth-child(2) {
+	animation-delay: 0.15s;
+}
+.thinking span:nth-child(3) {
+	animation-delay: 0.3s;
+}
+.captionsOff {
+	margin: auto 0 0;
+	color: var(--ff-fg-muted);
+	font-size: 0.9rem;
+}
+.notice {
+	margin: 0 max(20px, 6%) 10px;
+	padding: 10px 14px;
+	border-radius: 14px;
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+	font-size: 0.86rem;
+	line-height: 1.4;
+}
+.typeRow {
+	display: flex;
+	gap: 8px;
+	margin: 0 max(20px, 6%) 10px;
+	padding: 6px 6px 6px 16px;
+	padding-inline: 16px 6px;
+	border: 1px solid var(--ff-border);
+	border-radius: 999px;
+	background: var(--ff-surface);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.typeRow input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	font: inherit;
+	font-size: 0.98rem;
+	outline: none;
+	background: transparent;
+}
+.sendBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	border: 0;
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+	cursor: pointer;
+}
+.sendBtn:disabled {
+	background: var(--ff-track);
+	cursor: default;
+}
+.controls {
+	display: flex;
+	justify-content: center;
+	gap: 22px;
+	padding: 8px 16px 4px;
+}
+.ctl {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: var(--ff-fg);
+	cursor: pointer;
+}
+.ctl > span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 58px;
+	height: 58px;
+	border-radius: 50%;
+	background: var(--ff-surface-2);
+	transition:
+		background 0.15s ease,
+		transform 0.15s ease;
+}
+.ctl:hover > span {
+	transform: translateY(-1px);
+}
+.ctl small {
+	font-size: 0.74rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+}
+.ctlOn > span {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+}
+.ctlOff > span {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.ctlEnd > span {
+	background: #e5484d;
+	color: #fff;
+}
+.ctl:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.ctl:focus-visible > span,
+.iconBtn:focus-visible,
+.sendBtn:focus-visible {
+	outline: 2px solid var(--violet);
+	outline-offset: 3px;
+}
+.hint {
+	margin: 4px 0 14px;
+	text-align: center;
+	font-size: 0.76rem;
+	color: var(--ff-fg-muted);
+}
+
+/* ---- read aloud (a message's action row) ---- */
+.readAloud {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	border: 0;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+}
+.readAloud:hover,
+.readAloud[aria-pressed='true'] {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+}
+.readAloud:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+
+/* ---- phones: the agent takes the top quarter ---- */
+@media (max-width: 720px) {
+	.voice {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: 25vh minmax(0, 1fr);
+	}
+	.stageCol {
+		padding: 8px 12px;
+		border-inline-end: 0;
+		border-bottom: 1px solid var(--ff-accent-border);
+	}
+	.stage {
+		flex-direction: row;
+		justify-content: center;
+		gap: 12px;
+	}
+	.stageFigure {
+		width: min(19vh, 46vw);
+	}
+	.stageName {
+		align-items: flex-start;
+	}
+	.controls {
+		gap: 18px;
+	}
+	.ctl > span {
+		width: 52px;
+		height: 52px;
+	}
+}
+.stageCompact .stageFigure {
+	width: min(19vh, 46vw);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.voice,
+	.breathe,
+	.sway,
+	.lid,
+	.thought i,
+	.statusDot,
+	.liveDot,
+	.caret,
+	.thinking span {
+		animation: none !important;
+	}
+	.bob,
+	.ring {
+		transition: none;
+	}
+}
+
+/* an answer's chart or key figures under its spoken line */
+.visual {
+	margin: 6px 0 14px;
+	max-width: 760px;
+}

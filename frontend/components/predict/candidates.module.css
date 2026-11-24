@@ -1,0 +1,399 @@
+/* Opportunity cards and their detail sheet, in an Apple-like style: quiet white cards with soft depth, system type,
+   generous radius, capsule controls, an inset grouped list in the sheet. */
+
+.grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 14px;
+}
+.card {
+	position: relative;
+	background: var(--ff-surface);
+	border-radius: 20px;
+	padding: 16px 16px 14px;
+	box-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.3),
+		0 6px 20px rgba(0, 0, 0, 0.3);
+	border: 0.5px solid var(--ff-border);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
+	font-family:
+		-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Tight', 'Geist', system-ui,
+		sans-serif;
+}
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		0 2px 4px rgba(0, 0, 0, 0.3),
+		0 12px 32px rgba(0, 0, 0, 0.3);
+}
+.hit {
+	position: absolute;
+	inset: 0;
+	border: 0;
+	background: transparent;
+	border-radius: inherit;
+	cursor: pointer;
+}
+.hit:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+.head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+.kind {
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--ff-fg-muted);
+	text-transform: uppercase;
+}
+.title {
+	margin: 0;
+	font-size: 1.02rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	color: var(--ff-fg);
+}
+.summary {
+	margin: 0;
+	font-size: 0.82rem;
+	line-height: 1.4;
+	color: var(--ff-fg-muted);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	background: var(--ff-surface-2);
+	border-radius: 12px;
+	padding: 8px 4px;
+	margin-top: 2px;
+}
+.facts span {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--ff-fg);
+	text-align: center;
+	min-width: 0;
+}
+.facts span + span {
+	border-left: 0.5px solid var(--ff-border);
+}
+.facts small {
+	font-size: 0.66rem;
+	font-weight: 500;
+	color: var(--ff-fg-muted);
+}
+.facts em {
+	font-style: normal;
+	text-transform: capitalize;
+}
+.risk_low {
+	color: var(--ff-ok-text);
+}
+.risk_medium {
+	color: var(--ff-warn-text);
+}
+.risk_high {
+	color: var(--ff-bad-text);
+}
+.pill {
+	font-size: 0.68rem;
+	font-weight: 600;
+	padding: 3px 9px;
+	border-radius: 99px;
+	white-space: nowrap;
+}
+.pill_ok {
+	background: rgba(52, 199, 89, 0.14);
+	color: var(--ff-ok-text);
+}
+.pill_warn {
+	background: rgba(255, 149, 0, 0.14);
+	color: var(--ff-warn-text);
+}
+.pill_bad {
+	background: rgba(255, 59, 48, 0.12);
+	color: var(--ff-bad-text);
+}
+.actions {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: 8px;
+	margin-top: 4px;
+}
+.primary,
+.ghost {
+	white-space: nowrap;
+	border: 0;
+	border-radius: 99px;
+	padding: 7px 14px;
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background 0.15s ease,
+		opacity 0.15s ease;
+}
+.primary {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+}
+.primary:hover:not(:disabled) {
+	background: #4a00b5;
+}
+.ghost {
+	background: var(--ff-surface-2);
+	color: var(--ff-fg);
+}
+.ghost:hover:not(:disabled) {
+	background: var(--ff-surface-3);
+}
+.primary:disabled,
+.ghost:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* the detail sheet */
+.scrim {
+	position: fixed;
+	inset: 0;
+	z-index: 70;
+	background: rgba(0, 0, 0, 0.28);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	animation: fade 0.18s ease;
+}
+.sheet {
+	width: min(520px, 100%);
+	max-height: calc(var(--ff-dvh) - 32px);
+	overflow-y: auto;
+	background: var(--ff-surface-2);
+	border-radius: 24px;
+	padding: 10px 18px 18px;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	font-family:
+		-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Tight', 'Geist', system-ui,
+		sans-serif;
+	animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (max-width: 560px) {
+	.scrim {
+		place-items: end stretch;
+		padding: 0;
+	}
+	.sheet {
+		border-radius: 24px 24px 0 0;
+		max-height: 88vh;
+	}
+}
+.grabber {
+	width: 36px;
+	height: 5px;
+	border-radius: 99px;
+	background: rgba(0, 0, 0, 0.16);
+	align-self: center;
+	margin-bottom: 4px;
+}
+.sheetHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 10px;
+}
+.sheetTitle {
+	margin: 2px 0 0;
+	font-size: 1.35rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ff-fg);
+}
+.close {
+	border: 0;
+	width: 30px;
+	height: 30px;
+	border-radius: 99px;
+	background: rgba(0, 0, 0, 0.06);
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	flex: none;
+	font-size: 0.8rem;
+}
+.lead {
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1.45;
+	color: var(--ff-fg);
+}
+.groupLabel {
+	margin: 6px 0 -4px 12px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--ff-fg-muted);
+}
+.group {
+	background: var(--ff-surface);
+	border-radius: 14px;
+	overflow: hidden;
+}
+.groupRow {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	gap: 12px;
+	padding: 10px 14px;
+	font-size: 0.84rem;
+	line-height: 1.35;
+}
+.groupRow + .groupRow {
+	border-top: 0.5px solid var(--ff-border);
+}
+.groupRow span:first-child {
+	color: var(--ff-fg-muted);
+}
+.groupRow span:last-child {
+	color: var(--ff-fg);
+	overflow-wrap: anywhere;
+}
+.groupText {
+	margin: 0;
+	padding: 10px 14px;
+	font-size: 0.84rem;
+	line-height: 1.45;
+	color: var(--ff-fg);
+}
+.foot {
+	margin: 2px 4px 0;
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted);
+}
+.sheetActions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 4px;
+}
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(14px) scale(0.98);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.scrim,
+	.sheet {
+		animation: none;
+		transition: none;
+	}
+}
+
+.pretest {
+	margin: 0;
+	font-size: 0.74rem;
+	line-height: 1.35;
+	padding: 6px 10px;
+	border-radius: 10px;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.pretestOk {
+	background: rgba(52, 199, 89, 0.1);
+	color: var(--ff-ok-text);
+}
+.pretestWarn {
+	background: rgba(255, 149, 0, 0.1);
+	color: var(--ff-warn-text);
+}
+
+/* the sheet scrolls; its groups keep their natural height */
+.sheet > * {
+	flex-shrink: 0;
+}
+a.ghost,
+a.primary {
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+}
+
+/* audit S3 / T2: the main action is ink (text on it the ink's own colour); a disabled button is a grey fill with
+   grey text — never a pale accent with white text */
+.primary {
+	background: var(--ff-solid);
+	border-color: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.primary:hover:not(:disabled) {
+	background: var(--ff-solid);
+	filter: brightness(1.12);
+}
+.primary:disabled,
+.ghost:disabled {
+	opacity: 1;
+	background: var(--ff-track);
+	border-color: var(--ff-border);
+	color: var(--ff-fg-faint);
+	filter: none;
+	box-shadow: none;
+	cursor: not-allowed;
+}
+/* the measured history as a small line (HistoryLine) */
+.history {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.history svg {
+	width: 100%;
+	height: 28px;
+	overflow: visible;
+}
+.history path {
+	fill: none;
+	stroke: var(--ff-fg);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+.history figcaption {
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted);
+}

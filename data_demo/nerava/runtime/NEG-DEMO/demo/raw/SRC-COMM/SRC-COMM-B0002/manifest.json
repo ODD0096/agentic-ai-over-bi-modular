@@ -1,0 +1,32 @@
+{
+  "batch_id": "SRC-COMM-B0002",
+  "checksum": "1a37135e7dd4feabc63b734b12ea6c0efd7d4c1a117cd760d71f2504adda7685",
+  "effective_period": "2026-11..2026-11",
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [],
+  "high_water_mark": "2026-11-13T04:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "liftings": 1,
+    "refinery_daily": 1,
+    "refinery_yields": 5,
+    "stock_daily": 11
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-COMM",
+  "status": "committed",
+  "table_hwm": {
+    "liftings": "2026-11-12T11:40:00Z",
+    "refinery_daily": "2026-11-13T04:00:00Z",
+    "refinery_yields": "2026-11-13T04:00:00Z",
+    "stock_daily": "2026-11-13T04:00:00Z"
+  },
+  "tables": {
+    "liftings": "46c12c6131b2043761484686e0430f8814e3865ef3c976a3bdef623e17d0f9de",
+    "refinery_daily": "70861eec53cb1043b1a35947b92ac7410c6d3e65c2fce7a66989f1df08d069e3",
+    "refinery_yields": "3614dfa1c17903fd66dfb40f39d6a86657f006c5e6752dbc2af54b7dc8cdea7c",
+    "stock_daily": "257a8adad64505a71a7c58d097f17464436a53edf145b1643d529b3c41eb233e"
+  }
+}

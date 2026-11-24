@@ -1,0 +1,404 @@
+/* Scenario Planning in the cockpit look (reference photos 07 and 10): the P&L variances card on the left, the drivers
+   panel on the right. Uses the cockpit tokens set on .root (cockpit.module.css). */
+
+/* The panel's colours, from the platform's theme tokens, so the panel draws the same inside the cockpit look and
+   inside the shared dashboard page, where cockpit.module.css's .root (which defined them) is not rendered: without
+   them the lines had no stroke and the best/worst band filled black (owner's Corvane review, 18 Nov 2026). */
+.tokens {
+	--c-ink: var(--ff-fg, #1c1c1f);
+	--c-ink-2: var(--ff-fg, #3c4149);
+	--c-muted: var(--ff-fg-muted, #8a8d93);
+	--c-faint: var(--ff-chart-axis, #b4b6bb);
+	--c-line: var(--ff-border, rgba(28, 28, 31, 0.07));
+	--c-track: var(--ff-surface-2, #ececea);
+	--c-card: var(--ff-surface, #ffffff);
+	--c-accent: #f2dc3b;
+	--c-accent-soft: rgba(242, 220, 59, 0.22);
+	--c-accent-line: #d9c225;
+	--c-good: var(--ff-ok-text, #2a8a5c);
+	--c-good-fill: var(--ff-ok-fill, #2f9e6a);
+	--c-bad: var(--ff-bad-text, #c53b3b);
+	--c-bad-fill: var(--ff-bad-fill, #e0452e);
+	--c-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+	gap: 18px;
+	align-items: start;
+}
+.wrapHidden {
+	grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 1000px) {
+	.wrap {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 10px;
+	margin: 0 0 10px;
+}
+.headTitle {
+	margin: 0;
+	font-size: 19px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.headSub {
+	font-size: 11.5px;
+	color: var(--c-muted);
+}
+.metric {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 14px;
+	border-radius: 12px;
+	background: var(--c-card);
+	border: 1px solid var(--c-line);
+	font-size: 12.5px;
+	font-weight: 600;
+	margin-bottom: 14px;
+}
+
+.card {
+	background: var(--c-card);
+	border: 1px solid var(--c-line);
+	border-radius: 22px;
+	box-shadow: var(--c-shadow);
+	backdrop-filter: blur(14px);
+	padding: 20px 22px 18px;
+	min-width: 0;
+}
+.cardTop {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+.cardTitle {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+}
+.version {
+	font-size: 12px;
+	color: var(--c-ink-2);
+}
+
+.tableWrap {
+	overflow-x: auto;
+	margin-top: 12px;
+	scrollbar-width: thin;
+}
+.table {
+	width: 100%;
+	min-width: 620px;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+.table th {
+	font-size: 10.5px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--c-muted);
+	text-align: right;
+	padding: 6px 8px 10px;
+	white-space: nowrap;
+}
+.table th:first-child,
+.table td:first-child {
+	text-align: left;
+}
+.table td {
+	padding: 12px 8px;
+	text-align: right;
+	font-size: 13px;
+	border-top: 1px solid var(--c-line);
+	white-space: nowrap;
+}
+.metricName {
+	font-weight: 600;
+	font-size: 13.5px;
+}
+.unit {
+	font-size: 10.5px;
+	color: var(--c-muted);
+	font-weight: 400;
+	margin-left: 4px;
+}
+.working {
+	font-size: 15px;
+	font-weight: 500;
+}
+.pct {
+	margin-left: 6px;
+	font-size: 11px;
+}
+.good {
+	color: var(--c-good);
+}
+.bad {
+	color: var(--c-bad);
+}
+.flat {
+	color: var(--c-muted);
+}
+.caret {
+	display: inline-block;
+	width: 14px;
+	color: var(--c-muted);
+	font-size: 10px;
+}
+.rowBtn {
+	all: unset;
+	cursor: pointer;
+}
+.rowBtn:focus-visible {
+	outline: 2px solid var(--c-accent-line);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+.expanded td {
+	border-top: 0;
+	padding: 4px 0 14px;
+	white-space: normal;
+}
+.slotCell {
+	color: var(--c-muted);
+	font-size: 11.5px;
+	text-align: left !important;
+	white-space: normal !important;
+}
+
+.cases {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+	margin-top: 6px;
+}
+@media (max-width: 560px) {
+	.cases {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.caseLabel {
+	display: block;
+	font-size: 11px;
+	color: var(--c-muted);
+}
+.caseVal {
+	font-size: 17px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.foot {
+	margin: 14px 0 0;
+	font-size: 11px;
+	line-height: 1.45;
+	color: var(--c-muted);
+}
+
+/* ---------------------------------------------------------------- drivers panel */
+.side {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.sideTop {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+	font-size: 11px;
+	color: var(--c-muted);
+}
+.textBtn {
+	all: unset;
+	cursor: pointer;
+	font-size: 12px;
+	color: var(--c-ink-2);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.textBtn:focus-visible {
+	outline: 2px solid var(--c-accent-line);
+	border-radius: 4px;
+}
+.tabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	padding: 4px;
+	border-radius: 16px;
+	background: rgba(0, 0, 0, 0.035);
+}
+.tab {
+	border: 0;
+	border-radius: 12px;
+	padding: 10px 8px;
+	background: transparent;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--c-ink-2);
+	cursor: pointer;
+	text-align: center;
+	text-decoration: none;
+}
+.tabOn {
+	composes: tab;
+	background: var(--c-accent);
+	color: var(--c-ink);
+}
+.presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	font-size: 12px;
+}
+.preset {
+	all: unset;
+	cursor: pointer;
+	color: var(--c-ink-2);
+	padding: 3px 0;
+	border-bottom: 2px solid transparent;
+}
+.presetOn {
+	composes: preset;
+	color: var(--c-ink);
+	font-weight: 600;
+	border-bottom-color: var(--c-accent-line);
+}
+.secHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+.secTitle {
+	margin: 0;
+	font-size: 14.5px;
+	font-weight: 600;
+}
+
+.driver {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+.driverHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+.driverName {
+	font-size: 13px;
+	font-weight: 600;
+}
+.effect {
+	font-size: 10.5px;
+	color: var(--c-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.marks {
+	display: flex;
+	justify-content: space-between;
+	font-size: 10.5px;
+	color: var(--c-faint);
+	font-variant-numeric: tabular-nums;
+}
+.slider {
+	position: relative;
+	height: 24px;
+}
+.track {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 9px;
+	height: 6px;
+	border-radius: 6px;
+	background: var(--c-track);
+}
+.fill {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	border-radius: 6px;
+	background: var(--c-ink);
+}
+.badge {
+	position: absolute;
+	top: 2px;
+	transform: translateX(-50%);
+	padding: 2px 7px;
+	border-radius: 8px;
+	background: var(--c-accent);
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.range {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.range:focus-visible + .badge {
+	outline: 2px solid var(--c-ink);
+}
+.scale {
+	display: flex;
+	justify-content: space-between;
+	font-size: 10px;
+	color: var(--c-faint);
+}
+
+.workBox {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 12px;
+	padding: 14px 16px;
+	border-radius: 16px;
+	background: var(--c-accent-soft);
+	border: 1px solid var(--c-accent-line);
+}
+.workLabel {
+	font-size: 14px;
+	font-weight: 500;
+}
+.workVal {
+	font-size: 22px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* phones: metric and working forecast only, so the chart in the expanded row fits the card instead of scrolling */
+@media (max-width: 560px) {
+	.table {
+		min-width: 0;
+	}
+	.table th:nth-child(n + 3),
+	.table td:nth-child(n + 3) {
+		display: none;
+	}
+	.table td {
+		white-space: normal;
+	}
+}

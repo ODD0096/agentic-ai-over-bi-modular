@@ -1,0 +1,14 @@
+# Eval cases for the Commercial module, run per organisation:
+#   python -m modules._platform.evals.run commercial --tenant demo_mena_energy_001
+# figure: a dashboard figure against an independent query on the contract; analysis: grounded and judged (rubric.yaml)
+cases:
+- id: gas-revenue
+  kind: figure
+  dashboard: commercial
+  tile: kpis
+  label: Gas revenue
+  expected_sql: SELECT sum(i.amount_usd) FROM commercial_invoice i JOIN facility fa ON fa.facility_id = i.facility_id WHERE i.product = 'sales_gas' AND i.revenue_month BETWEEN :cur_start AND :cur_end
+- id: kpis-analysis
+  kind: analysis
+  dashboard: commercial
+  tile: kpis

@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "title": "Positions",
+  "required": [
+    "reconciled"
+  ],
+  "properties": {
+    "reconciled": {
+      "type": "boolean",
+      "title": "Positions reconciled with the headcount (FTE)"
+    },
+    "exceptions": {
+      "type": "string",
+      "title": "Inconsistent positions found",
+      "format": "textarea",
+      "maxLength": 3000
+    }
+  },
+  "x-order": [
+    "reconciled",
+    "exceptions"
+  ]
+}

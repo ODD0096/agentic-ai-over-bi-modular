@@ -1,0 +1,98 @@
+# W9 · Year-end Carryover — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: Year-end calendar. Frequency: Annual. Outcome: Approved carryover into the next-year budget.
+# Rules: Only lines under the carryover policy are eligible; approved carryover stays separate from the original next-year budget.
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws09_year_end_carryover
+title: Year-end Carryover
+module_id: budgeting_fpa
+template_key: WS9
+family: budgeting_fpa_workspaces
+description: 'Trigger: Year-end calendar. Frequency: Annual. Outcome: Approved carryover into the next-year budget.'
+output: Approved carryover into the next-year budget
+startable_by:
+- fpa_analyst
+- head_fpa
+steps:
+- key: start
+  type: START
+  next: candidates
+- key: candidates
+  stage: Carryover candidates
+  title: Carryover candidates
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Identifies and ranks the candidates.'
+  type: HUMAN_FORM
+  form:
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: owner
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: owner
+  stage: Owner review
+  title: Owner review
+  assignee:
+    role: budget_owner
+  due_in_days: 3
+  description: 'Agent support: Drafts the justification.'
+  type: HUMAN_DECISION
+  gate:
+    id: D2
+    name: Owner review
+    postgate_review: required
+    agent: workflow_review
+  routes:
+  - key: confirm
+    title: Confirm the carryover
+    next: approve
+  - key: withdraw
+    title: Withdraw the line
+    next: candidates
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: approve
+  stage: Approve carryover
+  title: G1 · Approve; posts to the next-year budget version
+  assignee:
+    role: cfo
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Summary.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Approve; posts to the next-year budget version
+    postgate_review: required
+    agent: workflow_review
+    rework: candidates
+  routes:
+  - key: approve
+    title: Approve
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: candidates
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: done
+  type: END

@@ -1,0 +1,29 @@
+{
+  "batch_id": "SRC-ERP-B0002",
+  "checksum": "960e3cd46a09e75b5d4e6055f2484477baf6f67cd70e441b80cdf177e2807d07",
+  "effective_period": "2026-11..2026-11",
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [],
+  "high_water_mark": "2026-11-13T18:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "bkpf": 14,
+    "bseg": 29,
+    "tb_balances": 19
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-ERP",
+  "status": "committed",
+  "table_hwm": {
+    "bkpf": "2026-11-13T18:00:00Z",
+    "bseg": "2026-11-13T18:00:00Z",
+    "tb_balances": "2026-11-13T18:00:00Z"
+  },
+  "tables": {
+    "bkpf": "5c411deb62551393899db04ba89b268aca33908cbc55a63de3b41b6da90a6401",
+    "bseg": "10cc09f0fa7022502e72a4dd1be6667f4dc169f8f0b6072657e297fc8cd6f23d",
+    "tb_balances": "421ece21cf722801ba2c05d9c58979b8052ce16d54392ec64b991d6e44264a15"
+  }
+}

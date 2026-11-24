@@ -1,0 +1,2 @@
+query_no,jv_code,raised_on,periods,kind,amount_usd,status,description
+DSP-QJV-2026-01,QJV-ALPHA,2026-08-18,2026-07..2026-10,WI_MISMATCH,1655580.09,open,Operator billed NEG at 30.0% WI after the 2026-07-01 pre-emption raised it to 32.5%

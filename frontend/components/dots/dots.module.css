@@ -1,0 +1,180 @@
+/* "Customize your dot" in the ECL Narrator house style (light only; logical properties for RTL). */
+.picker {
+	container-type: inline-size;
+	color: var(--ff-fg);
+	font-family: var(--font-ff), 'Inter Tight', sans-serif;
+	min-width: 0;
+}
+.grid {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 640px) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr) 240px;
+		align-items: start;
+	}
+}
+.rows {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.row {
+	min-width: 0;
+}
+.rowHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-block-end: 4px;
+}
+.rowTitle {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 500;
+	color: var(--ff-fg-muted);
+}
+.arrows {
+	display: flex;
+	gap: 2px;
+}
+.arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 30px;
+	block-size: 30px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ff-fg);
+	cursor: pointer;
+}
+.arrow:hover:not(:disabled) {
+	background: var(--ff-hover-bg);
+}
+.arrow:disabled {
+	color: var(--ff-fg-faint);
+	cursor: default;
+}
+.arrow:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+:global(html[dir='rtl']) .arrow svg {
+	transform: scaleX(-1);
+}
+.track {
+	display: flex;
+	gap: 10px;
+	overflow-x: auto;
+	overscroll-behavior-inline: contain;
+	scroll-snap-type: x proximity;
+	scrollbar-width: none;
+	padding-block: 6px 8px;
+	padding-inline: 4px;
+}
+.track::-webkit-scrollbar {
+	display: none;
+}
+.tile {
+	position: relative;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 78px;
+	block-size: 78px;
+	border: 0;
+	border-radius: 22px;
+	background: transparent;
+	cursor: pointer;
+	scroll-snap-align: start;
+	transition:
+		background 0.15s ease,
+		box-shadow 0.15s ease,
+		transform 0.15s ease;
+}
+.tile:hover {
+	background: var(--ff-hover-bg);
+}
+.tile:active {
+	transform: scale(0.96);
+}
+.tile:focus-visible,
+.add:focus-within {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+.on,
+.on:hover {
+	background: var(--ff-accent-soft);
+	box-shadow: 0 0 0 2.5px var(--ff-accent);
+}
+.add {
+	border-radius: 50%;
+	inline-size: 70px;
+	block-size: 70px;
+	margin-block: 4px;
+	background: var(--ff-surface-3);
+	color: var(--ff-fg);
+}
+.add:hover {
+	background: var(--ff-track);
+}
+.file {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+	inline-size: 100%;
+	block-size: 100%;
+}
+.error {
+	margin: 0;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+	font-size: 0.85rem;
+}
+.preview {
+	order: -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 22px 16px 18px;
+	border-radius: 24px;
+	background: var(--ff-surface-2);
+	min-width: 0;
+}
+@container (min-width: 640px) {
+	.preview {
+		order: 0;
+		position: sticky;
+		inset-block-start: 12px;
+	}
+}
+.name {
+	margin: 8px 0 0;
+	font-size: 1.35rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+.look {
+	margin: 0;
+	font-size: 0.8rem;
+	color: var(--ff-fg-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+	.tile {
+		transition: none;
+	}
+}

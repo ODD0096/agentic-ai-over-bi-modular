@@ -1,0 +1,170 @@
+/* The empty chat's grid of top agents, in the "Agentic AI over BI" design system (owner, 20 Nov 2026): frosted glass
+   cards (glass-top → glass-bottom over glass-blur, a 1px edge, an inset top line, shadow-glass, radius-card 28px),
+   questions as raised wells, the sunset for the AI badge, motion on ios-spring. Tokens are the system's values. */
+
+.panel {
+	--g-top: rgba(255, 255, 255, 0.66);
+	--g-bottom: rgba(255, 255, 255, 0.4);
+	--edge: rgba(255, 255, 255, 0.85);
+	--well: rgba(255, 255, 255, 0.78);
+	--ink: #1c1c1f;
+	--text: #3a3a3f;
+	--muted: #6b6c72;
+	--shadow-glass: 0 1px 2px rgba(20, 20, 30, 0.04), 0 22px 44px -22px rgba(20, 20, 30, 0.22);
+	--shadow-well: 0 1px 1px rgba(20, 20, 30, 0.04), 0 10px 22px -12px rgba(20, 20, 30, 0.22);
+	--spring: cubic-bezier(0.32, 0.72, 0, 1);
+	--ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+	width: 100%;
+}
+:global([data-theme='dark']) .panel {
+	--g-top: rgba(46, 48, 54, 0.62);
+	--g-bottom: rgba(30, 32, 36, 0.5);
+	--edge: rgba(255, 255, 255, 0.09);
+	--well: rgba(58, 60, 67, 0.6);
+	--ink: #f1f2f4;
+	--text: #d3d5da;
+	--muted: #868a93;
+	--shadow-glass: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+	--shadow-well: 0 1px 1px rgba(0, 0, 0, 0.35), 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+.heading {
+	margin: 0 0 14px;
+	text-align: center;
+	font-size: 18px;
+	line-height: 1.3;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	color: var(--ink);
+}
+.grid {
+	display: grid;
+	gap: clamp(14px, 1.6vw, 24px);
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	border-radius: 28px;
+	corner-shape: squircle;
+	padding: clamp(18px, 1.7vw, 26px);
+	background: linear-gradient(180deg, var(--g-top), var(--g-bottom));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid var(--edge);
+	box-shadow:
+		inset 0 1px 0 var(--edge),
+		var(--shadow-glass);
+	color: var(--text);
+	transition:
+		transform 0.35s var(--spring),
+		box-shadow 0.35s var(--spring);
+}
+.card:hover {
+	transform: translateY(-2px);
+}
+.name {
+	margin: 0;
+	font-size: 18px;
+	line-height: 1.3;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	color: var(--ink);
+}
+.sub {
+	margin: 2px 0 0;
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: var(--muted);
+}
+.badge {
+	display: inline-flex;
+	height: 46px;
+	width: 46px;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	/* the sunset: the AI colour */
+	background: linear-gradient(135deg, #fff1e2, #ffd9b5 30%, #ff8a3d 62%, #ff5e62 80%, #e750cf);
+	box-shadow:
+		inset 0 1px 1px rgba(255, 255, 255, 0.7),
+		0 8px 16px -10px rgba(240, 109, 20, 0.6);
+}
+.dot {
+	height: 9px;
+	width: 9px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	background: #9a9ca5;
+}
+.on {
+	background: #2a8a5c;
+	box-shadow: 0 0 0 3px rgba(42, 138, 92, 0.18);
+}
+.ask {
+	display: flex;
+	width: 100%;
+	align-items: flex-start;
+	gap: 10px;
+	border-radius: 18px;
+	padding: 13px 16px;
+	text-align: left;
+	font-size: 13.5px;
+	line-height: 1.45;
+	color: var(--text);
+	background: var(--well);
+	border: 1px solid var(--edge);
+	box-shadow:
+		inset 0 1px 0 var(--edge),
+		var(--shadow-well);
+	transition:
+		transform 0.35s var(--spring),
+		background-color 0.2s var(--ease),
+		color 0.2s var(--ease);
+}
+.ask:hover:not(:disabled) {
+	transform: translateY(-1px);
+	color: var(--ink);
+}
+.ask:active:not(:disabled) {
+	transform: scale(0.97);
+	transition-duration: 0.12s;
+}
+.ask:disabled {
+	opacity: 0.55;
+}
+.askTeam {
+	/* the team question: a thin sunset edge, the AI colour of the design system */
+	border-color: rgba(255, 138, 61, 0.45);
+}
+.teamTag {
+	display: block;
+	margin-bottom: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	background: linear-gradient(90deg, #ff8a3d, #ff5e62 50%, #e750cf);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.skel {
+	height: 46px;
+	border-radius: 18px;
+	background: var(--well);
+	animation: shimmer 1.4s var(--ease) infinite;
+}
+@keyframes shimmer {
+	50% {
+		opacity: 0.5;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.ask,
+	.skel {
+		transition-duration: 0.01ms;
+		animation: none;
+	}
+}

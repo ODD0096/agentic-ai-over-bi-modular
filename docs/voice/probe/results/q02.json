@@ -1,0 +1,301 @@
+{
+ "input": "fixtures/q02.pcm",
+ "events": [
+  {
+   "t": 0.0792097920057131,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.0794,
+   "type": "session.created"
+  },
+  {
+   "t": 0.0821,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.5273,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d"
+  },
+  {
+   "t": 2.4885,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in a"
+  },
+  {
+   "t": 2.6711,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in at 28,000"
+  },
+  {
+   "t": 2.6716,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "delta": 12
+  },
+  {
+   "t": 2.9669,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in at 28,050."
+  },
+  {
+   "t": 2.967,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "delta": 3
+  },
+  {
+   "t": 3.1725,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in at twenty eight thousand and fifty million"
+  },
+  {
+   "t": 3.7181,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in at $28,050 million."
+  },
+  {
+   "t": 4.5228,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in at $28,050 million, is that a"
+  },
+  {
+   "t": 4.5231,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "delta": 11
+  },
+  {
+   "t": 5.0391,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in at $28,050 million, is that above budget?"
+  },
+  {
+   "t": 5.0394,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "delta": 11
+  },
+  {
+   "t": 5.316878249999718,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 12.1938,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d"
+  },
+  {
+   "t": 12.2013,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d"
+  },
+  {
+   "t": 12.2015,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 12.2025,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_3027cf7d84604bf683d1c79618a09e7d",
+   "transcript": "Revenue came in at $28,050 million, is that above budget?"
+  },
+  {
+   "t": 12.2026,
+   "type": "response.created"
+  },
+  {
+   "t": 12.2026,
+   "type": "response.output_item.added",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5"
+  },
+  {
+   "t": 12.2028,
+   "type": "response.content_part.added",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5"
+  },
+  {
+   "t": 12.2029,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 37
+  },
+  {
+   "t": 12.5134,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.5242,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.5357,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.5465,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.5579,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.5689,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.5883,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.5976,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6147,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6238,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6348,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6468,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6587,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6703,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6821,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.6928,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.7044,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 8192
+  },
+  {
+   "t": 12.7164,
+   "type": "response.output_audio.delta",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "delta": 6828
+  },
+  {
+   "t": 12.7283,
+   "type": "response.output_audio.done",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5"
+  },
+  {
+   "t": 12.7289,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5",
+   "transcript": "Yes, $28,050 million is above budget."
+  },
+  {
+   "t": 12.7293,
+   "type": "response.content_part.done",
+   "item_id": "item_bddd7be0e1474ae48415f2e34217590e",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5"
+  },
+  {
+   "t": 12.7294,
+   "type": "response.output_item.done",
+   "response_id": "resp_db17898221e94c988a6f97e5546c0ca5"
+  },
+  {
+   "t": 12.7295,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 3.42,
+ "summary": {
+  "partial_after_speech_begin_ms": 2409,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 6886,
+  "final_after_vad_stop_ms": 9,
+  "vad_stop_after_speech_end_ms": 6877,
+  "first_audio_after_final_ms": 311,
+  "user_final_text": "Revenue came in at $28,050 million, is that above budget?",
+  "assistant_spoken_text": "Yes, $28,050 million is above budget.",
+  "audio_out_seconds": 3.42
+ }
+}

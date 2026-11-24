@@ -1,0 +1,16 @@
+# Dagster's runs, events and schedules are stored in the platform's Postgres, database "dagster" (created by the
+# webserver's first start if missing: see orchestration/dagster/start.sh).
+storage:
+  postgres:
+    postgres_db:
+      hostname:
+        env: POSTGRES_HOST
+      port:
+        env: POSTGRES_PORT
+      username:
+        env: POSTGRES_USER
+      password:
+        env: POSTGRES_PASSWORD
+      db_name: dagster
+telemetry:
+  enabled: false

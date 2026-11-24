@@ -1,0 +1,10 @@
+# The business functions people work in; modules say which functions they serve, administrators push dashboards to
+# functions (Admin → Dashboards and access).
+functions:
+  - {id: executive, label: Executive}
+  - {id: finance, label: Finance}
+  - {id: risk, label: Risk}
+  - {id: operations, label: Operations}
+  - {id: commercial, label: Commercial}
+  - {id: supply_chain, label: Supply chain}
+  - {id: hse, label: "Health, safety and environment"}

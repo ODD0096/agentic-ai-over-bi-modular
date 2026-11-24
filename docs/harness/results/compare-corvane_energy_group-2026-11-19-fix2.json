@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "tenant": "corvane_energy_group",
+    "date": "2026-11-19",
+    "questions": "corvane.yaml",
+    "totals": {
+      "chat": {
+        "passed": 2,
+        "graded": 4,
+        "median_s": 26.8,
+        "p95_s": 65.2
+      },
+      "cos": {
+        "passed": 4,
+        "graded": 5,
+        "median_s": 11.1,
+        "p95_s": 49.1
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "group": "data",
+      "question": "What was group revenue in October 2026?",
+      "expected": [
+        2775.758
+      ],
+      "chat": {
+        "answer": "Group revenue in October 2026 was $2.78K.\n \n How: Group revenue for October 2026 is taken from the monthly group revenue series, using the revenue figure (in millions of US dollars) for the month starting 1 October 2026.\n\nTools used: Data",
+        "sql": "SELECT r.revenue_usd_m\nFROM corvane_energy_group.fpa_series.group_revenue_monthly AS r\nWHERE r.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 21692,
+        "grade": "fail",
+        "why": "expected 2,775.76"
+      },
+      "cos": {
+        "answer": "Executive summary: Group revenue for October 2026 was USD 2,775.758 m (source: fpa_series.group_revenue_monthly, period_month 2026-10-01, column revenue_usd_m). This is a single reported monthly figure for the group; I did not compare it with budget or a prior period.\n\n## Full explanation\n\n| Item | Value | Source |\n|---|---|---|\n| Period | October 2026 (period_month = 2026-10-01) | fpa_series.group_revenue_monthly |\n| Group revenue | USD 2,775.758 m | fpa_series.group_revenue_monthly.revenue_usd_m |\n\n**Checks**\n- The query returned exactly one row for the month, so there is no duplication.\n- The unit is USD millions, as the table definition states.\n- The table holds the group-level monthly total only. I have not split it by segment, so I did not check a segment sum.\n- I read this as the actual reported figure. The table does not state a version (actual, budget or forecast), so confirm that if the version matters for your decision.\n\n**Next step**\nIf it helps, I can compare October with September or with budget, and split the gap by segment (Upstream, Downstream) to show what drove it.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 9578,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D10",
+      "group": "data",
+      "question": "Which variance in October 2026 is the largest in amount, and how large is it?",
+      "expected": [
+        -110.0
+      ],
+      "chat": {
+        "answer": "The largest variance in October 2026 is Field B volume (shutdown), at \u2212$110.00.\n \n How: This looks up the variance with the largest amount in October 2026.\n\nTools used: Data",
+        "sql": "SELECT variance_line, amount_usd_m\nFROM corvane_energy_group.fpa_store.variance_commentary\nWHERE fiscal_period = DATE '2026-10-01'\n  AND amount_usd_m IS NOT NULL\nORDER BY ABS(amount_usd_m) DESC, variance_no ASC\nLIMIT 1",
+        "error": null,
+        "ms": 26812,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: The largest variance in October 2026 is **Field B volume (shutdown)** in Upstream, at **-110 USD m** (source: fpa_store.variance_commentary, variance_no 1). It is unfavourable, and its commentary status is still \"Owner input\", so the explanation is not yet written.\n\n## Full explanation\n\n**Ranking by absolute amount (all 8 rows are fiscal period 2026-10-01)**\n\n| # | Variance line | Entity | Amount, USD m | Direction | Status | Owner |\n|---|---|---|---|---|---|---|\n| 1 | Field B volume (shutdown) | Upstream | -110 | Unfavourable | Owner input | Dalia Ferreira |\n| 2 | Upstream realised price above deck | Upstream | +85 | Favourable | Accepted | Tarik Lemaire |\n| 3 | Retail margin | Downstream | -34 | Unfavourable | In review | Rui Castellan |\n| 4 | Refining & Marketing crack spread below plan | Downstream | -26 | Unfavourable | Accepted | Rui Castellan |\n| 5 | Lifting cost (well intervention) | Upstream | -25 | Unfavourable | Accepted | Dalia Ferreira |\n| 6 | FCC-1 slowdown | Downstream | -18 | Unfavourable | Draft | Rui Castellan |\n| 7 | Corporate IT spend | Corporate (mc) | -12 | Unfavourable | Draft | Sanne Okafor |\n| 8 | Pipeline tariff income | Corporate (mc) | +5 | Favourable | Accepted | Sanne Okafor |\n\nSource for every figure: fpa_store.variance_commentary, in USD m.\n\n**Context**\n- The Field B shutdown is the largest in amount and also carries the highest risk score (0.91).\n- The Upstream price gain of +85 offsets most of it. The two together net to -25 USD m.\n- Reading signs: the column description says \"always positive\", but the data holds signed values. I treated negative as unfavourable and positive as favourable, which matches the line names (for example \"price above deck\" is positive). The table does not state the comparison basis (budget or forecast).\n\n**Checks:** I confirmed all 8 rows fall in October 2026 and ranked by absolute value. I did not re-derive these amounts from the ledger, since this table is a working store of material variances. It may not list every variance.\n\n**Next step:** Dalia Ferreira needs to supply the commentary for Field B. I can draft a task for her to do that if you want.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 11127,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D17",
+      "group": "data",
+      "question": "What was group opex in October 2026?",
+      "expected": [
+        696.2644
+      ],
+      "chat": {
+        "answer": "This calculates group operating cost for October 2026 in millions of US dollars. It sums the signed P&L amount on general ledger lines tagged 'Operating cost' for the October 2026 fiscal month. It then flips the sign so the cost shows as a positive figure. The result is a single total.\n\nTools used: Data",
+        "sql": "SELECT -SUM(g.pl_amount_usd_m) AS group_opex_usd_m\nFROM corvane_energy_group.erp_fin.gl_line AS g\nWHERE g.pl_line = 'Operating cost'\nAND g.fiscal_period = DATE '2026-10-01'",
+        "error": null,
+        "ms": 65202,
+        "grade": "fail",
+        "why": "expected 696.26"
+      },
+      "cos": {
+        "answer": "Executive summary: Group operating expenses for October 2026 were USD 696.26 m (source: fpa_series.group_opex_monthly, column opex_usd_m, period_month 2026-10-01). This is a single reported monthly figure for the group, in USD millions.\n\n## Full explanation\n\n| Item | Value | Source |\n|---|---|---|\n| Group opex, October 2026 | USD 696.26 m (696.2644) | fpa_series.group_opex_monthly |\n\n**Checks:**\n- One row returned for the month, so no duplicates and no missing period.\n- The unit is USD m, per the table definition.\n- The figure is the reported monthly series. I read it as the actual, since the table does not label a version. I did not compare it with budget or a prior month.\n\n**Next step:** If you want to know whether this is high or low, I can compare it with September 2026, October 2025 or the budget, and split the gap by segment where the data allows. Tell me which comparison you need.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 10480,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D29",
+      "group": "budget",
+      "question": "What is total capex actual for 2026 so far?",
+      "expected": [
+        540.6
+      ],
+      "chat": {
+        "answer": "Total capex actual for 2026 so far is $540.60 (USD m, as stated in the result).\n \n How: Total capex actual for 2026 is the sum of actual spend (USD millions) in the monthly capex table, across all legal entities.\n\nTools used: Data",
+        "sql": "SELECT SUM((\"capex\".\"capex_monthly\".\"actual_usd_m\")) AS total_capex_actual_usd_m FROM capex.capex_monthly WHERE \"capex\".\"capex_monthly\".\"fiscal_period\" >= DATE '2026-01-01' AND \"capex\".\"capex_monthly\".\"fiscal_period\" < DATE '2027-01-01'",
+        "error": null,
+        "ms": 42951,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: Total capex actual for 2026 so far is **USD 540.6 m** for January to October, the latest period in the data. The figure is the sum of monthly actuals across all AFEs in `capex.afe_cost_monthly` (column `actual_usd_m`). It covers the whole group, with no entity filter and no budget comparison yet.\n\n## Full explanation\n\n| Month (2026) | Actual, USD m | AFEs with spend |\n|---|---|---|\n| Jan | 43.2291 | 2 |\n| Feb | 45.2150 | 3 |\n| Mar | 51.2728 | 4 |\n| Apr | 54.0131 | 5 |\n| May | 56.4783 | 6 |\n| Jun | 58.2849 | 7 |\n| Jul | 58.8348 | 7 |\n| Aug | 55.8495 | 7 |\n| Sep | 58.2445 | 7 |\n| Oct | 59.1780 | 7 |\n| **Total** | **540.600** | |\n\nSource: `capex.afe_cost_monthly`. The total is my own arithmetic, the sum of the ten monthly values.\n\n```chart\n{\"type\": \"bar\", \"title\": \"Capex actual by month, 2026 (USD m)\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"value\", \"label\": \"Actual USD m\", \"color\": \"blue\"}],\n \"data\": [{\"period\": \"Jan\", \"value\": 43.2291}, {\"period\": \"Feb\", \"value\": 45.215}, {\"period\": \"Mar\", \"value\": 51.2728}, {\"period\": \"Apr\", \"value\": 54.0131}, {\"period\": \"May\", \"value\": 56.4783}, {\"period\": \"Jun\", \"value\": 58.2849}, {\"period\": \"Jul\", \"value\": 58.8348}, {\"period\": \"Aug\", \"value\": 55.8495}, {\"period\": \"Sep\", \"value\": 58.2445}, {\"period\": \"Oct\", \"value\": 59.178}]}\n```\n\n**What I checked**\n- The unit is USD m and the period is January to October 2026. The data holds no November actuals yet.\n- Monthly spend rose from USD 43.2 m to about USD 58\u201359 m as the number of active AFEs grew from 2 to 7. The only dip is August, at USD 55.8 m.\n\n**What I did not check**\n- I did not reconcile the sum against the cumulative `actual_to_date_usd_m` column.\n- I did not confirm that the table covers every capex AFE in the group. It shows 7 AFEs with spend.\n- I did not compare the total with the approved budget (`capex.afe.approved_budget_usd_m`).\n\n**Next step:** I can compare this total with the approved AFE budgets and open commitments (`committed_usd_m`), and split it by entity or Upstream versus Downstream. Tell me if you want that. The budget control owner would need to confirm AFE coverage.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 4,
+        "error": null,
+        "ms": 19612,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "T03",
+      "group": "team",
+      "question": "Which budgets will run out before year end, and what does that mean for the forecast?",
+      "expected": [],
+      "chat": {
+        "answer": "How Corvane Energy Group defines it (from its own definitions; no figures):\n\n*Budget* \u2014 Dashboard Budget Control, headline card\n budget codes \u00b7 approved budget\n\nAsk for the figure itself (for example with a period) and it is read from the data.\n\nTools used: Definitions",
+        "sql": null,
+        "error": null,
+        "ms": 165,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Executive summary: No budget has been shown to run out, because the data I read cannot confirm it. Five capex codes have 2026 procurement documents above their approved budget (erp_fin.budget_code, proc.commitment_document), which flags them for review. Only AFE-DS-3318 (Tank farm upgrade) exceeds its budget on every reading. I have not read a forecast, so I can't yet say what this means for the numbers.\n\n## Full explanation\n\n**What I compared:** FY2026 approved budget against the value of non-duplicate commitment documents dated 2026, by budget code. Documents run to 28 Oct 2026, and today is 19 Nov.\n\n| Budget code | Approved (USD m) | 2026 docs (USD m) | Docs vs budget | Largest single document type (USD m) |\n|---|---|---|---|---|\n| AFE-DS-3318 Tank farm upgrade | 12 | 66.254 | 5.5x | Purchase order 23.535 (above budget) |\n| AFE-UP-2291 Field B well intervention | 42 | 82.376 | 1.96x | Purchase order 43.581 (just above) |\n| AFE-MS-1107 Metering upgrade | 36 | 65.522 | 1.82x | Purchase order 22.746 (below) |\n| AFE-DS-3310 CDU-1 turnaround | 67 | 86.853 | 1.30x | Purchase order 44.102 (below) |\n| AFE-UP-2302 Field B new well B-21 | 64 | 77.946 | 1.22x | Purchase requisition 28.558 (below) |\n\nThe five codes together have 378.951 of documents against 221 of budget, a gap of 157.951 (arithmetic on the table figures). All other 15 codes are below budget on this measure. The closest are AFE-MS-1102 (94.816 of 128, 74%) and DS-RTC (148.794 of 190, 78%). Source for all figures: erp_fin.budget_code and proc.commitment_document, document types from the last query.\n\n**Why this is not a firm \"will run out\":**\n- Document value mixes requisitions, purchase orders, release orders and contracts. These often describe the same spend at different stages, so summing them likely double counts.\n- Counting only the largest single document type, just AFE-DS-3318 is clearly over budget. AFE-UP-2291 is marginally over (43.581 against 42). The other three fall below budget.\n- I did not read actual spend by budget code. The general ledger is keyed by cost centre, not budget code. So I cannot give a proper \"actual plus open commitments\" position.\n- Open commitments alone are below budget for every code. The largest, AFE-UP-2240 at 142.0 against 520, is not a concern.\n\n**Checks:** The five-code totals reconcile (378.951 \u2212 221 = 157.951). The unit is USD m. The period is FY2026, with documents dated 2026 only and duplicates excluded.\n\n## What it means for the forecast\n- If the AFE-DS-3318 overrun is real, the Downstream capex latest estimate or forecast must rise above the 12 approved, or the budget needs a change request. The overrun would be up to about 54 on this reading.\n- For the other four codes the exposure is unconfirmed. I have not read the approved forecast or the capex latest estimate (capex.capex_monthly), so I can't say whether they already include these amounts.\n- A forecast built on budgets that are exhausted understates spend. A forecast that has already absorbed the overruns shows the variance as unfavourable against budget.\n\n## Recommended next step\n1. Budget control (or the AFE owners) should confirm the actual posted spend and the commitment chain for AFE-DS-3318 and AFE-UP-2291 first, then the other three.\n2. I can then compare the capex latest estimate with budget and check the six budget change requests (fpa_store.budget_change_request) for pending transfers. Tell me if you want that, or a draft task for the AFE owners.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 5,
+        "error": null,
+        "ms": 49131,
+        "grade": "fail",
+        "why": "call_agents not tried"
+      }
+    }
+  ]
+}

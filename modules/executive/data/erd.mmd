@@ -1,0 +1,63 @@
+erDiagram
+  division ||--o{ field : "division_id"
+  field ||--o{ production_daily : "field_id"
+  facility ||--o{ field : "gas_plant_id"
+  facility ||--o{ field : "crude_terminal_id"
+  division ||--o{ facility : "division_id"
+  facility ||--o{ flaring_daily : "facility_id"
+  field ||--o{ revenue_allocation_monthly : "field_id"
+  division ||--o{ operating_cost_monthly : "division_id"
+  downtime_event {
+    text downtime_id PK
+    text location_id
+    date start_date
+    number duration_hours
+    text downtime_category
+  }
+  facility {
+    text facility_id PK
+    text division_id
+  }
+  flaring_daily {
+    date flare_date
+    text facility_id
+    number flared_mscf
+  }
+  operating_cost_monthly {
+    date cost_month
+    text cost_center_id
+    text division_id
+    text cost_category
+    money amount_usd
+  }
+  revenue_allocation_monthly {
+    date revenue_month
+    text field_id
+    text product
+    money allocated_revenue_usd
+  }
+  safety_event {
+    text event_id PK
+    date event_date
+    text event_type
+    text location_id
+  }
+  worked_hours {
+    date hours_month
+    number worked_hours
+  }
+  division {
+    text division_id PK
+    text division_name
+  }
+  field {
+    text field_id PK
+    text field_name
+    text division_id
+  }
+  production_daily {
+    text field_id
+    date prod_date
+    number oil_bbl
+    number gas_mscf
+  }

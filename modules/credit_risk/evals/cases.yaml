@@ -1,0 +1,38 @@
+# Eval cases for the Credit risk module, run per organisation:
+#   python -m modules._platform.evals.run credit_risk --tenant sahra_gulf_bank
+# figure: a dashboard figure against an independent query on the contract (now_b / base_b / book come from module.yaml)
+# analysis: a tile's analysis must be grounded and pass the judge (rubric.yaml)
+cases:
+  - id: ecl-total
+    kind: figure
+    dashboard: credit-risk
+    tile: kpis
+    label: ECL
+    expected_sql: SELECT sum(ecl_amount) FROM now_b
+  - id: ecl-at-start
+    kind: figure
+    dashboard: credit-risk
+    tile: kpis
+    label: ECL
+    column: prev
+    expected_sql: SELECT sum(ecl_amount) FROM base_b
+  - id: stage3-share
+    kind: figure
+    dashboard: credit-risk
+    tile: kpis
+    label: Stage 3 share
+    expected_sql: SELECT sum(outstanding_balance) FILTER (WHERE ifrs9_stage = 3) / sum(outstanding_balance) FROM now_b
+  - id: stage1-outstanding
+    kind: figure
+    dashboard: credit-risk
+    tile: stages
+    label: Stage 1
+    expected_sql: SELECT sum(outstanding_balance) FROM now_b WHERE ifrs9_stage = 1
+  - id: country-analysis
+    kind: analysis
+    dashboard: credit-risk
+    tile: countries
+  - id: stage-analysis
+    kind: analysis
+    dashboard: credit-risk
+    tile: stages

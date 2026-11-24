@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "Cost and staffing",
+  "required": [
+    "proposal"
+  ],
+  "properties": {
+    "proposal": {
+      "type": "string",
+      "title": "Hires, exits and the cost/cash effect (aggregates only)",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 4000
+    }
+  },
+  "x-order": [
+    "proposal"
+  ]
+}

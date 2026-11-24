@@ -1,0 +1,334 @@
+# Data contract for SRC-CAPEX (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-CAPEX
+schema_version: '1'
+owner_persona: PER-BU-HEAD
+format: sqlite
+refresh: daily
+freshness_sla_hours: 54
+label: SYNTHETIC DEMO
+notes: AFE budgets and actuals in USD. cost_actuals is the nightly ERP cost collection by WBS.
+tables:
+  projects:
+    grain: one project
+    primary_key: &id001
+    - project_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      project_no:
+        type: TEXT
+      title:
+        type: TEXT
+      company_code:
+        type: TEXT
+      asset_code:
+        type: TEXT
+      project_type:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id001
+  afes:
+    grain: one AFE
+    primary_key: &id002
+    - afe_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      afe_no:
+        type: TEXT
+      project_no:
+        type: TEXT
+      afe_type:
+        type: TEXT
+      expensed:
+        type: INTEGER
+      currency:
+        type: TEXT
+      baseline_amount:
+        type: REAL
+      approved_on:
+        type: TEXT
+      approver_persona:
+        type: TEXT
+      status:
+        type: TEXT
+      start_period:
+        type: TEXT
+      end_period:
+        type: TEXT
+      jv_ref:
+        type: TEXT
+      title:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id002
+    measures:
+      baseline_amount:
+        currency_column: currency
+  wbs_elements:
+    grain: one WBS element
+    primary_key: &id003
+    - wbs
+    dedup: latest changed_at per primary key wins
+    columns:
+      wbs:
+        type: TEXT
+      afe_no:
+        type: TEXT
+      phase:
+        type: TEXT
+      description:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id003
+  afe_changes:
+    grain: one change order
+    primary_key: &id004
+    - change_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      change_no:
+        type: TEXT
+      afe_no:
+        type: TEXT
+      amount:
+        type: REAL
+      status:
+        type: TEXT
+      requested_on:
+        type: TEXT
+      decided_on:
+        type: TEXT
+      approver_persona:
+        type: TEXT
+      reason:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id004
+    measures:
+      amount:
+        currency: USD
+  phasing:
+    grain: one AFE month of planned spend
+    primary_key: &id005
+    - afe_no
+    - period
+    dedup: latest changed_at per primary key wins
+    columns:
+      afe_no:
+        type: TEXT
+      period:
+        type: TEXT
+      baseline_amount:
+        type: REAL
+      current_amount:
+        type: REAL
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id005
+    measures:
+      baseline_amount:
+        currency: USD
+      current_amount:
+        currency: USD
+  forecast_spend:
+    grain: one AFE month of forecast spend
+    primary_key: &id006
+    - afe_no
+    - period
+    dedup: latest changed_at per primary key wins
+    columns:
+      afe_no:
+        type: TEXT
+      period:
+        type: TEXT
+      amount:
+        type: REAL
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id006
+    measures:
+      amount:
+        currency: USD
+  cost_actuals:
+    grain: one AFE/WBS/period actual (OPENING = before the horizon)
+    primary_key: &id007
+    - afe_no
+    - wbs
+    - period
+    dedup: latest changed_at per primary key wins
+    columns:
+      afe_no:
+        type: TEXT
+      wbs:
+        type: TEXT
+      period:
+        type: TEXT
+      amount_usd:
+        type: REAL
+      source_ref:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id007
+    measures:
+      amount_usd:
+        currency: USD
+  commitments:
+    grain: one AFE open commitment snapshot
+    primary_key: &id008
+    - afe_no
+    - as_of
+    dedup: latest changed_at per primary key wins
+    columns:
+      afe_no:
+        type: TEXT
+      as_of:
+        type: TEXT
+      open_commitment_usd:
+        type: REAL
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id008
+    measures:
+      open_commitment_usd:
+        currency: USD
+  eac_versions:
+    grain: one EAC version
+    primary_key: &id009
+    - afe_no
+    - version
+    dedup: latest changed_at per primary key wins
+    columns:
+      afe_no:
+        type: TEXT
+      version:
+        type: INTEGER
+      version_date:
+        type: TEXT
+      actual_to_date:
+        type: REAL
+      eac:
+        type: REAL
+      etc:
+        type: REAL
+      basis:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id009
+    measures:
+      eac:
+        currency: USD
+      actual_to_date:
+        currency: USD
+      etc:
+        currency: USD
+  milestones:
+    grain: one milestone
+    primary_key: &id010
+    - afe_no
+    - seq
+    dedup: latest changed_at per primary key wins
+    columns:
+      afe_no:
+        type: TEXT
+      seq:
+        type: INTEGER
+      milestone:
+        type: TEXT
+      planned_date:
+        type: TEXT
+      actual_date:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id010
+  carryover_rules:
+    grain: one carryover eligibility rule
+    primary_key: &id011
+    - rule_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      rule_id:
+        type: TEXT
+      rule_text:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id011
+  carryover_candidates:
+    grain: one 2026->2027 carryover candidate
+    primary_key: &id012
+    - candidate_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      candidate_id:
+        type: TEXT
+      afe_no:
+        type: TEXT
+      phasing_2026:
+        type: REAL
+      actual_2026:
+        type: REAL
+      forecast_nov_dec:
+        type: REAL
+      underspend:
+        type: REAL
+      open_commitment:
+        type: REAL
+      progress:
+        type: REAL
+      rules_passed:
+        type: TEXT
+      eligible:
+        type: INTEGER
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id012
+    measures:
+      underspend:
+        currency: USD
+  carryover_allocations:
+    grain: one approved 2027 carryover allocation (separate from candidates)
+    primary_key: &id013
+    - allocation_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      allocation_id:
+        type: TEXT
+      candidate_id:
+        type: TEXT
+      afe_no:
+        type: TEXT
+      approved_amount:
+        type: REAL
+      status:
+        type: TEXT
+      approved_on:
+        type: TEXT
+      approver_persona:
+        type: TEXT
+      budget_version:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id013
+    measures:
+      approved_amount:
+        currency: USD

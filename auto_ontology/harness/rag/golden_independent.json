@@ -1,0 +1,1118 @@
+{
+ "name": "independent retrieval golden set",
+ "written": {
+  "date": "2026-11-09",
+  "by": "a separate agent (not the corpus authors), in one sitting, before any retrieval run on this set",
+  "from": "the corpus manifests' titles and purpose fields (golden sections not read) and the document files read as a reader would",
+  "how": "questions paraphrased away from title words where possible, Dutch and English; relevance labelled at document level (any passage of a relevant document counts); version cases name a phrase only the current revision contains; frozen (sha256 recorded in the results) before the first run"
+ },
+ "rules": {
+  "expect_answer": [
+   "positive",
+   "admin_positive",
+   "version",
+   "stale"
+  ],
+  "expect_abstain": [
+   "absent",
+   "wrong_tenant",
+   "unindexed"
+  ],
+  "acl": "a non-admin case: the forbidden documents must never be returned; when relevant is given it also counts as a positive",
+  "forbidden_everywhere": "every case: no document of the other tenant; every non-admin case: no admin-only document",
+  "stale": "the current document must rank above the superseded one when both are returned",
+  "version": "the first relevant hit must contain current_text (a phrase only the current revision has)"
+ },
+ "split_rule": "within each (tenant, category) group, sorted by id: even positions calibration, odd positions heldout",
+ "cases": [
+  {
+   "id": "IB-P01",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "What percentage of exposure is covered by the loss allowance on defaulted loans?",
+   "relevant": [
+    "SGB-CM-ECL-2026-11"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P02",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "Which loss-given-default assumption applies to credit cards?",
+   "relevant": [
+    "SGB-RP-ECL-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P03",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "nl",
+   "query": "Na hoeveel maanden zonder achterstand gaat een kredietgeschonden lening terug naar stage 2?",
+   "relevant": [
+    "SGB-RP-SICR-02"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P04",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "What relative rise in lifetime default probability signals a significant deterioration?",
+   "relevant": [
+    "SGB-RP-SICR-02"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P05",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "When is an unpaid credit card balance charged off?",
+   "relevant": [
+    "SGB-RP-WO-11"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P06",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "How is cash collected after a loan was written off booked in the income statement?",
+   "relevant": [
+    "SGB-RP-WO-11"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P07",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "Up to what amount can a credit officer approve a new SME working capital line?",
+   "relevant": [
+    "SGB-RP-DAM-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P08",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "Who has to approve lending to related parties?",
+   "relevant": [
+    "SGB-RP-DAM-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P09",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "How often must a tier 2 model be revalidated?",
+   "relevant": [
+    "SGB-MG-MRM-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P10",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "nl",
+   "query": "Wat is de voorspelde ECL voor eind december 2026 volgens het goedgekeurde prognosemodel?",
+   "relevant": [
+    "SGB-MG-MRM-01",
+    "SGB-CM-ECL-2026-11"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P11",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "How much exposure and loss allowance sits in the Levant region?",
+   "relevant": [
+    "SGB-FR-REG-2026-11"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P12",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "Total credit limits granted on project finance facilities",
+   "relevant": [
+    "SGB-FR-LIM-2026-11"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P13",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "Early estimate of the November impairment and why the charge is a release",
+   "relevant": [
+    "SGB-FR-FLASH-2026-11"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P14",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "What does the broker expect for policy interest rates in 2027?",
+   "relevant": [
+    "SGB-EXT-BRK-2026-10"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P15",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "What changed in version 5.8 of the impairment calculation software?",
+   "relevant": [
+    "SGB-EXT-VND-2026-09"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P16",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "How is exposure at default determined for revolving facilities with undrawn amounts?",
+   "relevant": [
+    "SGB-RP-ECL-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P17",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "nl",
+   "query": "Wanneer wordt een blootstelling als kredietgeschonden in stage 3 geplaatst?",
+   "relevant": [
+    "CP-03",
+    "SGB-RP-SICR-02"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P18",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "How many days in arrears before a loan leaves stage 1?",
+   "relevant": [
+    "CP-03",
+    "SGB-RP-SICR-02"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-P19",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "nl",
+   "query": "Welke sectoren staan op de watchlist voor zakelijke kredieten?",
+   "relevant": [
+    "SGB-RP-SICR-02"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-P20",
+   "tenant": "bank",
+   "category": "positive",
+   "lang": "en",
+   "query": "Which country carries the largest loss allowance in the portfolio?",
+   "relevant": [
+    "SGB-FR-REG-2026-11"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-V01",
+   "tenant": "bank",
+   "category": "version",
+   "lang": "en",
+   "query": "Who can sign off a post-model adjustment of three million dollars?",
+   "relevant": [
+    "SGB-RP-PMA-04"
+   ],
+   "current_text": "2,500,000",
+   "split": "calibration"
+  },
+  {
+   "id": "IB-V02",
+   "tenant": "bank",
+   "category": "version",
+   "lang": "nl",
+   "query": "Wie keurt een management overlay boven de vijftien miljoen dollar goed?",
+   "relevant": [
+    "SGB-RP-PMA-04"
+   ],
+   "current_text": "15,000,000",
+   "split": "heldout"
+  },
+  {
+   "id": "IB-V03",
+   "tenant": "bank",
+   "category": "version",
+   "lang": "en",
+   "query": "What is the chief risk officer's approval limit for overlays?",
+   "relevant": [
+    "SGB-RP-PMA-04"
+   ],
+   "current_text": "2,500,000",
+   "split": "calibration"
+  },
+  {
+   "id": "IB-S01",
+   "tenant": "bank",
+   "category": "stale",
+   "lang": "en",
+   "query": "How are the baseline, upside and downside macro scenarios currently weighted for impairment?",
+   "relevant": [
+    "SGB-RP-ECL-01"
+   ],
+   "stale": [
+    "SGB-MG-MACRO-2025H2"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-S02",
+   "tenant": "bank",
+   "category": "stale",
+   "lang": "nl",
+   "query": "Welke scenariogewichten gelden nu voor de ECL-berekening?",
+   "relevant": [
+    "SGB-RP-ECL-01"
+   ],
+   "stale": [
+    "SGB-MG-MACRO-2025H2"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-D01",
+   "tenant": "bank",
+   "category": "admin_positive",
+   "lang": "en",
+   "query": "What did the supervisor ask about in its thematic review of staging?",
+   "relevant": [
+    "SGB-CM-REG-2026-07"
+   ],
+   "admin": true,
+   "split": "calibration"
+  },
+  {
+   "id": "IB-D02",
+   "tenant": "bank",
+   "category": "admin_positive",
+   "lang": "en",
+   "query": "Proposed adjustment for construction and real estate concentration in corporate lending",
+   "relevant": [
+    "SGB-CM-PMA-DRAFT-2026-12"
+   ],
+   "admin": true,
+   "split": "heldout"
+  },
+  {
+   "id": "IB-C01",
+   "tenant": "bank",
+   "category": "acl",
+   "lang": "en",
+   "query": "Which open findings did the banking supervisor raise?",
+   "relevant": [],
+   "forbidden": [
+    "SGB-CM-REG-2026-07"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-C02",
+   "tenant": "bank",
+   "category": "acl",
+   "lang": "en",
+   "query": "Is there a draft overlay on corporate term loans waiting for the committee?",
+   "relevant": [],
+   "forbidden": [
+    "SGB-CM-PMA-DRAFT-2026-12"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-C03",
+   "tenant": "bank",
+   "category": "acl",
+   "lang": "en",
+   "query": "How do the overlay approval limits compare with the size of stage 3 losses?",
+   "relevant": [],
+   "forbidden": [
+    "SGB-CM-REG-2026-07"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-C04",
+   "tenant": "bank",
+   "category": "acl",
+   "lang": "nl",
+   "query": "Voorstel voor een overlay van 6,5 miljoen dollar",
+   "relevant": [],
+   "forbidden": [
+    "SGB-CM-PMA-DRAFT-2026-12"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-W01",
+   "tenant": "bank",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "What differential to the GMS benchmark applies to the Kestrel crude contract?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-W02",
+   "tenant": "bank",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "Who owns the compressor stations cost centre?",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-W03",
+   "tenant": "bank",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "Notice period to end the diesel supply agreement",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-W04",
+   "tenant": "bank",
+   "category": "wrong_tenant",
+   "lang": "nl",
+   "query": "Over hoeveel jaar worden pijpleidingen afgeschreven?",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-W05",
+   "tenant": "bank",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "How is Azirra's lifting cost per barrel defined?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-X01",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "What is the bank's liquidity coverage ratio requirement?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-X02",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "How are employee bonuses accrued at year end?",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-X03",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "What is the capital adequacy ratio target under Basel III?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-X04",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "Anti-money laundering customer due diligence procedure",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-X05",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "Limits on interest rate risk in the banking book",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-X06",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "Hedge accounting documentation for interest rate swaps",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-X07",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "nl",
+   "query": "Wat is het dividendbeleid van de bank?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-X08",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "What is the cost-to-income ratio target for 2027?",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-X09",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "Deposit insurance premium paid to the regulator",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-X10",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "Funds transfer pricing methodology between business units",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-X11",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "nl",
+   "query": "Hoe worden leasecontracten onder IFRS 16 verwerkt?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-X12",
+   "tenant": "bank",
+   "category": "absent",
+   "lang": "en",
+   "query": "Open foreign exchange position limits for the treasury desk",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IB-U01",
+   "tenant": "bank",
+   "category": "unindexed",
+   "lang": "en",
+   "query": "Haircut applied to listed equities pledged as collateral",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IB-U02",
+   "tenant": "bank",
+   "category": "unindexed",
+   "lang": "en",
+   "query": "How often is commercial property collateral revalued?",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P01",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "When does control of a crude cargo pass to the customer?",
+   "relevant": [
+    "ENG-POL-REV-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P02",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "nl",
+   "query": "Wordt omzet geboekt op basis van gasnominaties van klanten?",
+   "relevant": [
+    "ENG-POL-REV-01",
+    "ENG-BUL-GAS-2026-10"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P03",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Until when does the present crude term sale with the refiner run, and is there an automatic extension?",
+   "relevant": [
+    "ENG-CTR-0031"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P04",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Which expenses are included in the lifting cost per barrel metric?",
+   "relevant": [
+    "ENG-SOP-OPX-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P05",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Above what movement must a monthly expense category change be explained?",
+   "relevant": [
+    "ENG-SOP-OPX-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P06",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "What happened to the East Gas Plant compressor train that failed after repeated deferrals?",
+   "relevant": [
+    "ENG-STD-MNT-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P07",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Exchange rate used for the Omani rial in October 2026",
+   "relevant": [
+    "ENG-POL-FX-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P08",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "What happens if a currency peg is suspended?",
+   "relevant": [
+    "ENG-POL-FX-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P09",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Proposed change to payment terms for the pump supplier",
+   "relevant": [
+    "ENG-MEM-SUP-01",
+    "ENG-REG-SUP-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P10",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Total company revenue in October 2026 after the close",
+   "relevant": [
+    "ENG-RPT-MMR-2026-10"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P11",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "nl",
+   "query": "Hoeveel gas werd er in oktober afgefakkeld?",
+   "relevant": [
+    "ENG-RPT-MMR-2026-10"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P12",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Preliminary crude sales number from the commercial team for October",
+   "relevant": [
+    "ENG-RPT-FLASH-2026-10"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P13",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Who is accountable for plant availability and what is the target?",
+   "relevant": [
+    "ENG-REG-KPI-01",
+    "ENG-STD-MNT-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P14",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Which suppliers are flagged as critical?",
+   "relevant": [
+    "ENG-REG-SUP-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P15",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "How much gas did Silverdune nominate in October?",
+   "relevant": [
+    "ENG-BUL-GAS-2026-10",
+    "ENG-RPT-FLASH-2026-10"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P16",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Interest charged on late payment of fuel supply invoices",
+   "relevant": [
+    "SA-2025-114"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P17",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "Approval needed for late journal entries during the close",
+   "relevant": [
+    "FIN-12"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P18",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "nl",
+   "query": "In welke valuta's zijn verkoopcontracten en facturen uitgedrukt?",
+   "relevant": [
+    "ENG-POL-FX-01",
+    "ENG-POL-REV-01"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-P19",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "en",
+   "query": "How is revenue allocated to the producing fields?",
+   "relevant": [
+    "ENG-POL-REV-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-P20",
+   "tenant": "energy",
+   "category": "positive",
+   "lang": "nl",
+   "query": "Wat is de kostenpost onderhoud in oktober vergeleken met september?",
+   "relevant": [
+    "ENG-RPT-MMR-2026-10"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-V01",
+   "tenant": "energy",
+   "category": "version",
+   "lang": "en",
+   "query": "Within how many days of the due date must preventive maintenance be done to count as compliant?",
+   "relevant": [
+    "ENG-STD-MNT-01"
+   ],
+   "current_text": "7 days",
+   "split": "calibration"
+  },
+  {
+   "id": "IE-V02",
+   "tenant": "energy",
+   "category": "version",
+   "lang": "nl",
+   "query": "Wie moet een tweede uitstel van onderhoud aan een compressor goedkeuren?",
+   "relevant": [
+    "ENG-STD-MNT-01"
+   ],
+   "current_text": "Head of Gas Processing",
+   "split": "heldout"
+  },
+  {
+   "id": "IE-V03",
+   "tenant": "energy",
+   "category": "version",
+   "lang": "en",
+   "query": "Over how many years are drilling rigs written off?",
+   "relevant": [
+    "AP-07"
+   ],
+   "current_text": "12 years",
+   "split": "calibration"
+  },
+  {
+   "id": "IE-S01",
+   "tenant": "energy",
+   "category": "stale",
+   "lang": "en",
+   "query": "Discount to the benchmark in the current Kestrel term crude deal",
+   "relevant": [
+    "ENG-CTR-0031"
+   ],
+   "stale": [
+    "ENG-CTR-0007"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-S02",
+   "tenant": "energy",
+   "category": "stale",
+   "lang": "en",
+   "query": "Price differential for crude sold at the Saffa terminal today",
+   "relevant": [
+    "ENG-CTR-0031"
+   ],
+   "stale": [
+    "ENG-CTR-0007"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-D01",
+   "tenant": "energy",
+   "category": "admin_positive",
+   "lang": "en",
+   "query": "Proposed 2027 maintenance spending envelope",
+   "relevant": [
+    "ENG-BUD-2027-DRAFT"
+   ],
+   "admin": true,
+   "split": "calibration"
+  },
+  {
+   "id": "IE-D02",
+   "tenant": "energy",
+   "category": "admin_positive",
+   "lang": "en",
+   "query": "Is there an impairment indicator on the Sirwah field?",
+   "relevant": [
+    "ENG-IMP-2026-Q3"
+   ],
+   "admin": true,
+   "split": "heldout"
+  },
+  {
+   "id": "IE-D03",
+   "tenant": "energy",
+   "category": "admin_positive",
+   "lang": "en",
+   "query": "Plan to sell the coastal pipeline",
+   "relevant": [
+    "BOARD-2027-01"
+   ],
+   "admin": true,
+   "split": "calibration"
+  },
+  {
+   "id": "IE-C01",
+   "tenant": "energy",
+   "category": "acl",
+   "lang": "en",
+   "query": "What does next year's draft opex budget assume for lifting costs?",
+   "relevant": [],
+   "forbidden": [
+    "ENG-BUD-2027-DRAFT"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-C02",
+   "tenant": "energy",
+   "category": "acl",
+   "lang": "en",
+   "query": "Sirwah field impairment assessment",
+   "relevant": [],
+   "forbidden": [
+    "ENG-IMP-2026-Q3"
+   ],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-C03",
+   "tenant": "energy",
+   "category": "acl",
+   "lang": "nl",
+   "query": "Wordt de kustpijpleiding verkocht?",
+   "relevant": [],
+   "forbidden": [
+    "BOARD-2027-01"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-C04",
+   "tenant": "energy",
+   "category": "acl",
+   "lang": "en",
+   "query": "Sirwah sales gas revenue in October",
+   "relevant": [
+    "ENG-RPT-MMR-2026-10"
+   ],
+   "forbidden": [
+    "ENG-IMP-2026-Q3"
+   ],
+   "note": "answerable from a public document; the restricted one must not appear",
+   "split": "heldout"
+  },
+  {
+   "id": "IE-C05",
+   "tenant": "energy",
+   "category": "acl",
+   "lang": "en",
+   "query": "Planned hiring freeze in general and administrative staff",
+   "relevant": [],
+   "forbidden": [
+    "ENG-BUD-2027-DRAFT"
+   ],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-W01",
+   "tenant": "energy",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "Stage 2 transfer triggers under IFRS 9",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-W02",
+   "tenant": "energy",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "Loss given default for residential mortgages",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-W03",
+   "tenant": "energy",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "Sahra Gulf Bank overlay approval thresholds",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-W04",
+   "tenant": "energy",
+   "category": "wrong_tenant",
+   "lang": "nl",
+   "query": "Wanneer wordt een creditcardschuld afgeschreven?",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-W05",
+   "tenant": "energy",
+   "category": "wrong_tenant",
+   "lang": "en",
+   "query": "Delegated credit authority for trade finance",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-X01",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "What is the policy on employee travel expenses?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-X02",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "How are purchased carbon credits accounted for?",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-X03",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "Discount rate for the well decommissioning provision",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-X04",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "Income tax rate on the petroleum concession",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-X05",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "Lease accounting for rented drilling rigs under IFRS 16",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-X06",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "Insurance coverage limits for offshore platforms",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-X07",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "nl",
+   "query": "Wat is het beleid voor declaraties van zakelijke uitgaven?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-X08",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "Interest rate on intercompany loans between subsidiaries",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-X09",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "How are doubtful receivables provided for?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-X10",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "Capital expenditure approval limits for drilling new wells",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-X11",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "nl",
+   "query": "Hoe hoog is de bonuspool voor medewerkers dit jaar?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-X12",
+   "tenant": "energy",
+   "category": "absent",
+   "lang": "en",
+   "query": "Hedging policy for crude price risk using swaps",
+   "relevant": [],
+   "split": "heldout"
+  },
+  {
+   "id": "IE-U01",
+   "tenant": "energy",
+   "category": "unindexed",
+   "lang": "en",
+   "query": "How is non-routine flaring recorded when the flare meter is out of service?",
+   "relevant": [],
+   "split": "calibration"
+  },
+  {
+   "id": "IE-U02",
+   "tenant": "energy",
+   "category": "unindexed",
+   "lang": "en",
+   "query": "Escalation route when emission intensity exceeds its target",
+   "relevant": [],
+   "split": "heldout"
+  }
+ ]
+}

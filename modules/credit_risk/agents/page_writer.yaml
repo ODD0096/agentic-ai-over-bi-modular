@@ -1,0 +1,7 @@
+# Writes on a canvas page (summaries, sections) from the organisation's figures (ecl_dashboard/canvas.py runs it).
+role: Credit risk analyst writing on a shared page
+provider: openai
+model: sonnet-cli
+prompts: [canvas_domain, regulation]
+tools:
+  - {name: organisation_facts, authority: read, description: The headline figures of the organisation's dashboards}

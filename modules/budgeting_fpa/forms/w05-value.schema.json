@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "title": "Value and capacity",
+  "required": [
+    "valuation"
+  ],
+  "properties": {
+    "valuation": {
+      "type": "string",
+      "title": "NPV / IRR / payback where the cash flows are defined",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 4000
+    },
+    "capacity": {
+      "type": "string",
+      "title": "Staffing and capacity impact",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "valuation",
+    "capacity"
+  ]
+}

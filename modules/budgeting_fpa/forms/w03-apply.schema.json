@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "Apply and monitor",
+  "required": [
+    "applied_note"
+  ],
+  "properties": {
+    "applied_note": {
+      "type": "string",
+      "title": "What was applied (internal budget version; no ERP posting)",
+      "format": "textarea",
+      "minLength": 5,
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "applied_note"
+  ]
+}

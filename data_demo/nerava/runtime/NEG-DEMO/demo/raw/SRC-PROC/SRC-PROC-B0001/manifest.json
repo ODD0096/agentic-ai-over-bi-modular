@@ -1,0 +1,47 @@
+{
+  "batch_id": "SRC-PROC-B0001",
+  "checksum": "434e617d4ded8febabfa35032b5bef72cdaf410016d020b17cac10fa56c37caa",
+  "effective_period": "2023-12..2026-11",
+  "extracted_at": "2026-11-12T06:00:00Z",
+  "files": [],
+  "high_water_mark": "2026-11-12T05:00:00Z",
+  "ingested_at": "2026-11-13T18:14:50Z",
+  "mode": "full",
+  "row_counts": {
+    "commitment_snapshot": 203,
+    "goods_receipts": 3869,
+    "po_lines": 895,
+    "project_allocations": 293,
+    "purch_orgs": 16,
+    "purchase_orders": 895,
+    "requisitions": 895,
+    "suppliers": 116,
+    "vendor_invoices": 6309
+  },
+  "schema_version": "1",
+  "seq": 1,
+  "source_id": "SRC-PROC",
+  "status": "committed",
+  "table_hwm": {
+    "commitment_snapshot": "2026-11-12T05:00:00Z",
+    "goods_receipts": "2026-11-01T07:00:00Z",
+    "po_lines": "2026-10-30T10:00:00Z",
+    "project_allocations": "2026-10-30T10:00:00Z",
+    "purch_orgs": "2023-01-05T08:00:00Z",
+    "purchase_orders": "2026-10-30T10:00:00Z",
+    "requisitions": "2026-10-23T09:00:00Z",
+    "suppliers": "2023-01-05T08:00:00Z",
+    "vendor_invoices": "2026-11-11T08:00:00Z"
+  },
+  "tables": {
+    "commitment_snapshot": "4d50495ae2a2a8750fd2f5e5787e357712b0972c08e4c6ceb65708e4b5447b31",
+    "goods_receipts": "79e09e69a94de310c8b1f77881cbe0529417229f972e04d5c7966863de971961",
+    "po_lines": "4108be4f9b652d0b0ed9d0576ef9a90003e61899c49991ece02d65ac25b5ca78",
+    "project_allocations": "69e805ee710ade5dfa4ab56bca711c3fe9966c7f769a1945c6e80c542a381ca4",
+    "purch_orgs": "1b1880f5823db9967aa247fa4be58030d3acf07ea12c6cee8c1aef6c013fd6eb",
+    "purchase_orders": "f9ad1da5e018b58005eaaca9040f3f68ae56da33c85a5c740d9ffdc104dbdb49",
+    "requisitions": "d2b1c977780692e82a435e9db1fe38cb28c4a63703a4cb7ac698567fd520117d",
+    "suppliers": "5dddda2c2325d00f513cda6340db0ea03423afc62a3dd0c09159b892481734d9",
+    "vendor_invoices": "3624456873f83ac1868d356109064039c247c8cd11d3a8045b38998a67caa01c"
+  }
+}

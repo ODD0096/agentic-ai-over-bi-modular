@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "title": "Scenarios",
+  "required": [
+    "scenarios"
+  ],
+  "properties": {
+    "scenarios": {
+      "type": "string",
+      "title": "Scenarios calculated (Base / Upside / Downside / custom)",
+      "format": "textarea",
+      "minLength": 5,
+      "maxLength": 2000
+    },
+    "liquidity_note": {
+      "type": "string",
+      "title": "Liquidity and cash floor",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "scenarios",
+    "liquidity_note"
+  ]
+}

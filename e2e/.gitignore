@@ -1,0 +1,5 @@
+node_modules/
+results/
+
+# local review walks (screenshots only)
+tests/zz-*.local.spec.ts

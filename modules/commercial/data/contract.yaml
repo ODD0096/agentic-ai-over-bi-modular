@@ -1,0 +1,145 @@
+# The data the Commercial module reads. An organisation's binding provides each entity as a SQL CTE with at least
+# these columns; the module's dashboards read nothing else. Column meanings are read from the column names
+# (Azirra's warehouse carries no column comments); refine them when the module is reworked.
+entities:
+  contract:
+    description: Contract.
+    key: contract_id
+    columns:
+      contract_id:
+        type: text
+        meaning: Contract (identifier)
+      counterparty_id:
+        type: text
+        meaning: Counterparty (identifier)
+      contract_type:
+        type: text
+        meaning: Contract type
+      delivery_facility_id:
+        type: text
+        meaning: Delivery facility (identifier)
+      price_differential:
+        type: money
+        meaning: Price differential
+      effective_from:
+        type: date
+        meaning: Effective from
+      effective_to:
+        type: date
+        meaning: Effective to
+  counterparty:
+    description: Counterparty.
+    key: counterparty_id
+    columns:
+      counterparty_id:
+        type: text
+        meaning: Counterparty (identifier)
+      counterparty_name:
+        type: text
+        meaning: Counterparty name
+  facility:
+    description: Facility.
+    key: facility_id
+    columns:
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      facility_name:
+        type: text
+        meaning: Facility name
+      division_id:
+        type: text
+        meaning: Division (identifier)
+  commercial_invoice:
+    description: Commercial invoice.
+    key: invoice_id
+    columns:
+      invoice_id:
+        type: text
+        meaning: Invoice (identifier)
+      cargo_id:
+        type: text
+        meaning: Cargo (identifier)
+      contract_id:
+        type: text
+        meaning: Contract (identifier)
+      counterparty_id:
+        type: text
+        meaning: Counterparty (identifier)
+      product:
+        type: text
+        meaning: Product
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      revenue_month:
+        type: date
+        meaning: Revenue month (first day)
+      quantity:
+        type: number
+        meaning: Quantity
+      unit_price_local:
+        type: money
+        meaning: Unit price local
+      currency:
+        type: text
+        meaning: Currency
+      amount_local:
+        type: money
+        meaning: Amount local
+      amount_usd:
+        type: money
+        meaning: Amount, USD
+  fx_rate:
+    description: Fx rate.
+    columns:
+      currency:
+        type: text
+        meaning: Currency
+      effective_from:
+        type: date
+        meaning: Effective from
+      effective_to:
+        type: date
+        meaning: Effective to
+      usd_per_unit:
+        type: number
+        meaning: Usd per unit
+  cargo:
+    description: Cargo.
+    key: cargo_id
+    columns:
+      cargo_id:
+        type: text
+        meaning: Cargo (identifier)
+      counterparty_id:
+        type: text
+        meaning: Counterparty (identifier)
+      contract_id:
+        type: text
+        meaning: Contract (identifier)
+      loaded_date:
+        type: date
+        meaning: Loaded date
+      product:
+        type: text
+        meaning: Product
+  benchmark_price:
+    description: Benchmark price.
+    columns:
+      price_date:
+        type: date
+        meaning: Price date
+      price_usd_per_bbl:
+        type: money
+        meaning: Price usd per, barrels
+  division:
+    description: Division.
+    key: division_id
+    columns:
+      division_id:
+        type: text
+        meaning: Division (identifier)
+      division_name:
+        type: text
+        meaning: Division name

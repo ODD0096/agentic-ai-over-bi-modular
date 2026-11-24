@@ -1,0 +1,84 @@
+{
+  "tenant_id": "sahra_gulf_bank",
+  "measures": [
+    {
+      "measure": "credit_limit",
+      "database": "mena_ecl",
+      "table": "public.account",
+      "value_column": "credit_limit",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Sahra Gulf Bank",
+      "period_columns": [],
+      "source": "Metric registry: Credit limit, version 1 (seed, module credit_risk). The account's currency column holds the limit's currency.",
+      "currency_column": "currency"
+    },
+    {
+      "measure": "ead",
+      "database": "mena_ecl",
+      "table": "public.ecl_snapshot",
+      "value_column": "exposure_at_default",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Sahra Gulf Bank",
+      "period_columns": [
+        "snapshot_date"
+      ],
+      "source": "Metric registry: Exposure at default, version 1 (seed, module credit_risk). Total EAD is the sum of the accounts' exposure at default at the snapshot date.",
+      "currency": "USD",
+      "period_dates": {
+        "snapshot_date": "month_end"
+      }
+    },
+    {
+      "measure": "ecl",
+      "database": "mena_ecl",
+      "table": "public.ecl_snapshot",
+      "value_column": "ecl_amount",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Sahra Gulf Bank",
+      "period_columns": [
+        "snapshot_date"
+      ],
+      "source": "Metric registry: ECL, version 1 (seed, module credit_risk). Total modelled ECL is the sum of the accounts' ECL at the snapshot date; every account is in USD.",
+      "currency": "USD",
+      "period_dates": {
+        "snapshot_date": "month_end"
+      }
+    },
+    {
+      "measure": "ecl_accounts",
+      "database": "mena_ecl",
+      "table": "public.ecl_snapshot",
+      "value_column": "*",
+      "aggregation": "COUNT",
+      "unit": "count",
+      "entity": "Sahra Gulf Bank",
+      "period_columns": [
+        "snapshot_date"
+      ],
+      "source": "Metric registry: Accounts, version 1 (seed, module credit_risk). One row per account and snapshot date.",
+      "period_dates": {
+        "snapshot_date": "month_end"
+      }
+    },
+    {
+      "measure": "outstanding",
+      "database": "mena_ecl",
+      "table": "public.ecl_snapshot",
+      "value_column": "outstanding_balance",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Sahra Gulf Bank",
+      "period_columns": [
+        "snapshot_date"
+      ],
+      "source": "Metric registry: Outstanding balance, version 1 (seed, module credit_risk). The sum of the accounts' outstanding balance at the snapshot date.",
+      "currency": "USD",
+      "period_dates": {
+        "snapshot_date": "month_end"
+      }
+    }
+  ]
+}

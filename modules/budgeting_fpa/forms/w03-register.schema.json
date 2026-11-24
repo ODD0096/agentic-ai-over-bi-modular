@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "title": "Request or exception",
+  "required": [
+    "kind",
+    "source_code",
+    "amount",
+    "reason"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "title": "Kind",
+      "enum": [
+        "Budget transfer",
+        "Overspend",
+        "PR/PO mismatch"
+      ]
+    },
+    "source_code": {
+      "type": "string",
+      "title": "Source budget code",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "dest_code": {
+      "type": "string",
+      "title": "Destination budget code (for a transfer)",
+      "maxLength": 60
+    },
+    "amount": {
+      "type": "number",
+      "title": "Amount",
+      "minimum": 0.01,
+      "maximum": 1000000000000
+    },
+    "reason": {
+      "type": "string",
+      "title": "Reason",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "kind",
+    "source_code",
+    "dest_code",
+    "amount",
+    "reason"
+  ]
+}

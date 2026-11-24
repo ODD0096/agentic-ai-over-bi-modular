@@ -1,0 +1,130 @@
+# W3 · Interval Close — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: ERP period-close signal or scheduled date. Frequency: Monthly. Outcome: Accepted actuals and approved interval.
+# Rules: Actuals are not accepted with reconciliation breaks above tolerance; reopening a locked period needs CFO approval and is logged.
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws03_interval_close
+title: Interval Close
+module_id: budgeting_fpa
+template_key: WS3
+family: budgeting_fpa_workspaces
+description: 'Trigger: ERP period-close signal or scheduled date. Frequency: Monthly. Outcome: Accepted actuals and approved
+  interval.'
+output: Accepted actuals and approved interval
+startable_by:
+- financial_controller
+- head_fpa
+steps:
+- key: start
+  type: START
+  next: load
+- key: load
+  stage: Load and validate
+  title: Load and validate
+  assignee:
+    role: financial_controller
+  due_in_days: 3
+  description: 'Agent support: The data agent loads, validates and maps.'
+  type: HUMAN_FORM
+  form: &id001
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: exceptions
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: exceptions
+  stage: Data exceptions
+  title: Data exceptions
+  assignee:
+    role: financial_controller
+  due_in_days: 3
+  description: 'Agent support: Groups exceptions and proposes fixes.'
+  type: HUMAN_FORM
+  form: *id001
+  next: adjust
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: adjust
+  stage: Management adjustments
+  title: Management adjustments
+  assignee:
+    role: financial_controller
+  due_in_days: 3
+  description: 'Agent support: Shows the KPI impact.'
+  type: HUMAN_FORM
+  form: *id001
+  next: accept
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: accept
+  stage: Accept actuals
+  title: G1 · Actuals accepted
+  assignee:
+    role: financial_controller
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Summarises the open items.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Actuals accepted
+    postgate_review: required
+    agent: workflow_review
+    rework: exceptions
+  routes:
+  - key: approve
+    title: Actuals accepted
+    next: interval
+  - key: send_back
+    title: Return with a reason
+    next: exceptions
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: interval
+  stage: Approve interval
+  title: G2 · Interval approved; period locked
+  assignee:
+    role: head_fpa
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Readiness summary.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G2
+    name: Interval approved; period locked
+    postgate_review: required
+    agent: workflow_review
+    rework: adjust
+  routes:
+  - key: approve
+    title: Interval approved
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: adjust
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: done
+  type: END

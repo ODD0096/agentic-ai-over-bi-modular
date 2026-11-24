@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "title": "Calculation submitted",
+  "required": ["calculated"],
+  "properties": {
+    "calculated": {"type": "boolean", "title": "The calculation run on the G2-accepted candidate is submitted (the server re-checks the run; a checkbox alone never passes)"},
+    "note": {"type": "string", "title": "Note for the financial controller", "format": "textarea", "maxLength": 2000}
+  },
+  "x-order": ["calculated", "note"]
+}

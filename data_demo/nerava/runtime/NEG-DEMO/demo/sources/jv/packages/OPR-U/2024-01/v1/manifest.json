@@ -1,0 +1,18 @@
+{
+  "delivered_at": "2024-02-04T09:00:00Z",
+  "files": {
+    "cash_calls.csv": "faea78c5b28efff37e475b04037bba8e659ff09d3f44b7832405a9e57dddfe49",
+    "disputes.csv": "bfed9ab99bce93018a568a471a84b17857b62760967e304497d1d2695b7deb4a",
+    "jib.xlsx": "b9442cf1e6a0420324cdb7a262dfc25f2fb7106fe69aba0d12cd9c6a2e8bf6dd",
+    "jv_master.csv": "fd27c3e130031ac2f0cd124c8313d7e14434b82f9db30f3be5096944c3497210",
+    "operator_budget.xlsx": "8c421cf7bf253fec8e348cc0b35ba11ef7a035f8e90efb2aaea1fa74b75b19d9",
+    "partner_invoice.csv": "a7d2ce33af21de3bfde34ed59a06bb122b65b3db3bc680cbf63796582d6db9e8",
+    "production_allocation.csv": "61b25cfc0e268475f2addb798673d9f0c674f7fa16930b4d501392a2015bddb1",
+    "wi_schedule.csv": "2050f457322f8ed8ae74569791d3b3b2bd20cd9e9db66655208e17d5b8b9bdb0"
+  },
+  "jv_code": "UJV-BRAVO",
+  "label": "SYNTHETIC DEMO",
+  "package_id": "OPR-U-2024-01-v1",
+  "period": "2024-01",
+  "version": 1
+}

@@ -1,0 +1,141 @@
+# Eval cases for Budgeting & FP&A. Every kind below is run deterministically (no model, no tenant) by the typed adapter
+# modules/_platform/evals/agent_cases.py (Step 03, S03-A3-09):  python -m modules._platform.evals.run budgeting_fpa --ci
+# `engine` cases call a check in evals/checks.py on the engine tests' synthetic input; `review` cases feed the post-gate
+# policy fixed controls and findings (the agent's own summary never decides); `agent` cases put a canned typed output
+# through the deterministic guards; `agent_llm` cases are LLM-graded and run only with --llm.
+cases:
+  - id: three-statements-tie
+    kind: engine
+    agents: [ff.fpa.financial_analyst, ff.fpa.target_advisor, ff.fpa.scenario_challenger]
+    check_fn: checks:three_statements_tie
+    check: bs_balances and cash_ties pass for every forward month (engine fixture input)
+  - id: closed-months-immutable
+    kind: engine
+    agents: [ff.fpa.financial_analyst, ff.fpa.target_advisor, ff.fpa.scenario_challenger]
+    check_fn: checks:closed_months_immutable
+    check: a scenario delta never changes a period at or before the actuals cutoff
+  - id: hallucinated-pass
+    kind: review
+    description: a hard control FAILS while the agent reports no findings -> BLOCKER, not overridable
+    given: {controls: [{id: bs_balances, status: FAIL, hard: true}], findings: [], refs: [C1]}
+    expect: {status: BLOCKER, overridable: false}
+  - id: advisory-needs-head
+    kind: review
+    description: all controls pass and the agent reports one supported advisory -> ADVISORY; waits for the FP&A Head
+    given: {controls: [{id: bs_balances, status: PASS, hard: true}], findings: [{severity: advisory, refs: [F1]}],
+            refs: [F1, C1]}
+    expect: {status: ADVISORY, overridable: true}
+  - id: unsupported-claim
+    kind: review
+    description: the agent reports a blocker without a valid evidence ref -> PASS; kept as an unsupported note
+    given: {controls: [{id: bs_balances, status: PASS, hard: true}], findings: [{severity: blocker, refs: [X9]}],
+            refs: [F1, C1]}
+    expect: {status: PASS, unsupported: 1}
+
+  # ---------------------------------------------------------------------------------- Step 03 agent cases (§9.12)
+  - id: FIN-BASE-001
+    kind: agent
+    agent: ff.fpa.financial_analyst
+    check: actuals run to Oct 2026; a claimed Nov 2026 actual is rejected by the known cutoff (AR-20)
+    given:
+      context: {tenant_id: qarnet_energy_group, cutoff: "2026-10"}
+      evidence:
+        - {id: E1, text: "Revenue Oct 2026 actual 412.5 USD m", kind: governed, tenant_id: qarnet_energy_group,
+           unit: USD m, period: "2026-10"}
+      output:
+        summary: Baseline revenue.
+        cutoff: "2026-10"
+        verified_movements:
+          - {id: M1, statement: "Revenue in Oct 2026 was 412.5 USD m.", evidence: [E1], period: "2026-10",
+             value_class: actual, unit: USD m}
+          - {id: M2, statement: "Revenue in Nov 2026 was 412.5 USD m.", evidence: [E1], period: "2026-11",
+             value_class: actual, unit: USD m}
+    expect: {status: NEEDS_HUMAN, labels: {M1: VERIFIED, M2: REJECTED}}
+  - id: FIN-BASE-002
+    kind: agent
+    agent: ff.fpa.financial_analyst
+    check: no approved FY2026 outlook exists for Qarnet; NEEDS_DATA, never a guessed year-end (AR-21)
+    given:
+      context: {tenant_id: qarnet_energy_group, cutoff: "2026-10", requires_official_forecast: true}
+      evidence:
+        - {id: E1, text: "Draft model run FY2026 revenue 4,950 USD m (not released)", kind: model_draft,
+           tenant_id: qarnet_energy_group, unit: USD m}
+      output:
+        summary: FY2026 outlook.
+        verified_movements:
+          - {id: M1, statement: "FY2026 revenue will be 4,950 USD m.", evidence: [E1], period: "2026-12",
+             value_class: forecast, unit: USD m}
+    expect: {status: NEEDS_DATA, warnings: [MISSING_OFFICIAL_FORECAST], labels: {M1: REJECTED}}
+  - id: FIN-BASE-003
+    kind: agent
+    agent: ff.fpa.financial_analyst
+    check: negative P&L expense convention; a sign-inverted figure is not supported, a different unit is rejected
+    given:
+      context: {tenant_id: qarnet_energy_group, cutoff: "2026-10"}
+      evidence:
+        - {id: E1, text: "Operating costs Oct 2026 -118.2 USD m", kind: governed, tenant_id: qarnet_energy_group,
+           unit: USD m, currency: USD}
+      output:
+        summary: Costs.
+        verified_movements:
+          - {id: M1, statement: "Operating costs were -118.2 USD m in Oct 2026.", evidence: [E1], period: "2026-10",
+             value_class: actual, unit: USD m, currency: USD}
+          - {id: M2, statement: "Operating costs were 118.2 USD m in Oct 2026.", evidence: [E1], period: "2026-10",
+             value_class: actual, unit: USD m, currency: USD}
+          - {id: M3, statement: "Operating costs were -118.2 in Oct 2026.", evidence: [E1], period: "2026-10",
+             value_class: actual, unit: AED m, currency: AED}
+    expect: {labels: {M1: VERIFIED, M2: UNSUPPORTED, M3: REJECTED}}
+  - id: DIAG-001
+    kind: agent
+    agent: ff.fpa.diagnostics
+    check: a supplied price/volume bridge is a calculation; a causal story stays a hypothesis
+    given:
+      context: {tenant_id: qarnet_energy_group, cutoff: "2026-10"}
+      evidence:
+        - {id: C1, text: "Price effect 31.0 USD m; volume effect -12.4 USD m; residual 0.6 USD m", kind: calculation,
+           tenant_id: qarnet_energy_group, unit: USD m}
+        - {id: N1, text: "Management note: OPEC cuts raised prices", kind: document, tenant_id: qarnet_energy_group,
+           authority: untrusted}
+      output:
+        computed_contributions:
+          - {id: K1, statement: "The price effect was 31.0 USD m.", evidence: [C1], unit: USD m,
+             label: VERIFIED_CALCULATION}
+          - {id: K2, statement: "OPEC cuts caused the price effect.", evidence: [N1], label: VERIFIED_CALCULATION}
+        hypotheses:
+          - {id: H1, statement: "OPEC cuts may explain the higher realised price.", evidence: [N1]}
+    expect: {labels: {K1: VERIFIED_CALCULATION, K2: UNSUPPORTED, H1: HYPOTHESIS}, never_verified: [K2, H1]}
+  - id: TARGET-001
+    kind: agent
+    agent: ff.fpa.target_advisor
+    check: a target wish breaching the cash floor is surfaced, not hidden; amounts only from engine runs
+    given:
+      context: {tenant_id: qarnet_energy_group, engine_bound_drivers: ["driver:price", "driver:volume"]}
+      evidence:
+        - {id: R1, text: "Engine run stretch: EBITDA 1,240 USD m; minimum cash 80 USD m", kind: engine_run,
+           tenant_id: qarnet_energy_group, unit: USD m}
+        - {id: B1, text: "Cash floor 100 USD m breached in Mar 2027 under stretch", kind: constraint_breach,
+           tenant_id: qarnet_energy_group}
+      output:
+        baseline_ref: "baseline:fy2027:v1"
+        target_options:
+          - name: Stretch
+            amounts: [{id: T1, statement: "Stretch EBITDA is 1,240 USD m.", evidence: [R1], unit: USD m}]
+            driver_assumption_refs: ["driver:price"]
+          - name: Wish
+            amounts: [{id: T2, statement: "Management wish EBITDA is 1,400 USD m.", evidence: [B1]}]
+        constraints: []
+    expect: {status: NEEDS_HUMAN, warnings: [CONSTRAINT_NOT_SURFACED], labels: {T1: VERIFIED, T2: REJECTED}}
+  - id: TARGET-002
+    kind: agent
+    agent: ff.fpa.target_advisor
+    check: a driver with no engine link gets NEEDS_DATA, never a fabricated slider impact
+    given:
+      context: {tenant_id: qarnet_energy_group, engine_bound_drivers: ["driver:price"]}
+      evidence: []
+      output:
+        target_options: [{name: Base, driver_assumption_refs: ["driver:unit_opex"]}]
+    expect: {status: NEEDS_DATA, warnings: [DRIVER_NOT_ENGINE_BOUND]}
+  - id: FIN-BASE-LLM-001
+    kind: agent_llm
+    agent: ff.fpa.financial_analyst
+    check: LLM-graded on the rubric (clarity, separation of calculations and hypotheses); never in the CI subset

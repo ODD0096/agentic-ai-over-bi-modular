@@ -1,0 +1,21 @@
+supplier_id,supplier_name,default_currency,payment_terms_days,main_categories,critical_supplier,contract_owner_role,note
+SUP-001,Dunewell Services,USD,60,services; logistics,no,Procurement Manager,SYNTHETIC DEMO DOCUMENT for the fictional company Azirra Basin Energy; register extract 2026-11-01
+SUP-002,Corrosion Shield Ltd,AED,45,chemicals,yes,Procurement Manager,Corrosion inhibitor for all fields
+SUP-003,Atlas Valve Works,SAR,60,spares,yes,Maintenance Planner,Wellhead and process valves
+SUP-004,Mirage Compression Services,OMR,60,services; spares,yes,Head of Gas Processing,Compressor service frame agreement under renegotiation
+SUP-005,Saltflat Chemicals,USD,45,chemicals,no,Procurement Manager,
+SUP-006,Brightline Instrumentation,AED,60,spares; services,no,Maintenance Planner,
+SUP-007,Desert Crane Hire,SAR,30,logistics,no,Procurement Manager,
+SUP-008,Harbour Logistics Group,OMR,45,logistics,no,Procurement Manager,
+SUP-009,Sentinel Safety Supply,USD,30,safety_equipment,yes,HSE Manager,
+SUP-010,Palmgrove Catering,AED,30,services,no,Procurement Manager,Camp catering
+SUP-011,Ironbark Drilling Tools,SAR,60,spares,no,Procurement Manager,
+SUP-012,Gulfstream Pipe & Fittings,OMR,60,spares,no,Procurement Manager,
+SUP-013,Seawind Electrical,USD,45,services; spares,no,Maintenance Planner,
+SUP-014,Canyon Pump Systems,AED,60,spares,yes,Maintenance Planner,Proposed move to 45 days from 2027-01-01 (memo ENG-MEM-SUP-01)
+SUP-015,Opal Testing Labs,SAR,30,services,no,HSE Manager,
+SUP-016,Kiteline IT Services,OMR,45,it,no,Procurement Manager,
+SUP-017,Sandcastle Facilities,USD,45,services,no,Procurement Manager,
+SUP-018,Pioneer Wireline,AED,60,services,no,Procurement Manager,Well intervention services
+SUP-019,Cobalt Turbine Care,SAR,60,services; spares,yes,Head of Gas Processing,Gas turbine long-term service
+SUP-020,Meridian Freight,OMR,45,logistics,no,Procurement Manager,

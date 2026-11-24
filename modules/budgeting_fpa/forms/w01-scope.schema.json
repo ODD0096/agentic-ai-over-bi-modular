@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "title": "Cycle scope and targets",
+  "required": [
+    "targets_confirmed",
+    "owners_confirmed",
+    "definitions"
+  ],
+  "properties": {
+    "targets_confirmed": {
+      "type": "boolean",
+      "title": "The top-down targets per business unit are set"
+    },
+    "owners_confirmed": {
+      "type": "boolean",
+      "title": "Every business unit has a budget owner"
+    },
+    "definitions": {
+      "type": "string",
+      "title": "Definitions and assumptions for this cycle",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 3000
+    },
+    "note": {
+      "type": "string",
+      "title": "Note",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "targets_confirmed",
+    "owners_confirmed",
+    "definitions",
+    "note"
+  ]
+}

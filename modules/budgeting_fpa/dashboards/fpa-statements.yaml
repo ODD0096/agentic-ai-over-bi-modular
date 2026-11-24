@@ -1,0 +1,416 @@
+part: cockpit  # Budgeting & FP&A, the FP&A cockpit's part of the contract (data/contract.cockpit.yaml)
+# Peer Comparison (owner, 20 Nov 2026: renamed from Financial Statements; the cash flow, working capital and
+# funding tiles removed): the income statement down to net income, and where the revenue goes (owner, 19 Nov 2026:
+# "see it as a metric Sankey chart"). Above EBITDA every figure is the period's GL; below it the entities' depreciation
+# and amortisation, finance costs and income tax (erp_fin.below_ebitda), kept per entity, so a region filter stops the
+# statement at EBITDA.
+id: fpa-statements
+title: Peer Comparison
+subtitle: The income statement from revenue to net income against budget, prior year and forecast, and the peers
+question: Where does the revenue go, and what is left as net income?
+# owner's screen audit (20 Nov 2026, priority 4): the statements live here with their comparisons (actual against the
+# budget, the prior year and the last published forecast, with the gaps), the cash flow and working capital beside them
+# and cash, net debt and covenant headroom as a labelled empty place until the warehouse holds them; Executive keeps a
+# summary
+fit: [4.3, 5.5, 3.6]
+# the header's status badges, the same on every cockpit dashboard (screen audit, 20 Nov 2026, priority 2): the close
+# of the last month in the data (open: that month's figures are preliminary; the newest interval close, workflow W3, is
+# the close of the last month loaded), when the data last loaded, and the forecast version in force with its status
+badges:
+- label: Close status
+  sql: |
+    WITH c AS (
+      SELECT project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked
+        FROM process_task WHERE workflow_id = 'W3' GROUP BY project_id, project_name
+       ORDER BY max(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT CASE WHEN c.done = c.n THEN to_char(:asof::date, 'FMMonth YYYY') || ' closed'
+                ELSE to_char(:asof::date, 'FMMonth YYYY') || ' preliminary · close ' || c.done || ' of ' || c.n || ' steps'
+                     || CASE WHEN c.blocked THEN ', blocked' ELSE '' END END AS value,
+           CASE WHEN c.done = c.n THEN 'plain' ELSE 'warn' END AS tone
+      FROM c
+- label: Data freshness
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load
+                   ORDER BY source_system, started_at DESC)
+    SELECT 'Data loaded ' || to_char((SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded'), 'DD Mon HH24:MI')
+           || CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0
+                   THEN ' · ' || count(*) FILTER (WHERE load_status <> 'Succeeded') || ' source not current' ELSE '' END AS value,
+           CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0 THEN 'warn' ELSE 'plain' END AS tone
+      FROM last
+- label: Forecast
+  sql: |
+    SELECT 'Forecast ' || vname.le
+           || CASE WHEN vname.le_status <> 'published' THEN ' · last published ' || coalesce(
+                (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+                    AND status = 'published' ORDER BY status_date DESC LIMIT 1), 'none') ELSE '' END AS value,
+           'plain' AS tone
+      FROM vname
+tiles:
+- id: kpis
+  type: kpis
+  cards: [Revenue, EBITDA, Net income]
+  sql: |
+    WITH g AS (
+      SELECT sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Revenue' AND fiscal_period BETWEEN :cur_start AND :cur_end) AS rev,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Revenue' AND fiscal_period BETWEEN :prev_start AND :prev_end) AS rev_p,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line IN ('Revenue', 'Cost of sales') AND fiscal_period BETWEEN :cur_start AND :cur_end) AS gp,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line IN ('Revenue', 'Cost of sales') AND fiscal_period BETWEEN :prev_start AND :prev_end) AS gp_p,
+             sum(pl_amount_usd_m) FILTER (WHERE fiscal_period BETWEEN :cur_start AND :cur_end) AS ebitda,
+             sum(pl_amount_usd_m) FILTER (WHERE fiscal_period BETWEEN :prev_start AND :prev_end) AS ebitda_p
+        FROM gl),
+    b AS (
+      SELECT sum(amount_usd_m) FILTER (WHERE fiscal_period BETWEEN :cur_start AND :cur_end) AS below,
+             sum(amount_usd_m) FILTER (WHERE fiscal_period BETWEEN :prev_start AND :prev_end) AS below_p
+        FROM below_ebitda WHERE (:entity = 'all' OR entity_id = :entity) AND :region = 'all')
+    SELECT 'Revenue' AS label, g.rev AS value, g.rev_p AS prev, 'a year ago' AS vs, 'USD m' AS unit, 'number' AS format, 'up' AS better, 'posted revenue lines' AS how, NULL AS sub FROM g
+    UNION ALL SELECT 'Gross profit', g.gp, g.gp_p, 'a year ago', 'USD m', 'number', 'up', 'revenue − cost of sales',
+           round((g.gp / nullif(g.rev, 0) * 100)::numeric, 1) || '% of revenue' FROM g
+    UNION ALL SELECT 'EBITDA', g.ebitda, g.ebitda_p, 'a year ago', 'USD m', 'number', 'up', 'sum of posted P&L lines with their sign',
+           round((g.ebitda / nullif(g.rev, 0) * 100)::numeric, 1) || '% of revenue' FROM g
+    UNION ALL SELECT 'Net income', g.ebitda + b.below, g.ebitda_p + b.below_p, 'a year ago', 'USD m', 'number', 'up',
+           'EBITDA − depreciation and amortisation − finance costs − income tax of the entities in scope',
+           round(((g.ebitda + b.below) / nullif(g.rev, 0) * 100)::numeric, 1) || '% of revenue' FROM g, b WHERE b.below IS NOT NULL
+    UNION ALL SELECT 'Net income', NULL, NULL, NULL, 'USD m', 'number', 'up', 'below EBITDA is kept per entity, not per region',
+           'Not by region' FROM b WHERE b.below IS NULL
+- id: flow
+  row: 1
+  cols: 7
+  type: sankey
+  title: Where the revenue goes
+  subtitle: "The period's income statement as a flow, USD m, for the group or one unit (the pills): each revenue account into revenue, then cost of sales, operating cost and G&A out to EBITDA, then depreciation, finance costs and tax out to net income. Below EBITDA is kept per entity, so under a region filter the flow stops at EBITDA"
+  format: number
+  # every link is a GL sum or a difference of them: gross profit = revenue − cost of sales; EBITDA = the sum of the
+  # period's GL lines; net income = EBITDA − the below-EBITDA lines of the unit
+  sql: |
+    WITH u AS (
+      SELECT 'All units' AS facet, NULL::text AS entity_id, 0 AS fo
+      UNION ALL SELECT entity_short_name, entity_id, 1 FROM legal_entity WHERE :entity = 'all' OR entity_id = :entity),
+    a AS (
+      SELECT u.facet, u.fo, ga.account_name, g.pl_line, sum(g.pl_amount_usd_m) AS v
+        FROM u JOIN gl g ON u.entity_id IS NULL OR g.entity_id = u.entity_id JOIN gl_account ga USING (account_id)
+       WHERE g.fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1, 2, 3, 4),
+    t AS (
+      SELECT facet, fo, sum(v) FILTER (WHERE pl_line = 'Revenue') AS rev, -sum(v) FILTER (WHERE pl_line = 'Cost of sales') AS cos,
+             -sum(v) FILTER (WHERE pl_line = 'Operating cost') AS opx, -sum(v) FILTER (WHERE pl_line = 'G&A') AS ga, sum(v) AS ebitda
+        FROM a GROUP BY 1, 2),
+    b AS (
+      SELECT u.facet, be.pl_line, -sum(be.amount_usd_m) AS v
+        FROM u JOIN below_ebitda be ON u.entity_id IS NULL OR be.entity_id = u.entity_id
+       WHERE be.fiscal_period BETWEEN :cur_start AND :cur_end AND (:entity = 'all' OR be.entity_id = :entity) AND :region = 'all'
+       GROUP BY 1, 2),
+    links AS (
+      SELECT facet, fo, account_name AS source, 'Revenue' AS target, v AS value, 'in' AS kind, 0 AS o FROM a WHERE pl_line = 'Revenue'
+      UNION ALL SELECT facet, fo, 'Revenue', 'Cost of sales', cos, 'cost', 1 FROM t
+      UNION ALL SELECT facet, fo, 'Revenue', 'Gross profit', rev - cos, 'profit', 1 FROM t
+      UNION ALL SELECT facet, fo, 'Gross profit', 'Operating cost', opx, 'cost', 2 FROM t
+      UNION ALL SELECT facet, fo, 'Gross profit', 'G&A', ga, 'cost', 2 FROM t
+      UNION ALL SELECT facet, fo, 'Gross profit', 'EBITDA', ebitda, 'profit', 2 FROM t
+      UNION ALL SELECT b.facet, t.fo, 'EBITDA', b.pl_line, b.v, 'cost', 3 FROM b JOIN t USING (facet)
+      UNION ALL SELECT t.facet, t.fo, 'EBITDA', 'Net income', t.ebitda - (SELECT sum(v) FROM b WHERE b.facet = t.facet), 'profit', 3
+        FROM t WHERE EXISTS (SELECT 1 FROM b WHERE b.facet = t.facet))
+    SELECT facet, source, target, value, kind FROM links ORDER BY fo, facet, o, kind DESC, value DESC
+- id: peers
+  row: 1
+  cols: 5
+  type: heatmap
+  title: Against each peer, by quarter
+  subtitle: "Each cell is a gap, not a metric: Corvane's value minus the peer's (or the peers' median) for the metric in the pills, that quarter, in percentage points; positive is favourable to Corvane and green (for cost, tax and capex shares the sign is turned). The peers' figures are read from their interim statements (PDF) in the peer-filings repository"
+  format: pct
+  better: up
+  sql: |
+    WITH
+    -- one row per company, quarter and metric (long form), each with its formula and its parts: for Corvane the
+    -- general ledger sums, for a peer the exact lines of its interim statement (document, page, the line as printed)
+    c AS (
+      SELECT to_char(fiscal_period, 'YYYY-"Q"Q') AS q,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Revenue') AS rev,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line IN ('Revenue', 'Cost of sales')) AS gp,
+             -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Operating cost') AS op,
+             -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'G&A') AS ga,
+             sum(pl_amount_usd_m) AS ebitda
+        FROM gl
+       WHERE fiscal_period >= make_date(extract(year FROM :asof::date)::int - 1, 1, 1)
+         AND fiscal_period < date_trunc('quarter', :asof::date + 1)
+       GROUP BY 1),
+    cb AS (
+      SELECT to_char(fiscal_period, 'YYYY-"Q"Q') AS q, sum(amount_usd_m) AS below,
+             -sum(amount_usd_m) FILTER (WHERE pl_line = 'Income tax') AS tax
+        FROM below_ebitda WHERE (:entity = 'all' OR entity_id = :entity) AND :region = 'all' GROUP BY 1),
+    cx AS (
+      SELECT to_char(fiscal_period, 'YYYY-"Q"Q') AS q, sum(actual_usd_m) AS capex
+        FROM capex_monthly WHERE (:entity = 'all' OR entity_id = :entity) GROUP BY 1),
+    co AS (
+      SELECT 'Corvane' AS who, c.q, c.rev, c.gp, c.op, c.ga, c.ebitda, c.ebitda + cb.below AS net, cb.tax,
+             c.ebitda + cb.below + cb.tax AS pbt, cx.capex, NULL::jsonb AS src
+        FROM c LEFT JOIN cb USING (q) LEFT JOIN cx USING (q)),
+    pe AS (
+      SELECT pc.company_name AS who, l.fiscal_quarter AS q,
+             max(amount_usd_m) FILTER (WHERE line = 'Revenue') AS rev,
+             max(amount_usd_m) FILTER (WHERE line = 'Gross profit') AS gp,
+             -max(amount_usd_m) FILTER (WHERE line = 'Operating cost') AS op,
+             -max(amount_usd_m) FILTER (WHERE line = 'General and administrative') AS ga,
+             max(amount_usd_m) FILTER (WHERE line = 'EBITDA') AS ebitda,
+             max(amount_usd_m) FILTER (WHERE line = 'Net income') AS net,
+             -max(amount_usd_m) FILTER (WHERE line = 'Income tax') AS tax,
+             max(amount_usd_m) FILTER (WHERE line = 'Profit before tax') AS pbt,
+             -max(amount_usd_m) FILTER (WHERE line = 'Capital expenditure') AS capex,
+             jsonb_object_agg(line, jsonb_build_object('document', document_id, 'page', page, 'line', line_text)) AS src
+        FROM peer_statement_line l JOIN peer_company pc USING (company_id)
+       WHERE statement IN ('Income statement', 'Cash flow statement') GROUP BY 1, 2),
+    allq AS (SELECT * FROM co UNION ALL SELECT * FROM pe),
+    m AS (
+      SELECT a.who, a.q, k.metric, k.v, k.up, k.o, k.formula, k.parts
+        FROM allq a LEFT JOIN allq b ON b.who = a.who
+              AND b.q = (split_part(a.q, '-', 1)::int - 1) || '-' || split_part(a.q, '-', 2),
+             LATERAL (VALUES
+               ('Revenue growth, year on year', a.rev / nullif(b.rev, 0) - 1, true, 1, 'Revenue ÷ revenue a year earlier − 1',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Revenue, ' || a.q, 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue, ' || b.q, 'value', b.rev, 'document', b.src -> 'Revenue' ->> 'document', 'page', b.src -> 'Revenue' ->> 'page', 'line', b.src -> 'Revenue' ->> 'line'))),
+               ('Gross margin', a.gp / nullif(a.rev, 0), true, 2, 'Gross profit ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Gross profit', 'value', a.gp, 'document', a.src -> 'Gross profit' ->> 'document', 'page', a.src -> 'Gross profit' ->> 'page', 'line', a.src -> 'Gross profit' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('EBITDA margin', a.ebitda / nullif(a.rev, 0), true, 3, 'EBITDA ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'EBITDA', 'value', a.ebitda, 'document', a.src -> 'EBITDA' ->> 'document', 'page', a.src -> 'EBITDA' ->> 'page', 'line', a.src -> 'EBITDA' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('Operating cost and G&A to revenue', (a.op + a.ga) / nullif(a.rev, 0), false, 4, '(Operating cost + G&A) ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Operating cost', 'value', a.op, 'document', a.src -> 'Operating cost' ->> 'document', 'page', a.src -> 'Operating cost' ->> 'page', 'line', a.src -> 'Operating cost' ->> 'line'),
+                  jsonb_build_object('label', 'G&A', 'value', a.ga, 'document', a.src -> 'General and administrative' ->> 'document', 'page', a.src -> 'General and administrative' ->> 'page', 'line', a.src -> 'General and administrative' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('Net margin', a.net / nullif(a.rev, 0), true, 5, 'Net income ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Net income', 'value', a.net, 'document', a.src -> 'Net income' ->> 'document', 'page', a.src -> 'Net income' ->> 'page', 'line', a.src -> 'Net income' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('Effective tax rate', a.tax / nullif(a.pbt, 0), false, 6, 'Income tax ÷ profit before tax',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Income tax', 'value', a.tax, 'document', a.src -> 'Income tax' ->> 'document', 'page', a.src -> 'Income tax' ->> 'page', 'line', a.src -> 'Income tax' ->> 'line'),
+                  jsonb_build_object('label', 'Profit before tax', 'value', a.pbt, 'document', a.src -> 'Profit before tax' ->> 'document', 'page', a.src -> 'Profit before tax' ->> 'page', 'line', a.src -> 'Profit before tax' ->> 'line'))),
+               ('Capex to revenue', a.capex / nullif(a.rev, 0), false, 7, 'Capital expenditure ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Capital expenditure', 'value', a.capex, 'document', a.src -> 'Capital expenditure' ->> 'document', 'page', a.src -> 'Capital expenditure' ->> 'page', 'line', a.src -> 'Capital expenditure' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line')))
+             ) k(metric, v, up, o, formula, parts)
+       WHERE split_part(a.q, '-', 1)::int = extract(year FROM :asof::date)::int),
+    med AS (
+      SELECT q, metric, min(o) AS o, bool_and(up) AS up, percentile_cont(0.5) WITHIN GROUP (ORDER BY v) AS v,
+             jsonb_agg(jsonb_build_object('label', who, 'value', v) ORDER BY who) AS parts
+        FROM m WHERE who <> 'Corvane' GROUP BY 1, 2),
+    -- each cell carries its evidence: the formula and both sides, Corvane's general ledger parts and the peer's lines
+    vs AS (
+      SELECT p.metric, p.o, p.who, p.q, CASE WHEN p.up THEN c.v - p.v ELSE p.v - c.v END AS value, 1 AS ro,
+             jsonb_build_object('title', p.metric || ' - ' || p.q, 'formula', p.formula,
+               'better', CASE WHEN p.up THEN 'higher' ELSE 'lower' END,
+               'sides', jsonb_build_array(jsonb_build_object('who', 'Corvane Energy Group', 'value', c.v, 'parts', c.parts),
+                                          jsonb_build_object('who', p.who, 'value', p.v, 'parts', p.parts))) AS evidence
+        FROM m p JOIN m c ON c.who = 'Corvane' AND c.q = p.q AND c.metric = p.metric WHERE p.who <> 'Corvane'
+      UNION ALL
+      SELECT d.metric, d.o, 'Peer median', d.q, CASE WHEN d.up THEN c.v - d.v ELSE d.v - c.v END, 0,
+             jsonb_build_object('title', d.metric || ' - ' || d.q, 'formula', c.formula || ', against the peers'' median',
+               'better', CASE WHEN d.up THEN 'higher' ELSE 'lower' END,
+               'sides', jsonb_build_array(jsonb_build_object('who', 'Corvane Energy Group', 'value', c.v, 'parts', c.parts),
+                                          jsonb_build_object('who', 'Peer median', 'value', d.v, 'parts', d.parts)))
+        FROM med d JOIN m c ON c.who = 'Corvane' AND c.q = d.q AND c.metric = d.metric)
+    -- short pill names, so the pills keep to one line and the heatmap keeps every peer in view
+    SELECT CASE metric WHEN 'Revenue growth, year on year' THEN 'Revenue growth' WHEN 'Operating cost and G&A to revenue'
+             THEN 'Cost to revenue' WHEN 'Effective tax rate' THEN 'Tax rate' ELSE metric END AS facet, who AS row,
+           'Q' || split_part(q, 'Q', 2) || ' ' || substr(q, 3, 2) AS col, value, evidence
+      FROM vs WHERE value IS NOT NULL ORDER BY o, ro, who, q
+- id: statement
+  row: 2
+  cols: 7
+  type: table
+  all_rows: true
+  title: Income statement against budget, prior year and forecast
+  subtitle: "The period on the header, USD m: actual (AC), budget (BU), the same months a year earlier (PY) and the last published forecast for the same months (FC), each with its gap (AC − comparison; costs carry a minus sign, so a positive gap is favourable). The plans stop at EBITDA: below it there is no budget or forecast"
+  columns:
+  - {key: line, label: Line}
+  - {key: actual, label: AC, format: number}
+  - {key: budget, label: BU, format: number}
+  - {key: d_budget, label: Δ BU, format: number}
+  - {key: prior, label: PY, format: number}
+  - {key: d_prior, label: Δ PY, format: number}
+  - {key: forecast, label: FC, format: number, wide: true}
+  - {key: d_forecast, label: Δ FC, format: number, wide: true}
+  - {key: share, label: "% of revenue", format: pct, wide: true}
+  sql: |
+    WITH pub AS (
+      SELECT version_id FROM plan_version, fy
+       WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y AND status = 'published' ORDER BY status_date DESC LIMIT 1),
+    s AS (
+      SELECT 'a' AS k, pl_line, pl_amount_usd_m AS v FROM gl WHERE fiscal_period BETWEEN :cur_start AND :cur_end
+      UNION ALL SELECT 'py', pl_line, pl_amount_usd_m FROM gl WHERE fiscal_period BETWEEN :prev_start AND :prev_end
+      UNION ALL SELECT 'bu', pl_line, pl_amount_usd_m FROM pl, ver WHERE version_id = ver.bud AND fiscal_period BETWEEN :cur_start AND :cur_end
+      UNION ALL SELECT 'fc', pl_line, pl_amount_usd_m FROM pl JOIN pub USING (version_id) WHERE fiscal_period BETWEEN :cur_start AND :cur_end
+      -- below EBITDA is kept per entity: none under a region filter
+      UNION ALL SELECT 'a', pl_line, amount_usd_m FROM below_ebitda
+       WHERE fiscal_period BETWEEN :cur_start AND :cur_end AND (:entity = 'all' OR entity_id = :entity) AND :region = 'all'
+      UNION ALL SELECT 'py', pl_line, amount_usd_m FROM below_ebitda
+       WHERE fiscal_period BETWEEN :prev_start AND :prev_end AND (:entity = 'all' OR entity_id = :entity) AND :region = 'all'),
+    k AS (SELECT pl_line, sum(v) FILTER (WHERE k = 'a') AS a, sum(v) FILTER (WHERE k = 'py') AS py,
+                 sum(v) FILTER (WHERE k = 'bu') AS bu, sum(v) FILTER (WHERE k = 'fc') AS fc FROM s GROUP BY 1),
+    -- each statement line and the P&L lines it adds up; a total only where every one of its lines has a figure
+    m AS (SELECT * FROM (VALUES
+            (1, 'Revenue', ARRAY['Revenue'], 1), (2, 'Cost of sales', ARRAY['Cost of sales'], 1),
+            (3, 'Gross profit', ARRAY['Revenue', 'Cost of sales'], 2), (4, 'Operating cost', ARRAY['Operating cost'], 1),
+            (5, 'G&A', ARRAY['G&A'], 1), (6, 'EBITDA', ARRAY['Revenue', 'Cost of sales', 'Operating cost', 'G&A'], 4),
+            (7, 'Depreciation and amortisation', ARRAY['Depreciation and amortisation'], 1), (8, 'Finance costs', ARRAY['Finance costs'], 1),
+            (9, 'Income tax', ARRAY['Income tax'], 1),
+            (10, 'Net income', ARRAY['Revenue', 'Cost of sales', 'Operating cost', 'G&A', 'Depreciation and amortisation', 'Finance costs', 'Income tax'], 7)
+          ) v(o, line, parts, n)),
+    x AS (
+      SELECT m.o, m.line,
+             CASE WHEN count(k.a) = m.n THEN sum(k.a) END AS actual,
+             CASE WHEN count(k.bu) = m.n THEN sum(k.bu) END AS budget,
+             CASE WHEN count(k.py) = m.n THEN sum(k.py) END AS prior,
+             CASE WHEN count(k.fc) = m.n THEN sum(k.fc) END AS forecast
+        FROM m LEFT JOIN k ON k.pl_line = ANY (m.parts) GROUP BY m.o, m.line, m.n)
+    SELECT line, actual, budget, actual - budget AS d_budget, prior, actual - prior AS d_prior, forecast, actual - forecast AS d_forecast,
+           actual / nullif((SELECT actual FROM x WHERE line = 'Revenue'), 0) AS share,
+           (SELECT version_id FROM pub) AS forecast_version
+      FROM x WHERE actual IS NOT NULL OR prior IS NOT NULL ORDER BY o
+- id: by_entity
+  detail: true
+  type: table
+  title: Net income by entity
+  subtitle: The period per legal entity, USD m; net margin is net income over revenue
+  columns:
+  - {key: entity, label: Entity}
+  - {key: revenue, label: Revenue, format: number}
+  - {key: ebitda, label: EBITDA, format: number}
+  - {key: net, label: Net income, format: number}
+  - {key: margin, label: Net margin, format: pct}
+  sql: |
+    WITH g AS (SELECT entity_id, sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Revenue') AS rev, sum(pl_amount_usd_m) AS ebitda
+                 FROM gl WHERE fiscal_period BETWEEN :cur_start AND :cur_end GROUP BY 1),
+    b AS (SELECT entity_id, sum(amount_usd_m) AS v FROM below_ebitda WHERE fiscal_period BETWEEN :cur_start AND :cur_end AND :region = 'all' GROUP BY 1)
+    SELECT e.entity_short_name AS entity, g.rev AS revenue, g.ebitda, g.ebitda + b.v AS net, (g.ebitda + b.v) / nullif(g.rev, 0) AS margin
+      FROM g JOIN legal_entity e USING (entity_id) LEFT JOIN b USING (entity_id) ORDER BY g.rev DESC
+- id: net_month
+  detail: true
+  type: line
+  title: EBITDA and net income by month
+  subtitle: This year and last, USD m
+  format: number
+  sql: |
+    WITH g AS (SELECT fiscal_period AS x, sum(pl_amount_usd_m) AS ebitda FROM gl
+                WHERE fiscal_period >= date_trunc('year', :cur_end::date) - INTERVAL '1 year' AND fiscal_period <= :cur_end GROUP BY 1),
+    b AS (SELECT fiscal_period AS x, sum(amount_usd_m) AS v FROM below_ebitda
+           WHERE (:entity = 'all' OR entity_id = :entity) AND :region = 'all' GROUP BY 1)
+    SELECT x, 'EBITDA' AS series, ebitda AS value FROM g
+    UNION ALL SELECT g.x, 'Net income', g.ebitda + b.v FROM g JOIN b USING (x)
+    ORDER BY 1, 2
+- id: benchmarks
+  row: 2
+  cols: 5
+  type: boxplot
+  title: Industry benchmarks, last complete quarter
+  subtitle: "Corvane's figure for that one quarter (its label says which; not the year to date of the figures above), against the industry's spread for the same quarter and the same definition (whiskers P10–P90, box P25–P75, the median) from the analyst benchmark report (PDF, peer-filings repository); green when Corvane is on the favourable side of the median"
+  format: pct
+  sql: |
+    WITH
+    -- one row per company, quarter and metric (long form), each with its formula and its parts: for Corvane the
+    -- general ledger sums, for a peer the exact lines of its interim statement (document, page, the line as printed)
+    c AS (
+      SELECT to_char(fiscal_period, 'YYYY-"Q"Q') AS q,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Revenue') AS rev,
+             sum(pl_amount_usd_m) FILTER (WHERE pl_line IN ('Revenue', 'Cost of sales')) AS gp,
+             -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Operating cost') AS op,
+             -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'G&A') AS ga,
+             sum(pl_amount_usd_m) AS ebitda
+        FROM gl
+       WHERE fiscal_period >= make_date(extract(year FROM :asof::date)::int - 1, 1, 1)
+         AND fiscal_period < date_trunc('quarter', :asof::date + 1)
+       GROUP BY 1),
+    cb AS (
+      SELECT to_char(fiscal_period, 'YYYY-"Q"Q') AS q, sum(amount_usd_m) AS below,
+             -sum(amount_usd_m) FILTER (WHERE pl_line = 'Income tax') AS tax
+        FROM below_ebitda WHERE (:entity = 'all' OR entity_id = :entity) AND :region = 'all' GROUP BY 1),
+    cx AS (
+      SELECT to_char(fiscal_period, 'YYYY-"Q"Q') AS q, sum(actual_usd_m) AS capex
+        FROM capex_monthly WHERE (:entity = 'all' OR entity_id = :entity) GROUP BY 1),
+    co AS (
+      SELECT 'Corvane' AS who, c.q, c.rev, c.gp, c.op, c.ga, c.ebitda, c.ebitda + cb.below AS net, cb.tax,
+             c.ebitda + cb.below + cb.tax AS pbt, cx.capex, NULL::jsonb AS src
+        FROM c LEFT JOIN cb USING (q) LEFT JOIN cx USING (q)),
+    pe AS (
+      SELECT pc.company_name AS who, l.fiscal_quarter AS q,
+             max(amount_usd_m) FILTER (WHERE line = 'Revenue') AS rev,
+             max(amount_usd_m) FILTER (WHERE line = 'Gross profit') AS gp,
+             -max(amount_usd_m) FILTER (WHERE line = 'Operating cost') AS op,
+             -max(amount_usd_m) FILTER (WHERE line = 'General and administrative') AS ga,
+             max(amount_usd_m) FILTER (WHERE line = 'EBITDA') AS ebitda,
+             max(amount_usd_m) FILTER (WHERE line = 'Net income') AS net,
+             -max(amount_usd_m) FILTER (WHERE line = 'Income tax') AS tax,
+             max(amount_usd_m) FILTER (WHERE line = 'Profit before tax') AS pbt,
+             -max(amount_usd_m) FILTER (WHERE line = 'Capital expenditure') AS capex,
+             jsonb_object_agg(line, jsonb_build_object('document', document_id, 'page', page, 'line', line_text)) AS src
+        FROM peer_statement_line l JOIN peer_company pc USING (company_id)
+       WHERE statement IN ('Income statement', 'Cash flow statement') GROUP BY 1, 2),
+    allq AS (SELECT * FROM co UNION ALL SELECT * FROM pe),
+    m AS (
+      SELECT a.who, a.q, k.metric, k.v, k.up, k.o, k.formula, k.parts
+        FROM allq a LEFT JOIN allq b ON b.who = a.who
+              AND b.q = (split_part(a.q, '-', 1)::int - 1) || '-' || split_part(a.q, '-', 2),
+             LATERAL (VALUES
+               ('Revenue growth, year on year', a.rev / nullif(b.rev, 0) - 1, true, 1, 'Revenue ÷ revenue a year earlier − 1',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Revenue, ' || a.q, 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue, ' || b.q, 'value', b.rev, 'document', b.src -> 'Revenue' ->> 'document', 'page', b.src -> 'Revenue' ->> 'page', 'line', b.src -> 'Revenue' ->> 'line'))),
+               ('Gross margin', a.gp / nullif(a.rev, 0), true, 2, 'Gross profit ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Gross profit', 'value', a.gp, 'document', a.src -> 'Gross profit' ->> 'document', 'page', a.src -> 'Gross profit' ->> 'page', 'line', a.src -> 'Gross profit' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('EBITDA margin', a.ebitda / nullif(a.rev, 0), true, 3, 'EBITDA ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'EBITDA', 'value', a.ebitda, 'document', a.src -> 'EBITDA' ->> 'document', 'page', a.src -> 'EBITDA' ->> 'page', 'line', a.src -> 'EBITDA' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('Operating cost and G&A to revenue', (a.op + a.ga) / nullif(a.rev, 0), false, 4, '(Operating cost + G&A) ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Operating cost', 'value', a.op, 'document', a.src -> 'Operating cost' ->> 'document', 'page', a.src -> 'Operating cost' ->> 'page', 'line', a.src -> 'Operating cost' ->> 'line'),
+                  jsonb_build_object('label', 'G&A', 'value', a.ga, 'document', a.src -> 'General and administrative' ->> 'document', 'page', a.src -> 'General and administrative' ->> 'page', 'line', a.src -> 'General and administrative' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('Net margin', a.net / nullif(a.rev, 0), true, 5, 'Net income ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Net income', 'value', a.net, 'document', a.src -> 'Net income' ->> 'document', 'page', a.src -> 'Net income' ->> 'page', 'line', a.src -> 'Net income' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line'))),
+               ('Effective tax rate', a.tax / nullif(a.pbt, 0), false, 6, 'Income tax ÷ profit before tax',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Income tax', 'value', a.tax, 'document', a.src -> 'Income tax' ->> 'document', 'page', a.src -> 'Income tax' ->> 'page', 'line', a.src -> 'Income tax' ->> 'line'),
+                  jsonb_build_object('label', 'Profit before tax', 'value', a.pbt, 'document', a.src -> 'Profit before tax' ->> 'document', 'page', a.src -> 'Profit before tax' ->> 'page', 'line', a.src -> 'Profit before tax' ->> 'line'))),
+               ('Capex to revenue', a.capex / nullif(a.rev, 0), false, 7, 'Capital expenditure ÷ revenue',
+                jsonb_build_array(
+                  jsonb_build_object('label', 'Capital expenditure', 'value', a.capex, 'document', a.src -> 'Capital expenditure' ->> 'document', 'page', a.src -> 'Capital expenditure' ->> 'page', 'line', a.src -> 'Capital expenditure' ->> 'line'),
+                  jsonb_build_object('label', 'Revenue', 'value', a.rev, 'document', a.src -> 'Revenue' ->> 'document', 'page', a.src -> 'Revenue' ->> 'page', 'line', a.src -> 'Revenue' ->> 'line')))
+             ) k(metric, v, up, o, formula, parts)
+       WHERE split_part(a.q, '-', 1)::int = extract(year FROM :asof::date)::int),
+    lastq AS (SELECT max(q) AS q FROM m WHERE who = 'Corvane' AND v IS NOT NULL)
+    SELECT b.metric || ' · Q' || split_part(b.fiscal_quarter, 'Q', 2) || ' ' || split_part(b.fiscal_quarter, '-', 1) AS label, b.p10 / 100 AS p10, b.p25 / 100 AS p25, b.median / 100 AS median, b.p75 / 100 AS p75,
+           b.p90 / 100 AS p90, m.v AS value, CASE WHEN b.p90 >= b.p10 THEN 'up' ELSE 'down' END AS better,
+           jsonb_build_object('title', b.metric || ' - ' || b.fiscal_quarter, 'formula', m.formula,
+             'better', CASE WHEN b.p90 >= b.p10 THEN 'higher' ELSE 'lower' END,
+             'sides', jsonb_build_array(
+               jsonb_build_object('who', 'Corvane Energy Group', 'value', m.v, 'parts', m.parts),
+               jsonb_build_object('who', 'Industry (analyst benchmark)', 'value', b.median / 100,
+                 'parts', jsonb_build_array(jsonb_build_object('label', 'P10 / P25 / median / P75 / P90', 'value', NULL,
+                   'document', b.document_id, 'page', b.page, 'line', b.line_text))))) AS evidence
+      FROM industry_benchmark b JOIN lastq ON b.fiscal_quarter = lastq.q
+      LEFT JOIN m ON m.who = 'Corvane' AND m.q = lastq.q AND m.metric = b.metric
+     ORDER BY m.o
+- id: peer_lines
+  detail: true
+  type: table
+  title: Peer statements, by quarter
+  subtitle: Each peer's income statement lines as read from its PDF, with the document and page
+  columns:
+  - {key: company, label: Peer}
+  - {key: quarter, label: Quarter}
+  - {key: line, label: Line}
+  - {key: amount, label: USD m, format: number1}
+  - {key: source, label: Source}
+  sql: |
+    SELECT pc.company_name AS company, l.fiscal_quarter AS quarter, l.line, l.amount_usd_m AS amount, l.document_id || ' · ' || l.page AS source
+      FROM peer_statement_line l JOIN peer_company pc USING (company_id) ORDER BY 2 DESC, 1, 3

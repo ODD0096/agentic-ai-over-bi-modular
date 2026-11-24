@@ -1,0 +1,16 @@
+# Sahra Gulf Bank (fictional): its month-end loan-book snapshots (database mena_ecl) mapped onto the module's contract.
+tenant_id: sahra_gulf_bank
+with: |
+  loan_book AS (
+    SELECT s.snapshot_date, s.account_id, s.outstanding_balance, s.exposure_at_default, s.ifrs9_stage, s.pd_12m,
+           s.ecl_amount, c.customer_name, c.sector, p.product_name, r.region_name, r.country_name, r.country_code
+      FROM public.ecl_snapshot s
+      JOIN public.account a ON a.account_id = s.account_id
+      JOIN public.customer c ON c.customer_id = a.customer_id
+      JOIN public.product p ON p.product_id = a.product_id
+      JOIN public.region r ON r.region_id = c.region_id),
+  account AS (
+    SELECT account_id, credit_limit, currency FROM public.account)
+# the order the product filter lists its options in (the bank's own product order)
+filter_order:
+  product: SELECT product_name AS value FROM public.product ORDER BY product_id

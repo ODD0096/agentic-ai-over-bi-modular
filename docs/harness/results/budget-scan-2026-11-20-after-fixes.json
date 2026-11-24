@@ -1,0 +1,1079 @@
+[
+ {
+  "id": "B01",
+  "question": "What is the total approved opex budget for 2026 across all budget codes?",
+  "answer": "The total approved opex budget for 2026 is **3,315 USD m**, across 13 opex budget codes (source: approved full-year budgets by budget code, ERP finance system).\n\n**Checks**\n- All 13 opex codes carry an approved budget, so none is missing from the total.\n- Every spend type in the data is either opex or capex. The 7 capex authorisations (869 USD m) are excluded from the opex figure.\n- The period is fiscal year 2026, as asked. The figures are the approved budgets, including approved changes. Spend, commitments and what remains available are not part of this answer.\n\nIf you want, I can split the 3,315 USD m by entity or region, or show how much of it is already spent or committed.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    901,
+    "8 found: Budget Code (Corvane); Approved Budget USD Millions; Approved Budget USD Millions; Spend Type; Approved Budget USD Millions"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    100,
+    "SELECT spend_type, COUNT(*) AS n, SUM(approved_budget_usd_m) AS total_usd_m, COUNT(approved_budget_usd_m) AS n_with_budget FROM erp_fin.budget_code WHERE fiscal_year = 2026 GROUP BY spend_type\n\u2192 2 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 6,
+    "not_found": [],
+    "derived": [],
+    "read": 2
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 685
+  },
+  "figure_check": {
+   "figures": 6,
+   "not_found": [],
+   "derived": [],
+   "read": 2
+  },
+  "secs": 13.2
+ },
+ {
+  "id": "B02",
+  "question": "What is the approved 2026 budget for AFE-UP-2240?",
+  "answer": "The approved 2026 budget for AFE-UP-2240 (Field A infill wells) is **520 USD m**.\n\nTwo sources agree on this figure:\n\n| Figure | Value | Source |\n|---|---|---|\n| Approved budget | 520 USD m | Capital project AFE register (`capex.afe`) |\n| Approved full-year 2026 budget | 520 USD m | ERP budget codes (`erp_fin.budget_code`, fiscal year 2026, capex) |\n\n**What I checked:** both sources give the same entity (Upstream) and region (Gulf), and the unit is USD m in both.\n\n**Context:** the AFE is in the Execution phase with 68% physical progress. It is planned to run from 1 Jan 2026 to 1 Jun 2027. The AFE register does not split the budget by year, so 520 USD m is the full approved amount. The ERP lists it as the 2026 full-year budget, but the project runs into 2027. Whether any of it falls in 2027 is not shown in the data I read.\n\n**Not covered:** this is the approved budget only, not headroom. Spend to date, commitments and pending approvals are not included. I can pull those to show what is left.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    548,
+    "8 found: Approved Budget USD Millions; Approved Budget USD Millions; Authorization For Expenditure (corvane_capex_projects.capex.afe); Authorization For Expenditure (corvane_capex_projects.capex.afe); Approved Budget USD m"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    38,
+    "SELECT afe_id, afe_name, approved_budget_usd_m, entity_id, region_id, project_phase, physical_progress_pct, planned_start, planned_end FROM capex.afe WHERE afe_id = 'AFE-UP-2240'\n\u2192 1 rows"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    122,
+    "SELECT budget_code, budget_code_name, spend_type, fiscal_year, approved_budget_usd_m, entity_id, region_id FROM erp_fin.budget_code WHERE budget_code = 'AFE-UP-2240'\n\u2192 1 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 5,
+    "not_found": [],
+    "derived": [],
+    "read": 3
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1005
+  },
+  "figure_check": {
+   "figures": 5,
+   "not_found": [],
+   "derived": [],
+   "read": 3
+  },
+  "secs": 13.7
+ },
+ {
+  "id": "B03",
+  "question": "What is the total open value of our open procurement commitments?",
+  "answer": "The total open value of our open procurement commitments is **776.1 USD m**, across 164 open documents. This is from the procurement commitment documents (purchase requisitions, purchase orders, release orders and contracts), and it excludes duplicates.\n\n| Item | Documents | Open value (USD m) | Source |\n|---|---|---|---|\n| Open, not duplicate (the answer) | 164 | 776.1 | Procurement commitment documents |\n| Open, flagged as duplicate (excluded) | 3 | 10.959 | Procurement commitment documents |\n| Open including duplicates (for reference) | 167 | 787.059 | Arithmetic: 776.1 + 10.959 |\n| Closed | 1,311 | 0.0 | Procurement commitment documents |\n\n**Checks:**\n- The 1,478 documents split into 1,311 closed, 164 open and 3 open duplicates, which matches the table's stated size.\n- Closed documents carry no open value.\n- The unit is USD m.\n- The figure is a current snapshot of the procurement system. I did not filter by date, entity or budget code.\n\n**What it means:** I excluded the three duplicates because counting them would overstate commitments by about 11 USD m (1.4%). The 776.1 USD m is the figure to use for headroom against budgets. It does not yet include any pending approvals, so it is not itself a headroom figure.\n\n**Next step:** Procurement could confirm that the three flagged duplicates are genuine duplicates and remove them from the system. I can break the 776.1 USD m down by budget code or document type if useful.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    490,
+    "8 found: Open Value USD Millions; Open Value USD m; Document Value USD Millions; Commitment Document; Document Type"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    79,
+    "SELECT document_status, is_duplicate, COUNT(*) AS documents, SUM(open_value_usd_m) AS open_value_usd_m FROM proc.commitment_document GROUP BY document_status, is_duplicate ORDER BY document_status, is_duplicate\n\u2192 3 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 20,
+    "not_found": [],
+    "derived": [
+     "1.4%"
+    ],
+    "read": 2
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1442
+  },
+  "figure_check": {
+   "figures": 20,
+   "not_found": [],
+   "derived": [
+    "1.4%"
+   ],
+   "read": 2
+  },
+  "secs": 13.2
+ },
+ {
+  "id": "B04",
+  "question": "Which AFEs will overrun their approved budget once their open commitments are spent?",
+  "answer": "Two of the seven AFEs will overrun their approved budget once open commitments are spent: Field B well intervention and the Tank farm upgrade.\n\nFigures are in USD m, from the capital project AFE register (approved budget) and monthly AFE costs (actual to date and open commitments), as of October 2026. Headroom is approved budget less actual to date less open commitments.\n\n| AFE | Approved budget | Actual to date | Open commitments | Spend once committed | Headroom |\n|---|---|---|---|---|---|\n| Field B well intervention (AFE-UP-2291) | 42.0 | 35.3 | 12.5 | 47.8 | **-5.8** (13.8% over) |\n| Tank farm upgrade (AFE-DS-3318) | 12.0 | 11.0 | 2.1 | 13.1 | **-1.1** (9.2% over) |\n| Compressor upgrade (AFE-MS-1102) | 128.0 | 106.2 | 18.2 | 124.4 | 3.6 (2.8% of budget) |\n| Field A infill wells (AFE-UP-2240) | 520.0 | 345.1 | 142.0 | 487.1 | 32.9 |\n| CDU-1 turnaround (AFE-DS-3310) | 67.0 | 22.0 | 19.2 | 41.2 | 25.8 |\n| Metering upgrade (AFE-MS-1107) | 36.0 | 18.0 | 6.0 | 24.0 | 12.0 |\n| Field B new well B-21 (AFE-UP-2302) | 64.0 | 3.0 | 4.0 | 7.0 | 57.0 |\n\n- **Combined overrun:** 6.9 USD m (5.8 + 1.1), before any further spend beyond current commitments.\n- **Watch item:** the Compressor upgrade stays within budget but has only 3.6 USD m of headroom, so a small cost increase would tip it over.\n- **Checks:** all seven AFEs are included and all use the October 2026 period. I recomputed the two overruns by hand (35.3 + 12.5 = 47.8; 11.0 + 2.1 = 13.1). Units are USD m throughout.\n- **Limit of this view:** I had no data on pending change requests or reserves that must stay unspent. Any such items would only reduce headroom further, so the Compressor upgrade could be tighter than shown.\n\n**Next step:** the AFE owners for Field B well intervention and the Tank farm upgrade should decide whether to request a budget supplement or cut scope. I can draft a follow-up task for each if you want.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    12514,
+    "8 found: Approved Budget USD m; Approved Budget USD Millions; Approved Budget USD Millions; Authorization For Expenditure (corvane_capex_projects.capex.afe); Authorization For Expenditure (corvane_capex_projects.capex.afe)"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    55,
+    "SELECT a.afe_id, a.afe_name, a.approved_budget_usd_m, c.fiscal_period, c.actual_to_date_usd_m, c.committed_usd_m, (c.actual_to_date_usd_m + c.committed_usd_m) AS outlook_usd_m, (a.approved_budget_usd_m - c.actual_to_date_usd_m - c.committed_usd_m) AS headroom_usd_m FROM capex.afe a JOIN capex.afe_cost_monthly c ON c.afe_id = a.afe_id WHERE c.fiscal_period = (SELECT MAX(fiscal_period) FROM capex.af"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 48,
+    "not_found": [],
+    "derived": [
+     "13.8%",
+     "2.8%",
+     "6.9 USD",
+     "9.2%"
+    ],
+    "read": 2
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1900
+  },
+  "figure_check": {
+   "figures": 48,
+   "not_found": [],
+   "derived": [
+    "13.8%",
+    "2.8%",
+    "6.9 USD",
+    "9.2%"
+   ],
+   "read": 2
+  },
+  "secs": 30.9
+ },
+ {
+  "id": "B05",
+  "question": "How much of its approved budget has AFE-UP-2240 spent to date, as a percentage?",
+  "answer": "AFE-UP-2240 (Field A infill wells) has spent **66.4%** of its approved budget to date.\n\n- Actual cost to date: 345.1 USD m (October 2026, the latest month, from the monthly AFE cost data).\n- Approved budget: 520 USD m (AFE register).\n- Calculation: 345.1 \u00f7 520 = 66.4%.\n\nCheck: the unit is USD m on both sides, and October 2026 is the latest period available for this AFE.\n\nSpend alone does not show the full claim on the budget. Open commitments of 142.0 USD m are on top of the actual spend. Actual plus commitments is 487.1 USD m, or 93.7% of the approved budget. Little headroom is left, and pending approval requests and any required reserve would reduce it further. I did not check those here.\n\nIf useful, I can compare the spend with physical progress or the planned spend to date, or draft a follow-up task on the commitment level.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    348,
+    "8 found: Approved Budget USD Millions; Approved Budget USD Millions; Authorization For Expenditure (corvane_capex_projects.capex.afe); Authorization For Expenditure (corvane_capex_projects.capex.afe); Approved Budget USD m"
+   ],
+   [
+    "ontology.search",
+    "done",
+    425,
+    "8 found: Committed USD Millions; Actual To Date USD Millions; Committed USD m; Planned To Date USD Millions; Actual Spend USD Millions"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    35,
+    "SELECT a.afe_id, a.afe_name, a.approved_budget_usd_m, c.fiscal_period, c.actual_to_date_usd_m, c.committed_usd_m FROM capex.afe a JOIN capex.afe_cost_monthly c ON c.afe_id = a.afe_id WHERE a.afe_id = 'AFE-UP-2240' ORDER BY c.fiscal_period DESC LIMIT 3\n\u2192 3 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; 1 to correct\n- These figures are in nothing you read and are no simple arithmetic on it: 32.9 USD. Read them from the data, or remove them."
+   ],
+   [
+    "answer.revise",
+    "done",
+    5678,
+    "1 correction(s); 822 \u2192 839 characters"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 11,
+    "not_found": [
+     "32.9 USD"
+    ],
+    "derived": [
+     "487.1 USD",
+     "6.3%",
+     "66.4%",
+     "93.7%"
+    ],
+    "read": 3
+   },
+   "gate": null,
+   "fixes": [
+    "These figures are in nothing you read and are no simple arithmetic on it: 32.9 USD. Read them from the data, or remove them."
+   ],
+   "revised": true,
+   "draft_chars": 822,
+   "answer_chars": 839
+  },
+  "figure_check": {
+   "figures": 9,
+   "not_found": [],
+   "derived": [
+    "487.1 USD",
+    "66.4%",
+    "93.7%"
+   ],
+   "read": 3
+  },
+  "secs": 17.4
+ },
+ {
+  "id": "B06",
+  "question": "Is the Compressor upgrade AFE spending ahead of or behind its plan to date?",
+  "answer": "**The Compressor upgrade AFE (AFE-MS-1102) is spending ahead of plan.** Through October 2026, actual spend is 106.2 USD m against a plan of 91.4 USD m. That is 14.8 USD m (16.2%) over plan, which is unfavourable.\n\n```chart\n{\"type\": \"line\", \"title\": \"Compressor upgrade: cumulative spend vs plan (USD m)\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"actual\", \"label\": \"Actual to date\", \"color\": \"red\"}, {\"key\": \"planned\", \"label\": \"Planned to date\", \"color\": \"blue\"}], \"data\": [\n{\"period\": \"Jan\", \"actual\": 10.9287, \"planned\": 9.143},\n{\"period\": \"Feb\", \"actual\": 21.9515, \"planned\": 18.286},\n{\"period\": \"Mar\", \"actual\": 31.8587, \"planned\": 27.429},\n{\"period\": \"Apr\", \"actual\": 42.1006, \"planned\": 36.571},\n{\"period\": \"May\", \"actual\": 52.5608, \"planned\": 45.714},\n{\"period\": \"Jun\", \"actual\": 63.6703, \"planned\": 54.857},\n{\"period\": \"Jul\", \"actual\": 74.1668, \"planned\": 64.0},\n{\"period\": \"Aug\", \"actual\": 85.0917, \"planned\": 73.143},\n{\"period\": \"Sep\", \"actual\": 95.1037, \"planned\": 82.286},\n{\"period\": \"Oct\", \"actual\": 106.2, \"planned\": 91.429}]}\n```\n\n## Full explanation\n\n| Figure | Value | Source |\n|---|---|---|\n| Actual spend to date, Oct 2026 | 106.2 USD m | Monthly AFE cost, actuals |\n| Planned spend to date, Oct 2026 | 91.4 USD m | Monthly AFE cost, plan |\n| Gap | +14.8 USD m (+16.2%) | Arithmetic: 106.2 \u2212 91.4 |\n| Approved budget | 128 USD m | AFE register |\n| Physical progress | 71% | AFE register |\n| Committed, Oct 2026 | 18.2 USD m | Monthly AFE cost, commitments |\n\n- **Trend:** The AFE has been over plan every month since January, when the gap was 1.8 USD m. It widens by about 1.6 USD m a month because monthly spend runs at about 10 to 11 USD m against a planned 9.1 USD m.\n- **Spend vs progress:** Plan to date is 71.4% of budget (91.4 / 128), which matches the 71% physical progress. Actual spend is 83.0% of budget (106.2 / 128). The project has spent more than the work completed would justify.\n- **Remaining budget:** 21.8 USD m is left (128 \u2212 106.2) before commitments. The 29% of work still to do is therefore funded at a 21.8 USD m remainder. If the 18.2 USD m of commitments is not yet incurred, which I could not confirm from the data, only about 3.6 USD m would be uncommitted. I did not check for pending approval requests, and these would reduce the headroom further.\n- **Timing:** The plan runs to February 2027. At the current monthly run rate, the remaining budget would not cover the remaining months.\n\n**Checks:** I used the single AFE matching \"Compressor upgrade\", and the period is the latest available (October 2026, in USD m). The monthly actuals add up to the cumulative figure: the ten monthly amounts sum to 106.2.\n\n**Next step:** The project owner for AFE-MS-1102 should explain the overspend and confirm whether the commitments are incremental to actuals. I can draft a task for that if you want.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    434,
+    "8 found: Authorization For Expenditure (corvane_capex_projects.capex.afe); Authorization For Expenditure (corvane_capex_projects.capex.afe); Approved Budget USD Millions; Approved Budget USD Millions; AFE ID"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    45,
+    "SELECT afe_id, afe_name, approved_budget_usd_m, entity_id, physical_progress_pct, planned_start, planned_end, project_phase, region_id FROM capex.afe WHERE afe_name ILIKE '%compressor%'\n\u2192 1 rows"
+   ],
+   [
+    "ontology.search",
+    "done",
+    290,
+    "8 found: Actual To Date USD Millions; Planned To Date USD Millions; Actual Spend USD Millions; Planned End; Committed USD Millions"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    31,
+    "SELECT fiscal_period, actual_usd_m, actual_to_date_usd_m, planned_to_date_usd_m, committed_usd_m FROM capex.afe_cost_monthly WHERE afe_id = 'AFE-MS-1102' ORDER BY fiscal_period\n\u2192 10 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 33,
+    "not_found": [],
+    "derived": [
+     "+14.8 USD",
+     "+16.2%",
+     "1.6 USD",
+     "1.8 USD",
+     "14.8 USD",
+     "16.2%",
+     "21.8 USD",
+     "29%",
+     "3.6 USD",
+     "71.4%",
+     "83.0%"
+    ],
+    "read": 4
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 2843
+  },
+  "figure_check": {
+   "figures": 33,
+   "not_found": [],
+   "derived": [
+    "+14.8 USD",
+    "+16.2%",
+    "1.6 USD",
+    "1.8 USD",
+    "14.8 USD",
+    "16.2%",
+    "21.8 USD",
+    "29%",
+    "3.6 USD",
+    "71.4%",
+    "83.0%"
+   ],
+   "read": 4
+  },
+  "secs": 27.7
+ },
+ {
+  "id": "B07",
+  "question": "What is Upstream's capex actual for 2026 year to date?",
+  "answer": "Upstream's capex actual for 2026 year to date is **383.4 USD m**, covering January to October. November and December have no actuals yet.\n\nAgainst the budget for the same ten months (521.7 USD m), Upstream is **138.3 USD m (26.5%) under budget**. Every month is below the monthly budget of 52.17 USD m. Monthly actuals range from 32.3 USD m in January to 40.8 USD m in July and September.\n\n| Figure | USD m | Source |\n|---|---|---|\n| Actual, Jan\u2013Oct 2026 | 383.4 | Monthly capex by entity, actuals (Upstream) |\n| Budget, Jan\u2013Oct 2026 | 521.7 | Monthly capex by entity, budget (Upstream) |\n| Gap (underspend) | -138.3 | Arithmetic on the two lines above |\n\nBoth totals are sums of the ten monthly lines for the Upstream legal entity, counting only months with a booked actual. I did not cross-check against the group total or the other entities.\n\nThe underspend is not necessarily favourable. It could mean projects are running late or that spend is not yet booked. The data does not say which.\n\nIf you want, I can split the gap by project to show where the underspend sits, or draft a follow-up task for the capex owner.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    284,
+    "8 found: Upstream Monthly Production; Physical Progress Percent; Physical Progress Percent; Spend Type; Approved Budget USD Millions"
+   ],
+   [
+    "ontology.search",
+    "done",
+    274,
+    "8 found: capexUsdM; Latest Estimate Amount USD Millions; Capital Expenditure Plan; Actual To Date USD Millions; Latest Estimate USD m"
+   ],
+   [
+    "ontology.search",
+    "done",
+    262,
+    "8 found: Value Chain Segment; Entity Short Name; Segment; Entity Name; Legal Entity (corvane_erp_finance.erp_fin.legal_entity)"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    41,
+    "SELECT fiscal_period, actual_usd_m, budget_usd_m, latest_estimate_usd_m FROM capex.capex_monthly WHERE entity_id = 'up' AND CAST(fiscal_period AS text) LIKE '2026%' ORDER BY fiscal_period\n\u2192 12 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; 1 to correct\n- These figures are in nothing you read and are no simple arithmetic on it: 383.4, 383.4 USD, 521.7, 521.7 USD. Read them from the data, or remove them."
+   ],
+   [
+    "answer.revise",
+    "done",
+    8665,
+    "1 correction(s); 1142 \u2192 1120 characters"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    34,
+    "SELECT SUM(actual_usd_m) AS actual_ytd_usd_m, SUM(budget_usd_m) FILTER (WHERE actual_usd_m IS NOT NULL) AS budget_ytd_usd_m FROM capex.capex_monthly WHERE entity_id = 'up' AND CAST(fiscal_period AS text) LIKE '2026%'\n\u2192 1 rows"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 12,
+    "not_found": [
+     "383.4",
+     "383.4 USD",
+     "521.7",
+     "521.7 USD"
+    ],
+    "derived": [
+     "138.3 USD",
+     "26.5%"
+    ],
+    "read": 4
+   },
+   "gate": null,
+   "fixes": [
+    "These figures are in nothing you read and are no simple arithmetic on it: 383.4, 383.4 USD, 521.7, 521.7 USD. Read them from the data, or remove them."
+   ],
+   "revised": true,
+   "draft_chars": 1142,
+   "answer_chars": 1120
+  },
+  "figure_check": {
+   "figures": 10,
+   "not_found": [],
+   "derived": [
+    "138.3 USD",
+    "26.5%"
+   ],
+   "read": 5
+  },
+  "secs": 146.9
+ },
+ {
+  "id": "B08",
+  "question": "What is Downstream's full-year 2026 capex budget?",
+  "answer": "Downstream's full-year 2026 capex budget is **79 USD m**.\n\nIt is held in Refining & Marketing, Corvane's only Downstream entity, and consists of two approved authorisations (AFEs):\n\n| Item | Approved budget 2026 (USD m) | Source |\n|---|---|---|\n| CDU-1 turnaround (AFE-DS-3310) | 67 | ERP budget codes, approved full-year budget |\n| Tank farm upgrade (AFE-DS-3318) | 12 | ERP budget codes, approved full-year budget |\n| **Total** | **79** | Sum of the two lines (67 + 12) |\n| Monthly capex plan, 12 months of 2026, budget | 79 | Monthly capex plan, Refining & Marketing |\n\n**Check:** The two approved authorisations add up to 79 USD m, and the 12 months of the monthly capex plan also total 79 USD m. The unit is USD m and the period is January to December 2026.\n\n**For context (not the budget):** Through the monthly plan, actual capex for 2026 is 33 USD m, and the latest estimate for the full year is 46 USD m (46.167). That is 33 USD m below the budget, so the latest estimate points to an underspend. I have not checked whether the 33 USD m gap comes from timing or from scope on the CDU-1 turnaround. This is the latest estimate of capex only, not an approved forecast.\n\nIf useful, I can break the gap between budget, actuals and latest estimate down by month or by project.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    276,
+    "8 found: Approved Budget USD Millions; Approved Budget USD Millions; Latest Estimate Amount USD Millions; Latest Estimate USD m; Authorization For Expenditure (corvane_capex_projects.capex.afe)"
+   ],
+   [
+    "ontology.search",
+    "done",
+    264,
+    "8 found: Value Chain Segment; Entity ID; Entity Short Name; Segment; Entity Name"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    30,
+    "SELECT b.budget_code, b.budget_code_name, b.spend_type, b.fiscal_year, b.entity_id, e.entity_short_name, e.segment, b.approved_budget_usd_m FROM erp_fin.budget_code b JOIN erp_fin.legal_entity e ON e.entity_id = b.entity_id WHERE b.spend_type = 'Capex' AND b.fiscal_year = 2026 AND e.segment = 'Downstream'\n\u2192 2 rows"
+   ],
+   [
+    "data.sql_read",
+    "failed",
+    20,
+    "query error: invalid input syntax for type date: \"2026-01\""
+   ],
+   [
+    "data.sql_read",
+    "done",
+    30,
+    "SELECT entity_id, SUM(budget_usd_m) AS budget_usd_m, SUM(actual_usd_m) AS actual_usd_m, SUM(latest_estimate_usd_m) AS latest_estimate_usd_m, COUNT(*) AS months FROM capex.capex_monthly WHERE entity_id = 'dn' AND fiscal_period >= DATE '2026-01-01' AND fiscal_period <= DATE '2026-12-31' GROUP BY entity_id\n\u2192 1 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 16,
+    "not_found": [],
+    "derived": [],
+    "read": 4
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1280
+  },
+  "figure_check": {
+   "figures": 16,
+   "not_found": [],
+   "derived": [],
+   "read": 4
+  },
+  "secs": 21.5
+ },
+ {
+  "id": "B09",
+  "question": "What is the latest estimate for full-year 2026 group capex, and how does it compare with the budget?",
+  "answer": "**The latest estimate for full-year 2026 group capex is 685.4 USD m, against a budget of 869.0 USD m. That is 183.6 USD m (21.1%) below budget, which is favourable on spend.**\n\n| Entity | Budget (USD m) | Latest estimate (USD m) | Gap (USD m) | Gap (%) |\n|---|---|---|---|---|\n| up | 626.0 | 487.7 | -138.3 | -22.1% |\n| dn | 79.0 | 46.2 | -32.8 | -41.6% |\n| mc | 164.0 | 151.5 | -12.5 | -7.6% |\n| **Group** | **869.0** | **685.4** | **-183.6** | **-21.1%** |\n\nSource for all figures: monthly capex by entity (budget, actual and latest estimate), January to December 2026.\n\n- **What is material:** \"up\" accounts for about 75% of the gap (138.3 of 183.6 USD m). \"dn\" has the largest relative shortfall at 42%, but it is small in absolute terms.\n- **Year to date:** Actual capex is 540.6 USD m, which is 79% of the full-year latest estimate. The estimate therefore leaves 144.8 USD m of spend still to come (685.4 \u2212 540.6), from the same monthly capex by entity data.\n- **Reading the gap:** Underspend is favourable for the cash line, but it may reflect project delays rather than savings. I haven't checked that. The project-level view would show which approvals are slipping.\n\n**Checks:**\n- The three entities add up to the group total for budget, actual and latest estimate.\n- The unit is USD m and the period is 12 months of 2026.\n- The 540.6 USD m of actuals matches the separate group monthly capex series for January to October (10 months).\n\n**Caveat:** This is the latest estimate held in the capex system. I have not confirmed an approval date, approver or forecast run for it, so treat it as the working estimate, not an approved official forecast.\n\n**Next step:** If useful, I can draft a task for the capex owner of \"up\" to confirm which projects drive the 138.3 USD m shortfall and whether the remaining phasing is realistic.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    358,
+    "8 found: Latest Estimate Amount USD Millions; Latest Estimate USD m; Approved Budget USD Millions; Approved Budget USD Millions; Plan Version"
+   ],
+   [
+    "data.sql_read",
+    "failed",
+    20,
+    "query error: operator does not exist: date ~~ unknown"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    32,
+    "SELECT entity_id, SUM(budget_usd_m) AS budget, SUM(actual_usd_m) AS actual, SUM(latest_estimate_usd_m) AS latest_estimate, MIN(fiscal_period) AS first_period, MAX(fiscal_period) AS last_period, COUNT(*) AS n FROM capex.capex_monthly WHERE fiscal_period >= DATE '2026-01-01' AND fiscal_period < DATE '2027-01-01' GROUP BY entity_id ORDER BY entity_id\n\u2192 3 rows"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    32,
+    "SELECT SUM(capex_usd_m) AS capex_total, MIN(period_month) AS first_month, MAX(period_month) AS last_month, COUNT(*) AS n FROM fpa_series.capex_group_monthly WHERE period_month >= DATE '2026-01-01' AND period_month < DATE '2027-01-01'\n\u2192 1 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; 1 to correct\n- These figures are in nothing you read and are no simple arithmetic on it: 138 USD, 145 USD, 183.6 USD, 184 USD, 540.6 USD, 685 USD, 869 USD. Read them from the data, or remove them."
+   ],
+   [
+    "answer.revise",
+    "done",
+    10636,
+    "1 correction(s); 1945 \u2192 1835 characters"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    30,
+    "SELECT SUM(budget_usd_m) AS budget_total, SUM(latest_estimate_usd_m) AS latest_estimate_total, SUM(latest_estimate_usd_m) - SUM(budget_usd_m) AS gap_total, SUM(actual_usd_m) AS actual_total, SUM(latest_estimate_usd_m) - SUM(actual_usd_m) AS remaining_total FROM capex.capex_monthly WHERE fiscal_period >= DATE '2026-01-01' AND fiscal_period < DATE '2027-01-01'\n\u2192 1 rows"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 34,
+    "not_found": [
+     "138 USD",
+     "145 USD",
+     "183.6 USD",
+     "184 USD",
+     "540.6 USD",
+     "685 USD",
+     "869 USD"
+    ],
+    "derived": [
+     "-12.5",
+     "-138.3",
+     "-183.6",
+     "-21.1%",
+     "-22.1%",
+     "-32.8",
+     "-41.6%",
+     "-7.6%",
+     "138.3",
+     "21.1%",
+     "42%",
+     "75%",
+     "79%"
+    ],
+    "read": 3
+   },
+   "gate": null,
+   "fixes": [
+    "These figures are in nothing you read and are no simple arithmetic on it: 138 USD, 145 USD, 183.6 USD, 184 USD, 540.6 USD, 685 USD, 869 USD. Read them from the data, or remove them."
+   ],
+   "revised": true,
+   "draft_chars": 1945,
+   "answer_chars": 1835
+  },
+  "figure_check": {
+   "figures": 33,
+   "not_found": [
+    "138.3 USD",
+    "144.8 USD",
+    "183.6 USD",
+    "540.6 USD",
+    "685.4 USD",
+    "869.0 USD"
+   ],
+   "derived": [
+    "-12.5",
+    "-138.3",
+    "-21.1%",
+    "-22.1%",
+    "-32.8",
+    "-41.6%",
+    "-7.6%",
+    "138.3",
+    "21.1%",
+    "42%",
+    "75%",
+    "79%"
+   ],
+   "read": 4
+  },
+  "secs": 35.7
+ },
+ {
+  "id": "B10",
+  "question": "Who has to approve a budget transfer of 10 million USD?",
+  "answer": "A budget transfer of exactly 10 USD m is approved by the **FP&A Manager**, according to the delegation of authority (DoA) table in the FP&A team's working store.\n\n| Transfer amount | Approver | Rule |\n|---|---|---|\n| Up to 5 USD m | BU Head | DOA-1 |\n| 5 to 10 USD m | FP&A Manager | DOA-2 |\n| Above 10 USD m | CFO | DOA-3 |\n\n- **Why 10 USD m falls to the FP&A Manager:** the band is labelled \"5\u201310 M\", and the CFO band is labelled \"> 10 M\", which excludes 10 itself. Any transfer above 10 USD m goes to the CFO.\n- **Boundary caveat:** the numeric limits overlap at 10. The FP&A Manager band has a maximum of 10 and the CFO band has a minimum of 10. I relied on the band labels to settle it.\n- **Source check:** I found no policy document on this. The answer rests only on the DoA table, which has 7 rules. Its 3 transfer rules cover all amounts without gaps.\n\nIf the 10 USD m boundary matters for a live request, I suggest confirming the intended reading with the DoA owner. I can draft that as a task for you to keep.",
+  "pending": null,
+  "steps": [
+   [
+    "knowledge.search",
+    "done",
+    54,
+    "0 found: "
+   ],
+   [
+    "knowledge.search",
+    "done",
+    27,
+    "0 found: "
+   ],
+   [
+    "ontology.search",
+    "done",
+    305,
+    "8 found: Approval Route; DoA Rule; Approved Budget USD Millions; Budget Change Request; Approved Budget USD m"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    49,
+    "SELECT rule_id, change_type, band, min_usd_m, max_usd_m, approver_role FROM fpa_store.doa_rule ORDER BY change_type, min_usd_m\n\u2192 7 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; 1 to correct\n- These figures are in nothing you read and are no simple arithmetic on it: 10.1 USD. Read them from the data, or remove them."
+   ],
+   [
+    "answer.revise",
+    "done",
+    3024,
+    "1 correction(s); 1024 \u2192 1019 characters"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 17,
+    "not_found": [
+     "10.1 USD"
+    ],
+    "derived": [],
+    "read": 4
+   },
+   "gate": null,
+   "fixes": [
+    "These figures are in nothing you read and are no simple arithmetic on it: 10.1 USD. Read them from the data, or remove them."
+   ],
+   "revised": true,
+   "draft_chars": 1024,
+   "answer_chars": 1019
+  },
+  "figure_check": {
+   "figures": 17,
+   "not_found": [],
+   "derived": [],
+   "read": 4
+  },
+  "secs": 138.7
+ },
+ {
+  "id": "B11",
+  "question": "Who approves a contingency draw of 4 million USD?",
+  "answer": "**The FP&A Manager approves a 4 USD m contingency draw.** This comes from the delegation of authority rule table (rule DOA-4, contingency, up to 10 USD m).\n\n- **Above 10 USD m:** the CFO approves contingency (rule DOA-5).\n- **Gap in the rule:** DOA-4 is labelled \"5\u201310 M\", but its range in the data starts at 0. There is no separate contingency rule for amounts up to 5 USD m. For transfers, the BU Head approves up to 5 USD m. I read DOA-4 as covering 0 to 10 USD m, so 4 USD m falls to the FP&A Manager. That reading rests on the stored range, not on the label.\n- **Documents:** my searches found no policy text on approval authority, so this rests on the rule table alone.\n- **Headroom:** this only names the approver. I did not check whether the entity's contingency pool has room for the draw after pending requests and the minimum reserve.\n\nI checked that the rules cover contingency in two bands (up to 10 USD m, and above 10 USD m) with no overlap, and that 4 USD m falls in the first.\n\n**Next step:** the DoA owner, probably FP&A, should correct the DOA-4 label to \"\u2264 10 M\" or add an explicit contingency rule for up to 5 USD m. I can draft that as a task if you want. I can also check the pool headroom for a specific entity if you tell me which one.",
+  "pending": null,
+  "steps": [
+   [
+    "knowledge.search",
+    "done",
+    27,
+    "0 found: "
+   ],
+   [
+    "knowledge.search",
+    "done",
+    26,
+    "0 found: "
+   ],
+   [
+    "ontology.search",
+    "done",
+    266,
+    "8 found: Approved USD m; Approval Route; DoA Rule; Contingency Pool; Pending USD m"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    29,
+    "SELECT rule_id, change_type, band, min_usd_m, max_usd_m, approver_role FROM fpa_store.doa_rule ORDER BY change_type, min_usd_m\n\u2192 7 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 16,
+    "not_found": [],
+    "derived": [],
+    "read": 4
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1260
+  },
+  "figure_check": {
+   "figures": 16,
+   "not_found": [],
+   "derived": [],
+   "read": 4
+  },
+  "secs": 16.1
+ },
+ {
+  "id": "B12",
+  "question": "How much more contingency can Downstream draw without going below its minimum reserve?",
+  "answer": "**Downstream can draw 13 USD m more before it falls below its minimum reserve.**\n\n| Item | USD m |\n|---|---|\n| Approved contingency for the year | 45 |\n| Less: already used | \u221216 |\n| Less: pending requests (they already claim headroom) | \u22126 |\n| Less: minimum reserve that must stay | \u221210 |\n| **Headroom** | **13** |\n\nBefore pending requests are counted, the figure is 19 USD m (45 \u2212 16 \u2212 10). That is the ceiling only if the 6 USD m of pending requests are rejected or withdrawn.\n\nSource: the contingency pool by entity in the FP&A working store. I read the Downstream row as the entity \"dn\", since the pool has only three rows (up, dn, mc).\n\nCheck: the arithmetic ties to the four figures in that row, and all are in USD m.\n\nIf a pending request is approved, it comes out of the 13 USD m, not on top of it.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    271,
+    "8 found: Minimum Reserve USD m; Approved USD m; Contingency Pool; Pending USD m; Used USD m"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    28,
+    "SELECT entity_id, approved_usd_m, used_usd_m, pending_usd_m, minimum_reserve_usd_m FROM fpa_store.contingency_pool\n\u2192 3 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 12,
+    "not_found": [],
+    "derived": [
+     "13",
+     "13 USD",
+     "19 USD"
+    ],
+    "read": 2
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 807
+  },
+  "figure_check": {
+   "figures": 12,
+   "not_found": [],
+   "derived": [
+    "13",
+    "13 USD",
+    "19 USD"
+   ],
+   "read": 2
+  },
+  "secs": 9.7
+ },
+ {
+  "id": "B13",
+  "question": "What is the total amount of the pending budget change requests?",
+  "answer": "The pending budget change requests total **38.2 USD m** across four requests (source: the FP&A team's budget change request register, status \"Pending\").\n\n| Request | Type | Entity | To line | Amount (USD m) | Approval route |\n|---|---|---|---|---|---|\n| CT-2291 | Contingency | Upstream | Field B well intervention | 18.0 | CFO (> 10 M) |\n| RV-0207 | Revision | Downstream | CDU-1 operations | 12.0 | CFO (> 10 M) |\n| CT-0314 | Contingency | Downstream | FCC spare pumps | 6.0 | FP&A Manager (5\u201310 M) |\n| TR-1051 | Transfer | Downstream | Retail North | 2.2 | BU Head (\u2264 5 M) |\n| **Total** | | | | **38.2** | |\n\n**By entity:** Upstream 18.0 USD m; Downstream 20.2 USD m (12.0 + 6.0 + 2.2).\n\n**By approver:** the CFO has 30.0 USD m waiting (two requests), the FP&A Manager 6.0 USD m and the BU Head 2.2 USD m.\n\n**Checks:** the register holds 6 requests. 4 are pending, 1 is approved (TR-1042, 4.5 USD m) and 1 is returned (TR-1060, 3.0 USD m). I excluded the approved and returned ones. The entity split adds up to the total, and all amounts are in USD m.\n\n**Points to note:**\n- The 24.0 USD m of pending contingency requests (CT-2291 and CT-0314) draws on the contingency pools. If you want the headroom left in those pools, I can work it out with the pending items deducted.\n- RV-0207 is a revision with no source line, so it adds to the budget rather than moving money between lines.\n\nNext step: the two CFO-level requests (CT-2291 and RV-0207, 30.0 USD m, 79% of the pending total) need a decision. I can draft a follow-up task for them if you wish.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    253,
+    "8 found: Budget Change Request; Request Status; Request Type; Request ID; Submitted On"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    28,
+    "SELECT request_id, request_type, entity_id, from_line, to_line, amount_usd_m, request_status, submitted_on, approval_route FROM fpa_store.budget_change_request ORDER BY request_status, request_id\n\u2192 6 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 28,
+    "not_found": [],
+    "derived": [
+     "79%"
+    ],
+    "read": 2
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1552
+  },
+  "figure_check": {
+   "figures": 28,
+   "not_found": [],
+   "derived": [
+    "79%"
+   ],
+   "read": 2
+  },
+  "secs": 9.7
+ },
+ {
+  "id": "B14",
+  "question": "Which pending budget change requests need CFO approval?",
+  "answer": "Two pending budget change requests need CFO approval. Both are routed to the CFO by the delegation of authority (source: budget change requests, FP&A working store).\n\n| Request | Type | Entity | From \u2192 To | Amount (USD m) | Route | Submitted |\n|---|---|---|---|---|---|---|\n| CT-2291 | Contingency release | Upstream | Upstream contingency pool \u2192 AFE-UP-2291 Field B well intervention | 18.0 | CFO (> 10 M) | 28 Oct 2026 |\n| RV-0207 | Revision | Downstream | (no source line) \u2192 DS-CDU CDU-1 operations | 12.0 | CFO (> 10 M) | 6 Nov 2026 |\n\nTogether they total 30.0 USD m (18.0 + 12.0).\n\nThe other pending requests do not need the CFO:\n- CT-0314, Downstream contingency for FCC spare pumps, 6.0 USD m: FP&A Manager (5\u201310 M).\n- TR-1051, Downstream transfer from Retail Coastal to Retail North, 2.2 USD m: BU Head (\u2264 5 M).\n\nTR-1042 (Approved) and TR-1060 (Returned) are not pending.\n\n**Checks:** The six requests in the table are all accounted for. Every amount is in USD m. Each route matches its amount band: both CFO items are above 10 M, and the others sit in their lower bands.\n\n**Points to note:**\n- CT-2291 has waited longest, 23 days since 28 Oct as of 20 Nov. It is also the largest. I have not checked it against the Upstream contingency pool. Pending requests already claim part of that pool's headroom, so I can check what is left after CT-2291 if you want.\n- RV-0207 has no source line recorded. An empty value means it is not known, not zero. As a revision it may add budget rather than move it, but the data does not say. Confirm this with the submitter before approval.\n\nI can draft a follow-up task for the CFO's office covering these two requests, or check the Upstream contingency headroom first.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    269,
+    "8 found: Budget Change Request; Approval Route; Request Status; Request Type; Pending USD m"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    31,
+    "SELECT request_id, request_type, entity_id, from_line, to_line, amount_usd_m, approval_route, request_status, submitted_on FROM fpa_store.budget_change_request ORDER BY submitted_on\n\u2192 6 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 14,
+    "not_found": [],
+    "derived": [],
+    "read": 2
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1712
+  },
+  "figure_check": {
+   "figures": 14,
+   "not_found": [],
+   "derived": [],
+   "read": 2
+  },
+  "secs": 130.6
+ },
+ {
+  "id": "B15",
+  "question": "What was the budgeted group EBITDA for October 2026, and how did the actual compare?",
+  "answer": "Group EBITDA for October 2026 was 1,482 USD m against a budget of 1,471 USD m. That is favourable by 0.7% (1,482 less 1,471).\n\n| Item | USD m | Source |\n|---|---|---|\n| Budgeted revenue | 2,697 | Approved budget FY26 v4 (locked 14 Dec 2025), plan lines for Oct 2026 |\n| Budgeted cost of sales | -596 | Same |\n| Budgeted operating cost | -562 | Same |\n| Budgeted G&A | -68 | Same |\n| **Budgeted EBITDA** | **1,471** | Revenue less the three cost lines (2,696.83 - 595.83 - 561.97 - 68.03) |\n| **Actual EBITDA** | **1,482** | Monthly group EBITDA, actuals |\n| **Variance** | **+11 (+0.7%)** | Arithmetic: 1,482 - 1,471 = 11; 11 / 1,471 = 0.7% |\n\n**What I checked:**\n- The budget is the locked FY26 budget, not a latest estimate.\n- The month is October 2026.\n- All figures are in USD m.\n- The budget has no ready-made EBITDA line, so I built it from the plan lines. I did not reconcile it to a published budget EBITDA figure.\n\n**What this means:** The gap is small and likely within normal noise, but I have not split it by price, volume, cost or segment, so I can't say what drove it. I can run that split (Upstream, Downstream and so on) and draft commentary if you want it.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    260,
+    "8 found: Group EBITDA Monthly; EBITDA USD Millions; EBITDA USD Millions; EBITDA USD Millions; Monthly EBITDA (corvane_energy_group.fpa_series.ebitda_up_monthly)"
+   ],
+   [
+    "ontology.search",
+    "done",
+    275,
+    "8 found: Group EBITDA Monthly; Monthly EBITDA (corvane_energy_group.fpa_series.ebitda_up_monthly); Monthly EBITDA (corvane_energy_group.fpa_series.ebitda_mc_monthly); EBITDA USD Millions; Monthly EBITDA"
+   ],
+   [
+    "ontology.search",
+    "done",
+    268,
+    "8 found: Approved Budget USD Millions; Budget USD m; Budget Amount USD Millions; Approved Budget USD m; Approved Budget USD Millions"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    28,
+    "SELECT * FROM fpa_series.group_ebitda_monthly WHERE period_month >= '2026-08-01' ORDER BY period_month\n\u2192 3 rows"
+   ],
+   [
+    "metric.read",
+    "done",
+    20,
+    ""
+   ],
+   [
+    "ontology.search",
+    "done",
+    309,
+    "8 found: Latest Estimate USD m; Latest Estimate Amount USD Millions; Amount USD Millions; Plan Version; Version Type"
+   ],
+   [
+    "ontology.search",
+    "done",
+    287,
+    "8 found: Plan Version; Amount USD Millions; Plan Version (corvane_erp_finance.erp_fin.plan_version); Plan Line (Corvane); Version ID"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    32,
+    "SELECT version_id, version_name, version_type, status, status_date, fiscal_year FROM erp_fin.plan_version WHERE fiscal_year = 2026 ORDER BY status_date\n\u2192 11 rows"
+   ],
+   [
+    "data.sql_read",
+    "failed",
+    21,
+    "query error: invalid input syntax for type date: \"2026-10\""
+   ],
+   [
+    "data.sql_read",
+    "done",
+    32,
+    "SELECT pl_line, COUNT(*) AS n, SUM(amount_usd_m) AS amount_usd_m, SUM(pl_amount_usd_m) AS pl_amount_usd_m FROM erp_fin.plan_line WHERE version_id = 'BUD-26' AND fiscal_period = '2026-10-01' GROUP BY pl_line ORDER BY pl_line\n\u2192 4 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; 1 to correct\n- These figures are in nothing you read and are no simple arithmetic on it: 11 USD. Read them from the data, or remove them."
+   ],
+   [
+    "answer.revise",
+    "done",
+    7176,
+    "1 correction(s); 1131 \u2192 1173 characters"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 16,
+    "not_found": [
+     "11 USD"
+    ],
+    "derived": [
+     "+0.7%",
+     "0.7%"
+    ],
+    "read": 9
+   },
+   "gate": null,
+   "fixes": [
+    "These figures are in nothing you read and are no simple arithmetic on it: 11 USD. Read them from the data, or remove them."
+   ],
+   "revised": true,
+   "draft_chars": 1131,
+   "answer_chars": 1173
+  },
+  "figure_check": {
+   "figures": 23,
+   "not_found": [],
+   "derived": [
+    "+0.7%",
+    "0.7%"
+   ],
+   "read": 9
+  },
+  "secs": 44.0
+ },
+ {
+  "id": "B16",
+  "question": "What does the latest estimate say for full-year 2026 group revenue?",
+  "answer": "The latest estimate puts full-year 2026 group revenue at **33,347 USD m** (33,346.99). It comes from LE-09, the newest published latest estimate, which has been published since 14 Oct 2026.\n\n- **Version:** LE-10 (status date 12 Nov 2026) is still in preparation. It is not the latest estimate yet, so I did not use it. When it is published, this figure will change.\n- **Monthly shape:** revenue runs at about 2,780 to 2,835 USD m a month from January to September. It steps down to 2,693 USD m in October, 2,685 USD m in November and 2,695 USD m in December. Q4 is therefore about 125 USD m a month below the September level (2,820 USD m).\n- **Source:** the monthly revenue lines of the latest estimate version in the finance planning data.\n- **Check:** the 12 monthly figures add up exactly to the 33,347 USD m full-year total, and the unit is USD m. I did not compare this with the approved budget or with actuals, and I did not check the total against the separate monthly group revenue series.\n\nIf you want to see how much of the Q4 step-down is a real change in outlook, I can compare LE-09 with the approved FY26 budget or with LE-08.",
+  "pending": null,
+  "steps": [
+   [
+    "ontology.search",
+    "done",
+    274,
+    "8 found: Group Monthly Revenue; Revenue USD Millions; Latest Estimate USD m; Latest Estimate Amount USD Millions; Group Monthly Operating Expense"
+   ],
+   [
+    "ontology.search",
+    "done",
+    261,
+    "8 found: Version Type; Plan Version; Version Type; Version Type; Version Type"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    28,
+    "SELECT version_id, version_name, version_type, fiscal_year, status, status_date FROM erp_fin.plan_version WHERE version_type = 'latest_estimate' ORDER BY status_date DESC\n\u2192 10 rows"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    30,
+    "SELECT pl_line, COUNT(*) AS n, MIN(fiscal_period) AS first_period, MAX(fiscal_period) AS last_period, SUM(pl_amount_usd_m) AS total_usd_m FROM erp_fin.plan_line WHERE version_id = 'LE-09' GROUP BY pl_line ORDER BY pl_line\n\u2192 4 rows"
+   ],
+   [
+    "data.sql_read",
+    "done",
+    28,
+    "SELECT fiscal_period, COUNT(*) AS n, SUM(pl_amount_usd_m) AS revenue_usd_m FROM erp_fin.plan_line WHERE version_id = 'LE-09' AND pl_line = 'Revenue' GROUP BY fiscal_period ORDER BY fiscal_period\n\u2192 12 rows"
+   ],
+   [
+    "answer.check",
+    "done",
+    0,
+    "figures checked; nothing to correct"
+   ]
+  ],
+  "team": [],
+  "precheck": {
+   "figures": {
+    "figures": 11,
+    "not_found": [],
+    "derived": [
+     "125 USD"
+    ],
+    "read": 5
+   },
+   "gate": null,
+   "fixes": [],
+   "revised": false,
+   "draft_chars": 1140
+  },
+  "figure_check": {
+   "figures": 11,
+   "not_found": [],
+   "derived": [
+    "125 USD"
+   ],
+   "read": 5
+  },
+  "secs": 24.7
+ }
+]

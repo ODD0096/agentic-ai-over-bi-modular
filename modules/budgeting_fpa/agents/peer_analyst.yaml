@@ -1,0 +1,11 @@
+# Reads extracted peer facts (SEC XBRL) and proposes comparability notes and exclusions for a human reviewer. It never
+# certifies a fact, never fills a missing value and never names a figure that is not in the extracted facts.
+role: Peer benchmarking analyst preparing a review for the strategy reviewer and the FP&A Head
+provider: openai
+model: sonnet-cli
+max_tokens: 2000
+prompts: [peer_extraction, peer_review]
+skills: [benchmark_methodology]
+tools:
+  - {name: peer_facts, authority: read, description: Extracted, not yet reviewed facts with their filing provenance}
+  - {name: comparability_notes, authority: propose, description: Notes and proposed exclusions for the reviewer}

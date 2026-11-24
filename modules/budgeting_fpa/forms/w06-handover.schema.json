@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "title": "HR handover",
+  "required": [
+    "handed_over"
+  ],
+  "properties": {
+    "handed_over": {
+      "type": "boolean",
+      "title": "Approved positions handed to the HR process"
+    },
+    "note": {
+      "type": "string",
+      "title": "Note",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "handed_over",
+    "note"
+  ]
+}

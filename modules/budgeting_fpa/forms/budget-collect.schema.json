@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "title": "Completion manifest frozen",
+  "required": ["manifest_frozen"],
+  "properties": {
+    "manifest_frozen": {"type": "boolean", "title": "The completion manifest is frozen for G2 (the server re-checks it; a checkbox alone never passes)"},
+    "note": {"type": "string", "title": "Note for the Head of FP&A", "format": "textarea", "maxLength": 2000}
+  },
+  "x-order": ["manifest_frozen", "note"]
+}

@@ -1,0 +1,137 @@
+# The Credit risk module's registered metrics (spec 1.2); the keys are explained in modules/executive/metrics.yaml.
+# Balances are month-end snapshots: a period's figure is the last snapshot on or before its end, never a sum of months.
+metrics:
+  ecl:
+    name: ECL
+    synonyms: [expected credit loss, expected credit losses, loss allowance, impairment, provisions,
+               verwacht kredietverlies, perte de crédit attendue, الخسائر الائتمانية المتوقعة, الخسارة الائتمانية المتوقعة,
+               مخصص الخسائر]
+    description: The IFRS 9 expected credit loss of the loan book at the month-end snapshot.
+    entity: loan_book
+    expression: sum(ecl_amount)
+    time_column: snapshot_date
+    time_basis: snapshot
+    period_dates: month_end
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: false
+    dimensions:
+      region: {column: region_name}
+      product: {column: product_name}
+      sector: {column: sector}
+      stage: {column: ifrs9_stage}
+      country: {column: country_name}
+    source: Total modelled ECL is the sum of the accounts' ECL at the snapshot date; every account is in USD.
+    shown_on: [credit-risk/kpis/ECL]
+  ead:
+    name: Exposure at default
+    synonyms: [ead, exposure, blootstelling bij wanbetaling, exposition au défaut, التعرض عند التعثر, التعرض]
+    description: The exposure at default of the loan book at the month-end snapshot.
+    entity: loan_book
+    expression: sum(exposure_at_default)
+    time_column: snapshot_date
+    time_basis: snapshot
+    period_dates: month_end
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: null
+    dimensions:
+      region: {column: region_name}
+      product: {column: product_name}
+      sector: {column: sector}
+      stage: {column: ifrs9_stage}
+      country: {column: country_name}
+    source: Total EAD is the sum of the accounts' exposure at default at the snapshot date.
+  outstanding:
+    name: Outstanding balance
+    synonyms: [outstanding, gross carrying amount, loan book, uitstaand saldo, encours, الرصيد القائم, المحفظة]
+    description: The gross carrying amount of the loan book at the month-end snapshot.
+    entity: loan_book
+    expression: sum(outstanding_balance)
+    time_column: snapshot_date
+    time_basis: snapshot
+    period_dates: month_end
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: null
+    dimensions:
+      region: {column: region_name}
+      product: {column: product_name}
+      sector: {column: sector}
+      stage: {column: ifrs9_stage}
+      country: {column: country_name}
+    source: The sum of the accounts' outstanding balance at the snapshot date.
+    shown_on: [credit-risk/kpis/Outstanding]
+  ecl_accounts:
+    name: Accounts
+    synonyms: [number of accounts, account count, loans, aantal rekeningen, nombre de comptes, عدد الحسابات]
+    description: The number of accounts in the loan book at the month-end snapshot.
+    entity: loan_book
+    expression: count(*)
+    time_column: snapshot_date
+    time_basis: snapshot
+    period_dates: month_end
+    unit: count
+    grain: month
+    higher_is_better: null
+    dimensions:
+      region: {column: region_name}
+      product: {column: product_name}
+      sector: {column: sector}
+      stage: {column: ifrs9_stage}
+      country: {column: country_name}
+    source: One row per account and snapshot date.
+  stage2_share:
+    name: Stage 2 share
+    synonyms: [stage 2 ratio, share in stage 2, aandeel stage 2, part en stage 2, نسبة المرحلة الثانية]
+    description: Outstanding balance in IFRS 9 stage 2 divided by the whole outstanding balance.
+    entity: loan_book
+    expression: sum(outstanding_balance) FILTER (WHERE ifrs9_stage = 2) / nullif(sum(outstanding_balance), 0)
+    time_column: snapshot_date
+    time_basis: snapshot
+    period_dates: month_end
+    unit: percent
+    grain: month
+    higher_is_better: false
+    dimensions:
+      region: {column: region_name}
+      product: {column: product_name}
+      sector: {column: sector}
+      country: {column: country_name}
+    source: Stage 2 outstanding over all outstanding at the snapshot date.
+    shown_on: [credit-risk/kpis/Stage 2 share]
+  stage3_share:
+    name: Stage 3 share
+    synonyms: [stage 3 ratio, npl ratio, non-performing share, aandeel stage 3, part en stage 3, نسبة المرحلة الثالثة]
+    description: Outstanding balance in IFRS 9 stage 3 divided by the whole outstanding balance.
+    entity: loan_book
+    expression: sum(outstanding_balance) FILTER (WHERE ifrs9_stage = 3) / nullif(sum(outstanding_balance), 0)
+    time_column: snapshot_date
+    time_basis: snapshot
+    period_dates: month_end
+    unit: percent
+    grain: month
+    higher_is_better: false
+    dimensions:
+      region: {column: region_name}
+      product: {column: product_name}
+      sector: {column: sector}
+      country: {column: country_name}
+    source: Stage 3 outstanding over all outstanding at the snapshot date.
+    shown_on: [credit-risk/kpis/Stage 3 share]
+  credit_limit:
+    name: Credit limit
+    synonyms: [credit limits, limits, kredietlimiet, limite de crédit, الحد الائتماني]
+    description: The sum of the accounts' credit limits, in each account's currency.
+    entity: account
+    expression: sum(credit_limit)
+    unit: currency
+    currency_column: currency
+    grain: account
+    higher_is_better: null
+    dimensions:
+      currency: {column: currency}
+    source: The account's currency column holds the limit's currency.

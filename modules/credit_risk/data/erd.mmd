@@ -1,0 +1,22 @@
+%% The Credit risk module's logical model (data/contract.yaml) and what a binding typically maps it from.
+erDiagram
+  LOAN_BOOK {
+    date snapshot_date PK
+    text account_id PK
+    money outstanding_balance
+    money exposure_at_default
+    int ifrs9_stage
+    share pd_12m
+    money ecl_amount
+    text customer_name
+    text sector
+    text product_name
+    text region_name
+    text country_name
+    text country_code
+  }
+  SOURCE_SNAPSHOT ||--|| LOAN_BOOK : "binding maps"
+  SOURCE_ACCOUNT ||--o{ SOURCE_SNAPSHOT : "has"
+  SOURCE_CUSTOMER ||--o{ SOURCE_ACCOUNT : "holds"
+  SOURCE_PRODUCT ||--o{ SOURCE_ACCOUNT : "is of"
+  SOURCE_REGION ||--o{ SOURCE_CUSTOMER : "located in"

@@ -1,0 +1,15 @@
+{
+  "name": "ecl-narrator-e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end tests of ECL Narrator against the running app (http://localhost:3000)",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "visual:update": "playwright test --update-snapshots=changed",
+    "visual:check": "cd .. && uv run python -m dev_tools.visual_baselines check"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

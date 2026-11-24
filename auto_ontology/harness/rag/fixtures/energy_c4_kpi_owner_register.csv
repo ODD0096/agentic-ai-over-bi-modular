@@ -1,0 +1,16 @@
+metric_id,metric_name,unit,owner_role,target,target_direction,applies_to,review_cadence,note
+trir,TRIR,per million hours,HSE Manager,0.8,at_most,group,monthly,SYNTHETIC DEMO DOCUMENT for the fictional company Azirra Basin Energy; targets from the policy target register
+flaring_intensity,Flaring intensity,Mscf per kboe,HSE Manager,45,at_most,group,monthly,Modelled metric; see ENG-PRC-HSE-01
+emission_intensity,Emission intensity,tCO2e per kboe,HSE Manager,9.0,at_most,group,monthly,Modelled metric; see ENG-PRC-HSE-01
+plant_availability,Plant availability,%,Head of Gas Processing,97,at_least,gas plants,monthly,Compressor availability; see ENG-STD-MNT-01
+maintenance_compliance,Maintenance compliance,%,Maintenance Planner,90,at_least,all facilities,monthly,Preventive orders done within 7 days of due (rev 2)
+pipeline_loss,Pipeline loss,%,Commercial Director,0.25,at_most,crude pipelines,monthly,Measured loss over shipped volume
+compressor_vibration_alarm,Compressor vibration alarm,mm/s,Head of Gas Processing,7.1,at_most,compressor trains,continuous,Alarm level opens a P1 corrective order
+revenue,Revenue,USD,Group Controller,,,group,monthly,No policy target; reported against budget
+lifting_cost,Lifting cost,USD/boe,Group Controller,,,fields,monthly,No policy target; definition in ENG-SOP-OPX-01 section 6
+unplanned_downtime,Unplanned downtime,hours,Maintenance Planner,,,all facilities,monthly,No policy target
+realized_price,Realized oil price,USD/bbl,Commercial Director,,,group,monthly,No policy target; GMS plus contract differential
+gas_nominations,Customer gas nominations,MMscf,Commercial Director,,,gas buyers,daily,Operational forecast; not revenue
+working_capital,Working capital,USD,Group Controller,,,group,monthly,No policy target
+diesel_use,Fleet diesel use,litres,Commercial Director,,,fleet,monthly,No policy target
+production_oil,Oil production,bbl,"Data Steward, Production",,,fields,daily,No policy target

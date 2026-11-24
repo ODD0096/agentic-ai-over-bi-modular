@@ -1,0 +1,118 @@
+/* Open Intelligent UI answers in the chat (the sandboxed widget and its streaming states). */
+.wrap {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+.head {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+.head:empty {
+	display: none;
+}
+.badge {
+	font-size: 0.66rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+	background: var(--ff-surface-2);
+	border-radius: 999px;
+	padding: 2px 8px;
+	white-space: nowrap;
+}
+.writing {
+	margin-inline-end: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+}
+.pulse {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--ff-accent);
+	animation: pulse 0.9s ease-in-out infinite alternate;
+}
+.stage {
+	position: relative;
+	min-width: 0;
+}
+.frame {
+	display: block;
+	width: 100%;
+	border: 0;
+	background: transparent;
+	transition: height 0.18s ease-out;
+}
+.hidden {
+	position: absolute;
+	inset: 0 0 auto 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+.placeholder {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+}
+.error {
+	margin: 0;
+	font-size: 0.75rem;
+	color: var(--ff-bad-text);
+}
+@keyframes pulse {
+	to {
+		opacity: 0.35;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.pulse {
+		animation: none;
+	}
+	.frame {
+		transition: none;
+	}
+}
+
+/* the chart-type switch above an answer: only the views that suit the rows are enabled */
+.views {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.view,
+.viewOn {
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	border-radius: 999px;
+	padding: 3px 11px;
+	font: inherit;
+	font-size: 0.76rem;
+	cursor: pointer;
+}
+.viewOn {
+	background: var(--ff-solid);
+	border-color: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.view:disabled {
+	color: var(--ff-fg-faint);
+	cursor: not-allowed;
+}
+.view:hover:not(:disabled) {
+	border-color: var(--ff-accent);
+	color: var(--ff-accent-text);
+}

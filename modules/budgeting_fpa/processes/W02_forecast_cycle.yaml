@@ -1,0 +1,197 @@
+# W02 · Forecast cycle (Forecastcyclus) — 5 stages, spec v2.0 F3, stage names as in the reference screens. The model's
+# own approval stays with Predictive Intelligence governance; this process releases the business outlook.
+id: fpa_w02_forecast_cycle
+title: Forecast cycle
+module_id: budgeting_fpa
+template_key: W02
+description: Fix the cutoff, compare baselines and models, calculate scenarios, release the forecast, monitor outcomes.
+output: A released outlook with its scenario selection and model/run evidence.
+startable_by:
+- head_fpa
+- fpa_analyst
+data_needs:
+- pl_actual
+- bs_balance
+- fiscal_period
+- driver_actual
+artifact_kind: forecast_plan
+steps:
+- key: start
+  type: START
+  next: cutoff
+- key: cutoff
+  type: HUMAN_FORM
+  stage: Fix historical cutoff
+  title: Fix the historical cutoff
+  assignee:
+    role: data_steward
+  form: forms/w02-cutoff.schema.json
+  due_in_days: 2
+  next: cutoff_gate
+- key: cutoff_gate
+  type: HUMAN_APPROVAL
+  stage: Fix historical cutoff
+  title: G1 · Cutoff and data freshness
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G1
+    name: Cutoff and data freshness
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_cutoff_closed
+    - fpa_actuals_complete
+    hard_controls:
+    - fpa_cutoff_closed
+    rework: cutoff
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Cutoff accepted
+    next: models
+  - key: send_back
+    title: Send back for rework
+    next: cutoff
+    rework: true
+- key: models
+  type: HUMAN_FORM
+  stage: Compare baselines & models
+  title: Compare the baseline and candidate models
+  assignee:
+    role: fpa_analyst
+  form: forms/w02-models.schema.json
+  due_in_days: 3
+  next: models_gate
+- key: models_gate
+  type: HUMAN_APPROVAL
+  stage: Compare baselines & models
+  title: G2 · Model policy
+  assignee:
+    role: head_fpa
+  gate:
+    id: G2
+    name: Model policy
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_forecast_run_official
+    rework: models
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Models accepted
+    next: scenarios
+  - key: send_back
+    title: Send back for rework
+    next: models
+    rework: true
+- key: scenarios
+  type: HUMAN_FORM
+  stage: Calculate scenarios
+  title: Calculate the scenarios
+  assignee:
+    role: fpa_analyst
+  form: forms/w02-scenarios.schema.json
+  due_in_days: 3
+  next: scenarios_gate
+- key: scenarios_gate
+  type: HUMAN_APPROVAL
+  stage: Calculate scenarios
+  title: G3 · Scenario completeness and ties
+  assignee:
+    role: treasury
+  gate:
+    id: G3
+    name: Scenario completeness and ties
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    - fpa_cash_floor
+    hard_controls: &id001
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    rework: scenarios
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Scenarios complete
+    next: release_gate
+  - key: send_back
+    title: Send back for rework
+    next: scenarios
+    rework: true
+- key: release_gate
+  type: HUMAN_APPROVAL
+  stage: Release forecast
+  title: G4 · Release the outlook
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G4
+    name: Release the outlook
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    - fpa_cash_floor
+    hard_controls: *id001
+    rework: scenarios
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Release
+    next: monitor
+  - key: send_back
+    title: Send back for rework
+    next: scenarios
+    rework: true
+- key: monitor
+  type: HUMAN_FORM
+  stage: Monitor outcomes & drift
+  title: Monitor outcomes against actuals
+  assignee:
+    role: fpa_analyst
+  form: forms/w02-monitor.schema.json
+  due_in_days: 30
+  next: monitor_gate
+- key: monitor_gate
+  type: HUMAN_APPROVAL
+  stage: Monitor outcomes & drift
+  title: G5 · Monitoring checkpoint
+  assignee:
+    role: head_fpa
+  gate:
+    id: G5
+    name: Monitoring checkpoint
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_no_closed_period_change
+    hard_controls:
+    - fpa_no_closed_period_change
+    rework: monitor
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Close the cycle
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: monitor
+    rework: true
+- key: done
+  type: END

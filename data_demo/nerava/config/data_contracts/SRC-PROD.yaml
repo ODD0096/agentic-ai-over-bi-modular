@@ -1,0 +1,267 @@
+# Data contract for SRC-PROD (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-PROD
+schema_version: '1'
+owner_persona: PER-BU-HEAD
+format: parquet files
+refresh: daily D-1 05:30
+freshness_sla_hours: 54
+label: SYNTHETIC DEMO
+notes: 'Historian tags: fields UAEA/UAEB/OMNA (operated), QATJV/UAEJV (operator daily report).'
+tables:
+  field_daily:
+    grain: one operated field day (gross)
+    primary_key: &id001
+    - field_tag
+    - prod_date
+    dedup: highest record_version then latest batch per primary key
+    columns:
+      field_tag:
+        type: string
+      prod_date:
+        type: date32[day]
+      gross_oil_bbl:
+        type: int64
+      gross_gas_mscf:
+        type: int64
+      water_bbl:
+        type: int64
+      availability:
+        type: double
+      record_version:
+        type: int64
+      recorded_at:
+        type: string
+    files: field_daily/*/*.parquet
+    reader: parquet
+    not_null: *id001
+    measures:
+      gross_oil_bbl:
+        unit: BBL
+      gross_gas_mscf:
+        unit: MSCF
+    effective_date: prod_date
+  nonop_daily:
+    grain: one non-operated field day (operator report, gross)
+    primary_key: &id002
+    - field_tag
+    - prod_date
+    dedup: highest record_version then latest batch per primary key
+    columns:
+      field_tag:
+        type: string
+      prod_date:
+        type: date32[day]
+      gross_oil_bbl:
+        type: int64
+      gross_gas_mscf:
+        type: int64
+      water_bbl:
+        type: int64
+      availability:
+        type: double
+      record_version:
+        type: int64
+      recorded_at:
+        type: string
+      operator:
+        type: string
+    files: nonop_daily/*/*.parquet
+    reader: parquet
+    not_null: *id002
+    measures:
+      gross_oil_bbl:
+        unit: BBL
+      gross_gas_mscf:
+        unit: MSCF
+    effective_date: prod_date
+  well_daily:
+    grain: one well day (back-allocated)
+    primary_key: &id003
+    - well_tag
+    - prod_date
+    dedup: highest record_version then latest batch per primary key
+    columns:
+      well_tag:
+        type: string
+      prod_date:
+        type: date32[day]
+      hours_on:
+        type: double
+      oil_bbl:
+        type: int64
+      gas_mscf:
+        type: int64
+      water_bbl:
+        type: int64
+      record_version:
+        type: int64
+      recorded_at:
+        type: string
+    files: well_daily/*/*.parquet
+    reader: parquet
+    not_null: *id003
+    measures:
+      oil_bbl:
+        unit: BBL
+    effective_date: prod_date
+  meter_readings:
+    grain: one cumulative meter reading per day
+    primary_key: &id004
+    - meter_tag
+    - reading_date
+    dedup: highest record_version then latest batch per primary key
+    columns:
+      meter_tag:
+        type: string
+      well_tag:
+        type: string
+      reading_date:
+        type: date32[day]
+      cum_oil_bbl:
+        type: int64
+      cum_gas_mscf:
+        type: int64
+      record_version:
+        type: int64
+      recorded_at:
+        type: string
+    files: meter_readings/*/*.parquet
+    reader: parquet
+    not_null: *id004
+    measures:
+      cum_oil_bbl:
+        unit: BBL
+      cum_gas_mscf:
+        unit: MSCF
+    effective_date: reading_date
+  well_downtime:
+    grain: one well-day with downtime
+    primary_key: &id005
+    - well_tag
+    - down_date
+    dedup: latest batch per primary key
+    columns:
+      well_tag:
+        type: string
+      down_date:
+        type: date32[day]
+      hours_down:
+        type: double
+      reason:
+        type: string
+      planned:
+        type: bool
+      incident_ref:
+        type: 'null'
+    files: well_downtime/*/*.parquet
+    reader: parquet
+    not_null: *id005
+    measures:
+      hours_down:
+        unit: HOUR
+  facility_daily:
+    grain: one facility day
+    primary_key: &id006
+    - facility_tag
+    - op_date
+    dedup: latest batch per primary key
+    columns:
+      facility_tag:
+        type: string
+      op_date:
+        type: date32[day]
+      throughput:
+        type: int64
+      unit:
+        type: string
+      availability:
+        type: double
+      ngl_bbl:
+        type: int64
+      residue_mmbtu:
+        type: int64
+    files: facility_daily/*/*.parquet
+    reader: parquet
+    not_null: *id006
+    measures:
+      throughput:
+        unit_column: unit
+  downtime_events:
+    grain: one field outage event
+    primary_key: &id007
+    - event_no
+    dedup: latest batch per primary key
+    columns:
+      event_no:
+        type: string
+      field_tag:
+        type: string
+      start_date:
+        type: date32[day]
+      end_date:
+        type: date32[day]
+      kind:
+        type: string
+      cause:
+        type: string
+      availability:
+        type: double
+      deferred_gross_oil_bbl:
+        type: int64
+      incident_ref:
+        type: string
+    files: downtime_events/*.parquet
+    reader: parquet
+    not_null: *id007
+  nominations:
+    grain: one shipper month on the pipeline
+    primary_key: &id008
+    - facility_tag
+    - period
+    - shipper_code
+    dedup: latest batch per primary key
+    columns:
+      facility_tag:
+        type: string
+      period:
+        type: string
+      shipper_code:
+        type: string
+      nominated_bbl:
+        type: int64
+      actual_bbl:
+        type: int64
+    files: nominations/*.parquet
+    reader: parquet
+    not_null: *id008
+    measures:
+      nominated_bbl:
+        unit: BBL
+  production_plan:
+    grain: one planned field day per plan version
+    primary_key: &id009
+    - plan_version
+    - field_tag
+    - plan_date
+    dedup: latest batch per primary key
+    columns:
+      plan_version:
+        type: string
+      field_tag:
+        type: string
+      plan_date:
+        type: date32[day]
+      plan_oil_bbl:
+        type: int64
+      plan_gas_mscf:
+        type: int64
+      planned_availability:
+        type: double
+    files: production_plan/*.parquet
+    reader: parquet
+    not_null: *id009
+    measures:
+      plan_oil_bbl:
+        unit: BBL
+      plan_gas_mscf:
+        unit: MSCF

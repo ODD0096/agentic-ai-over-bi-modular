@@ -1,0 +1,376 @@
+/* A module's workflows in Admin → Modules (ModuleWorkflows.tsx): one lane per workflow, steps as soft cards, a gate
+   in the one accent; a step opens its screen in the centred pop-up. Ink carries the text. */
+
+.wrap {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(12px, 1.2vw, 18px);
+	margin-top: clamp(14px, 1.4vw, 22px);
+}
+.head h3 {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+}
+.muted {
+	color: var(--ff-muted, #6b6e76);
+	font-size: 0.8rem;
+	margin: 2px 0 0;
+}
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 0;
+	font-size: 0.78rem;
+	color: var(--ff-muted, #6b6e76);
+}
+.legendStep,
+.legendGate,
+.stepNo,
+.gateNo {
+	display: inline-grid;
+	place-items: center;
+	min-width: 26px;
+	height: 22px;
+	padding: 0 6px;
+	border-radius: 11px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.stepNo,
+.gateNo {
+	align-self: flex-start;
+}
+.legendStep,
+.stepNo {
+	background: rgba(20, 20, 30, 0.07);
+	color: var(--ff-title, #1c1c1f);
+}
+.legendGate,
+.gateNo {
+	background: rgba(20, 20, 30, 0.07);
+	color: var(--ff-title, #1c1c1f);
+}
+.flow {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: clamp(14px, 1.3vw, 20px);
+	border-radius: 22px;
+	background: rgba(20, 20, 30, 0.03);
+	border: 1px solid rgba(20, 20, 30, 0.06);
+}
+.flowHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+}
+.flowHead h4 {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 650;
+	color: var(--ff-title, #1c1c1f);
+}
+.flowHead .muted {
+	margin: 0;
+}
+.active {
+	margin-left: auto;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 0.74rem;
+	border: 1px solid rgba(20, 20, 30, 0.15);
+}
+.meta {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: 8px 24px;
+	margin: 0;
+}
+.meta dt,
+.facts dt {
+	font-size: 0.68rem;
+	letter-spacing: 0.04em;
+	color: var(--ff-muted, #6b6e76);
+}
+.meta dd,
+.facts dd {
+	margin: 2px 0 0;
+	font-size: 0.84rem;
+	line-height: 1.45;
+}
+/* the steps in a row that scrolls sideways inside the card (never the page), with a fade at the edge */
+.lane {
+	list-style: none;
+	margin: 0;
+	padding: 2px 2px 6px;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(168px, 1fr);
+	gap: 10px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+	mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+}
+.lane::-webkit-scrollbar {
+	display: none;
+}
+.step,
+.gate {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+	height: 100%;
+	min-height: 112px;
+	padding: 12px 14px;
+	border-radius: 18px;
+	cursor: pointer;
+	background: #fff;
+	border: 1px solid rgba(20, 20, 30, 0.08);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+	transition:
+		transform 0.45s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1)),
+		box-shadow 0.45s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.gate {
+	background: #fff;
+	border: 1px solid rgba(20, 20, 30, 0.08);
+}
+.step:hover,
+.gate:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 26px -18px rgba(20, 20, 30, 0.45);
+}
+.step:focus-visible,
+.gate:focus-visible,
+.miniStep:focus-visible,
+.miniGate:focus-visible {
+	outline: 2px solid var(--ff-accent, #f2dc3b);
+	outline-offset: 2px;
+}
+.step b,
+.gate b {
+	font-size: 0.86rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--ff-title, #1c1c1f);
+}
+.role {
+	font-size: 0.76rem;
+	color: var(--ff-muted, #6b6e76);
+}
+.agent {
+	margin-top: auto;
+	font-size: 0.72rem;
+	color: var(--ff-title, #1c1c1f);
+}
+
+/* the pop-up: the workflow's screens as a strip, the screen itself, its facts, Back / Next */
+.dialog {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.miniLane {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.miniStep,
+.miniGate {
+	all: unset;
+	cursor: pointer;
+	min-width: 34px;
+	height: 26px;
+	padding: 0 8px;
+	display: grid;
+	place-items: center;
+	border-radius: 13px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	background: rgba(20, 20, 30, 0.06);
+	transition: transform 0.3s var(--ios-spring, ease);
+}
+.miniGate {
+	background: rgba(20, 20, 30, 0.06);
+}
+.miniStep:hover,
+.miniGate:hover {
+	transform: scale(1.06);
+}
+.miniOn {
+	background: #1c1c1f;
+	color: #fff;
+}
+.screen {
+	border-radius: 18px;
+	overflow: hidden;
+	border: 1px solid rgba(20, 20, 30, 0.1);
+	background: #fff;
+	box-shadow: 0 20px 40px -30px rgba(20, 20, 30, 0.5);
+}
+.screenBar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	background: rgba(20, 20, 30, 0.04);
+	border-bottom: 1px solid rgba(20, 20, 30, 0.06);
+	font-size: 0.72rem;
+	color: var(--ff-muted, #6b6e76);
+}
+.screenBar i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: rgba(20, 20, 30, 0.15);
+}
+.screenBar span {
+	margin-left: 6px;
+}
+.screenBody {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: clamp(14px, 1.6vw, 22px);
+}
+.eyebrow {
+	margin: 0;
+	font-size: 0.72rem;
+	color: var(--ff-muted, #6b6e76);
+}
+.screenTitle {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 650;
+	color: var(--ff-title, #1c1c1f);
+}
+.agentLine {
+	margin: 0;
+	font-size: 0.82rem;
+}
+.fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 10px;
+}
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.76rem;
+	color: var(--ff-muted, #6b6e76);
+}
+.field input,
+.field textarea {
+	font: inherit;
+	border: 1px solid rgba(20, 20, 30, 0.12);
+	border-radius: 10px;
+	padding: 7px 10px;
+	background: rgba(20, 20, 30, 0.02);
+	resize: none;
+}
+.routes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.route,
+.routeMain {
+	padding: 7px 14px;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	border: 1px solid rgba(20, 20, 30, 0.15);
+}
+.routeMain {
+	background: #1c1c1f;
+	color: #fff;
+	border-color: #1c1c1f;
+}
+.facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 10px 20px;
+	margin: 0;
+}
+.nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+.navBtn,
+.navMain {
+	all: unset;
+	cursor: pointer;
+	padding: 8px 16px;
+	border-radius: 999px;
+	font-size: 0.82rem;
+	border: 1px solid rgba(20, 20, 30, 0.15);
+}
+.navMain {
+	background: #1c1c1f;
+	color: #fff;
+	border-color: #1c1c1f;
+}
+.navBtn:disabled,
+.navMain:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.link {
+	font-size: 0.8rem;
+	color: var(--ff-title, #1c1c1f);
+	text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+	.meta {
+		grid-template-columns: 1fr;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.step,
+	.gate,
+	.miniStep,
+	.miniGate {
+		transition: none;
+	}
+}
+:global([data-theme='dark']) .step,
+:global([data-theme='dark']) .screen {
+	background: rgba(255, 255, 255, 0.06);
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+.group {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(12px, 1.2vw, 18px);
+}
+.subHead {
+	margin: 8px 0 0;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.placeholder {
+	padding: clamp(14px, 1.3vw, 20px);
+	border-radius: 22px;
+	border: 1px dashed rgba(20, 20, 30, 0.16);
+	background: rgba(20, 20, 30, 0.02);
+}
+.placeholder b {
+	font-size: 0.92rem;
+	color: var(--ff-title, #1c1c1f);
+}

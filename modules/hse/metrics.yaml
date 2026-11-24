@@ -1,0 +1,76 @@
+# The HSE module's registered metrics (spec 1.2); the keys are explained in modules/executive/metrics.yaml.
+metrics:
+  recordable_injuries:
+    name: Recordable injuries
+    synonyms: [recordable cases, injuries, ongevallen, blessures, الإصابات المسجلة, الإصابات]
+    description: Recordable and lost-time injury events.
+    entity: safety_event
+    expression: count(*)
+    where: event_type IN ('recordable_injury', 'lost_time_injury')
+    time_column: event_date
+    time_basis: flow
+    period_dates: day
+    unit: count
+    grain: event
+    higher_is_better: false
+    dimensions: {}
+    source: Recordable injuries include the lost-time injuries (IOGP-style).
+    shown_on: [hse/kpis/Recordable injuries]
+  lost_time_injuries:
+    name: Lost-time injuries
+    synonyms: [lti, ltis, lost time injuries, verzuimongevallen, accidents avec arrêt, إصابات مضيعة للوقت]
+    description: Lost-time injury events.
+    entity: safety_event
+    expression: count(*)
+    where: event_type = 'lost_time_injury'
+    time_column: event_date
+    time_basis: flow
+    period_dates: day
+    unit: count
+    grain: event
+    higher_is_better: false
+    dimensions: {}
+    source: Safety events of type lost-time injury.
+  worked_hours:
+    name: Worked hours
+    synonyms: [hours worked, man-hours, gewerkte uren, heures travaillées, ساعات العمل]
+    description: Hours worked by all corporate units.
+    entity: worked_hours
+    expression: sum(worked_hours)
+    time_column: hours_month
+    time_basis: flow
+    period_dates: month_start
+    unit: quantity
+    unit_label: hours
+    grain: month
+    higher_is_better: null
+    dimensions: {}
+    source: The monthly worked hours of all corporate units.
+    shown_on: [hse/kpis/Worked hours]
+  trir:
+    name: TRIR
+    synonyms: [total recordable injury rate, recordable injury rate, injury rate, معدل الإصابات المسجلة]
+    description: Recordable and lost-time injuries per million worked hours.
+    formula: recordable_injuries * 1000000 / nullif(worked_hours, 0)
+    unit: quantity
+    unit_label: per 1M h
+    grain: month
+    higher_is_better: false
+    dimensions: {}
+    source: Per 1,000,000 worked hours (IOGP-style); never mixed with per-200,000-hour rates.
+    shown_on: [hse/kpis/TRIR, executive/kpis/TRIR]
+  ltif:
+    name: LTIF
+    synonyms: [lost time injury frequency, lost-time injury frequency, lost time injury rate, ltifr,
+               معدل تكرار الإصابات المضيعة للوقت]
+    description: Lost-time injuries per million worked hours.
+    formula: lost_time_injuries * 1000000 / nullif(worked_hours, 0)
+    unit: quantity
+    unit_label: per 1M h
+    grain: month
+    higher_is_better: false
+    dimensions: {}
+    status: draft
+    source: >-
+      Proposed with the registry (12 Nov 2026), on the same basis as TRIR: lost-time injuries per 1,000,000 worked
+      hours. Not in the organisation's glossary yet, so it waits for approval.

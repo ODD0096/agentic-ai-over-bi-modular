@@ -1,0 +1,167 @@
+# Data contract for SRC-MKT (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-MKT
+schema_version: '1'
+owner_persona: PER-FPA-MGR
+format: versioned JSON snapshots
+refresh: daily snapshot per month + decks on publication
+freshness_sla_hours: 96
+label: SYNTHETIC DEMO
+notes: A month's snapshot is re-published as v2, v3 ... when values are added or revised. FX rate_type M = daily mid, quoted USD per unit.
+tables:
+  market_price:
+    grain: one series value per trading day
+    primary_key: &id001
+    - series_code
+    - price_date
+    dedup: only the newest snapshot of a period counts (it replaces older snapshots entirely)
+    columns:
+      series_code:
+        type: json
+      unit:
+        type: json
+      price_date:
+        type: json
+      value:
+        type: json
+    files: daily/*/mkt_*_v*.json
+    reader: json
+    not_null: *id001
+    measures:
+      value:
+        unit_column: unit
+    superseded_by_newer_snapshot_of: _snapshot_period
+  fx_rate:
+    grain: one FX rate per currency, day and rate type
+    primary_key: &id002
+    - series_code
+    - rate_date
+    - rate_type
+    dedup: only the newest snapshot of a period counts (it replaces older snapshots entirely)
+    columns:
+      series_code:
+        type: json
+      base_ccy:
+        type: json
+      quote_ccy:
+        type: json
+      rate_type:
+        type: json
+      rate_date:
+        type: json
+      rate:
+        type: json
+    files: daily/*/mkt_*_v*.json
+    reader: json
+    not_null: *id002
+    superseded_by_newer_snapshot_of: _snapshot_period
+  osp_adjustment:
+    grain: one realised price adjustment (OSP differential) per grade and month
+    primary_key: &id003
+    - grade
+    - period
+    dedup: only the newest snapshot of a period counts (it replaces older snapshots entirely)
+    columns:
+      grade:
+        type: json
+      period:
+        type: json
+      osp_diff_usd_bbl:
+        type: json
+    files: daily/*/mkt_*_v*.json
+    reader: json
+    not_null: *id003
+    superseded_by_newer_snapshot_of: _snapshot_period
+  cpi:
+    grain: one CPI index value per country and month
+    primary_key: &id004
+    - country
+    - period
+    dedup: only the newest snapshot of a period counts (it replaces older snapshots entirely)
+    columns:
+      country:
+        type: json
+      period:
+        type: json
+      index:
+        type: json
+    files: daily/*/mkt_*_v*.json
+    reader: json
+    not_null: *id004
+    superseded_by_newer_snapshot_of: _snapshot_period
+  rate_curve:
+    grain: one curve point per tenor and as-of date
+    primary_key: &id005
+    - curve
+    - tenor
+    - as_of
+    dedup: only the newest snapshot of a period counts (it replaces older snapshots entirely)
+    columns:
+      curve:
+        type: json
+      tenor:
+        type: json
+      as_of:
+        type: json
+      rate_pct:
+        type: json
+    files: daily/*/mkt_*_v*.json
+    reader: json
+    not_null: *id005
+    superseded_by_newer_snapshot_of: _snapshot_period
+  deck:
+    grain: one planning price deck version
+    primary_key: &id006
+    - deck_id
+    - version
+    dedup: immutable per (deck_id, version)
+    columns:
+      deck_id:
+        type: json
+      version:
+        type: json
+      scenario:
+        type: json
+      status:
+        type: json
+      purpose:
+        type: json
+      approved_at:
+        type: json
+      approved_by_persona:
+        type: json
+      effective_from:
+        type: json
+      as_of:
+        type: json
+      published_at:
+        type: json
+    files: decks/*.json
+    reader: json
+    not_null: *id006
+  deck_point:
+    grain: one deck assumption value
+    primary_key: &id007
+    - deck_id
+    - version
+    - series
+    - period
+    dedup: immutable per (deck_id, version)
+    columns:
+      deck_id:
+        type: json
+      version:
+        type: json
+      series:
+        type: json
+      period:
+        type: json
+      value:
+        type: json
+      unit:
+        type: json
+    files: decks/*.json
+    reader: json
+    not_null: *id007
+    measures:
+      value:
+        unit_column: unit

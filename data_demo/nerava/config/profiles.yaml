@@ -1,0 +1,36 @@
+# Generation profiles. Every profile includes October 2026 and fixture A.
+# history_start: first month of generated operational and financial history.
+# well_scale: share of each operated field's configured well count that is generated (min 2).
+# afe_count: AFE/capex projects (fixture AFEs are always included).
+# po_split: purchase orders per entity, category and quarter.
+# gl_split: direct (non-PO) vendor invoices per cost line and month; the monthly amount is split exactly.
+# positions: synthetic HR positions (no personal identifiers).
+# strategic_years: optional strategic plan years (demo/load only).
+defaults:
+  seed: 20261113
+  as_of: "2026-11-13"
+profiles:
+  tiny:
+    history_start: "2025-07-01"
+    well_scale: 0.1
+    afe_count: 40
+    po_split: 1
+    gl_split: 1
+    positions: 3000
+    strategic_years: []
+  demo:
+    history_start: "2024-01-01"
+    well_scale: 1.0
+    afe_count: 150
+    po_split: 2
+    gl_split: 2
+    positions: 3000
+    strategic_years: [2028, 2029, 2030]
+  load:
+    history_start: "2024-01-01"
+    well_scale: 3.0
+    afe_count: 600
+    po_split: 6
+    gl_split: 8
+    positions: 3000
+    strategic_years: [2028, 2029, 2030]

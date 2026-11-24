@@ -1,0 +1,37 @@
+# Tools and skills the Agent Studio reference names (docs/specs/agent-studio.tsx, TOOLS and SKILLS) that the platform
+# does not have yet, listed as "Coming soon" in Admin → Agent Store (owner, 20 Nov 2026: "same for tools, plugins and
+# skills"). A reference entry the platform already covers under another name is not repeated here (`covered_by` in
+# the comments below). They cannot be enabled, attached or called: they are not in the tool registry
+# (packs/library.TOOLS) or the skill library, and a save naming one is refused. The reference names no plugins.
+#
+# Covered already: data_ontology -> ontology.search; bi_kpi -> read_metrics; predictive_intelligence ->
+# read_forecast; scenario_simulation -> scenario_preview / what_if; knowledge -> knowledge.* (search_documents);
+# external -> search_web; verification -> finance.verify; reporting -> powerpoint / designed_deck; dashboards ->
+# dashboard_composer; work -> decision_package; memory -> recall_memories; financial_verification (skill) ->
+# budgeting_fpa finance_verification.
+tools:
+  - {id: digital_diagnostics, name: Digital Diagnostics, authority: read, agents: "Chief of Staff team (variance)",
+     purpose: "Variance bridges, materiality and anomaly investigations."}
+  - {id: driver_intelligence, name: Driver Intelligence, authority: read, agents: "Driver Intelligence (functional)",
+     purpose: "Driver attribution, SHAP, data lineage and sensitivity."}
+  - {id: decision_optimization, name: Decision Optimization, authority: read,
+     agents: "Scenario & Optimization (functional)", purpose: "Read constrained solver candidates, options and trade-offs."}
+  - {id: data_quality, name: Data Quality & Lineage, authority: read, agents: "Evaluation & Governance (functional)",
+     purpose: "Data quality exceptions, profiling and source provenance."}
+  - {id: sandbox, name: Agent Sandboxes & Artifacts, authority: propose, agents: "Reporting agents",
+     purpose: "Controlled execution for reports, documents and code artifacts (policy-bound)."}
+skills:
+  - {id: executive_slide_creation, name: Executive Slide Creation, purpose: "Verify figures, build the storyline and editable slides."}
+  - {id: monthly_business_review_slidepoise, name: Monthly Business Review, purpose: "Actual / Budget / LE bridges, KPI trends and key messages as a 10-slide deck."}
+  - {id: annual_budget_approval_deck, name: Annual Budget Approval, purpose: "Validate submissions, explain assumptions and risks, prepare the approval deck."}
+  - {id: forecast_explanation, name: Forecast Explanation, purpose: "Explain an approved forecast's drivers, intervals and accuracy."}
+  - {id: forecast_model_risk_review, name: Forecast Model Risk Review, purpose: "Backtests, bias, leakage and stability of a forecast model."}
+  - {id: driver_source_lineage, name: Driver Source & Lineage, purpose: "Trace model drivers to their database columns and check timing and quality."}
+  - {id: external_driver_qualification, name: External Driver Qualification, purpose: "Qualify open public datasets as drivers: licence, history, leakage."}
+  - {id: kpi_definition_and_diagnostics, name: KPI & Root Cause Diagnostics, purpose: "Certified KPI definition, engine variances and driver explanations."}
+  - {id: scenario_challenge, name: Scenario Challenge, purpose: "Review baseline assumptions and challenge a scenario's feasibility."}
+  - {id: work_decision_preparation, name: Decision Pack Preparation, purpose: "Gather evidence, list options and prepare a decision for a person."}
+  - {id: workflow_gate_review, name: Workflow Gate Review, purpose: "Read the frozen gate candidate and the controls; return findings for the human gate."}
+  - {id: sop_to_workflow_draft, name: SOP to Workflow Draft, purpose: "Turn an approved SOP into a proposed workflow template for review."}
+  - {id: widget_composition, name: Widget Composition, purpose: "Find registered KPIs and widgets and prepare a draft placement."}
+plugins: []

@@ -1,0 +1,149 @@
+# Data contract for SRC-HR (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-HR
+schema_version: '1'
+owner_persona: PER-FPA-MGR
+format: monthly drops (CSV + Parquet) with manifest.json
+refresh: monthly, working day 3
+freshness_sla_hours: 1080
+label: SYNTHETIC DEMO
+notes: 'No personal identifiers: positions only. Payroll is published as cost-centre aggregates in the entity''s currency.'
+tables:
+  positions:
+    grain: one position at a month-end snapshot
+    primary_key: &id001
+    - snapshot_date
+    - position_no
+    dedup: latest delivered drop (manifest delivered_at) per primary key
+    columns:
+      position_no:
+        type: string
+      org_unit:
+        type: string
+      cost_centre:
+        type: string
+      grade:
+        type: string
+      job_family:
+        type: string
+      fte:
+        type: double
+      status:
+        type: string
+      persona_role:
+        type: string
+      created_on:
+        type: date32[day]
+      snapshot_date:
+        type: date32[day]
+    files: '*/v*/positions.parquet'
+    reader: parquet
+    not_null: *id001
+    measures:
+      fte:
+        unit: FTE
+  headcount:
+    grain: one cost centre at a month-end snapshot
+    primary_key: &id002
+    - snapshot_date
+    - cost_centre
+    dedup: latest delivered drop (manifest delivered_at) per primary key
+    columns:
+      snapshot_date:
+        type: text
+      cost_centre:
+        type: text
+      headcount:
+        type: text
+      fte:
+        type: text
+      vacancies:
+        type: text
+    files: '*/v*/headcount.csv'
+    reader: csv
+    not_null: *id002
+    measures:
+      headcount:
+        unit: HC
+  movements:
+    grain: one cost centre month of hires/leavers
+    primary_key: &id003
+    - period
+    - cost_centre
+    dedup: latest delivered drop (manifest delivered_at) per primary key
+    columns:
+      period:
+        type: text
+      cost_centre:
+        type: text
+      hires:
+        type: text
+      leavers:
+        type: text
+    files: '*/v*/movements.csv'
+    reader: csv
+    not_null: *id003
+  payroll_actual:
+    grain: one cost centre month of actual payroll
+    primary_key: &id004
+    - period
+    - cost_centre
+    dedup: latest delivered drop (manifest delivered_at) per primary key
+    columns:
+      period:
+        type: text
+      org_unit:
+        type: text
+      cost_centre:
+        type: text
+      currency:
+        type: text
+      base_pay:
+        type: text
+      allowances:
+        type: text
+      total_cost:
+        type: text
+      headcount:
+        type: text
+      fte:
+        type: text
+    files: '*/v*/payroll_actual.csv'
+    reader: csv
+    not_null: *id004
+    measures:
+      total_cost:
+        currency_column: currency
+      base_pay:
+        currency_column: currency
+  payroll_plan:
+    grain: one cost centre month of plan payroll per HR plan version
+    primary_key: &id005
+    - plan_version
+    - period
+    - cost_centre
+    dedup: latest delivered drop (manifest delivered_at) per primary key
+    columns:
+      plan_version:
+        type: text
+      plan_year:
+        type: text
+      period:
+        type: text
+      cost_centre:
+        type: text
+      currency:
+        type: text
+      base_pay:
+        type: text
+      allowances:
+        type: text
+      total_cost:
+        type: text
+      fte:
+        type: text
+    files: '*/v*/payroll_plan.csv'
+    reader: csv
+    not_null: *id005
+    measures:
+      total_cost:
+        currency_column: currency

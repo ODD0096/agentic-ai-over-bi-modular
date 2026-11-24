@@ -1,0 +1,444 @@
+/* Owner, 19 Nov 2026 (reference: an agent tree in frosted glass): every card is frosted glass with a liquid glow of
+   its agent's colour; the colour also runs through the agent's progress, its numbered sub-tasks and the lines that hang
+   them under it. The lead is joined to its agents by one line down and a bus across. */
+
+/* each agent's own colour (owner, 19 Nov 2026: "the agents keep their own colour in their tile"): its tile is the
+   liquid gradient of the cockpit tiles, and its lines, badges and progress take the same colour */
+.agent {
+	--agent: #7a7f8c;
+}
+.data_config {
+	--agent: #e8742a;
+}
+.planning_forecasting {
+	--agent: #3f8a34;
+}
+.scenario_planning {
+	--agent: #2f7bd6;
+}
+.variance_commentary {
+	--agent: #c8448a;
+}
+.budget_control {
+	--agent: #d99a0b;
+}
+.management_reporting {
+	--agent: #1f8f82;
+}
+.lead {
+	--agent: #f2c81d; /* the design system's accent */
+}
+
+/* frosted glass with a slow liquid glow of the agent's colour and the cockpit tiles' grain */
+.glass {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	border-radius: 24px;
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
+	border: 1px solid rgba(255, 255, 255, 0.85);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 18px 40px -26px rgba(20, 20, 40, 0.35);
+	backdrop-filter: blur(22px) saturate(1.6);
+	-webkit-backdrop-filter: blur(22px) saturate(1.6);
+	transition:
+		transform 0.45s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1)),
+		box-shadow 0.45s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1));
+}
+:global([data-theme='dark']) .glass {
+	background: linear-gradient(160deg, rgba(44, 46, 54, 0.72), rgba(24, 25, 30, 0.6));
+	border-color: rgba(255, 255, 255, 0.1);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 18px 40px -26px rgba(0, 0, 0, 0.7);
+}
+.glass::after {
+	/* the liquid: two soft blobs of the agent's colour drifting inside the glass */
+	content: '';
+	position: absolute;
+	inset: -40%;
+	z-index: -1;
+	background:
+		radial-gradient(28% 32% at 22% 18%, color-mix(in srgb, var(--agent) 44%, transparent), transparent 70%),
+		radial-gradient(30% 34% at 82% 88%, color-mix(in srgb, var(--agent) 30%, transparent), transparent 72%);
+	filter: blur(6px);
+	animation: drift 16s ease-in-out infinite alternate;
+}
+.glass::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	opacity: 0.18;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.glass.tile:hover {
+	transform: translateY(-2px);
+}
+.small {
+	border-radius: 18px;
+}
+.small::after {
+	animation: none;
+	background: radial-gradient(40% 60% at 0% 0%, color-mix(in srgb, var(--agent) 16%, transparent), transparent 70%);
+}
+/* the agent's tile in its own colour: the gradients of .heroOrange / .heroGreen, white text, the glass grain on top */
+.colour {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.35);
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
+	box-shadow: 0 22px 44px -22px rgba(20, 20, 30, 0.35);
+	background:
+		radial-gradient(65% 60% at 60% 65%, #5c5f6b 0%, rgba(92, 95, 107, 0) 78%),
+		linear-gradient(160deg, #b9bcc6, #6f7381);
+}
+:global([data-theme='dark']) .colour {
+	border-color: rgba(255, 255, 255, 0.22);
+	box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.6);
+	background:
+		radial-gradient(65% 60% at 60% 65%, #5c5f6b 0%, rgba(92, 95, 107, 0) 78%),
+		linear-gradient(160deg, #b9bcc6, #6f7381);
+}
+.colour::before {
+	opacity: 0.3;
+}
+.colour::after {
+	display: none;
+}
+.data_config .colour {
+	background:
+		radial-gradient(62% 60% at 62% 60%, #f06d14 0%, rgba(240, 109, 20, 0) 78%),
+		radial-gradient(60% 65% at 8% 10%, #bccbdc 0%, rgba(188, 203, 220, 0) 78%),
+		radial-gradient(60% 60% at 98% 100%, #df5a3a 0%, rgba(223, 90, 58, 0) 75%),
+		linear-gradient(160deg, #d9c3a8, #eb9a4c);
+}
+.planning_forecasting .colour {
+	background:
+		radial-gradient(70% 65% at 48% 82%, #23711b 0%, rgba(35, 113, 27, 0) 78%),
+		radial-gradient(60% 55% at 12% 12%, #eec790 0%, rgba(238, 199, 144, 0) 75%),
+		radial-gradient(55% 50% at 88% 18%, #d6c08a 0%, rgba(214, 192, 138, 0) 75%),
+		linear-gradient(180deg, #a9c27a, #4f9440);
+}
+.scenario_planning .colour {
+	background:
+		radial-gradient(65% 60% at 60% 70%, #1f6fd1 0%, rgba(31, 111, 209, 0) 78%),
+		radial-gradient(60% 60% at 10% 10%, #c9d8ec 0%, rgba(201, 216, 236, 0) 78%),
+		radial-gradient(55% 55% at 95% 95%, #3aa0c9 0%, rgba(58, 160, 201, 0) 75%),
+		linear-gradient(160deg, #a9c3e3, #4a86d6);
+}
+.variance_commentary .colour {
+	background:
+		radial-gradient(65% 60% at 60% 65%, #c2367a 0%, rgba(194, 54, 122, 0) 78%),
+		radial-gradient(60% 60% at 10% 10%, #e9c7d9 0%, rgba(233, 199, 217, 0) 78%),
+		radial-gradient(55% 55% at 95% 95%, #8e44c9 0%, rgba(142, 68, 201, 0) 75%),
+		linear-gradient(160deg, #e2b3cf, #c85b9b);
+}
+.budget_control .colour {
+	background:
+		radial-gradient(65% 60% at 55% 65%, #d99a0b 0%, rgba(217, 154, 11, 0) 78%),
+		radial-gradient(60% 60% at 10% 10%, #f1e2b8 0%, rgba(241, 226, 184, 0) 78%),
+		radial-gradient(55% 55% at 95% 95%, #c2701c 0%, rgba(194, 112, 28, 0) 75%),
+		linear-gradient(160deg, #ecd28e, #d9a23a);
+}
+.management_reporting .colour {
+	background:
+		radial-gradient(65% 60% at 60% 65%, #12867a 0%, rgba(18, 134, 122, 0) 78%),
+		radial-gradient(60% 60% at 10% 10%, #c6e3df 0%, rgba(198, 227, 223, 0) 78%),
+		radial-gradient(55% 55% at 95% 95%, #2f6f9a 0%, rgba(47, 111, 154, 0) 75%),
+		linear-gradient(160deg, #a7d3cc, #3e9c90);
+}
+/* on a coloured tile: chips, tools, progress and the ring in white */
+.onColour {
+	background: rgba(255, 255, 255, 0.22);
+	color: #fff;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.colour .track {
+	background: rgba(255, 255, 255, 0.3);
+}
+.colour .fill {
+	background: #fff;
+	box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+.colour .ring::before {
+	background: rgba(255, 255, 255, 0.3);
+}
+.colour .ringWorking::before {
+	background: conic-gradient(#fff 0 28%, rgba(255, 255, 255, 0.25) 28% 100%);
+}
+.colour .ringDone::before {
+	background: #fff;
+}
+.colour .ringFailed::before {
+	background: #ffb4b4;
+}
+.colour .spinner {
+	border-color: rgba(255, 255, 255, 0.35);
+	border-top-color: #fff;
+}
+
+@keyframes drift {
+	from {
+		transform: translate3d(-3%, -2%, 0) rotate(0deg);
+	}
+	to {
+		transform: translate3d(4%, 3%, 0) rotate(8deg);
+	}
+}
+
+/* the loading ring round the avatar: a turning arc while it works, a full ring once done, red when it failed */
+.ring {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	border-radius: 999px;
+	padding: 3px;
+}
+.ring::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: color-mix(in srgb, var(--agent) 22%, transparent);
+	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+	mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+.ringWorking::before {
+	background: conic-gradient(var(--agent) 0 28%, color-mix(in srgb, var(--agent) 18%, transparent) 28% 100%);
+	animation: spin 1s linear infinite;
+}
+.ringDone::before {
+	background: var(--agent);
+}
+.ringFailed::before {
+	background: #e5484d;
+}
+/* the small spinner inside the "Working" chip */
+.spinner {
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	border: 2px solid color-mix(in srgb, var(--agent) 30%, transparent);
+	border-top-color: var(--agent);
+	animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* the state chips */
+.chipWorking {
+	background: color-mix(in srgb, var(--agent) 16%, transparent);
+	color: color-mix(in srgb, var(--agent) 70%, #111);
+}
+:global([data-theme='dark']) .chipWorking {
+	color: color-mix(in srgb, var(--agent) 75%, #fff);
+}
+.chipDone {
+	background: rgba(23, 176, 120, 0.14);
+	color: #17865d;
+}
+:global([data-theme='dark']) .chipDone {
+	color: #4fd39a;
+}
+
+/* tools and the progress line in the agent's colour */
+.tool {
+	background: rgba(255, 255, 255, 0.55);
+	border: 1px solid color-mix(in srgb, var(--agent) 28%, rgba(20, 20, 30, 0.08));
+}
+:global([data-theme='dark']) .tool {
+	background: rgba(255, 255, 255, 0.06);
+}
+.track {
+	background: color-mix(in srgb, var(--agent) 14%, rgba(20, 20, 30, 0.06));
+}
+.fill {
+	background: var(--agent);
+	box-shadow: 0 0 10px color-mix(in srgb, var(--agent) 55%, transparent);
+	transition: width 0.6s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+/* the lead's stem and the bus across the agents: every agent hangs from it */
+.stem {
+	width: 2px;
+	height: 22px;
+	margin: 0 auto;
+	background: rgba(20, 20, 30, 0.16);
+}
+.team {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	padding-top: 22px;
+	container-type: inline-size;
+}
+/* one column (a phone, a narrow panel): the agents hang one under the other, no bus across */
+@container (max-width: 455px) {
+	.col::after {
+		display: none;
+	}
+}
+.col {
+	position: relative;
+	min-width: 0;
+}
+.col::before {
+	/* the drop from the bus into the agent */
+	content: '';
+	position: absolute;
+	top: -22px;
+	left: 50%;
+	height: 22px;
+	border-left: 2px solid rgba(20, 20, 30, 0.16);
+}
+.col::after {
+	/* the bus: from the middle of the first agent to the middle of the last */
+	content: '';
+	position: absolute;
+	top: -22px;
+	left: -8px;
+	right: -8px;
+	border-top: 2px solid rgba(20, 20, 30, 0.16);
+}
+.col:first-child::after {
+	left: 50%;
+}
+.col:last-child::after {
+	right: 50%;
+}
+:global([data-theme='dark']) .stem {
+	background: rgba(255, 255, 255, 0.16);
+}
+:global([data-theme='dark']) .col::before,
+:global([data-theme='dark']) .col::after {
+	border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* the sub-tasks hang under their agent on a line of its colour, a short branch to each */
+.tree {
+	position: relative;
+	margin: 12px 0 0 22px;
+	padding-left: 16px;
+	border-left: 2px solid color-mix(in srgb, var(--agent) 60%, transparent);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.branch {
+	position: relative;
+	transition:
+		background-color 0.4s ease,
+		opacity 0.4s ease;
+}
+.branch::before {
+	content: '';
+	position: absolute;
+	left: -18px;
+	top: 20px;
+	width: 16px;
+	border-top: 2px solid color-mix(in srgb, var(--agent) 60%, transparent);
+}
+.badge {
+	background: var(--agent);
+	color: #fff;
+	box-shadow: 0 0 10px color-mix(in srgb, var(--agent) 45%, transparent);
+}
+.check {
+	background: rgba(23, 176, 120, 0.16);
+	color: #17865d;
+}
+:global([data-theme='dark']) .check {
+	color: #4fd39a;
+}
+
+/* cards rise in, one after the other */
+.rise {
+	animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.rise,
+	.glass,
+	.glass::after,
+	.fill,
+	.branch,
+	.ringWorking::before,
+	.spinner {
+		animation: none;
+		transition: none;
+	}
+}
+
+/* hover or focus opens a tile's details with the liquid reveal of the design system (insightCards.module.css .more):
+   the rows grow on a spring, the content fades and un-blurs in. Always open on touch screens. */
+.reveal {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.55s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.reveal > div {
+	min-height: 0;
+	overflow: hidden;
+	opacity: 0;
+	transform: translateY(-6px) scale(0.98);
+	filter: blur(4px);
+	transition:
+		opacity 0.35s var(--ios-ease, ease),
+		transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1),
+		filter 0.4s var(--ios-ease, ease);
+}
+.tile:hover .reveal,
+.tile:focus-within .reveal {
+	grid-template-rows: 1fr;
+}
+.tile:hover .reveal > div,
+.tile:focus-within .reveal > div {
+	opacity: 1;
+	transform: none;
+	filter: none;
+}
+@media (hover: none) {
+	.reveal {
+		grid-template-rows: 1fr;
+	}
+	.reveal > div {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+.facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+.openBtn {
+	border-radius: 999px;
+	padding: 6px 14px;
+	font-size: 12px;
+	font-weight: 600;
+	transition: transform 0.2s ease;
+}
+.openBtn:active {
+	transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.reveal > div {
+		transition: none;
+	}
+}

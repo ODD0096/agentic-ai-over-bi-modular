@@ -1,0 +1,158 @@
+# W03 · Budget control (Budgetbeheer) — 4 stages, spec v2.0 F3: a transfer, overspend or PR/PO mismatch from request to
+# an applied, versioned internal transfer. Nothing is posted to an ERP without an approved connector.
+id: fpa_w03_budget_control
+title: Budget control case
+module_id: budgeting_fpa
+template_key: W03
+description: Register a transfer or exception, reconcile and assess it, approve it, apply and monitor it.
+output: A reconciled commitment or an approved transfer with before/after positions and an immutable decision.
+startable_by:
+- budget_owner
+- financial_controller
+- fpa_analyst
+- head_fpa
+data_needs:
+- budget_code
+- pl_actual
+- pr_line
+- po_line
+- goods_receipt
+- ap_invoice
+artifact_kind: transfer
+steps:
+- key: start
+  type: START
+  next: register
+- key: register
+  type: HUMAN_FORM
+  stage: Register request / exception
+  title: Register the request or exception
+  assignee:
+    role: budget_owner
+  form: forms/w03-register.schema.json
+  due_in_days: 2
+  next: register_gate
+- key: register_gate
+  type: HUMAN_APPROVAL
+  stage: Register request / exception
+  title: G1 · Intake complete
+  assignee:
+    role: financial_controller
+  gate:
+    id: G1
+    name: Intake complete
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_transfer_codes_known
+    rework: register
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Intake complete
+    next: assess
+  - key: send_back
+    title: Send back for rework
+    next: register
+    rework: true
+- key: assess
+  type: HUMAN_FORM
+  stage: Reconcile & assess
+  title: Reconcile and assess
+  assignee:
+    role: financial_controller
+  form: forms/w03-assess.schema.json
+  due_in_days: 3
+  next: assess_gate
+- key: assess_gate
+  type: HUMAN_APPROVAL
+  stage: Reconcile & assess
+  title: G2 · Controller review
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G2
+    name: Controller review
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_transfer_within_available
+    hard_controls:
+    - fpa_transfer_within_available
+    rework: assess
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Assessed
+    next: decide_gate
+  - key: send_back
+    title: Send back for rework
+    next: assess
+    rework: true
+- key: decide_gate
+  type: HUMAN_APPROVAL
+  stage: Approve / override
+  title: G3 · FP&A Head decision
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G3
+    name: FP&A Head decision
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_transfer_within_available
+    hard_controls:
+    - fpa_transfer_within_available
+    rework: assess
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Approve the transfer
+    next: apply
+  - key: send_back
+    title: Send back for rework
+    next: assess
+    rework: true
+- key: apply
+  type: HUMAN_FORM
+  stage: Apply & monitor
+  title: Apply the transfer to the budget version
+  assignee:
+    role: fpa_publisher
+  form: forms/w03-apply.schema.json
+  due_in_days: 2
+  next: apply_gate
+- key: apply_gate
+  type: HUMAN_APPROVAL
+  stage: Apply & monitor
+  title: G4 · Execution verification
+  assignee:
+    role: financial_controller
+  gate:
+    id: G4
+    name: Execution verification
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_transfer_applied_once
+    hard_controls:
+    - fpa_transfer_applied_once
+    rework: apply
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Verified
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: apply
+    rework: true
+- key: done
+  type: END

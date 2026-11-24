@@ -1,0 +1,235 @@
+# W01 · Annual budget (Jaarbudget) — 6 stages, spec v2.0 F3. Each stage is a piece of work and its gate; after every
+# gate the final agent review checks exactly the version decided (work/gate_review.py). The FP&A Head may decide any
+# business gate (fpa:gate:approve:any) but never past a hard control or segregation of duties.
+id: fpa_w01_annual_budget
+title: Annual budget
+module_id: budgeting_fpa
+template_key: W01
+description: Set scope and targets, collect submissions, calculate and reconcile, challenge, approve and publish the annual
+  budget.
+output: An immutable approved budget version, published only after the publish verification.
+startable_by:
+- head_fpa
+- fpa_analyst
+data_needs:
+- legal_entity
+- business_unit
+- cost_center
+- gl_account
+- pl_actual
+- fiscal_period
+artifact_kind: budget_plan
+steps:
+- key: start
+  type: START
+  next: scope
+- key: scope
+  type: HUMAN_FORM
+  stage: Set scope & targets
+  title: Set the cycle's scope and top-down targets
+  assignee:
+    role: fpa_analyst
+  form: forms/w01-scope.schema.json
+  due_in_days: 3
+  next: scope_gate
+- key: scope_gate
+  type: HUMAN_APPROVAL
+  stage: Set scope & targets
+  title: G1 · Cycle scope ready
+  assignee:
+    role: head_fpa
+  gate:
+    id: G1
+    name: Cycle scope ready
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_cutoff_closed
+    - fpa_scope_complete
+    hard_controls:
+    - fpa_cutoff_closed
+    rework: scope
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Scope ready
+    next: collect
+  - key: send_back
+    title: Send back for rework
+    next: scope
+    rework: true
+- key: collect
+  type: HUMAN_FORM
+  stage: Collect submissions
+  title: Collect the budget owners' submissions
+  assignee:
+    role: fpa_analyst
+  form: forms/w01-collect.schema.json
+  due_in_days: 10
+  next: collect_gate
+- key: collect_gate
+  type: HUMAN_APPROVAL
+  stage: Collect submissions
+  title: G2 · Submissions complete or accepted exceptions
+  assignee:
+    role: head_fpa
+  gate:
+    id: G2
+    name: Submissions complete or accepted exceptions
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_submissions_complete
+    rework: collect
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Submissions complete
+    next: calculate
+  - key: send_back
+    title: Send back for rework
+    next: collect
+    rework: true
+- key: calculate
+  type: HUMAN_FORM
+  stage: Calculate & reconcile
+  title: Calculate the budget and reconcile it to the targets
+  assignee:
+    role: fpa_analyst
+  form: forms/w01-calculate.schema.json
+  due_in_days: 3
+  next: calculate_gate
+- key: calculate_gate
+  type: HUMAN_APPROVAL
+  stage: Calculate & reconcile
+  title: G3 · Financial consistency
+  assignee:
+    role: financial_controller
+  gate:
+    id: G3
+    name: Financial consistency
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_budget_totals_match
+    - fpa_targets_reconciled
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    hard_controls:
+    - fpa_budget_totals_match
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    rework: calculate
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Consistent
+    next: challenge
+  - key: send_back
+    title: Send back for rework
+    next: calculate
+    rework: true
+  gates:
+  - name: fpa_budget_totals_match
+- key: challenge
+  type: HUMAN_FORM
+  stage: Challenge & revise
+  title: Challenge the proposal with the budget owners
+  assignee:
+    role: fpa_analyst
+  form: forms/w01-challenge.schema.json
+  due_in_days: 5
+  next: challenge_gate
+- key: challenge_gate
+  type: HUMAN_APPROVAL
+  stage: Challenge & revise
+  title: G4 · Business review
+  assignee:
+    role: head_fpa
+  gate:
+    id: G4
+    name: Business review
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_budget_totals_match
+    hard_controls:
+    - fpa_budget_totals_match
+    rework: challenge
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Reviewed
+    next: approval_gate
+  - key: send_back
+    title: Send back for rework
+    next: challenge
+    rework: true
+- key: approval_gate
+  type: HUMAN_APPROVAL
+  stage: Head approval
+  title: G5 · Final approval
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G5
+    name: Final approval
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_budget_totals_match
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    hard_controls:
+    - fpa_budget_totals_match
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    rework: challenge
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Approve the budget
+    next: publish_gate
+  - key: send_back
+    title: Send back for rework
+    next: challenge
+    rework: true
+- key: publish_gate
+  type: HUMAN_APPROVAL
+  stage: Publish
+  title: G6 · Publish verification
+  assignee:
+    role: fpa_publisher
+  gate:
+    id: G6
+    name: Publish verification
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_publish_hash_matches
+    hard_controls:
+    - fpa_publish_hash_matches
+    rework: challenge
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Publish
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: challenge
+    rework: true
+- key: done
+  type: END

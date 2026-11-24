@@ -1,0 +1,44 @@
+{
+  "batch_id": "SRC-CAPEX-B0002",
+  "checksum": "8921065f203f5bb2d171ff4e54b2c3e78431477c5ecf3fe94abf1b710730064d",
+  "effective_period": null,
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [],
+  "high_water_mark": "2026-11-13T05:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "afe_changes": 1,
+    "afes": 1,
+    "commitments": 77,
+    "eac_versions": 1,
+    "milestones": 4,
+    "phasing": 14,
+    "projects": 1,
+    "wbs_elements": 1
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-CAPEX",
+  "status": "committed",
+  "table_hwm": {
+    "afe_changes": "2026-11-12T16:00:00Z",
+    "afes": "2026-11-12T11:00:00Z",
+    "commitments": "2026-11-13T05:00:00Z",
+    "eac_versions": "2026-11-12T17:30:00Z",
+    "milestones": "2026-11-12T11:00:00Z",
+    "phasing": "2026-11-12T11:00:00Z",
+    "projects": "2026-11-12T11:00:00Z",
+    "wbs_elements": "2026-11-12T11:00:00Z"
+  },
+  "tables": {
+    "afe_changes": "b39081fa112c5bf9d17c8132db9317a15745bd0a6696315fc2f86cd48ae5ed08",
+    "afes": "9b800e51f4e498faa5e6a1129f28938fe30efad02ca68afc84a995c4b8e10758",
+    "commitments": "070fb5220961a46b1a1fb34c2c856d70fb76ec3254acc7db29114014db3f2104",
+    "eac_versions": "3fe10bf538c2a0c2e9e09a26c693db191028216820a1069badfd06375df2d3cf",
+    "milestones": "e46fdac156bb622d8f6ea9b04693d7d0f625b7254b347a624a2c4f42fac4267c",
+    "phasing": "aa58ce69b72887ecfa6c5386e5d24223889ec39a4bfb9e93660248e2d2132740",
+    "projects": "aada2d98aa01386a6f5c516125ed0bd030fa1f0d0697fd773e44b4570232190f",
+    "wbs_elements": "66e5222a64f6a83f45ea3eada212a40e612212da926e01e1b718e50c5b85572f"
+  }
+}

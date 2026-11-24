@@ -1,0 +1,37 @@
+# Credit risk (IFRS 9): the ECL narrator as a module. Switched on and configured per organisation (Admin → Modules);
+# an organisation binds its own tables onto the data contract in data/bindings/<tenant>.yaml.
+id: credit_risk
+title: Credit risk (IFRS 9)
+status: deprecated  # owner, 20 Nov 2026: only Budgeting & FP&A stays active; listed in the Agent Store as deprecated
+implements: ["08.01 Financial risk", "05.06 Credit losses & reconciliation"]
+functions: [risk, finance, executive]
+description: Expected credit loss, staging, migrations, concentrations and the largest exposures.
+
+# balances at month-ends: each period compares the latest snapshot with the snapshot at its start
+period_basis: snapshot
+periods:
+  - {value: mom, label: MoM}
+  - {value: 3m, label: 3M}
+  - {value: qtd, label: QTD}
+  - {value: ytd, label: YTD}
+default_period: qtd
+
+# filters on contract columns; their options come from the organisation's own rows
+filters:
+  - {id: region, label: Region, all_label: All regions, column: region_name}
+  - {id: product, label: Product, all_label: All products, column: product_name}
+
+asof_sql: SELECT max(snapshot_date) AS asof FROM loan_book
+
+# shared by every tile, on top of the binding's loan_book: the two snapshot dates and the filtered book
+with: |
+  d AS (
+    SELECT (SELECT max(snapshot_date) FROM loan_book WHERE snapshot_date <= :cur_end) AS now_d,
+           coalesce((SELECT max(snapshot_date) FROM loan_book WHERE snapshot_date <= :prev_end),
+                    (SELECT min(snapshot_date) FROM loan_book)) AS base_d),
+  book AS (
+    SELECT * FROM loan_book
+     WHERE (:region = 'all' OR region_name = :region)
+       AND (:product = 'all' OR product_name = :product)),
+  now_b AS (SELECT * FROM book WHERE snapshot_date = (SELECT now_d FROM d)),
+  base_b AS (SELECT * FROM book WHERE snapshot_date = (SELECT base_d FROM d))

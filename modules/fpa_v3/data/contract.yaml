@@ -1,0 +1,36 @@
+# The canonical finance layer Budgeting & FP&A V3 reads (data_demo/nerava/docs/DATA_DICTIONARY.md has every column).
+# A binding names an organisation whose database holds these tables in the schema it states; the module's provider
+# reads them there directly (auto_ontology/server/fpa_v3/data.py).
+entities:
+  fact_gl_line: {key: [entity_id, doc_no, fiscal_year, line_no], description: GL line items, signed, USD and transaction currency}
+  fact_plan: {key: [version_id, line_no], description: Plan lines of every version (budget, latest estimate, working)}
+  reg_dataset_version: {key: version_id, description: Plan version register (official/locked vs working)}
+  fact_period_status: {key: period_id, description: Period close status}
+  reg_close_version: {key: close_version, description: Close versions with their immutability check}
+  dim_entity: {key: entity_id, description: Legal entities with segment and business unit}
+  dim_segment: {key: id, description: Reporting segments}
+  dim_mgmt_line: {key: id, description: Management P&L lines with EBITDA flag and bridge category}
+  dim_price_deck: {key: [deck_id, version], description: Price deck versions}
+  fact_price_deck_point: {key: [deck_id, version, series_id, period_key], description: Deck assumptions (Brent, planning FX)}
+  dim_afe: {key: afe_id, description: AFEs}
+  fact_afe_actual: {key: [afe_id, wbs_id, period_id], description: AFE actuals}
+  fact_afe_phasing: {key: [afe_id, period_id], description: AFE phasing}
+  fact_afe_change: {key: change_id, description: AFE change orders}
+  fact_afe_commitment: {key: [afe_id, as_of], description: AFE open commitments}
+  fact_afe_eac: {key: [afe_id, version], description: AFE EAC versions}
+  fact_threshold_breach: {key: [level, period_id, object_id], description: Materiality breaches of closed months}
+  ref_materiality: {key: id, description: Materiality thresholds}
+  fact_downtime_event: {key: event_id, description: Field outage events}
+  dim_asset: {key: id, description: Fields and facilities}
+  dim_asset_interest: {key: [asset, holder, from], description: Working interest per asset}
+  dim_profit_centre: {key: id, description: Profit centres (one per field)}
+  fact_jv_dispute: {key: dispute_id, description: JV disputes}
+  dim_jv: {key: id, description: Non-operated JVs}
+  dim_scenario: {key: id, description: Price-deck scenarios}
+  ref_scenario_sensitivity: {key: scenario_id, description: Scenario sensitivity definitions}
+  fact_production_daily: {key: [asset_id, prod_date], description: Daily field production, gross and net}
+  fact_production_plan_daily: {key: [plan_version, asset_id, plan_date], description: Daily production plan}
+  fact_refinery_daily: {key: [asset_id, run_date], description: Refinery crude intake}
+  fact_variance_comment: {key: comment_id, description: Variance commentary (template drafts and owner comments)}
+  fact_plan_submission: {key: submission_id, description: Budget submission history}
+  dim_persona: {key: id, description: Reference personas (roles)}

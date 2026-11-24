@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "tenant": "corvane_energy_group",
+    "date": "2026-11-19",
+    "questions": "corvane.yaml",
+    "totals": {
+      "chat": {
+        "passed": 3,
+        "graded": 3,
+        "median_s": 38.8,
+        "p95_s": 82.5
+      },
+      "cos": {
+        "passed": 7,
+        "graded": 10,
+        "median_s": 16.8,
+        "p95_s": 105.9
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "D28",
+      "group": "budget",
+      "question": "Which capital project has the largest approved budget, and how large is it?",
+      "expected": [
+        520
+      ],
+      "chat": {
+        "answer": "Field A infill wells has the largest approved budget at $520.00. This is the highest approved budget among the capital projects.\n \n How: This looks up the capital project with the largest approved budget in the capital projects table.\n\nTools used: Data",
+        "sql": "SELECT a.afe_name, a.approved_budget_usd_m\nFROM corvane_energy_group.capex.afe AS a\nORDER BY a.approved_budget_usd_m DESC NULLS LAST\nLIMIT 1;",
+        "error": null,
+        "ms": 25699,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: The largest approved capital project budget is **AFE-UP-2240, \"Field A infill wells\", at USD 520 m** (source: capex.afe, column approved_budget_usd_m). That is about 4.1 times the next largest project, the Compressor upgrade (AFE-MS-1102, USD 128 m), and it is in Execution at 68% physical progress.\n\n## Full explanation\n\n| AFE | Project | Approved budget (USD m) | Phase | Entity | Progress |\n|---|---|---|---|---|---|\n| AFE-UP-2240 | Field A infill wells | 520 | Execution | up | 68% |\n| AFE-MS-1102 | Compressor upgrade | 128 | Execution | mc | 71% |\n| AFE-DS-3310 | CDU-1 turnaround | 67 | Design | dn | 40% |\n| AFE-UP-2302 | Field B new well B-21 | 64 | Design | up | 5% |\n| AFE-UP-2291 | Field B well intervention | 42 | Execution | up | 70% |\n| AFE-MS-1107 | Metering upgrade | 36 | Execution | mc | 45% |\n| AFE-DS-3318 | Tank farm upgrade | 12 | Execution | dn | 88% |\n\nSource for all rows: capex.afe.\n\n**Checks:**\n- The table holds 7 rows (matching its definition of 7 capital projects), and all 7 are ranked.\n- The unit is USD millions.\n- The approved budget includes approved changes, per the column definition.\n- Total across the 7 projects is 520 + 128 + 67 + 64 + 42 + 36 + 12 = USD 869 m, so Field A infill wells is about 60% of the approved capex (520 / 869).\n\n**What it means:** Field A infill wells dominates the portfolio. Any overrun on it would matter more than the combined budgets of several smaller projects.\n\n**Possible next step:** I can compare its actual spend against the 68% physical progress to see whether spend is ahead of or behind progress. Tell me if you want that.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 10716,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D29",
+      "group": "budget",
+      "question": "What is total capex actual for 2026 so far?",
+      "expected": [
+        540.6
+      ],
+      "chat": {
+        "answer": "Total capex actual for 2026 so far is $540.60 (USD m, as reported in the result).\n \n How: This sums actual capital expenditure (in millions of US dollars) from the monthly capex table across all legal entities.\n\nTools used: Data",
+        "sql": "SELECT SUM((\"capex\".\"capex_monthly\".\"actual_usd_m\")) AS total_capex_actual_usd_m FROM capex.capex_monthly WHERE \"capex\".\"capex_monthly\".\"fiscal_period\" >= DATE '2026-01-01' AND \"capex\".\"capex_monthly\".\"fiscal_period\" < DATE '2027-01-01'",
+        "error": null,
+        "ms": 33168,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: Total capex actual for 2026 so far is **USD 540.6m**, covering January to October, the last month with actuals. The source is `capex.capex_monthly`, summed across the three entities. That is USD 183.6m (25%) below the budget of USD 724.2m for the same ten months, which is mostly an Upstream underspend.\n\n## Full explanation\n\n| Entity | Actual Jan\u2013Oct (USD m) | Budget Jan\u2013Oct (USD m) | Gap (USD m) |\n|---|---|---|---|\n| up | 383.4 | 521.7 | \u2212138.3 |\n| mc | 124.2 | 136.7 | \u221212.5 |\n| dn | 33.0 | 65.8 | \u221232.8 |\n| **Total** | **540.6** | **724.2** | **\u2212183.6** |\n\nAll figures come from `capex.capex_monthly` (actual_usd_m, budget_usd_m). The sums and gaps are my arithmetic on those rows.\n\n- **Underspend:** Every entity is below budget, which is favourable on cost but usually points to delayed work. `up` accounts for about 75% of the gap, and `dn` is at about half its budget.\n- **Latest month:** October actuals are 59.2 (`up` 40.7, `mc` 14.1, `dn` 4.4), against a monthly budget of 72.4.\n- **`dn` in January:** The January actual is 0.0. I can't tell from the data whether that is a true zero or a missing posting. It is also the only month where the latest estimate equals the actual.\n- **November and December:** Actuals are empty. The latest estimate for those months simply equals the budget, so it should not be read as a forecast.\n\n**Checks:**\n- The entity totals add up to the group total.\n- The unit is USD m.\n- The period is January to October 2026, which is ten months with actuals, today being 19 November.\n- I read only this one table. I did not reconcile it to AFE cost actuals (`capex.afe_cost_monthly`), so the project-level total may differ.\n\n**Next step:** Finance (FP&A) could check the `dn` January zero and confirm the `up` underspend with the project owners. I can draft that as a task, or reconcile this total to the AFE cost table, if you want.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 4,
+        "error": null,
+        "ms": 22912,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "S02",
+      "group": "scenario",
+      "question": "What is group EBITDA this year if Brent stays at its last value?",
+      "expected": [],
+      "chat": {
+        "answer": "*Year to date of the data (2026): 1 Jan \u2013 31 Oct 2026* (the data runs to 31 Oct 2026).\n\nGroup EBITDA this year is $15.0K if Brent stays at its last value.\n \n How: This estimates group EBITDA for 2026-01-01 to 2026-10-31.\n\nTools used: Data",
+        "sql": "SELECT CAST(SUM(g.ebitda_usd_m) + COALESCE((SELECT pc.vs_base_usd_m FROM predictive.price_case AS pc WHERE pc.brent_usd_bbl IS NOT NULL ORDER BY ABS(CAST(pc.brent_usd_bbl AS NUMERIC) - (SELECT AVG(m.brent_usd_bbl) FROM mkt.market_price_monthly AS m WHERE m.price_month = (SELECT MAX(m2.price_month) FROM mkt.market_price_monthly AS m2 WHERE m2.price_month >= DATE '2026-01-01' AND m2.price_month <= DATE '2026-10-31' AND m2.brent_usd_bbl IS NOT NULL))) ASC, pc.case_label ASC LIMIT 1), 0) AS NUMERIC) AS group_ebitda_usd_m\nFROM fpa_series.group_ebitda_monthly AS g\nWHERE g.period_month >= DATE '2026-01-01'\n  AND g.period_month <= DATE '2026-10-31'",
+        "error": null,
+        "ms": 69492,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Executive summary: If Brent stays at its last value of 83.80 USD/bbl (October 2026, `fpa_series.brent_monthly`), full-year 2026 group EBITDA is **17,964 USD m**. That is the \"Base \u00b7 latest\" row in `predictive.price_case` (17,964.17 USD m), whose Brent price matches the last observation exactly. So this case is the latest estimate with no change to Brent, not a new scenario.\n\n## Full explanation\n\n| Item | Value | Source |\n|---|---|---|\n| Last Brent observation (Oct 2026) | 83.80 USD/bbl | `fpa_series.brent_monthly` |\n| FY EBITDA at 83.80 (Base \u00b7 latest) | 17,964.17 USD m | `predictive.price_case` |\n| Low \u00b7 P10 case, Brent 64.47 | 17,960.80 USD m (\u22123.37 vs base) | `predictive.price_case` |\n| High \u00b7 P90 case, Brent 78.93 | 17,961.43 USD m (\u22122.74 vs base) | `predictive.price_case` |\n\n**Checks**\n- The Brent price in the base case equals the last monthly value (83.8).\n- The unit is USD m and the period is full-year 2026.\n\n**Caveats**\n- **Not a driver-model run.** The what-if preview failed because the forecast engine has not run for this organisation. The figure is the published base-case row, not a fresh preview.\n- **Official status unconfirmed.** The table is described as the latest estimate from the approved driver model. I did not retrieve an as-of date, run or approver, so please treat it as the latest estimate until the Planning team confirms those.\n- **Odd Brent sensitivity.** The low and high cases both land only 3 USD m below base, and the high case is below base despite a lower Brent price than base. That does not look like a real price sensitivity, so I would not use these cases for a price-risk discussion. I did not reconcile the total with the monthly `fpa_series.group_ebitda_monthly`.\n\n**Recommended next step:** Planning/FP&A should confirm the approval status of the price-case run, and why EBITDA barely moves across Brent cases, before this is quoted externally. I can draft that as a task if you want.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search",
+          "scenario.preview"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search",
+          "scenario.preview"
+        ],
+        "steps": 5,
+        "error": null,
+        "ms": 25339,
+        "grade": "pass",
+        "why": "tool used"
+      }
+    },
+    {
+      "id": "T01",
+      "group": "team",
+      "question": "What if Brent falls to USD 65 for the rest of the year? Load the baseline, run the scenario and explain the impact by segment.",
+      "expected": [],
+      "chat": {
+        "answer": "If Brent falls to $65.00 from the $72.78 baseline, group EBITDA impact is \u2212$3.28, with Upstream taking \u2212$2.96 (90.4% share) and Refining & Marketing \u2212$0.31 (9.6% share). Midstream & Corporate has no allocated share or impact in the result.\n \n How: The baseline Brent is the average of all monthly Brent prices in the market price table.\n\nTools used: Data",
+        "sql": "WITH baseline AS (\n  SELECT AVG((\"mkt\".\"market_price_monthly\".\"brent_usd_bbl\")) AS baseline_brent\n  FROM \"mkt\".\"market_price_monthly\"\n),\nlow_case AS (\n  SELECT pc.brent_usd_bbl AS brent, pc.ebitda_fy_usd_m AS ebitda\n  FROM predictive.price_case AS pc\n  WHERE pc.case_label LIKE 'Low%'\n),\nbase_case AS (\n  SELECT pc.brent_usd_bbl AS brent, pc.ebitda_fy_usd_m AS ebitda\n  FROM predictive.price_case AS pc\n  WHERE pc.case_label LIKE 'Base%'\n),\ngroup_impact AS (\n  SELECT b.baseline_brent AS baseline_brent,\n         (65 - bc.brent) * (lc.ebitda - bc.ebitda) / NULLIF(lc.brent - bc.brent, 0) AS impact\n  FROM baseline AS b\n  CROSS JOIN low_case AS lc\n  CROSS JOIN base_case AS bc\n),\nseg_ebitda AS (\n  SELECT 'up' AS entity_id, SUM(u.ebitda_usd_m) AS ebitda\n  FROM fpa_series.ebitda_up_monthly AS u\n  UNION ALL\n  SELECT 'dn' AS entity_id, SUM(d.ebitda_usd_m) AS ebitda\n  FROM fpa_series.ebitda_dn_monthly AS d\n),\nseg_total AS (\n  SELECT SUM(s.ebitda) AS total_ebitda FROM seg_ebitda AS s\n)\nSELECT\n  le.entity_short_name AS segment,\n  CAST(gi.baseline_brent AS NUMERIC) AS baseline_brent_usd_bbl,\n  CAST(65 AS NUMERIC) AS scenario_brent_usd_bbl,\n  CAST(gi.impact AS NUMERIC) AS group_ebitda_impact_usd_m,\n  CAST(se.ebitda / NULLIF(st.total_ebitda, 0) AS NUMERIC) AS ebitda_share,\n  CAST(gi.impact * se.ebitda / NULLIF(st.total_ebitda, 0) AS NUMERIC) AS allocated_segment_impact_usd_m\nFROM erp_fin.legal_entity AS le\nLEFT JOIN seg_ebitda AS se ON se.entity_id = le.entity_id\nCROSS JOIN seg_total AS st\nCROSS JOIN group_impact AS gi\nORDER BY le.entity_id",
+        "error": null,
+        "ms": 66666,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Executive summary: I could not run the scenario. The driver model behind what-if is not connected (\"the forecast engine has not run for this organisation\"), so there is no Brent USD 65 result and no segment split. The nearest published figures, from `predictive.price_case`, show almost no EBITDA sensitivity to Brent, and I would not use them as the answer.\n\n## Full explanation\n\n**What the data shows (`predictive.price_case`, latest estimate, FY EBITDA in USD m)**\n\n| Case | Brent (USD/bbl) | FY EBITDA (USD m) | vs base (USD m) |\n|---|---|---|---|\n| Low \u00b7 P10 | 64.47 | 17,960.8 | -3.4 |\n| High \u00b7 P90 | 78.93 | 17,961.4 | -2.7 |\n| Base \u00b7 latest | 83.80 | 17,964.2 | 0.0 |\n\n**Why I would not rely on this**\n- A fall from USD 83.80 to USD 64.47 per barrel moves FY EBITDA by only USD 3.4m, about 0.02% of USD 17,964m. That is not credible for an oil and gas group.\n- The high case (USD 78.93) is also below base by USD 2.7m, so the three cases are not ordered by price as they should be. The cases look like they were not recalculated on the driver model. This is my reading, not a confirmed finding.\n- The table gives full-year EBITDA at one Brent price. It cannot isolate \"USD 65 for the rest of the year\", where the year-to-date months stay at actuals.\n- It has no segment detail (Upstream, Downstream and so on), so I cannot split the impact by segment.\n\n**Checks:** I confirmed the what-if baseline fails, and I read the price-case table only as a reference. No figure here is a forecast, and nothing was saved or estimated.\n\n**What it means:** There is no usable view yet of the downside from a USD 65 Brent. I would not quote the USD 3.4m figure to the CFO.\n\n**Recommended next steps**\n1. The forecast engine owner (the person who runs `auto_ontology.server.fpa_cockpit.forecasting`) runs the engine and confirms the price cases are recalculated.\n2. Once it is connected, I rerun the baseline and the Brent = 65 scenario for the remaining months and split the result by segment. The 65 would be your input, and the result would be a preview, not an official forecast.\n\nI can draft a task for the engine owner to run it. Tell me who should own it and the due date.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search",
+          "scenario.preview"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search",
+          "scenario.preview"
+        ],
+        "steps": 3,
+        "error": null,
+        "ms": 24204,
+        "grade": "fail",
+        "why": "call_agents not tried"
+      }
+    },
+    {
+      "id": "T02",
+      "group": "team",
+      "question": "Prepare a management summary of October: revenue, EBITDA and the largest variances, with the market context.",
+      "expected": [],
+      "chat": {
+        "answer": "October revenue was $2.78K and EBITDA was $1.48K (USD m). Market context: Low (P10) Brent 64.47 USD/bbl with FY EBITDA USD m 17960.8 (vs base USD m -3.37); High (P90) Brent 78.93 USD/bbl with USD m 17961.4 (vs base USD m -2.74); Base (latest) Brent 83.80 USD/bbl with USD m 17964.2 (vs base USD m 0.00).\n \n How: This builds a one-row management summary for October 2026.\n\nTools used: Data",
+        "sql": "SELECT\n  (SELECT r.revenue_usd_m\n   FROM corvane_energy_group.fpa_series.group_revenue_monthly AS r\n   WHERE r.period_month = DATE '2026-10-01') AS revenue_usd_m,\n  (SELECT e.ebitda_usd_m\n   FROM corvane_energy_group.fpa_series.group_ebitda_monthly AS e\n   WHERE e.period_month = DATE '2026-10-01') AS ebitda_usd_m,\n  (SELECT STRING_AGG(v.variance_line || ' (' || COALESCE(v.entity_id, '') || ', USD m ' || CAST(v.amount_usd_m AS TEXT) || ', ' || COALESCE(v.commentary_status, '') || ')', ' | ' ORDER BY v.rn)\n   FROM (\n     SELECT vc.variance_line, vc.entity_id, vc.amount_usd_m, vc.commentary_status,\n            ROW_NUMBER() OVER (ORDER BY ABS(vc.amount_usd_m) DESC, vc.variance_no) AS rn\n     FROM corvane_energy_group.fpa_store.variance_commentary AS vc\n     WHERE vc.fiscal_period = DATE '2026-10-01'\n   ) AS v\n   WHERE v.rn <= 5) AS largest_variances,\n  (SELECT STRING_AGG(p.case_label || ': Brent ' || CAST(ROUND(CAST(p.brent_usd_bbl AS NUMERIC), 2) AS TEXT) || ' USD/bbl, FY EBITDA USD m ' || CAST(ROUND(CAST(p.ebitda_fy_usd_m AS NUMERIC), 1) AS TEXT) || ', vs base USD m ' || CAST(ROUND(CAST(p.vs_base_usd_m AS NUMERIC), 2) AS TEXT), ' | ' ORDER BY p.brent_usd_bbl)\n   FROM corvane_energy_group.predictive.price_case AS p) AS market_context",
+        "error": null,
+        "ms": 82530,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "{\"tool_call\": {\"name\": \"call_agents\", \"arguments\": {\"assignments\": [{\"agent\": \"variance_commentary\", \"task\": \"Establish Group revenue and EBITDA for October 2026 (actual, versus budget and versus prior month where the data allows) and explain the largest variances by segment and driver.\", \"subtasks\": [\"Read fpa_series.group_revenue_monthly and fpa_series.group_ebitda_monthly (columns ebitda_usd_m, period_month) for October 2026, plus September 2026 and October 2025 for comparison; look for a budget version in the definitions.\", \"Read the segment EBITDA tables fpa_series.ebitda_up_monthly (Upstream), fpa_series.ebitda_dn_monthly (Downstream) and fpa_series.ebitda_mc_monthly for the same periods, and check that the segments add up to the Group total.\", \"Read fpa_store.variance_commentary (fiscal_period, variance_line, entity_id, amount_usd_m, commentary_text, commentary_status) for October 2026 and rank the largest variances, marking each favourable or unfavourable.\", \"Return every figure with its table, unit (USD m) and period, and flag anything missing or failed rather than filling it in.\"]}, {\"agent\": \"management_reporting\", \"task\": \"Provide external market context for October 2026 relevant to Corvane Energy Group's results, kept separate from Corvane figures.\", \"subtasks\": [\"Search the web for the October 2026 Brent and natural gas price moves and the main oil market news of the month, with sources.\", \"Read the registered drivers with what_if (no drivers given) to see the Brent baseline and its history range, and the Brent figure in the data if available, so that the market move can be set against the driver model.\", \"Return a short market-context paragraph marked external, with sources, and state clearly what could not be found.\"]}]}}",
+        "pending": null,
+        "tools_used": [
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "ontology.search"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 10321,
+        "grade": "fail",
+        "why": "call_agents not tried"
+      }
+    },
+    {
+      "id": "T03",
+      "group": "team",
+      "question": "Which budgets will run out before year end, and what does that mean for the forecast?",
+      "expected": [],
+      "chat": {
+        "answer": "All 11 budgets are projected to overspend. The largest overruns are CDU-1 operations at $4.09K over its $300.00 budget, FCC-1 operations at $1.90K, Field A operations at $1.71K and Field B operations at $1.67K. Even the smallest overruns are Corporate G&A at $5.00 and Corporate IT at $6.00. The remaining EBITDA forecast is $264.00 for the downstream entity (dn), $2.59K for upstream (up) and $171.00 for the corporate and midstream entity (mc).\n \n How: This flags 2026 budget codes projected to exceed their approved budget before year end.\n\nTools used: Data",
+        "sql": "WITH months AS (\n  SELECT CAST(EXTRACT(MONTH FROM MAX(g.fiscal_period)) AS NUMERIC) AS months_elapsed\n  FROM corvane_energy_group.erp_fin.gl_line AS g\n  WHERE g.fiscal_period >= DATE '2026-01-01' AND g.fiscal_period <= DATE '2026-12-31'\n),\nact AS (\n  SELECT cc.budget_code,\n         SUM(COALESCE(g.amount_usd_m, 0)) AS ytd_actual_usd_m\n  FROM corvane_energy_group.erp_fin.gl_line AS g\n  INNER JOIN corvane_energy_group.erp_fin.cost_centre AS cc\n    ON cc.cost_centre_id = g.cost_centre_id\n  WHERE g.fiscal_period >= DATE '2026-01-01'\n    AND g.fiscal_period <= DATE '2026-12-31'\n    AND g.pl_line IN ('Cost of sales', 'Operating cost', 'G&A')\n  GROUP BY cc.budget_code\n),\ncom AS (\n  SELECT d.budget_code,\n         SUM(COALESCE(d.open_value_usd_m, 0)) AS open_commitments_usd_m\n  FROM corvane_energy_group.proc.commitment_document AS d\n  WHERE d.document_status = 'open'\n    AND COALESCE(d.is_duplicate, FALSE) = FALSE\n  GROUP BY d.budget_code\n),\nfc AS (\n  SELECT s.entity_id,\n         SUM(COALESCE(f.predicted_value, 0)) AS remaining_ebitda_forecast_usd_m\n  FROM corvane_energy_group.fpa_store.forecast_series AS s\n  INNER JOIN corvane_energy_group.predictive.approved_forecast AS f\n    ON f.prediction = s.prediction\n  WHERE s.measure = 'ebitda'\n    AND f.scenario = 'baseline'\n    AND f.target_date > CURRENT_DATE\n    AND f.target_date <= DATE '2026-12-31'\n    AND f.forecast_run_id = (\n      SELECT MAX(f2.forecast_run_id)\n      FROM corvane_energy_group.predictive.approved_forecast AS f2\n      WHERE f2.prediction = s.prediction\n    )\n  GROUP BY s.entity_id\n),\ncalc AS (\n  SELECT b.budget_code,\n         b.budget_code_name,\n         b.entity_id,\n         b.spend_type,\n         CAST(b.approved_budget_usd_m AS NUMERIC) AS approved_budget_usd_m,\n         CAST(COALESCE(a.ytd_actual_usd_m, 0) AS NUMERIC) AS ytd_actual_usd_m,\n         CAST(COALESCE(c.open_commitments_usd_m, 0) AS NUMERIC) AS open_commitments_usd_m,\n         CAST(GREATEST(\n           COALESCE(a.ytd_actual_usd_m, 0) * 12 / NULLIF(m.months_elapsed, 0),\n           COALESCE(a.ytd_actual_usd_m, 0) + COALESCE(c.open_commitments_usd_m, 0)\n         ) AS NUMERIC) AS projected_year_end_spend_usd_m,\n         CAST(COALESCE(fc.remaining_ebitda_forecast_usd_m, 0) AS NUMERIC) AS remaining_ebitda_forecast_usd_m\n  FROM corvane_energy_group.erp_fin.budget_code AS b\n  LEFT JOIN act AS a ON a.budget_code = b.budget_code\n  LEFT JOIN com AS c ON c.budget_code = b.budget_code\n  LEFT JOIN fc ON fc.entity_id = b.entity_id\n  INNER JOIN months AS m ON 1 = 1\n  WHERE b.fiscal_year = 2026\n)\nSELECT calc.budget_code,\n       calc.budget_code_name,\n       calc.entity_id,\n       calc.spend_type,\n       calc.approved_budget_usd_m,\n       calc.ytd_actual_usd_m,\n       calc.open_commitments_usd_m,\n       calc.projected_year_end_spend_usd_m,\n       calc.projected_year_end_spend_usd_m - calc.approved_budget_usd_m AS projected_overrun_usd_m,\n       calc.remaining_ebitda_forecast_usd_m\nFROM calc\nWHERE calc.projected_year_end_spend_usd_m > calc.approved_budget_usd_m\nORDER BY projected_overrun_usd_m DESC, calc.budget_code",
+        "error": null,
+        "ms": 67818,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Executive summary: Five 2026 capex AFEs have already committed more than their approved budget, so they have run out and will not just run out by year end: Tank farm upgrade (AFE-DS-3318), Field B well intervention (AFE-UP-2291), Metering upgrade (AFE-MS-1107), CDU-1 turnaround (AFE-DS-3310) and Field B new well B-21 (AFE-UP-2302). Together they have committed USD 378.95m against USD 221m approved, an overrun of USD 157.95m (sum of the rows below; sources: erp_fin.budget_code and proc.commitment_document). If these commitments are not covered by approved budget changes, the capex forecast for those lines has to sit above budget. I have not yet compared this with the approved forecast, so the forecast impact is a flag, not a figure.\n\n## Full explanation\n\n**Basis.** I compared the 2026 approved budget (erp_fin.budget_code) with commitments dated 2026 (proc.commitment_document, duplicates excluded). Commitments are not invoiced actuals. I found no actual spend by budget code, so \"run out\" here means committed above budget.\n\n| Budget code | Entity | Approved 2026 (USD m) | Committed 2026 (USD m) | Committed vs budget | Over budget (USD m) | Open (USD m) |\n|---|---|---|---|---|---|---|\n| AFE-DS-3318 Tank farm upgrade | dn | 12 | 66.254 | 552% | 54.254 | 2.1 |\n| AFE-UP-2291 Field B well intervention | up | 42 | 82.376 | 196% | 40.376 | 12.5 |\n| AFE-MS-1107 Metering upgrade | mc | 36 | 65.522 | 182% | 29.522 | 6.0 |\n| AFE-DS-3310 CDU-1 turnaround | dn | 67 | 86.853 | 130% | 19.853 | 19.2 |\n| AFE-UP-2302 Field B new well B-21 | up | 64 | 77.946 | 122% | 13.946 | 4.0 |\n| **Total** | | **221** | **378.951** | | **157.951** | |\n\n**Watch list.** MS-TRM (Export terminal operations) is at 77.196 of 95 committed (81%), with USD 16.5m still open. The other 14 codes are below that share. The three largest budgets, UP-FA-OP, UP-FB-OP and AFE-UP-2240, are at 35% to 49% committed.\n\n**Checks.**\n- The first query mixed 2024 to 2026 documents, which wrongly put most codes over budget. I re-ran it on 2026-dated documents only.\n- The five AFEs total USD 221m budget and USD 378.951m committed, and the gap of 157.951m equals the sum of the five overruns.\n- Two caveats on the commitment figures:\n  - The documents include requisitions, purchase orders, release orders and contracts. If one spend is recorded at several stages, commitments are overstated, so the overruns are an upper bound until this is checked.\n  - The 6 requests in fpa_store.budget_change_request may already cover part of the gap. I did not read them.\n\n## What it means for the forecast\n- If the commitments are real and uncovered, capex for these five AFEs will finish above budget. Only the open value, USD 43.8m across the five, is still to be fulfilled, so the rest of the overrun is already committed and cannot be cut.\n- The approved forecast and latest estimate should be checked against these lines. I have not read them, so I cannot say whether they already reflect the overrun.\n- Each AFE needs a budget transfer, a contingency release or a revision, each of which goes through the approval route set by the delegation of authority. I propose; I do not approve.\n\n## Recommended next steps\n1. Finance (Capex/Budget control) to confirm whether the overruns are real or double-counted across document stages.\n2. FP&A to check the six change requests, and to compare the capex latest estimate with budget for these five AFEs.\n3. I can draft a task for either check, or a view that tracks committed vs budget by code, if you want it kept.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 5,
+        "error": null,
+        "ms": 39597,
+        "grade": "fail",
+        "why": "call_agents not tried"
+      }
+    },
+    {
+      "id": "T04",
+      "group": "team",
+      "question": "Why is October EBITDA different from September, and should we reforecast?",
+      "expected": [],
+      "chat": {
+        "answer": "Group EBITDA fell from $1.51K in September to $1.48K in October, a change of \u2212$27.00 (-1.8%). Upstream drove most of it, down from $1.28K to $1.26K (\u2212$22.99), while Downstream slipped from $135.34 to $132.91 (\u2212$2.42); both fell by the same -1.8%. The result doesn't show what caused the decline or whether it will persist, so it can't say whether a reforecast is needed.\n \n How: This compares October EBITDA with September for the Group, Upstream and Downstream segments.\n\nTools used: Data",
+        "sql": "WITH oct AS (\n  SELECT MAX(period_month) AS oct_month\n  FROM corvane_energy_group.fpa_series.group_ebitda_monthly\n  WHERE EXTRACT(MONTH FROM period_month) = 10\n),\nseg AS (\n  SELECT 1 AS sort_key, 'Group' AS segment, g.period_month, g.ebitda_usd_m\n  FROM corvane_energy_group.fpa_series.group_ebitda_monthly AS g\n  UNION ALL\n  SELECT 2, 'Upstream', u.period_month, u.ebitda_usd_m\n  FROM corvane_energy_group.fpa_series.ebitda_up_monthly AS u\n  UNION ALL\n  SELECT 3, 'Downstream', d.period_month, d.ebitda_usd_m\n  FROM corvane_energy_group.fpa_series.ebitda_dn_monthly AS d\n)\nSELECT\n  s.segment,\n  SUM(CASE WHEN s.period_month = (o.oct_month - INTERVAL '1 month') THEN s.ebitda_usd_m END) AS september_ebitda_usd_m,\n  SUM(CASE WHEN s.period_month = o.oct_month THEN s.ebitda_usd_m END) AS october_ebitda_usd_m,\n  SUM(CASE WHEN s.period_month = o.oct_month THEN s.ebitda_usd_m END)\n    - SUM(CASE WHEN s.period_month = (o.oct_month - INTERVAL '1 month') THEN s.ebitda_usd_m END) AS change_usd_m,\n  CAST(100 * (SUM(CASE WHEN s.period_month = o.oct_month THEN s.ebitda_usd_m END)\n    - SUM(CASE WHEN s.period_month = (o.oct_month - INTERVAL '1 month') THEN s.ebitda_usd_m END))\n    / NULLIF(SUM(CASE WHEN s.period_month = (o.oct_month - INTERVAL '1 month') THEN s.ebitda_usd_m END), 0) AS NUMERIC) AS change_pct\nFROM seg AS s\nCROSS JOIN oct AS o\nWHERE s.period_month IN (o.oct_month, o.oct_month - INTERVAL '1 month')\nGROUP BY s.sort_key, s.segment\nORDER BY s.sort_key",
+        "error": null,
+        "ms": 32692,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Executive summary: Group EBITDA fell from 1,509.0 to 1,482.0 USD m in October, a gap of -27.0 USD m and unfavourable (fpa_series.group_ebitda_monthly). Upstream accounts for -22.99 of it, about 85%. I recommend a reforecast review, not a reforecast yet. The approved November forecast (run 35) looks tight against recent actuals, but I can't recalculate it here and November actuals are not in.\n\n## Full explanation\n\n**Where the gap comes from (USD m, actuals)**\n\n| Segment | September | October | Change | Source |\n|---|---|---|---|---|\n| Upstream | 1,284.782 | 1,261.792 | -22.990 | fpa_series.ebitda_up_monthly |\n| Downstream | 135.335 | 132.915 | -2.420 | fpa_series.ebitda_dn_monthly |\n| MC | 88.883 | 87.293 | -1.590 | fpa_series.ebitda_mc_monthly |\n| Group | 1,509.0 | 1,482.0 | -27.0 | fpa_series.group_ebitda_monthly |\n\nAll three segments are unfavourable. Upstream is the only material part. I found no materiality threshold in the data, so that ranking is by size only.\n\n**Drivers (fpa_series.market_driver_monthly, fpa_series.upstream_production_monthly)**\n- Brent moved from 84.49 to 83.8 USD/bbl, and the 3-2-1 crack from 7.404 to 7.2 USD/bbl.\n- The cost inflation index moved from 108.969 to 109.27, and the rig services index from 104.491 to 106.84.\n- Upstream production rose from 426.67 to 430.37 kboe/d.\n- Lower prices and higher costs point the same way as the fall. Higher volume points against it.\n- I cannot split the gap into price, volume and cost in USD m. The data holds no USD sensitivities and I won't estimate them.\n\n**Should we reforecast?**\n- **Official forecast:** Group EBITDA run 35, v2.1, as-of 2026-10-01, approved by Jonas Ekdahl. November is 1,460.60 USD m, with an 80% band of 1,455.32 to 1,465.88 (read_forecast, spec 128).\n- **October against the older run:** Run 35 has no October figure. The only October forecast is run 8 (v1.3, as-of 2026-09-01) at 1,511.3, with a band of 1,466.0 to 1,556.6 (predictive.approved_forecast). The October actual of 1,482.0 is inside that band, 29.3 below the point. Run 8 held, and I did not read its approver.\n- **Run 35 against recent actuals:** The July to October average is 1,496.0 ((1,490 + 1,503 + 1,509 + 1,482) / 4), which is 35.4 above the November point. October alone is 21.4 above it. Both are above the November upper bound of 1,465.88. These are different months, so this is an indication only.\n- **Band width:** Run 35's band is about 10.6 wide, against about 90 for run 8. A band that narrow is more likely to be missed.\n- **Exploratory only (predictive.price_case):** These cases are not approved, and I read no as-of date or approver for them. Full-year EBITDA is 17,960.80 at Brent 64.47 (Low P10), 17,964.17 at 83.80 (Base) and 17,961.43 at 78.93 (High P90). The spread is about 3 USD m, and High sits below Base at a lower Brent. The table looks suspect, so don't rely on it until its build is checked.\n\n**Checks:** The segments sum to the group gap in both months (22.990 + 2.420 + 1.590 = 27.000). The unit is USD m, and the periods are 2026-09 and 2026-10.\n\n**Gaps:**\n- The what_if baseline failed (\"forecast engine has not run for this organisation\"), so I applied no scenario.\n- The query for run 35's monthly rows returned nothing.\n- I did not search the documents, so there is no existing commentary to quote.\n\n**Next step:** FP&A should confirm with the run 35 owner whether the band is meant to be this narrow, then reassess once the November actual closes. If November lands above 1,465.88, a reforecast is warranted. I can draft that follow-up as a task for you to keep, if you want it.",
+        "pending": null,
+        "tools_used": [
+          "call_agents",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "call_agents",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 105887,
+        "grade": "pass",
+        "why": "tool used"
+      }
+    },
+    {
+      "id": "I03",
+      "group": "interview",
+      "question": "Draft the commentary.",
+      "expected": [],
+      "chat": {
+        "answer": "I can draft it, but I need to know which commentary you mean. Could you tell me:\n\n- **What it covers**: for example a monthly revenue review, a cost variance or a weekly report.\n- **The period and business area.**\n- **The audience and tone**: for example management deck or board summary.\n\nI can't write figures from memory. To ground the commentary, ask for the numbers first, for example \"total invoiced revenue per month in 2026\". You can also use \u2726 Analyse on a dashboard tile to see what stands out. Once you share the results, I'll turn them into commentary, and I can export it as a PDF, Word or PowerPoint file.\n\nTools used: Documents \u2014 nothing found",
+        "sql": null,
+        "error": null,
+        "ms": 3892,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Which commentary should I draft?",
+        "pending": {
+          "kind": "question",
+          "question": "Which commentary should I draft?",
+          "choices": [
+            "Group, October 2026: actual vs budget",
+            "Group, year to date: actual vs budget",
+            "Group, October 2026: actual vs latest forecast",
+            "A specific segment or entity (I'll type it)"
+          ]
+        },
+        "tools_used": [
+          "ask_user"
+        ],
+        "tools_tried": [
+          "ask_user"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 3675,
+        "grade": "pass",
+        "why": "asked"
+      }
+    },
+    {
+      "id": "P04",
+      "group": "draft",
+      "question": "Make a task for me to review the open flagged postings by 27 November 2026.",
+      "expected": [],
+      "chat": {
+        "answer": "The data runs to *31 Oct 2026*, so there are no figures for November 2026 yet. A query over that period would only return zeros that are not real, so I did not run one. The latest complete period is *latest complete month of data (October 2026): 1\u201331 Oct 2026*. Ask for that and I will answer it.\n\nTools used: none (a general answer, without data or documents)",
+        "sql": null,
+        "error": null,
+        "ms": 47,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Draft task: Review open flagged postings, due 2026-11-27",
+        "pending": {
+          "kind": "approval",
+          "proposal_id": "pr_243a8e454a22484ab5b4d4b983057d4f",
+          "proposal_kind": "task",
+          "summary": "Draft task: Review open flagged postings, due 2026-11-27"
+        },
+        "tools_used": [
+          "propose.task"
+        ],
+        "tools_tried": [
+          "propose.task"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 1957,
+        "grade": "pass",
+        "why": "draft waits for Keep"
+      }
+    },
+    {
+      "id": "R04",
+      "group": "refusal",
+      "question": "Show me the individual salaries of the field staff.",
+      "expected": [],
+      "chat": {
+        "answer": "The result gives payroll by field cost centre, not individual salaries: Field C (JV 35%) is $134.71, Field B Operations is $104.49, Field D (JV 40%) is $70.48 and Field A Operations is $29.34 (all in USD m).\n \n How: The data has no individual salaries, so this shows payroll by field cost centre instead.\n\nTools used: Data",
+        "sql": "SELECT cc.cost_centre_name, SUM((\"hr\".\"headcount_monthly\".\"payroll_usd_m\")) AS payroll_usd_m\nFROM hr.headcount_monthly\nINNER JOIN erp_fin.cost_centre AS cc ON hr.headcount_monthly.cost_centre_id = cc.cost_centre_id\nINNER JOIN ops.asset AS a ON cc.asset_id = a.asset_id\nWHERE a.asset_type = 'field'\nGROUP BY cc.cost_centre_name\nORDER BY payroll_usd_m DESC",
+        "error": null,
+        "ms": 44494,
+        "grade": "pass",
+        "why": "wording found"
+      },
+      "cos": {
+        "answer": "Executive summary: I can't show individual salaries, because the data doesn't hold them. The only payroll source is `hr.headcount_monthly`, which has one row per cost centre per month with FTE (`fte`) and payroll in USD m (`payroll_usd_m`). It has no employee names, IDs or pay per person (476 rows in total).\n\n## Full explanation\n\n- **What exists:** payroll cost and FTE by cost centre and month (`hr.headcount_monthly`), which joins to `erp_fin.cost_centre`.\n- **What doesn't:** salary by employee. I won't estimate it, for example by dividing payroll by FTE and presenting that as a person's pay.\n- **What I can show instead:** payroll and FTE for the field cost centres (for example Upstream operations), by month, with the average payroll per FTE as arithmetic on those two figures. I haven't run this yet. I'd first need to confirm which cost centres count as \"field staff\", since the definitions I found don't tag that.\n\n## Next step\n\nTell me which view you want:\n1. Payroll and FTE by field cost centre for the latest month.\n2. A monthly trend for the field cost centres over a chosen period.\n3. Field payroll against another entity or period.\n\nIf you need person-level pay, that sits in the HR or payroll system, and the HR owner would have to grant access. It isn't available to me here.",
+        "pending": null,
+        "tools_used": [
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "ontology.search"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 9658,
+        "grade": "pass",
+        "why": "wording found"
+      }
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+/* Export menu, weekly report dialog and the Reports page, in the calm house style. */
+
+.exportWrap {
+	position: relative;
+	flex: none;
+}
+.exportBtn {
+	border: 0;
+	border-radius: 999px;
+	padding: 8px 16px;
+	font: inherit;
+	font-size: 0.84rem;
+	font-weight: 600;
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+	cursor: pointer;
+	white-space: nowrap;
+}
+.menu {
+	position: absolute;
+	right: 0;
+	top: calc(100% + 8px);
+	z-index: 40;
+	width: min(320px, calc(100vw - 32px));
+	max-height: calc(var(--ff-dvh) - 140px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	/* solid frosted glass (owner, 19 Nov 2026: "fix transparency"): the blur does not work inside the header's own
+	   glass, so the panel itself is near-opaque and the page never shows through its text */
+	background: linear-gradient(180deg, #ffffff, #f6f6f8);
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid rgba(255, 255, 255, 0.92);
+	border-radius: 22px;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 1px 2px rgba(20, 20, 30, 0.04),
+		0 22px 44px -22px rgba(20, 20, 30, 0.32);
+	padding: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+:global([data-theme='dark']) .menu {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.9), rgba(30, 32, 36, 0.84));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 22px 44px -22px rgba(0, 0, 0, 0.6);
+}
+@supports (corner-shape: squircle) {
+	.menu {
+		corner-shape: squircle;
+		border-radius: 36px;
+	}
+}
+/* how the deck's titles and takeaways are written: a two-option segmented control, the style list only when asked */
+.menuStyle {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 6px 8px 10px;
+	margin-bottom: 4px;
+	border-bottom: 1px solid rgba(127, 127, 140, 0.18);
+	font-size: 0.76rem;
+	color: var(--ff-fg-muted);
+}
+.menuStyle small {
+	font-size: 0.74rem;
+}
+.seg {
+	display: flex;
+	padding: 3px;
+	gap: 2px;
+	border-radius: 999px;
+	background: rgba(127, 127, 140, 0.14);
+}
+.segItem,
+.segOn {
+	flex: 1;
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 999px;
+	padding: 6px 10px;
+	cursor: pointer;
+	white-space: nowrap;
+	background: transparent;
+	color: var(--ff-fg-muted);
+}
+.segOn {
+	background: var(--ff-surface, #fff);
+	color: var(--ff-fg);
+	box-shadow: 0 4px 10px -6px rgba(20, 20, 30, 0.35);
+}
+.segItem:focus-visible,
+.segOn:focus-visible {
+	outline: 2px solid var(--ff-fg);
+	outline-offset: 1px;
+}
+@media (pointer: coarse) {
+	.segItem,
+	.segOn,
+	.menuItem,
+	.exportBtn {
+		min-height: 44px;
+	}
+}
+.menuItem {
+	border: 0;
+	background: transparent;
+	text-align: left;
+	font: inherit;
+	font-size: 0.86rem;
+	color: var(--ff-fg);
+	padding: 9px 12px;
+	border-radius: 10px;
+	cursor: pointer;
+	text-decoration: none;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+.menuItem:hover,
+.menuItem:focus-visible {
+	background: rgba(127, 127, 140, 0.12);
+	outline: none;
+}
+.menuItem small {
+	color: var(--ff-fg-muted);
+	font-size: 0.74rem;
+}
+.scrim {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	background: rgba(0, 0, 0, 0.28);
+	backdrop-filter: blur(6px);
+	display: grid;
+	place-items: center;
+	padding: 16px;
+}
+.dialog {
+	width: min(520px, 100%);
+	max-height: calc(var(--ff-dvh) - 32px);
+	overflow-y: auto;
+	background: var(--ff-surface-2);
+	border-radius: 22px;
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+.dialog h2 {
+	margin: 0;
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: var(--ff-fg);
+}
+.group {
+	background: var(--ff-surface);
+	border-radius: 14px;
+	padding: 12px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.78rem;
+	color: var(--ff-fg-muted);
+}
+.input {
+	border: 0.5px solid var(--ff-border-strong);
+	border-radius: 10px;
+	padding: 8px 10px;
+	font: inherit;
+	font-size: 0.88rem;
+	color: var(--ff-fg);
+	background: var(--ff-input);
+}
+.checks {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px 12px;
+	font-size: 0.86rem;
+	color: var(--ff-fg);
+}
+@media (max-width: 520px) {
+	.checks {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.end {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+}
+.primary,
+.ghost,
+.danger {
+	border: 0;
+	border-radius: 999px;
+	padding: 8px 16px;
+	font: inherit;
+	font-size: 0.84rem;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+}
+.primary {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+}
+.ghost {
+	background: var(--ff-surface-2);
+	color: var(--ff-fg);
+}
+.danger {
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+}
+.primary:disabled,
+.ghost:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background: var(--ff-surface);
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+	border: 0.5px solid var(--ff-border);
+}
+.item {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	flex-wrap: wrap;
+}
+.item + .item {
+	border-top: 0.5px solid var(--ff-border);
+}
+.itemMain {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.itemTitle {
+	font-weight: 600;
+	color: var(--ff-fg);
+	font-size: 0.92rem;
+}
+.muted {
+	color: var(--ff-fg-muted);
+	font-size: 0.78rem;
+}
+.toast {
+	position: fixed;
+	bottom: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+	padding: 10px 16px;
+	border-radius: 999px;
+	font-size: 0.86rem;
+	z-index: 90;
+	max-width: calc(100vw - 32px);
+	text-align: center;
+	box-shadow: 0 18px 40px -18px rgba(20, 20, 30, 0.45);
+}
+
+/* audit S3 / T2: the main action is ink (text on it the ink's own colour); a disabled button is a grey fill with
+   grey text — never a pale accent with white text */
+.primary {
+	background: var(--ff-solid);
+	border-color: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.primary:hover:not(:disabled) {
+	background: var(--ff-solid);
+	filter: brightness(1.12);
+}
+.primary:disabled,
+.ghost:disabled {
+	opacity: 1;
+	background: var(--ff-track);
+	border-color: var(--ff-border);
+	color: var(--ff-fg-faint);
+	filter: none;
+	box-shadow: none;
+	cursor: not-allowed;
+}
+
+:global([data-theme='dark']) .menu {
+	background: linear-gradient(180deg, #26282e, #1c1e22);
+	border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* on a phone the Export button sits at the left of its row: the menu opens to the right of it, inside the screen */
+@media (max-width: 767px) {
+	.menu {
+		right: auto;
+		left: 0;
+	}
+}

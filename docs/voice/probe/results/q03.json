@@ -1,0 +1,347 @@
+{
+ "input": "fixtures/q03.pcm",
+ "events": [
+  {
+   "t": 0.07171920800465159,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.0725,
+   "type": "session.created"
+  },
+  {
+   "t": 0.0732,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.5772,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6"
+  },
+  {
+   "t": 1.9082,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "transcript": "Show me opics for"
+  },
+  {
+   "t": 2.0063,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "transcript": "Show me ops for field B."
+  },
+  {
+   "t": 2.0069,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "delta": 4
+  },
+  {
+   "t": 2.2799,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "transcript": "Show me opics for field B in the north."
+  },
+  {
+   "t": 2.8278,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "transcript": "Show me ops for field B and the North Sea for the"
+  },
+  {
+   "t": 3.3047,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "transcript": "Show me ops for field B in the North Sea for the third quarter."
+  },
+  {
+   "t": 3.305,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "delta": 17
+  },
+  {
+   "t": 3.7640500830020756,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 9.3539,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6"
+  },
+  {
+   "t": 9.3541,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6"
+  },
+  {
+   "t": 9.3543,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 9.3544,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_2a0440c9ba404a37ae2a5962ffb30cb6",
+   "transcript": "Show me opics for Field B in the North Sea for the third quarter."
+  },
+  {
+   "t": 9.3546,
+   "type": "response.created"
+  },
+  {
+   "t": 9.3547,
+   "type": "response.output_item.added",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed"
+  },
+  {
+   "t": 9.3548,
+   "type": "response.content_part.added",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed"
+  },
+  {
+   "t": 9.3549,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 94
+  },
+  {
+   "t": 10.4106,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.4211,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.4325,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.4465,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.4557,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.4748,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.4798,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.4896,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5014,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5144,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5263,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5382,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5503,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5627,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5736,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5854,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.5962,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6079,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6196,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6307,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6427,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6545,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6655,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6765,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6882,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.6996,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.7106,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.7223,
+   "type": "response.output_audio.delta",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "delta": 8192
+  },
+  {
+   "t": 10.7347,
+   "type": "response.output_audio.done",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed"
+  },
+  {
+   "t": 10.7361,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed",
+   "transcript": "I can't access real-time data on specific field topics for the North Sea in the third quarter."
+  },
+  {
+   "t": 10.7363,
+   "type": "response.content_part.done",
+   "item_id": "item_295e2964bd5a43cfa647d3917843daa8",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed"
+  },
+  {
+   "t": 10.7364,
+   "type": "response.output_item.done",
+   "response_id": "resp_547d089852ab41508dc7fcae3de8caed"
+  },
+  {
+   "t": 10.7365,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 5.38,
+ "summary": {
+  "partial_after_speech_begin_ms": 1836,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 5590,
+  "final_after_vad_stop_ms": 1,
+  "vad_stop_after_speech_end_ms": 5590,
+  "first_audio_after_final_ms": 1056,
+  "user_final_text": "Show me opics for Field B in the North Sea for the third quarter.",
+  "assistant_spoken_text": "I can't access real-time data on specific field topics for the North Sea in the third quarter.",
+  "audio_out_seconds": 5.38
+ }
+}

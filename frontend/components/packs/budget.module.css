@@ -1,0 +1,526 @@
+/* Budget Control's own tiles (BudgetControl.tsx), on the shared dashboard tokens. */
+
+.empty {
+	color: var(--ff-fg-muted);
+	font-size: 0.8rem;
+}
+.small {
+	display: block;
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted);
+	line-height: 1.4;
+}
+.label {
+	display: block;
+	font-size: 0.66rem;
+	font-weight: 650;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.note {
+	font-size: 0.76rem;
+	color: var(--ff-fg-muted);
+	line-height: 1.55;
+	margin: 6px 0 0;
+}
+.bad {
+	color: var(--ff-bad-text);
+}
+.good {
+	color: var(--ff-ok-text);
+}
+.warn {
+	color: #d98a1c;
+}
+.num {
+	text-align: right !important;
+	font-variant-numeric: tabular-nums;
+}
+
+/* burn-down: chart and figures left, the run-out list right, why and options below */
+.burn {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(240px, 22vw, 320px);
+	gap: clamp(16px, 1.8vw, 32px);
+}
+.burnMain {
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.figs {
+	display: grid;
+	grid-template-columns: minmax(180px, 1.6fr) repeat(5, minmax(0, 1fr));
+	gap: 14px;
+	align-items: end;
+	margin-bottom: 8px;
+}
+.fig {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+.val {
+	font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.runs {
+	font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+	font-weight: 600;
+}
+.select {
+	width: 100%;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border-strong);
+	background: var(--ff-input, transparent);
+	color: var(--ff-fg);
+	padding: 7px 12px;
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+.burnSide {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.sideHead {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.riskList {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 520px;
+	overflow-y: auto;
+	padding-right: 2px;
+}
+.risk {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	text-align: left;
+	width: 100%;
+	border: 1px solid var(--ff-border);
+	border-radius: 14px;
+	background: var(--ff-bg-2, transparent);
+	color: var(--ff-fg);
+	padding: 10px 12px;
+	font: inherit;
+	font-size: 0.8rem;
+	cursor: pointer;
+	transition:
+		transform 0.18s ease,
+		border-color 0.18s ease;
+}
+.risk:hover {
+	transform: translateY(-1px);
+	border-color: var(--ff-border-strong);
+}
+.riskOn {
+	border-color: var(--ff-fg);
+}
+.riskHead {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 10px;
+	align-items: center;
+}
+.pillBad,
+.pillWarn,
+.pillGood {
+	font-size: 0.66rem;
+	font-weight: 700;
+	padding: 2px 9px;
+	border-radius: 999px;
+}
+.pillBad {
+	color: var(--ff-bad-text);
+	background: var(--ff-bad-soft);
+	border: 1px solid var(--ff-bad-border);
+}
+.pillWarn {
+	color: #d98a1c;
+	background: rgba(240, 164, 58, 0.14);
+}
+.pillGood {
+	color: var(--ff-ok-text);
+	background: var(--ff-ok-soft);
+}
+.riskBar,
+.track {
+	position: relative;
+	display: flex;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--ff-border);
+	overflow: visible;
+}
+.riskBar i,
+.track i {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+}
+.hatch {
+	background: repeating-linear-gradient(135deg, #c99a3c 0 3px, transparent 3px 6px);
+}
+.riskBar em,
+.track em {
+	position: absolute;
+	top: -3px;
+	width: 2px;
+	height: 12px;
+	background: var(--ff-bad-text);
+	border-radius: 1px;
+}
+.why {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: clamp(16px, 2vw, 40px);
+	border-top: 1px solid var(--ff-border);
+	padding-top: 14px;
+}
+.whyText {
+	font-size: 0.82rem;
+	margin: 6px 0 0;
+	line-height: 1.55;
+}
+.options {
+	margin: 6px 0 10px;
+	padding-left: 18px;
+	font-size: 0.82rem;
+	line-height: 1.7;
+}
+.btn {
+	display: inline-block;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border-strong);
+	padding: 6px 14px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--ff-fg);
+	text-decoration: none;
+	transition: background 0.18s ease;
+}
+.btn:hover {
+	background: var(--ff-hover-bg);
+}
+
+/* project cost vs progress */
+.tableWrap {
+	overflow-x: auto;
+	min-width: 0;
+}
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+}
+.table th {
+	text-align: left;
+	font-weight: 600;
+	font-size: 0.68rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+	padding: 4px 10px 8px 0;
+	border-bottom: 1px solid var(--ff-border);
+	white-space: nowrap;
+}
+.table td {
+	padding: 9px 10px 9px 0;
+	border-bottom: 1px solid var(--ff-border);
+	white-space: nowrap;
+}
+.spent {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	justify-content: flex-end;
+}
+.spent .track {
+	width: clamp(70px, 8vw, 120px);
+}
+.spent .track i {
+	background: #e2c524;
+}
+.spent .track em {
+	background: var(--ff-fg);
+}
+.key {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+	margin: 8px 0 0;
+}
+.swatch {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+}
+.tick {
+	display: inline-block;
+	width: 2px;
+	height: 12px;
+	background: var(--ff-fg);
+	margin-left: 6px;
+}
+
+/* contingency pool */
+.pool {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.poolTop {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+}
+.poolBal {
+	font-size: 1.5rem;
+	font-weight: 600;
+}
+.poolRow {
+	display: grid;
+	grid-template-columns: 70px 1fr 40px;
+	gap: 10px;
+	align-items: center;
+	font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+	.burn,
+	.why {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.figs {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.figs > :first-child {
+		grid-column: 1 / -1;
+	}
+}
+
+.ring {
+	width: 72px;
+	height: 72px;
+	flex: none;
+}
+.ringTrack,
+.ringFill {
+	fill: none;
+	stroke-width: 7;
+}
+.ringTrack {
+	stroke: var(--ff-border);
+}
+.ringFill {
+	stroke: #e2c524;
+	stroke-linecap: round;
+}
+.ringText {
+	fill: var(--ff-fg);
+	font-size: 13px;
+	font-weight: 650;
+}
+
+.lines {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-height: 0;
+}
+.chartBox {
+	height: 300px;
+	min-height: 0;
+}
+
+/* the fit grid (the card carries data-fit): the burn-down fills its card and nothing scrolls; the secondary parts
+   (marked ff-wide) are in the card's ✦ Analyse pop-up */
+:global([data-fit]) .burn {
+	height: 100%;
+	grid-template-columns: minmax(0, 1.75fr) minmax(170px, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: clamp(12px, 1.2vw, 22px);
+}
+:global([data-fit]) .figs {
+	gap: 10px;
+	margin-bottom: 2px;
+}
+:global([data-fit]) .figs .small {
+	display: none;
+}
+:global([data-fit]) .val,
+:global([data-fit]) .runs {
+	font-size: clamp(0.95rem, 2vh, 1.2rem);
+}
+:global([data-fit]) .lines {
+	flex: 1;
+}
+:global([data-fit]) .chartBox {
+	flex: 1;
+	height: auto;
+}
+:global([data-fit]) .burnSide {
+	min-height: 0;
+}
+:global([data-fit]) .riskList {
+	max-height: none;
+	min-height: 0;
+	gap: 6px;
+}
+:global([data-fit]) .risk {
+	padding: 6px 10px;
+	gap: 2px;
+	flex: none;
+}
+:global([data-fit]) .table td {
+	padding: clamp(3px, 0.7vh, 8px) 8px clamp(3px, 0.7vh, 8px) 0;
+}
+:global([data-fit]) .table td:first-child b {
+	display: inline-block;
+	max-width: clamp(100px, 9.5vw, 190px);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	vertical-align: bottom;
+}
+:global([data-fit]) .spent .track {
+	width: clamp(40px, 3.4vw, 80px);
+}
+:global([data-fit]) .pool {
+	gap: clamp(4px, 0.8vh, 10px);
+}
+:global([data-fit]) .ring {
+	width: clamp(48px, 7vh, 72px);
+	height: clamp(48px, 7vh, 72px);
+}
+:global([data-fit]) .poolBal {
+	font-size: 1.2rem;
+}
+:global([data-fit]) .pool > .note {
+	display: none;
+}
+
+.fitLine {
+	display: none;
+}
+:global([data-fit]) .full {
+	display: none;
+}
+:global([data-fit]) .fitLine {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px clamp(12px, 1.4vw, 24px);
+	font-size: 0.82rem;
+}
+:global([data-fit]) .fitLine > span {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	white-space: nowrap;
+}
+:global([data-fit]) .fitLine .label,
+:global([data-fit]) .fitLine .small {
+	display: inline;
+}
+:global([data-fit]) .fitLine .select {
+	width: auto;
+	max-width: clamp(160px, 16vw, 260px);
+	padding: 4px 10px;
+}
+
+:global([data-fit]) .legend {
+	font-size: 0.7rem;
+	gap: 2px 12px;
+}
+
+/* a short screen (a 13–14-inch laptop): the chart keeps its height, its legend is in the Analyse pop-up */
+@media (max-height: 820px) and (min-width: 1024px) {
+	:global([data-fit]) .legend {
+		display: none;
+	}
+}
+
+/* the chart's key: each line in its colour, the words in ink */
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.76rem;
+	color: var(--ff-fg-2, var(--ff-fg));
+}
+.legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+/* the run-out list's filter: over budget, within, all */
+.filter {
+	display: inline-flex;
+	gap: 2px;
+	padding: 2px;
+	border-radius: 999px;
+	background: var(--ff-hover-bg);
+	align-self: flex-start;
+}
+.filter button {
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 999px;
+	padding: 4px 10px;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	white-space: nowrap;
+}
+.filter button:hover {
+	color: var(--ff-fg);
+}
+.filter button.filterOn,
+.filter button.filterOn:hover {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+/* the list scrolls inside itself, never the page; its scrollbar stays thin */
+.riskList {
+	overflow-y: auto;
+	scrollbar-width: thin;
+	overscroll-behavior: contain;
+}
+
+/* project cost vs progress: the table takes the room, its key stays under it */
+.projects {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	height: 100%;
+}
+.projects > .tableWrap {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+}

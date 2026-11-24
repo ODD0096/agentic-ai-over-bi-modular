@@ -1,0 +1,17 @@
+{
+  "delivered_at": "2026-03-04T09:00:00Z",
+  "files": {
+    "cash_calls.csv": "698a70a19a68a8e41910925362526305880367d8886abdd919458a6e06debb6c",
+    "disputes.csv": "bfed9ab99bce93018a568a471a84b17857b62760967e304497d1d2695b7deb4a",
+    "jib.xlsx": "a3e80463c4fb7c95dc1fa1486a29960d8f35d6c4209c5c233cbaa4065190871a",
+    "jv_master.csv": "3f1a22cfa1eda7bc21f48867b224fdb560672b94d67f20084d6cf1bf8c7a972c",
+    "partner_invoice.csv": "352f78737566d91f6daa32cd48fb3027c0043692804fcc24f6d2a07de8163d18",
+    "production_allocation.csv": "decf0dda21076ab9c1a873f3a9868ba6ceb4ff6fa71e68cf2635c082bdceb72c",
+    "wi_schedule.csv": "7472014c20168ad8854c9167bcb7d7be2a1e970b454ee387eb6eb23a9d9c360b"
+  },
+  "jv_code": "QJV-ALPHA",
+  "label": "SYNTHETIC DEMO",
+  "package_id": "OPR-Q-2026-02-v1",
+  "period": "2026-02",
+  "version": 1
+}

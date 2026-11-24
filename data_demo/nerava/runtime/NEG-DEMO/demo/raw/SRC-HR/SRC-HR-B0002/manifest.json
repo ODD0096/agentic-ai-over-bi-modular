@@ -1,0 +1,50 @@
+{
+  "batch_id": "SRC-HR-B0002",
+  "checksum": "c86184ba427401860ad821953586d75742985b564eaa5bdfd8eaa18787b5c7a1",
+  "effective_period": null,
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [
+    {
+      "path": "2026-09/v2/positions.parquet",
+      "sha256": "e905c1d6def985f71d8df4fc9384e7bb5869a89ca1a2b6ffe6ed79ee18cc57fe"
+    },
+    {
+      "path": "2026-09/v2/headcount.csv",
+      "sha256": "16d9d54a2c214ba897c216e01ee79150fe92469a8b480e02a3fc80d80eb083bf"
+    },
+    {
+      "path": "2026-09/v2/movements.csv",
+      "sha256": "8a3e015a269d7d3573df5fb87a0ec1c120bbb4653af21dd4b38b18c319827b51"
+    },
+    {
+      "path": "2026-09/v2/payroll_actual.csv",
+      "sha256": "fc0a8920e17a31705ba75c7e86244d2c63f841327aed14a9d2e2f1c563102536"
+    },
+    {
+      "path": "2026-09/v2/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    }
+  ],
+  "high_water_mark": "2026-11-12T10:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "headcount": 50,
+    "movements": 28,
+    "payroll_actual": 50,
+    "payroll_plan": 600,
+    "positions": 2983
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-HR",
+  "status": "committed",
+  "table_hwm": {},
+  "tables": {
+    "headcount": "6033c16dacbeb6465ef6f89256fbc3af08b9f6c780764dc3aa85967c421c8d0a",
+    "movements": "c5c5b5421d8c1c66c85ebc568c1d734a4397ceb46a12531a2cb327f38d9fffd7",
+    "payroll_actual": "d4e10ce81d8bb0a0de18464759616185363a8cbc9fb18199a4f006e99b66b544",
+    "payroll_plan": "aedba0fc3c2cf514f5622122d5e82f571f83bcd3d7eb1e98d01474ad23ca2a69",
+    "positions": "a34a422de922faad331c78e82ef1f1304edb54f985a75539df2ac35a7aecffd9"
+  }
+}

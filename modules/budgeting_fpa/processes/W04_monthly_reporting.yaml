@@ -1,0 +1,181 @@
+# W04 · Monthly reporting (Maandrapportage) — 5 stages, spec v2.0 F3. Closed actuals are never changed; a correction is a
+# new source vintage. An Arabic pack uses the customer's template only where it exists and was validated.
+id: fpa_w04_monthly_reporting
+title: Monthly reporting
+module_id: budgeting_fpa
+template_key: W04
+description: Close and reconcile the month, explain the variances, prepare the pack, sign off and publish.
+output: A reproducible management pack tied to the closed month's actuals.
+startable_by:
+- financial_controller
+- fpa_analyst
+- head_fpa
+data_needs:
+- pl_actual
+- bs_balance
+- fiscal_period
+artifact_kind: monthly_pack
+steps:
+- key: start
+  type: START
+  next: close
+- key: close
+  type: HUMAN_FORM
+  stage: Close & reconcile
+  title: Close and reconcile the month
+  assignee:
+    role: data_steward
+  form: forms/w04-close.schema.json
+  due_in_days: 3
+  next: close_gate
+- key: close_gate
+  type: HUMAN_APPROVAL
+  stage: Close & reconcile
+  title: G1 · Data completeness
+  assignee:
+    role: financial_controller
+  gate:
+    id: G1
+    name: Data completeness
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_cutoff_closed
+    - fpa_actuals_complete
+    hard_controls:
+    - fpa_cutoff_closed
+    rework: close
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Complete
+    next: explain
+  - key: send_back
+    title: Send back for rework
+    next: close
+    rework: true
+- key: explain
+  type: HUMAN_FORM
+  stage: Explain variances
+  title: Explain the material variances
+  assignee:
+    role: fpa_analyst
+  form: forms/w04-explain.schema.json
+  due_in_days: 3
+  next: explain_gate
+- key: explain_gate
+  type: HUMAN_APPROVAL
+  stage: Explain variances
+  title: G2 · Explanations reviewed
+  assignee:
+    role: financial_controller
+  gate:
+    id: G2
+    name: Explanations reviewed
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_variances_explained
+    rework: explain
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Explanations accepted
+    next: pack
+  - key: send_back
+    title: Send back for rework
+    next: explain
+    rework: true
+- key: pack
+  type: HUMAN_FORM
+  stage: Prepare management pack
+  title: Prepare the management pack
+  assignee:
+    role: fpa_analyst
+  form: forms/w04-pack.schema.json
+  due_in_days: 2
+  next: pack_gate
+- key: pack_gate
+  type: HUMAN_APPROVAL
+  stage: Prepare management pack
+  title: G3 · Content ready
+  assignee:
+    role: financial_controller
+  gate:
+    id: G3
+    name: Content ready
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_pack_matches_close
+    hard_controls:
+    - fpa_pack_matches_close
+    rework: pack
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Content ready
+    next: signoff_gate
+  - key: send_back
+    title: Send back for rework
+    next: pack
+    rework: true
+- key: signoff_gate
+  type: HUMAN_APPROVAL
+  stage: Head sign-off
+  title: G4 · FP&A Head sign-off
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G4
+    name: FP&A Head sign-off
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_pack_matches_close
+    hard_controls:
+    - fpa_pack_matches_close
+    rework: pack
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Sign off
+    next: distribute_gate
+  - key: send_back
+    title: Send back for rework
+    next: pack
+    rework: true
+- key: distribute_gate
+  type: HUMAN_APPROVAL
+  stage: Publish & distribute
+  title: G5 · Published equals approved
+  assignee:
+    role: fpa_publisher
+  gate:
+    id: G5
+    name: Published equals approved
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_publish_hash_matches
+    hard_controls:
+    - fpa_publish_hash_matches
+    rework: pack
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Publish
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: pack
+    rework: true
+- key: done
+  type: END

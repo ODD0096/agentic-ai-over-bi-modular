@@ -1,0 +1,97 @@
+# Qarnet Energy Group (fictional, SYNTHETIC demo data): its warehouse tables (database qarnet_energy_group, built
+# by ../fixtures/generate.py) mapped onto the module's contract, one CTE per entity. ERP codes are translated here:
+# amount_dc (debit +) becomes the effect on profit, closing_dc the balance on the normal side, status codes the
+# contract's words.
+tenant_id: qarnet_energy_group
+with: |
+  company AS NOT MATERIALIZED (
+      SELECT comp_code AS company_id, comp_name AS company_name, rep_currency AS reporting_currency, amount_scale,
+             fy_start_month AS fiscal_year_start_month, sector, entity_type
+        FROM erp_master.company),
+  legal_entity AS NOT MATERIALIZED (
+      SELECT le_id AS entity_id, le_code AS entity_code, le_name AS entity_name, func_currency AS functional_currency,
+             parent_le_id AS parent_entity_id, segment
+        FROM erp_master.legal_entity),
+  business_unit AS NOT MATERIALIZED (
+      SELECT bu_id, le_id AS entity_id, bu_code, bu_name, owner_email
+        FROM erp_master.business_unit),
+  cost_center AS NOT MATERIALIZED (
+      SELECT cc_id AS cost_center_id, bu_id, cc_code, cc_name
+        FROM erp_master.cost_center),
+  gl_account AS NOT MATERIALIZED (
+      SELECT acct_id AS account_id, acct_code AS account_code, acct_name AS account_name, stmt AS statement,
+             fpa_line AS line, CASE normal_side WHEN 'D' THEN 'debit' ELSE 'credit' END AS normal_sign
+        FROM erp_master.gl_account),
+  fiscal_period AS NOT MATERIALIZED (
+      SELECT period_key AS period, start_date AS period_start, end_date AS period_end, fiscal_year,
+             CASE period_status WHEN 'C' THEN 'closed' WHEN 'O' THEN 'open' ELSE 'future' END AS status,
+             closed_ts AS closed_at
+        FROM erp_master.fiscal_period),
+  pl_actual AS NOT MATERIALIZED (
+      SELECT j.period_key AS period, j.le_id AS entity_id, j.bu_id, j.cc_id AS cost_center_id, j.acct_id AS account_id,
+             a.fpa_line AS line, -j.amount_dc AS amount, j.source_system,
+             j.journal_id || '/' || j.line_no AS source_record_id,
+             to_date(j.period_key || '-01', 'YYYY-MM-DD') AS period_start, le.func_currency AS currency
+        FROM erp_gl.journal_line j
+        JOIN erp_master.gl_account a ON a.acct_id = j.acct_id
+        JOIN erp_master.legal_entity le ON le.le_id = j.le_id
+       WHERE a.stmt = 'PL'),
+  bs_balance AS NOT MATERIALIZED (
+      SELECT b.period_key AS period, b.le_id AS entity_id, b.acct_id AS account_id, a.fpa_line AS line,
+             CASE a.normal_side WHEN 'D' THEN b.closing_dc ELSE -b.closing_dc END AS balance, b.source_system,
+             b.snapshot_id AS source_record_id,
+             to_date(b.period_key || '-01', 'YYYY-MM-DD') AS period_start, le.func_currency AS currency
+        FROM erp_gl.balance_snapshot b
+        JOIN erp_master.gl_account a ON a.acct_id = b.acct_id
+        JOIN erp_master.legal_entity le ON le.le_id = b.le_id
+       WHERE a.stmt = 'BS'),
+  driver_actual AS NOT MATERIALIZED (
+      SELECT period_key AS period, le_id AS entity_id, driver_code, value, unit, source_system
+        FROM ops.driver_actual),
+  budget_code AS NOT MATERIALIZED (
+      SELECT budget_code, cc_id AS cost_center_id, acct_id AS account_id, descr AS description
+        FROM erp_master.budget_code),
+  pr_line AS NOT MATERIALIZED (
+      SELECT pr_no AS pr_id, pr_item AS pr_line_no, le_id AS entity_id, cc_id AS cost_center_id, budget_code,
+             value_lc AS amount,
+             CASE pr_status WHEN 'OPN' THEN 'open' WHEN 'APP' THEN 'approved' WHEN 'CNV' THEN 'converted'
+                            ELSE 'cancelled' END AS status,
+             created_date AS created_on, requester AS requester_email
+        FROM erp_proc.purchase_requisition),
+  po_line AS NOT MATERIALIZED (
+      SELECT po_no AS po_id, po_item AS po_line_no, pr_no AS pr_id, pr_item AS pr_line_no, vendor_name AS supplier_name,
+             budget_code, net_value AS amount,
+             CASE po_status WHEN 'OPEN' THEN 'open' WHEN 'PART' THEN 'partially_received' WHEN 'RECV' THEN 'received'
+                            WHEN 'CLSD' THEN 'closed' ELSE 'cancelled' END AS status,
+             doc_date AS created_on
+        FROM erp_proc.purchase_order),
+  goods_receipt AS NOT MATERIALIZED (
+      SELECT gr_doc AS gr_id, po_no AS po_id, po_item AS po_line_no, gr_value AS amount, posting_date AS received_on,
+             reversed_gr_doc AS reversal_of_gr_id
+        FROM erp_proc.goods_receipt),
+  ap_invoice AS NOT MATERIALIZED (
+      SELECT inv_doc AS invoice_id, po_no AS po_id, po_item AS po_line_no, inv_value AS amount, inv_date AS invoice_date,
+             gl_journal_id, CASE inv_status WHEN 'REVERSED' THEN 'reversed' ELSE 'posted' END AS status
+        FROM erp_ap.invoice),
+  headcount_monthly AS NOT MATERIALIZED (
+      SELECT period_key AS period, le_id AS entity_id, bu_id, department, fte_opening AS opening_fte, hires, exits,
+             transfers_in, transfers_out, fte_closing AS closing_fte, payroll_cost, benefits_cost, bonus_accrual,
+             bonus_paid, to_date(period_key || '-01', 'YYYY-MM-DD') AS period_start
+        FROM hr_core.headcount_monthly),
+  position AS NOT MATERIALIZED (
+      SELECT position_id, le_id AS entity_id, bu_id, department, job_title, grade, fte,
+             CASE pos_status WHEN 'FILLED' THEN 'filled' WHEN 'OPEN' THEN 'open' WHEN 'APPROVED_VAC' THEN 'approved_vacancy'
+                             ELSE 'frozen' END AS status,
+             annual_cost, start_date
+        FROM hr_core.position),
+  debt_facility AS NOT MATERIALIZED (
+      SELECT facility_id, le_id AS entity_id, CASE facility_type WHEN 'TL' THEN 'term_loan' ELSE 'revolver' END AS facility_kind,
+             limit_lc AS limit_amount, drawn_lc AS drawn_amount, rate_pct, maturity_date,
+             monthly_repayment_lc AS monthly_repayment
+        FROM treasury.debt_facility),
+  fx_rate AS NOT MATERIALIZED (
+      SELECT rate_date, from_ccy AS from_currency, to_ccy AS to_currency, rate, source
+        FROM treasury.fx_rate),
+  external_series AS NOT MATERIALIZED (
+      SELECT series_id, series_name, unit, period_key AS period, value, published_on, source
+        FROM market.external_series)

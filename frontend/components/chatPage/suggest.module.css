@@ -1,0 +1,33 @@
+/* Suggested questions (audit CH1): white glass pills, the accent only on hover and keyboard focus, so the one
+   accent is not spent four times in one place. Doubled with the global .ff-chip to win over its accent fill. */
+:global(.ff-chip).glass {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+	-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	backdrop-filter: blur(18px) saturate(1.4);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 8px 18px -12px rgba(20, 20, 30, 0.3);
+	color: var(--ff-fg);
+}
+:global([data-theme='dark']) :global(.ff-chip).glass {
+	background: linear-gradient(180deg, rgba(58, 60, 67, 0.78), rgba(40, 42, 48, 0.7));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	color: #f1f2f4;
+}
+:global(.ff-chip).glass:hover,
+:global(.ff-chip).glass:focus-visible {
+	background: var(--ff-accent);
+	border-color: var(--ff-accent);
+	color: var(--ff-on-accent, #1c1c1f);
+}
+:global(.ff-chip).glass:focus-visible {
+	outline: 2px solid var(--ff-fg);
+	outline-offset: 2px;
+}
+@media (pointer: coarse) {
+	:global(.ff-chip).glass {
+		min-height: 44px;
+	}
+}

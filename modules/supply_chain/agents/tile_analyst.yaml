@@ -1,0 +1,10 @@
+# Writes the analysis behind a tile's ✦ Analyse: what stands out, why, what to do, from the tile's own rows and its
+# evidence; every figure is checked against them (packs/insights.py runs it).
+role: Supply chain lead writing for the COO and the logistics manager
+provider: openai          # the OpenAI SDK: the OpenAI API with OPENAI_API_KEY, else the configured endpoint (demo proxy)
+model: opus-cli
+max_tokens: 2048
+prompts: [analysis]
+skills: [insights]
+tools:
+  - {name: tile_rows, authority: read, description: The rows the tile draws and its evidence queries}

@@ -1,0 +1,714 @@
+{
+ "input": "fixtures/q07.pcm",
+ "events": [
+  {
+   "t": 0.11474800000723917,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.1228,
+   "type": "session.created"
+  },
+  {
+   "t": 0.123,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.1236,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.5752,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_79f590c7e2a24a03b62de5599999cfde"
+  },
+  {
+   "t": 3.5680186670069816,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 4.6643,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_79f590c7e2a24a03b62de5599999cfde",
+   "transcript": "Which budget owner?"
+  },
+  {
+   "t": 20.9541,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_79f590c7e2a24a03b62de5599999cfde"
+  },
+  {
+   "t": 20.9651,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_79f590c7e2a24a03b62de5599999cfde"
+  },
+  {
+   "t": 20.9712,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 20.9713,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_79f590c7e2a24a03b62de5599999cfde",
+   "transcript": "Which budget owners have not submitted their forecast yet?"
+  },
+  {
+   "t": 20.9715,
+   "type": "response.created"
+  },
+  {
+   "t": 20.9716,
+   "type": "response.output_item.added",
+   "response_id": "resp_71255d871a5844359769df0c78818044"
+  },
+  {
+   "t": 20.9716,
+   "type": "response.content_part.added",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044"
+  },
+  {
+   "t": 20.9717,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 223
+  },
+  {
+   "t": 24.7759,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.7841,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.8047,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.8151,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.823,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.8335,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.8498,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.8586,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.8716,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.8842,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9021,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9062,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9172,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9299,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9412,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9538,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9662,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9842,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 24.9947,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.0001,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.0146,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.023,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.0342,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.047,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.0589,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.0711,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.0844,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.0963,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.1081,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.1235,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.1336,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.145,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.1574,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.1704,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.1833,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.1955,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.208,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.2214,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.2337,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.256,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.2595,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.2694,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.282,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.2945,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3064,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3173,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3284,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3411,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3535,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3643,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3766,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.3891,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4005,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4113,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4237,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4364,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4488,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4617,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4742,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4869,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.4985,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.5108,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.5213,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.5339,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.5466,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.559,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.57,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.5827,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.5952,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.608,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.6184,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.6292,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.6403,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.6528,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.6659,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.6782,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.6903,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.7028,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.714,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.7254,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.7384,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.7505,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.7631,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.7752,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 8192
+  },
+  {
+   "t": 25.788,
+   "type": "response.output_audio.delta",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "delta": 4096
+  },
+  {
+   "t": 25.8006,
+   "type": "response.output_audio.done",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044"
+  },
+  {
+   "t": 25.8016,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044",
+   "transcript": "Which forecast round do you mean? I can see budget owners, but I need the cycle to check who is still missing. Q4 2026 latest estimate  FY2027 budget forecast  Next month's rolling forecast  A differe"
+  },
+  {
+   "t": 25.8017,
+   "type": "response.content_part.done",
+   "item_id": "item_e48db8aea1c243bfac0d383347f0bd20",
+   "response_id": "resp_71255d871a5844359769df0c78818044"
+  },
+  {
+   "t": 25.8024,
+   "type": "response.output_item.done",
+   "response_id": "resp_71255d871a5844359769df0c78818044"
+  },
+  {
+   "t": 25.8024,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 16.22,
+ "summary": {
+  "partial_after_speech_begin_ms": 4550,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 17403,
+  "final_after_vad_stop_ms": 17,
+  "vad_stop_after_speech_end_ms": 17386,
+  "first_audio_after_final_ms": 3805,
+  "user_final_text": "Which budget owners have not submitted their forecast yet?",
+  "assistant_spoken_text": "Which forecast round do you mean? I can see budget owners, but I need the cycle to check who is still missing. Q4 2026 latest estimate  FY2027 budget forecast  Next month's rolling forecast  A differe",
+  "audio_out_seconds": 16.22
+ }
+}

@@ -1,0 +1,363 @@
+/* Home's insight cards and the ⓘ disclosure: quiet surfaces, one accent line, theme tokens only (light and dark). */
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+	padding: 20px 20px 18px;
+	border-radius: 28px;
+	background: linear-gradient(
+		180deg,
+		var(--h-glass-top, var(--ff-surface)),
+		var(--h-glass-bottom, var(--ff-surface))
+	);
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid var(--h-edge, var(--ff-border-subtle));
+	box-shadow:
+		inset 0 1px 0 var(--h-edge, transparent),
+		var(--h-shadow, 0 1px 2px rgba(0, 0, 0, 0.04));
+	color: var(--h-ink, var(--ff-fg));
+}
+@supports (corner-shape: squircle) {
+	.card {
+		border-radius: 46px;
+		corner-shape: squircle;
+	}
+}
+.head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+.titleRow {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	padding-top: 6px;
+}
+.title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+	overflow-wrap: anywhere;
+}
+.expand {
+	flex: none;
+	width: 38px;
+	height: 38px;
+	border-radius: 999px;
+	border: 1px solid var(--h-edge, var(--ff-border));
+	background: var(--h-well, var(--ff-surface));
+	box-shadow:
+		inset 0 1px 0 var(--h-edge, transparent),
+		var(--h-shadow-sm, none);
+	color: var(--h-ink, var(--ff-fg-2));
+	display: inline-grid;
+	place-items: center;
+	padding: 0;
+	font: inherit;
+	font-size: 0.9rem;
+	line-height: 1;
+	cursor: pointer;
+	text-decoration: none;
+	transition: transform 0.15s ease;
+}
+.expand:hover:not(:disabled) {
+	background: var(--ff-hover-strong);
+	border-color: var(--ff-border-strong);
+	color: var(--ff-fg);
+}
+.expand:focus-visible,
+.chip:focus-visible,
+.showAll:focus-visible,
+.infoBtn:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+.expand:disabled {
+	cursor: default;
+	opacity: 0.55;
+}
+.expand[aria-busy='true'] {
+	opacity: 1;
+}
+.spin {
+	width: 13px;
+	height: 13px;
+	border-radius: 999px;
+	border: 2px solid var(--ff-border-strong);
+	border-top-color: var(--ff-accent);
+	animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+.tag {
+	align-self: flex-start;
+	max-width: 100%;
+	font-size: 0.72rem;
+	line-height: 1.3;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--h-well, transparent);
+	border: 1px solid var(--h-edge, var(--ff-border-strong));
+	color: var(--h-muted, var(--ff-fg-2));
+	overflow-wrap: anywhere;
+}
+.aiMark {
+	margin-inline-end: 5px;
+	color: var(--ff-accent-text);
+}
+.headline {
+	margin: 4px 0 0;
+	font-size: 1.2rem;
+	font-weight: 400;
+	line-height: 1.28;
+	letter-spacing: -0.025em;
+	color: var(--h-ink, var(--ff-accent-text));
+	overflow-wrap: anywhere;
+}
+.body {
+	margin: 0;
+	font-size: 0.86rem;
+	line-height: 1.5;
+	color: var(--ff-fg-2);
+	overflow-wrap: anywhere;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.evidence {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 2px;
+}
+.evLabel {
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+.chip {
+	max-width: 100%;
+	font-size: 0.7rem;
+	line-height: 1.4;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--h-well, var(--ff-surface-2));
+	border: 1px solid var(--h-edge, var(--ff-border-subtle));
+	color: var(--h-muted, var(--ff-fg-2));
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+a.chip:hover {
+	border-color: var(--ff-border-strong);
+	color: var(--ff-fg);
+}
+.note {
+	margin: 0;
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+.error {
+	margin: 0;
+	font-size: 0.78rem;
+	color: var(--ff-bad-text);
+}
+.showAll {
+	align-self: flex-start;
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 500;
+	padding: 4px 2px;
+	border: 0;
+	background: none;
+	color: var(--ff-accent-text);
+	cursor: pointer;
+}
+.showAll:hover {
+	text-decoration: underline;
+}
+
+/* ⓘ: a small round button; the text appears beside it on hover, focus or click */
+.info {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	flex: none;
+	vertical-align: middle;
+}
+.infoBtn {
+	position: relative;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ff-fg-faint);
+	display: inline-grid;
+	place-items: center;
+	cursor: help;
+	transition: color 0.15s ease;
+}
+/* a larger touch target than the drawn circle */
+.infoBtn::after {
+	content: '';
+	position: absolute;
+	inset: -6px;
+}
+.infoBtn:hover,
+.infoBtn[data-open='true'] {
+	color: var(--ff-fg);
+}
+.pop {
+	position: fixed;
+	z-index: 1100;
+	padding: 11px 14px;
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.9);
+	backdrop-filter: blur(18px) saturate(1.5);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5);
+	color: #3a3a3f;
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 18px 36px -16px rgba(20, 20, 30, 0.3);
+	font-family: var(--font-ff), 'Inter Tight', sans-serif;
+	font-size: 0.76rem;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.45;
+	letter-spacing: 0;
+	text-transform: none;
+	pointer-events: none;
+	overflow-wrap: anywhere;
+}
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+	.spin {
+		animation-duration: 2s;
+	}
+	.expand,
+	.infoBtn {
+		transition: none;
+	}
+}
+
+:global([data-theme='dark']) .pop {
+	background: rgba(40, 42, 48, 0.92);
+	color: #d3d5da;
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* scale with the screen, like Home's cards */
+.card {
+	padding: clamp(12px, 1.4vw, 20px);
+	gap: clamp(6px, 0.8vh, 10px);
+}
+.title {
+	font-size: clamp(0.86rem, 0.95vw, 1rem);
+}
+.headline {
+	font-size: clamp(0.95rem, 1.1vw, 1.2rem);
+}
+.body {
+	font-size: clamp(0.76rem, 0.82vw, 0.86rem);
+}
+
+/* ⓘ: a 44×44 touch target around the drawn 16px circle, without moving the layout */
+.infoBtn::after {
+	inset: -14px;
+	border-radius: 999px;
+}
+/* "Evidence (n)" as a button looks like the chip it replaces */
+.chipBtn {
+	font: inherit;
+	font-size: 0.7rem;
+	cursor: pointer;
+}
+.chipBtn:hover {
+	border-color: var(--ff-border-strong);
+	color: var(--ff-fg);
+}
+/* the orange hero as a button: no native button chrome */
+.heroBtn {
+	width: 100%;
+	border: 0;
+	font: inherit;
+	text-align: center;
+	cursor: pointer;
+}
+.heroBtn:disabled {
+	cursor: progress;
+}
+
+/* the card's details (tag, explanation, evidence, date) open on hover or focus, the liquid reveal of the design
+   system; at rest the card shows only its title and key finding. Always open on touch screens. */
+.more,
+.moreOpen {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.55s var(--ios-spring);
+}
+.moreOpen {
+	grid-template-rows: 1fr;
+}
+.more > div,
+.moreOpen > div {
+	min-height: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	transition:
+		opacity 0.35s var(--ios-ease),
+		transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1),
+		filter 0.4s var(--ios-ease);
+}
+.more > div {
+	opacity: 0;
+	transform: translateY(6px);
+	filter: blur(4px);
+}
+.card:hover .more,
+.card:focus-within .more {
+	grid-template-rows: 1fr;
+}
+.card:hover .more > div,
+.card:focus-within .more > div {
+	opacity: 1;
+	transform: none;
+	filter: none;
+}
+@media (hover: none) {
+	.more {
+		grid-template-rows: 1fr;
+	}
+	.more > div {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}

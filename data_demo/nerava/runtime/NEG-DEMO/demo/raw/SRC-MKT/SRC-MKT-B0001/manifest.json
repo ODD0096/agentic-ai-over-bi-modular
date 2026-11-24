@@ -1,0 +1,226 @@
+{
+  "batch_id": "SRC-MKT-B0001",
+  "checksum": "847b3cfcc0d0436e0cbb01788657a11f61356efbaccd398474b9b042db11bc6e",
+  "effective_period": null,
+  "extracted_at": "2026-11-12T06:00:00Z",
+  "files": [
+    {
+      "path": "daily/2023-12/mkt_2023-12_v1.json",
+      "sha256": "b26c36358f2169bbba9347287ed690144b66795bf44894eb6cfb9df37a1b4d67"
+    },
+    {
+      "path": "daily/2024-01/mkt_2024-01_v1.json",
+      "sha256": "b65fd498346be46552f60ed3da448fdeb2a8adea35059cb3803bd3da0a20d9e4"
+    },
+    {
+      "path": "daily/2024-02/mkt_2024-02_v1.json",
+      "sha256": "06c669439b1df6a4710a9891146416b63f046b9cae41f018679ed2ab818bc087"
+    },
+    {
+      "path": "daily/2024-03/mkt_2024-03_v1.json",
+      "sha256": "8ce28cbad3984f9dca28af037720b93066b912a5d5efd78b83f2b42843b628f1"
+    },
+    {
+      "path": "daily/2024-04/mkt_2024-04_v1.json",
+      "sha256": "a36dc07905c04d0404ed668afa07a0a8e822ab8bfe5c803667e72a7b48de64b4"
+    },
+    {
+      "path": "daily/2024-05/mkt_2024-05_v1.json",
+      "sha256": "084a1d8797d4dab36fd1aaa3cad8bd2830628dc30280b336acc2d2761f213a35"
+    },
+    {
+      "path": "daily/2024-06/mkt_2024-06_v1.json",
+      "sha256": "960a628785fdf5034ccd96f58ab7659a22eaa50d4be46c92eed9048f04974d27"
+    },
+    {
+      "path": "daily/2024-07/mkt_2024-07_v1.json",
+      "sha256": "e2ce02bce112f0e2f39681562d60dd0a847f83f664148125bcf4968974048dcb"
+    },
+    {
+      "path": "daily/2024-08/mkt_2024-08_v1.json",
+      "sha256": "aeea8dc5c7d56a7efccf907f2ce22415c73ef76841266af4e560f095becb3855"
+    },
+    {
+      "path": "daily/2024-09/mkt_2024-09_v1.json",
+      "sha256": "82032239253135ce07649d1ce05e70b4ef6d6569e0b6d2240fc55711d674d850"
+    },
+    {
+      "path": "daily/2024-10/mkt_2024-10_v1.json",
+      "sha256": "5c1fa0e763461d45857b5c211035defb46d7e3dd0acabc1a6f46640412daef57"
+    },
+    {
+      "path": "daily/2024-11/mkt_2024-11_v1.json",
+      "sha256": "04bbc78bb73e6bec36055e99818ff07036a5b6a918fece5dfa7be2aa4bba6c07"
+    },
+    {
+      "path": "daily/2024-12/mkt_2024-12_v1.json",
+      "sha256": "db22a1d282b39d69970ac12af09063d9ed1ff82c4db35565503dbe3b862dbe45"
+    },
+    {
+      "path": "daily/2025-01/mkt_2025-01_v1.json",
+      "sha256": "4242d47b22001019afcb5a83c61056049e6c69d6c259dd94ec0290743cb8aed9"
+    },
+    {
+      "path": "daily/2025-02/mkt_2025-02_v1.json",
+      "sha256": "93b3255e18b464eda6a35c88a68cc33b774e16de38868b7386358fa9147ced33"
+    },
+    {
+      "path": "daily/2025-03/mkt_2025-03_v1.json",
+      "sha256": "e4e90745e78d06fcf5a14a1f11a5a9c97f0004375681c92b46de02419a3f737f"
+    },
+    {
+      "path": "daily/2025-04/mkt_2025-04_v1.json",
+      "sha256": "0f9e7879ff1306e8139538c75ffa3359d6f9cf6fc4630bbb544a5b8e13f00514"
+    },
+    {
+      "path": "daily/2025-05/mkt_2025-05_v1.json",
+      "sha256": "b91e1d00d9f1820be0c2e34303c9c6545ab61319f57992f449717e3de53e082f"
+    },
+    {
+      "path": "daily/2025-06/mkt_2025-06_v1.json",
+      "sha256": "e9fd6fe6060cd25002a01bb8e33e7bde881a00c7fcc2ca1e974ee5dfe1f54126"
+    },
+    {
+      "path": "daily/2025-07/mkt_2025-07_v1.json",
+      "sha256": "00f367802cbce2f302bf7b9aa219f2df0181fbb83f92e02041874a064fee1a80"
+    },
+    {
+      "path": "daily/2025-08/mkt_2025-08_v1.json",
+      "sha256": "6cbf243f603755c7be1bbf98c7f69733c52db8d24f044eeb9db9af6b9971b44b"
+    },
+    {
+      "path": "daily/2025-09/mkt_2025-09_v1.json",
+      "sha256": "f9141dc5bb8f367a6fe749cb1a17012f484707f6a8538769e37512938b9006dc"
+    },
+    {
+      "path": "daily/2025-10/mkt_2025-10_v1.json",
+      "sha256": "f80c15446a4fa0c614072b799e2aeeac453ba27d258eebfe8bd4da06d6941f4e"
+    },
+    {
+      "path": "daily/2025-11/mkt_2025-11_v1.json",
+      "sha256": "a25b480da7239497d53d1f1df86a988038a5d0371b85dbde23870faf7d815311"
+    },
+    {
+      "path": "daily/2025-12/mkt_2025-12_v1.json",
+      "sha256": "e05a8ed91745dbe69daef208bb4c426de462dddcf04b1810fe3fcf2ff17fc7c6"
+    },
+    {
+      "path": "daily/2026-01/mkt_2026-01_v1.json",
+      "sha256": "c2f4f08b1c0fd0b65b6871119701302692efc598d0805ea16cef540891720d20"
+    },
+    {
+      "path": "daily/2026-02/mkt_2026-02_v1.json",
+      "sha256": "6e9915ad9b8fbfd70793011cbcc635fe69f244d34b1c28cfb7adc6e04092cefb"
+    },
+    {
+      "path": "daily/2026-03/mkt_2026-03_v1.json",
+      "sha256": "5f629e6dc17b149747f785814a12ccb3fe8d20f61948cfe23be0152c6296fa2e"
+    },
+    {
+      "path": "daily/2026-04/mkt_2026-04_v1.json",
+      "sha256": "9f63fdfe789a4b7058e4018190b2f1b475395f5b9cac3f8c5cf4f6f72cc9b15c"
+    },
+    {
+      "path": "daily/2026-05/mkt_2026-05_v1.json",
+      "sha256": "da79f6faee749ef280c1e093c6fdfe2224fb10aa430b600526ed03c681c7770f"
+    },
+    {
+      "path": "daily/2026-06/mkt_2026-06_v1.json",
+      "sha256": "2429b03d48cf268ac190517de78e3e70082a37e123fe1f6a96b5d3dc3cace8c7"
+    },
+    {
+      "path": "daily/2026-07/mkt_2026-07_v1.json",
+      "sha256": "b97af9ccbaa02bde392b880d869a782f4e19446c4c817d2928534e78fd7bd39e"
+    },
+    {
+      "path": "daily/2026-08/mkt_2026-08_v1.json",
+      "sha256": "242808fa85717ae2104343e0103693ec465423799b5b8ff1c0caf384ddf2496d"
+    },
+    {
+      "path": "daily/2026-09/mkt_2026-09_v1.json",
+      "sha256": "1911cf62035292a9000fcdd7c051999cf1aff15d15df3c741d81b3b29a3b30d9"
+    },
+    {
+      "path": "daily/2026-10/mkt_2026-10_v1.json",
+      "sha256": "273e1db7ab5c45d6294c979d5eb70624f6091c1bcced3f319cbcc06115d9e542"
+    },
+    {
+      "path": "daily/2026-11/mkt_2026-11_v1.json",
+      "sha256": "e00b7a32985f87edb828d19f0e3fcd9a7d39e8ab0ec6ce07892d302476c6f59d"
+    },
+    {
+      "path": "decks/BUD24_v1.json",
+      "sha256": "51aa617fb4b97eaa110e35b190be95dc30d75b9286854477bcbfc6be00ea92ef"
+    },
+    {
+      "path": "decks/BUD25_v1.json",
+      "sha256": "d1883b3cd4f0797a22f26942e882c331e9566a5a13afb2d705dc3c18c73200fd"
+    },
+    {
+      "path": "decks/BUD26_v1.json",
+      "sha256": "11bf98721302690307697df82e86e56524f88f3b97bfccdb9b27c4686079587e"
+    },
+    {
+      "path": "decks/LE26Q2_v1.json",
+      "sha256": "67dbe55a62c8466bb43b49b8ac4d20c64cffd9ec8b80d4b35ed2fe5e6d618644"
+    },
+    {
+      "path": "decks/LE26Q3_v1.json",
+      "sha256": "903adfb6258fb67fdbaa308cdc9cc59a4aa7be74264e8dc78abe2f466b61f0b9"
+    },
+    {
+      "path": "decks/PD27-BASE_v1.json",
+      "sha256": "8fd69c5017a751148df2da81e1d5fcb9987dd80d9ef46bbe67ffd4a70d67f57c"
+    },
+    {
+      "path": "decks/PD27-BASE_v2.json",
+      "sha256": "b0eddaf2af6e18d05a28fdc124149b3264ab24c65bfe3471d636ecdcee2685cc"
+    },
+    {
+      "path": "decks/PD27-HIGH_v1.json",
+      "sha256": "0f44744b569dfc7a0c04784d1084c48c30b975b203efa2a48d9f34cc99c5df1f"
+    },
+    {
+      "path": "decks/PD27-HIGH_v2.json",
+      "sha256": "d59e8d7581dda6b51813dc1189b5ed07bbfa6b1424de5c68425b08e0ab164a6c"
+    },
+    {
+      "path": "decks/PD27-LOW_v1.json",
+      "sha256": "353c274ef1985f3c9c03237a5a9bceb00f34a8fb9b279dafaa6baf4ad5224037"
+    },
+    {
+      "path": "decks/PD27-LOW_v2.json",
+      "sha256": "bfa90c67b49d418cf2f67980bf1810c026057e64fd85a79b8e242a1245c61571"
+    },
+    {
+      "path": "decks/STRAT28_v1.json",
+      "sha256": "df69cb944ba4bb348b3b281dcef6d28bb278ff76b3a032340f73e6446d76afd3"
+    }
+  ],
+  "high_water_mark": "2026-11-12T05:00:00Z",
+  "ingested_at": "2026-11-13T18:14:53Z",
+  "mode": "full",
+  "row_counts": {
+    "cpi": 175,
+    "deck": 12,
+    "deck_point": 168,
+    "fx_rate": 3845,
+    "market_price": 5383,
+    "osp_adjustment": 175,
+    "rate_curve": 245
+  },
+  "schema_version": "1",
+  "seq": 1,
+  "source_id": "SRC-MKT",
+  "status": "committed",
+  "table_hwm": {},
+  "tables": {
+    "cpi": "7cfc223429d895b7857a19054ae9ceb40bb3e1ef1705a6bea006278bdc9d6557",
+    "deck": "8448375cdfd0bce87044f3ef1086c939cd99efbe8c0710b23058ad8464e87a00",
+    "deck_point": "485b38bc752a744a91c4d7792d2cea271e9d1ff52d5501ddadef4f63b41d99a9",
+    "fx_rate": "51a857159844e561c57e76ddd562679c1f8c7d4bf8b4049d873c6995fc52e81d",
+    "market_price": "bca92780f47ea264969004c36ead50cabca1b2ce04b703694e7d88074f668570",
+    "osp_adjustment": "430b5547a1d008c64db21e721db3d9f5414f12641b497802f84ca03823ee6c83",
+    "rate_curve": "ef0f572581b43245e812c4013e139b06b0d0d3775bec5e7b0d0e0dc690b00eee"
+  }
+}

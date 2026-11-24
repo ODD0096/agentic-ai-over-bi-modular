@@ -1,0 +1,37 @@
+# Azirra Basin Energy (synthetic): its warehouse tables (database demo_mena_energy_001) mapped onto the module's
+# contract, one CTE per entity.
+tenant_id: demo_mena_energy_001
+with: |
+  downtime_event AS NOT MATERIALIZED (
+      SELECT downtime_id, equipment_id, well_id, start_date, duration_hours, downtime_category, cause
+        FROM eam_maint.downtime_event),
+  equipment AS NOT MATERIALIZED (
+      SELECT equipment_id, facility_id, equipment_class, equipment_name
+        FROM eam_maint.equipment),
+  facility AS NOT MATERIALIZED (
+      SELECT facility_id, facility_name, facility_type, division_id
+        FROM eam_maint.facility),
+  maintenance_work_order AS NOT MATERIALIZED (
+      SELECT work_order_id, equipment_id, well_id, facility_id, work_type, due_date, start_date, completed_date, status
+        FROM eam_maint.maintenance_work_order),
+  flaring_daily AS NOT MATERIALIZED (
+      SELECT flare_date, facility_id, non_routine_flared_mscf
+        FROM env_reporting.flaring_daily),
+  gas_throughput_daily AS NOT MATERIALIZED (
+      SELECT flow_date, facility_id, inlet_mmscf, fuel_gas_mmscf, shrinkage_mmscf, flared_mmscf, sales_gas_mmscf, available_capacity_mmscf_d, nameplate_capacity_mmscf_d, compressor_available_hours, compressor_calendar_hours
+        FROM petro_scada.gas_throughput_daily),
+  sensor_reading AS NOT MATERIALIZED (
+      SELECT reading_time_utc, equipment_id, facility_id, vibration_mm_s
+        FROM petro_scada.sensor_reading),
+  field AS NOT MATERIALIZED (
+      SELECT field_id, field_name, division_id
+        FROM well_ops.field),
+  production_daily AS NOT MATERIALIZED (
+      SELECT well_id, field_id, prod_date, oil_bbl, gas_mscf, hours_on, well_status
+        FROM well_ops.production_daily),
+  well AS NOT MATERIALIZED (
+      SELECT well_id, field_id, well_name, lift_method
+        FROM well_ops.well),
+  division AS NOT MATERIALIZED (
+      SELECT division_id, division_name
+        FROM well_ops.division)

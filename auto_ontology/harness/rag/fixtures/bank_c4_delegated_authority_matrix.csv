@@ -1,0 +1,23 @@
+product (SYNTHETIC DEMO DOCUMENT - fictional bank Sahra Gulf Bank),segment,authority_level,approver_role,max_new_limit_usd,conditions
+Corporate Term Loan,Wholesale,L1,Senior Credit Officer,10000000,Obligor rated BBB or better; tenor up to 5 years
+Corporate Term Loan,Wholesale,L2,Chief Credit Officer,50000000,Obligor rated BB or better
+Corporate Term Loan,Wholesale,L3,Board Credit Committee,unlimited,Any rating; sector watch list obligors always L3
+Trade Finance,Wholesale,L1,Senior Credit Officer,15000000,Self-liquidating transactions up to 180 days
+Trade Finance,Wholesale,L2,Chief Credit Officer,60000000,Confirmed letters of credit and guarantees
+Trade Finance,Wholesale,L3,Board Credit Committee,unlimited,Any structure
+Project Finance,Wholesale,L2,Chief Credit Officer,25000000,Completion guarantee in place
+Project Finance,Wholesale,L3,Board Credit Committee,unlimited,All other project finance
+SME Working Capital,SME,L0,Credit Officer,500000,Obligor rated BB or better; secured by receivables
+SME Working Capital,SME,L1,Senior Credit Officer,3000000,Obligor rated B or better
+SME Working Capital,SME,L2,Chief Credit Officer,10000000,Any SME obligor
+Residential Mortgage,Retail,L0,Retail Underwriter,750000,Loan-to-value up to 80 percent; debt-burden ratio up to 50 percent
+Residential Mortgage,Retail,L1,Head of Retail Credit,3000000,Loan-to-value up to 85 percent
+Personal Loan,Retail,L0,Automated scorecard,50000,Scorecard approve band only
+Personal Loan,Retail,L1,Retail Underwriter,150000,Salary transfer to the bank
+Personal Loan,Retail,L2,Head of Retail Credit,300000,Exceptions to the scorecard
+Credit Card,Retail,L0,Automated scorecard,25000,Scorecard approve band only
+Credit Card,Retail,L1,Retail Underwriter,100000,Premium card tiers
+Auto Loan,Retail,L0,Automated scorecard,80000,New vehicles; dealer on the approved panel
+Auto Loan,Retail,L1,Retail Underwriter,200000,Used vehicles up to 5 years old
+Any product,Any,Override,Chief Risk Officer,n/a,Any decline overridden needs a written reason
+Any product,Any,Related party,Board Credit Committee,unlimited,All related-party exposures regardless of size

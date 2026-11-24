@@ -1,0 +1,397 @@
+{
+ "input": "fixtures/q08.pcm",
+ "events": [
+  {
+   "t": 0.14926104199548718,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.1496,
+   "type": "session.created"
+  },
+  {
+   "t": 0.1504,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.5701,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2"
+  },
+  {
+   "t": 2.4494,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2",
+   "transcript": "What is the latest estimate for full year?"
+  },
+  {
+   "t": 2.7386,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2",
+   "transcript": "What is the latest estimate for full year free cash?"
+  },
+  {
+   "t": 2.739,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2",
+   "delta": 36
+  },
+  {
+   "t": 3.2408,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2",
+   "transcript": "What is the latest estimate for full year free cash flow?"
+  },
+  {
+   "t": 3.2409,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2",
+   "delta": 10
+  },
+  {
+   "t": 3.8009,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2",
+   "transcript": "What is the latest estimate for full-year free cash flow in billion?"
+  },
+  {
+   "t": 4.107885916993837,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 12.3399,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2"
+  },
+  {
+   "t": 12.357,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2"
+  },
+  {
+   "t": 12.3576,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 12.3577,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_c585507c661048d0aaac404ba9e6b5d2",
+   "transcript": "What is the latest estimate for full year free cash flow in billions?"
+  },
+  {
+   "t": 12.3578,
+   "type": "response.created"
+  },
+  {
+   "t": 12.3578,
+   "type": "response.output_item.added",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea"
+  },
+  {
+   "t": 12.3579,
+   "type": "response.content_part.added",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea"
+  },
+  {
+   "t": 12.358,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 117
+  },
+  {
+   "t": 13.8004,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.8126,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.8243,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.8358,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.8476,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.8593,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.8701,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.882,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.8937,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.905,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.9167,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.9282,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.9391,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.9508,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.963,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.9748,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.9864,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 13.998,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0094,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0209,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0325,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0437,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0554,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0669,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0786,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.0901,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1037,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1156,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1265,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1393,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1506,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1624,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1731,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1845,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.1963,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 8192
+  },
+  {
+   "t": 14.2119,
+   "type": "response.output_audio.delta",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "delta": 6828
+  },
+  {
+   "t": 14.2231,
+   "type": "response.output_audio.done",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea"
+  },
+  {
+   "t": 14.2236,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea",
+   "transcript": "I don't have access to real-time financial data, so I can't provide the latest estimate for full-year free cash flow."
+  },
+  {
+   "t": 14.2237,
+   "type": "response.content_part.done",
+   "item_id": "item_5383f6c906744629b48ed2a64c5544f0",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea"
+  },
+  {
+   "t": 14.2237,
+   "type": "response.output_item.done",
+   "response_id": "resp_fed6f45c16ff4399b98bea2d3461faea"
+  },
+  {
+   "t": 14.2238,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 6.88,
+ "summary": {
+  "partial_after_speech_begin_ms": 2300,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 8250,
+  "final_after_vad_stop_ms": 18,
+  "vad_stop_after_speech_end_ms": 8232,
+  "first_audio_after_final_ms": 1443,
+  "user_final_text": "What is the latest estimate for full year free cash flow in billions?",
+  "assistant_spoken_text": "I don't have access to real-time financial data, so I can't provide the latest estimate for full-year free cash flow.",
+  "audio_out_seconds": 6.88
+ }
+}

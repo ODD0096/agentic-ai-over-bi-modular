@@ -1,0 +1,229 @@
+# Data contract for SRC-JV (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-JV
+schema_version: '1'
+owner_persona: PER-FIN-CTRL
+format: operator monthly packages (CSV + XLSX) with manifest.json
+refresh: monthly, operator day 4
+freshness_sla_hours: 1080
+label: SYNTHETIC DEMO
+notes: 'Operator-native codes: JV QJV-ALPHA/UJV-BRAVO, partners PTR-*, cost codes OPX-/CPX-. All amounts USD.'
+tables:
+  jv_master:
+    grain: one JV
+    primary_key: &id001
+    - jv_code
+    dedup: latest delivered package version (manifest delivered_at) per primary key
+    columns:
+      jv_code:
+        type: text
+      jv_name:
+        type: text
+      operator:
+        type: text
+      field_code:
+        type: text
+      billing_currency:
+        type: text
+    files: '*/*/v*/jv_master.csv'
+    reader: csv
+    not_null: *id001
+  wi_schedule:
+    grain: one partner WI as applied by the operator for a period
+    primary_key: &id002
+    - jv_code
+    - period
+    - partner_code
+    dedup: latest delivered package version (manifest delivered_at) per primary key
+    columns:
+      jv_code:
+        type: text
+      partner_code:
+        type: text
+      wi:
+        type: text
+      period:
+        type: text
+    files: '*/*/v*/wi_schedule.csv'
+    reader: csv
+    not_null: *id002
+  jib:
+    grain: one JIB line (gross cost and partner share)
+    primary_key: &id003
+    - jv_code
+    - period
+    - line
+    - partner_code
+    dedup: latest delivered package version per primary key
+    columns:
+      jv_code:
+        type: text
+      period:
+        type: text
+      line:
+        type: text
+      cost_code:
+        type: text
+      description:
+        type: text
+      gross_usd:
+        type: text
+      partner_code:
+        type: text
+      wi_applied:
+        type: text
+      partner_share_usd:
+        type: text
+      afe_ref:
+        type: text
+      capital:
+        type: text
+    files: '*/*/v*/jib.xlsx'
+    reader: xlsx
+    not_null: *id003
+    measures:
+      gross_usd:
+        currency: USD
+      partner_share_usd:
+        currency: USD
+  cash_calls:
+    grain: one cash call
+    primary_key: &id004
+    - cash_call_no
+    dedup: latest delivered package version (manifest delivered_at) per primary key
+    columns:
+      cash_call_no:
+        type: text
+      jv_code:
+        type: text
+      period:
+        type: text
+      partner_code:
+        type: text
+      called_usd:
+        type: text
+      due_date:
+        type: text
+    files: '*/*/v*/cash_calls.csv'
+    reader: csv
+    not_null: *id004
+    measures:
+      called_usd:
+        currency: USD
+  partner_invoice:
+    grain: one partner billing statement
+    primary_key: &id005
+    - invoice_no
+    dedup: latest delivered package version (manifest delivered_at) per primary key
+    columns:
+      invoice_no:
+        type: text
+      jv_code:
+        type: text
+      period:
+        type: text
+      partner_code:
+        type: text
+      billed_usd:
+        type: text
+      cash_call_applied_usd:
+        type: text
+      net_due_usd:
+        type: text
+      invoice_date:
+        type: text
+    files: '*/*/v*/partner_invoice.csv'
+    reader: csv
+    not_null: *id005
+    measures:
+      billed_usd:
+        currency: USD
+  production_allocation:
+    grain: one JV month of gross production and partner entitlement
+    primary_key: &id006
+    - jv_code
+    - period
+    - partner_code
+    dedup: latest delivered package version (manifest delivered_at) per primary key
+    columns:
+      jv_code:
+        type: text
+      period:
+        type: text
+      gross_oil_bbl:
+        type: text
+      gross_gas_mscf:
+        type: text
+      partner_code:
+        type: text
+      wi:
+        type: text
+      entitlement_oil_bbl:
+        type: text
+      entitlement_gas_mscf:
+        type: text
+    files: '*/*/v*/production_allocation.csv'
+    reader: csv
+    not_null: *id006
+    measures:
+      gross_oil_bbl:
+        unit: BBL
+      gross_gas_mscf:
+        unit: MSCF
+  disputes:
+    grain: one operator query/dispute
+    primary_key: &id007
+    - query_no
+    dedup: latest delivered package version (manifest delivered_at) per primary key
+    columns:
+      query_no:
+        type: text
+      jv_code:
+        type: text
+      raised_on:
+        type: text
+      periods:
+        type: text
+      kind:
+        type: text
+      amount_usd:
+        type: text
+      status:
+        type: text
+      description:
+        type: text
+    files: '*/*/v*/disputes.csv'
+    reader: csv
+    not_null: *id007
+    measures:
+      amount_usd:
+        currency: USD
+  operator_budget:
+    grain: one operator budget line (gross)
+    primary_key: &id008
+    - jv_code
+    - budget_year
+    - budget_version
+    - period
+    - cost_code
+    dedup: latest delivered package version per primary key
+    columns:
+      jv_code:
+        type: text
+      budget_year:
+        type: text
+      budget_version:
+        type: text
+      period:
+        type: text
+      cost_code:
+        type: text
+      gross_usd:
+        type: text
+      status:
+        type: text
+    files: '*/*/v*/operator_budget.xlsx'
+    reader: xlsx
+    not_null: *id008
+    measures:
+      gross_usd:
+        currency: USD

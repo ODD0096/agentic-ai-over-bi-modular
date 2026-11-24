@@ -1,0 +1,75 @@
+# A maintenance exception (an asset below its availability or above its downtime plan) decided by operations (spec
+# §9.11). The agent prepares the evidence from the operations dashboards, approved forecasts and the documents; the
+# work order itself is raised outside this process. Platform test case for the Work runtime.
+id: maintenance_exception_review
+title: Maintenance exception review
+module_id: operations
+description: Review an asset's maintenance exception, choose the remediation, and have material cost approved.
+startable_by: [operations_manager, maintenance_engineer]
+instance_setup:
+  form: forms/maintenance-exception-setup.schema.json
+steps:
+  - key: start
+    type: START
+    next: check_data
+  - key: check_data
+    type: SYSTEM_VALIDATE
+    title: Check the operations data is current
+    checks:
+      - {name: data_fresh, params: {max_age_days: 45}}
+      - {name: setup_complete, params: {fields: [asset, exception]}}
+    on_success: baseline
+    on_failure: resolve_data
+  - key: resolve_data
+    type: HUMAN_REVIEW
+    title: Resolve the data exception
+    assignee: {role: operations_manager}
+    form: forms/data-exception.schema.json
+    due_in_days: 2
+    next: check_data
+  - key: baseline
+    type: AGENT_PREPARE
+    title: Gather the baseline evidence
+    agent: work_preparer
+    forecasts: true
+    next: review
+  - key: review
+    type: HUMAN_DECISION
+    title: Decide the remediation
+    assignee: {role: operations_manager, exclude: [started_by]}
+    preparation: {agent: work_preparer, trigger: on_ready}
+    due_in_days: 3
+    priority: 2
+    gates:
+      - {name: evidence_complete, params: {min_verified: 1}}
+      - {name: no_contradicted_evidence}
+    routes:
+      - {key: repair_now, title: Repair now (planned shutdown), next: cost_check}
+      - {key: inspect_further, title: Inspect further before deciding, next: inspection}
+      - {key: defer, title: Defer to the next turnaround, next: cost_check}
+  - key: inspection
+    type: HUMAN_FORM
+    title: Record the inspection
+    assignee: {role: maintenance_engineer}
+    form: forms/inspection.schema.json
+    due_in_days: 5
+    next: review
+  - key: cost_check
+    type: GATE
+    title: Is the estimated cost within operations' authority?
+    checks:
+      - {name: field_within, params: {field: estimated_cost_usd, max: 250000}}
+    next: done
+    on_failure: approve
+  - key: approve
+    type: HUMAN_APPROVAL
+    title: Approve the cost above operations' authority
+    assignee: {role: cfo, exclude: [deciders]}
+    preparation: {agent: work_preparer, trigger: on_ready}
+    due_in_days: 2
+    priority: 1
+    routes:
+      - {key: approve, title: Approve the cost, next: done}
+      - {key: send_back, title: Send back to operations, next: review}
+  - key: done
+    type: END

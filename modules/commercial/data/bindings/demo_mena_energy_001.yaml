@@ -1,0 +1,28 @@
+# Azirra Basin Energy (synthetic): its warehouse tables (database demo_mena_energy_001) mapped onto the module's
+# contract, one CTE per entity.
+tenant_id: demo_mena_energy_001
+with: |
+  contract AS NOT MATERIALIZED (
+      SELECT contract_id, counterparty_id, contract_type, delivery_facility_id, price_differential, effective_from, effective_to
+        FROM crm_contracts.contract),
+  counterparty AS NOT MATERIALIZED (
+      SELECT counterparty_id, counterparty_name
+        FROM crm_contracts.counterparty),
+  facility AS NOT MATERIALIZED (
+      SELECT facility_id, facility_name, division_id
+        FROM eam_maint.facility),
+  commercial_invoice AS NOT MATERIALIZED (
+      SELECT invoice_id, cargo_id, contract_id, counterparty_id, product, facility_id, revenue_month, quantity, unit_price_local, currency, amount_local, amount_usd
+        FROM erp_finance.commercial_invoice),
+  fx_rate AS NOT MATERIALIZED (
+      SELECT currency, effective_from, effective_to, usd_per_unit
+        FROM erp_finance.fx_rate),
+  cargo AS NOT MATERIALIZED (
+      SELECT cargo_id, counterparty_id, contract_id, loaded_date, product
+        FROM logistics_tms.cargo),
+  benchmark_price AS NOT MATERIALIZED (
+      SELECT price_date, price_usd_per_bbl
+        FROM market_context.benchmark_price),
+  division AS NOT MATERIALIZED (
+      SELECT division_id, division_name
+        FROM well_ops.division)

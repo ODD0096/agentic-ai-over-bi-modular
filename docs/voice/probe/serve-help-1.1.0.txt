@@ -1,0 +1,507 @@
+usage: speech-to-speech serve [-h] [--enable_visemes [ENABLE_VISEMES]]
+                              [--stv_model_name STV_MODEL_NAME]
+                              [--stv_device STV_DEVICE]
+                              [--diarization [DIARIZATION]]
+                              [--diarization_model_name DIARIZATION_MODEL_NAME]
+                              [--diarization_revision DIARIZATION_REVISION]
+                              [--diarization_device DIARIZATION_DEVICE]
+                              [--diarization_dtype {float32,float16,bfloat16}]
+                              [--diarization_streaming_mode {low_latency,very_low_latency,ultra_low_latency}]
+                              [--diarization_threshold DIARIZATION_THRESHOLD]
+                              [--detect_llm_output_language [DETECT_LLM_OUTPUT_LANGUAGE]]
+                              [--device DEVICE]
+                              [--mac-optimal-settings [MAC_OPTIMAL_SETTINGS]]
+                              [--stt {none,whisper,whisper-mlx,mlx-audio-whisper,faster-whisper,parakeet-tdt,parakeet-unified,nemotron-streaming,orukeet,paraformer,sense-voice,qwen3-asr,openai,openai-realtime,vllm-realtime}]
+                              [--llm_backend {transformers,mlx-lm,responses-api,chat-completions}]
+                              [--tts {chatTTS,facebookMMS,omnivoice,pocket,phonon,kokoro,kitten,qwen3,openai,drama3,minimax,supertonic}]
+                              [--log_level LOG_LEVEL]
+                              [--log_transcripts [LOG_TRANSCRIPTS]]
+                              [--torch_num_threads TORCH_NUM_THREADS]
+                              [--enable_live_transcription [ENABLE_LIVE_TRANSCRIPTION]]
+                              [--no_enable_live_transcription]
+                              [--live_transcription_update_interval LIVE_TRANSCRIPTION_UPDATE_INTERVAL]
+                              [--enable_llm_proxy [ENABLE_LLM_PROXY]]
+                              [--llm_proxy_connect_timeout_s LLM_PROXY_CONNECT_TIMEOUT_S]
+                              [--num_pipelines NUM_PIPELINES] [--host HOST]
+                              [--port PORT] [--vad {silero,firered}]
+                              [--vad_firered_model_dir VAD_FIRERED_MODEL_DIR]
+                              [--vad_firered_use_gpu [VAD_FIRERED_USE_GPU]]
+                              [--thresh THRESH] [--sample_rate SAMPLE_RATE]
+                              [--min_silence_ms MIN_SILENCE_MS]
+                              [--min_speech_ms MIN_SPEECH_MS]
+                              [--min_speech_continuation_ms MIN_SPEECH_CONTINUATION_MS]
+                              [--max_speech_ms MAX_SPEECH_MS]
+                              [--speech_pad_ms SPEECH_PAD_MS]
+                              [--audio_enhancement [AUDIO_ENHANCEMENT]]
+                              [--enable_realtime_transcription [ENABLE_REALTIME_TRANSCRIPTION]]
+                              [--realtime_processing_pause REALTIME_PROCESSING_PAUSE]
+                              [--speculative_reopen_ms SPECULATIVE_REOPEN_MS]
+                              [--unanswered_reopen_ms UNANSWERED_REOPEN_MS]
+                              [--short_segment_merge_ms SHORT_SEGMENT_MERGE_MS]
+                              [--smart_turn [SMART_TURN]] [--no_smart_turn]
+                              [--smart_turn_model_path SMART_TURN_MODEL_PATH]
+                              [--smart_turn_threshold SMART_TURN_THRESHOLD]
+                              [--smart_turn_max_wait_ms SMART_TURN_MAX_WAIT_MS]
+                              [--smart_turn_incomplete_delay_ms SMART_TURN_INCOMPLETE_DELAY_MS]
+                              [--smart_turn_cpu_count SMART_TURN_CPU_COUNT]
+                              [--parakeet_tdt_model_name PARAKEET_TDT_MODEL_NAME]
+                              [--parakeet_tdt_device PARAKEET_TDT_DEVICE]
+                              [--parakeet_tdt_language PARAKEET_TDT_LANGUAGE]
+                              [--model_name MODEL_NAME]
+                              [--user_role USER_ROLE]
+                              [--init_chat_role INIT_CHAT_ROLE]
+                              [--init_chat_prompt INIT_CHAT_PROMPT]
+                              [--chat_size CHAT_SIZE]
+                              [--stream_batch_sentences STREAM_BATCH_SENTENCES]
+                              [--enable_lang_prompt [ENABLE_LANG_PROMPT]]
+                              [--compact_history [COMPACT_HISTORY]]
+                              [--no_compact_history] [--llm_device LLM_DEVICE]
+                              [--llm_torch_dtype LLM_TORCH_DTYPE]
+                              [--llm_gen_max_new_tokens LLM_GEN_MAX_NEW_TOKENS]
+                              [--llm_gen_min_new_tokens LLM_GEN_MIN_NEW_TOKENS]
+                              [--llm_gen_temperature LLM_GEN_TEMPERATURE]
+                              [--llm_gen_do_sample [LLM_GEN_DO_SAMPLE]]
+                              [--llm_is_vlm [LLM_IS_VLM]]
+                              [--qwen3_tts_model_name QWEN3_TTS_MODEL_NAME]
+                              [--qwen3_tts_device QWEN3_TTS_DEVICE]
+                              [--qwen3_tts_dtype QWEN3_TTS_DTYPE]
+                              [--qwen3_tts_attn_implementation QWEN3_TTS_ATTN_IMPLEMENTATION]
+                              [--qwen3_tts_backend {ggml,torch}]
+                              [--qwen3_tts_ggml_quantization QWEN3_TTS_GGML_QUANTIZATION]
+                              [--qwen3_tts_gguf_talker_path QWEN3_TTS_GGUF_TALKER_PATH]
+                              [--qwen3_tts_gguf_codec_path QWEN3_TTS_GGUF_CODEC_PATH]
+                              [--qwen3_tts_ref_cache_dir QWEN3_TTS_REF_CACHE_DIR]
+                              [--qwen3_tts_ref_audio QWEN3_TTS_REF_AUDIO]
+                              [--qwen3_tts_ref_spk QWEN3_TTS_REF_SPK]
+                              [--qwen3_tts_ref_rvq QWEN3_TTS_REF_RVQ]
+                              [--qwen3_tts_ref_text QWEN3_TTS_REF_TEXT]
+                              [--qwen3_tts_speaker QWEN3_TTS_SPEAKER]
+                              [--qwen3_tts_instruct QWEN3_TTS_INSTRUCT]
+                              [--qwen3_tts_xvec_only [QWEN3_TTS_XVEC_ONLY]]
+                              [--qwen3_tts_parity_mode [QWEN3_TTS_PARITY_MODE]]
+                              [--qwen3_tts_non_streaming_mode [QWEN3_TTS_NON_STREAMING_MODE]]
+                              [--no_qwen3_tts_non_streaming_mode]
+                              [--qwen3_tts_mlx_quantization QWEN3_TTS_MLX_QUANTIZATION]
+                              [--qwen3_tts_language QWEN3_TTS_LANGUAGE]
+                              [--qwen3_tts_streaming_chunk_size QWEN3_TTS_STREAMING_CHUNK_SIZE]
+                              [--qwen3_tts_max_new_tokens QWEN3_TTS_MAX_NEW_TOKENS]
+                              [--qwen3_tts_blocksize QWEN3_TTS_BLOCKSIZE]
+
+options:
+  -h, --help            show this help message and exit
+  --enable_visemes [ENABLE_VISEMES], --enable-visemes [ENABLE_VISEMES]
+                        Generate timed visemes for assistant audio. (default:
+                        False)
+  --stv_model_name STV_MODEL_NAME, --stv-model-name STV_MODEL_NAME
+                        Phoneme-recognition checkpoint used for visemes. The
+                        default is English. (default:
+                        bookbot/wav2vec2-ljspeech-gruut)
+  --stv_device STV_DEVICE, --stv-device STV_DEVICE
+                        Viseme model device: auto, cpu, cuda, or mps.
+                        (default: auto)
+  --diarization [DIARIZATION]
+                        Enable speaker-aware conversation with Nemotron 3
+                        Diarization. (default: False)
+  --diarization_model_name DIARIZATION_MODEL_NAME, --diarization-model-name DIARIZATION_MODEL_NAME
+                        Optional Transformers streaming diarization
+                        checkpoint. Adds session-local speaker metadata to LLM
+                        input. (default: None)
+  --diarization_revision DIARIZATION_REVISION, --diarization-revision DIARIZATION_REVISION
+                        Diarization checkpoint revision. (default: None)
+  --diarization_device DIARIZATION_DEVICE, --diarization-device DIARIZATION_DEVICE
+                        Diarization device: auto, cuda, mps, or cpu. Auto
+                        selects CUDA, then MPS, then CPU. The global --device
+                        overrides this setting. CUDA or MPS is recommended for
+                        live sessions. (default: auto)
+  --diarization_dtype {float32,float16,bfloat16}, --diarization-dtype {float32,float16,bfloat16}
+  --diarization_streaming_mode {low_latency,very_low_latency,ultra_low_latency}, --diarization-streaming-mode {low_latency,very_low_latency,ultra_low_latency}
+  --diarization_threshold DIARIZATION_THRESHOLD, --diarization-threshold DIARIZATION_THRESHOLD
+                        Speaker activity probability cutoff, between 0 and 1.
+                        (default: 0.5)
+  --detect_llm_output_language [DETECT_LLM_OUTPUT_LANGUAGE], --detect-llm-output-language [DETECT_LLM_OUTPUT_LANGUAGE]
+                        Detect the language of each assistant text chunk
+                        before TTS and pass that code to the TTS backend.
+                        Sends no code for an initial chunk that is too short
+                        or ambiguous to classify. The detector is warmed at
+                        startup. Off by default. (default: False)
+  --device DEVICE       If specified, overrides the device for all handlers.
+                        (default: None)
+  --mac-optimal-settings [MAC_OPTIMAL_SETTINGS]
+                        If specified, provides macOS defaults: Parakeet TDT
+                        for STT, MLX LM for the language model, Qwen3-TTS for
+                        TTS, and MPS for supported component devices. Explicit
+                        component, model, global-device, and component-device
+                        flags override these defaults. It does not select a
+                        command. (default: False)
+  --stt {none,whisper,whisper-mlx,mlx-audio-whisper,faster-whisper,parakeet-tdt,parakeet-unified,nemotron-streaming,orukeet,paraformer,sense-voice,qwen3-asr,openai,openai-realtime,vllm-realtime}
+                        The STT to use. Use 'none' to send VAD audio directly
+                        to an audio-input LLM. Audio-input LLM backends: chat-
+                        completions. Select an explicitly audio-capable model
+                        with --model_name. Default is 'parakeet-tdt'.
+                        (default: parakeet-tdt)
+  --llm_backend {transformers,mlx-lm,responses-api,chat-completions}, --llm-backend {transformers,mlx-lm,responses-api,chat-completions}
+                        The LLM backend to use. Defaults to local inference:
+                        'mlx-lm' on macOS, 'transformers' elsewhere. API
+                        backends must be selected explicitly. (default: mlx-
+                        lm)
+  --tts {chatTTS,facebookMMS,omnivoice,pocket,phonon,kokoro,kitten,qwen3,openai,drama3,minimax,supertonic}
+                        The TTS backend to use. Default is 'qwen3'. (default:
+                        qwen3)
+  --log_level LOG_LEVEL, --log-level LOG_LEVEL
+                        Provide logging level. Example --log_level debug,
+                        default=info. (default: info)
+  --log_transcripts [LOG_TRANSCRIPTS], --log-transcripts [LOG_TRANSCRIPTS]
+                        Write full user and assistant transcript text to the
+                        application log, for debugging STT, LLM, TTS and
+                        Realtime flows. Off by default: logs are often
+                        retained by service managers, containers and hosted
+                        log aggregators, so conversation content would outlive
+                        the conversation there. Default is False. (default:
+                        False)
+  --torch_num_threads TORCH_NUM_THREADS, --torch-num-threads TORCH_NUM_THREADS
+                        Set PyTorch's CPU intra-op thread count
+                        (torch.set_num_threads) for the whole process. Unset
+                        by default, which keeps the current behaviour: Silero
+                        VAD sets PyTorch to one thread when it loads. The
+                        value is shared by Silero and every other PyTorch CPU
+                        model, such as a CPU STT, so more threads can speed up
+                        CPU STT while slowing Silero; tune it for the whole
+                        pipeline. It does not configure ONNX Runtime, MLX or
+                        other non-PyTorch backends. Must be a positive
+                        integer. (default: None)
+  --enable_live_transcription [ENABLE_LIVE_TRANSCRIPTION], --enable-live-transcription [ENABLE_LIVE_TRANSCRIPTION]
+                        Enable live transcription display while user is
+                        speaking (works with parakeet-tdt). Default is true.
+                        (default: True)
+  --no_enable_live_transcription, --no-enable-live-transcription
+                        Enable live transcription display while user is
+                        speaking (works with parakeet-tdt). Default is true.
+                        (default: False)
+  --live_transcription_update_interval LIVE_TRANSCRIPTION_UPDATE_INTERVAL, --live-transcription-update-interval LIVE_TRANSCRIPTION_UPDATE_INTERVAL
+                        Update interval for live transcription in seconds
+                        (default: 0.5s = 500ms) (default: 0.5)
+  --enable_llm_proxy [ENABLE_LLM_PROXY], --enable-llm-proxy [ENABLE_LLM_PROXY]
+                        Expose a proxy-capable LLM backend (responses-api,
+                        chat-completions) as an OpenAI-compatible HTTP
+                        endpoint on the realtime server. The server performs
+                        no authentication of its own: enable it only on a
+                        trusted network or behind a gateway that owns access
+                        control. Off by default. (default: False)
+  --llm_proxy_connect_timeout_s LLM_PROXY_CONNECT_TIMEOUT_S, --llm-proxy-connect-timeout-s LLM_PROXY_CONNECT_TIMEOUT_S
+                        Connect timeout in seconds for LLM proxy requests to
+                        the upstream provider. Reads have no timeout
+                        (generation may take minutes). Default is 10.0.
+                        (default: 10.0)
+  --num_pipelines NUM_PIPELINES, --num-pipelines NUM_PIPELINES
+                        Number of isolated pipeline instances in the pool. One
+                        uvicorn server listens on --port and routes each
+                        incoming client to the next free pipeline (each has
+                        its own VAD/STT/LM/TTS handlers and conversation
+                        state). Max concurrent websocket sessions equals
+                        num_pipelines; further connections are rejected.
+                        Default is 1. (default: 1)
+  --host HOST           Host interface for the Realtime server. Default is
+                        127.0.0.1. Pass 0.0.0.0 explicitly to expose the
+                        unauthenticated API on the network. (default:
+                        127.0.0.1)
+  --port PORT           Port for the Realtime HTTP/WebSocket server. Default
+                        is 8765. (default: 8765)
+  --vad {silero,firered}
+                        Voice activity detector. Default is silero. firered
+                        requires the optional fireredvad extra and
+                        --vad_firered_model_dir pointing at Stream-VAD
+                        weights. (default: silero)
+  --vad_firered_model_dir VAD_FIRERED_MODEL_DIR, --vad-firered-model-dir VAD_FIRERED_MODEL_DIR
+                        Directory of FireRed Stream-VAD weights (contains
+                        cmvn.ark). Required when --vad firered. (default:
+                        None)
+  --vad_firered_use_gpu [VAD_FIRERED_USE_GPU], --vad-firered-use-gpu [VAD_FIRERED_USE_GPU]
+                        Run FireRedVAD on GPU. Default is False. (default:
+                        False)
+  --thresh THRESH       The threshold value for voice activity detection
+                        (VAD). Values typically range from 0 to 1, with higher
+                        values requiring higher confidence in speech
+                        detection. (default: 0.6)
+  --sample_rate SAMPLE_RATE, --sample-rate SAMPLE_RATE
+                        The sample rate of the audio in Hertz. Default is
+                        16000 Hz, which is a common setting for voice audio.
+                        (default: 16000)
+  --min_silence_ms MIN_SILENCE_MS, --min-silence-ms MIN_SILENCE_MS
+                        Minimum length of silence intervals to be used for
+                        segmenting speech. Measured in milliseconds. Default
+                        is 64 ms. (default: 64)
+  --min_speech_ms MIN_SPEECH_MS, --min-speech-ms MIN_SPEECH_MS
+                        Minimum length of speech segments to be considered
+                        valid speech. Measured in milliseconds. Default is 384
+                        ms. (default: 384)
+  --min_speech_continuation_ms MIN_SPEECH_CONTINUATION_MS, --min-speech-continuation-ms MIN_SPEECH_CONTINUATION_MS
+                        Hysteresis threshold (ms of active speech) for
+                        accepting speech that continues a reopenable turn
+                        (soft-ended, uncommitted, within the reopen window).
+                        Set to 0 to disable the split and use min_speech_ms.
+                        Clamped to [100, min_speech_ms]. New turns and barge-
+                        ins always require min_speech_ms. Default and
+                        recommended: 192 with min_speech_ms 384. (default:
+                        192)
+  --max_speech_ms MAX_SPEECH_MS, --max-speech-ms MAX_SPEECH_MS
+                        Maximum length of continuous speech before forcing a
+                        split. Default is infinite, allowing for uninterrupted
+                        speech segments. (default: inf)
+  --speech_pad_ms SPEECH_PAD_MS, --speech-pad-ms SPEECH_PAD_MS
+                        Amount of audio retained before VAD triggers and
+                        prepended to detected speech segments. Once speech is
+                        detected, audio continues to be kept until VAD
+                        declares the segment done. Measured in milliseconds.
+                        Default is 500 ms. (default: 500)
+  --audio_enhancement [AUDIO_ENHANCEMENT], --audio-enhancement [AUDIO_ENHANCEMENT]
+                        improves sound quality by applying techniques like
+                        noise reduction and equalization. Default is False.
+                        (default: False)
+  --enable_realtime_transcription [ENABLE_REALTIME_TRANSCRIPTION], --enable-realtime-transcription [ENABLE_REALTIME_TRANSCRIPTION]
+                        Enable progressive audio release for live
+                        transcription during speech. Default is False.
+                        (default: False)
+  --realtime_processing_pause REALTIME_PROCESSING_PAUSE, --realtime-processing-pause REALTIME_PROCESSING_PAUSE
+                        Interval (in seconds) for releasing progressive audio
+                        chunks during speech. Default is 0.5s. (default: 0.5)
+  --speculative_reopen_ms SPECULATIVE_REOPEN_MS, --speculative-reopen-ms SPECULATIVE_REOPEN_MS
+                        Keep a soft-ended Realtime turn reopenable for this
+                        many milliseconds unless a response commits it.
+                        Default is 800 ms. (default: 800)
+  --unanswered_reopen_ms UNANSWERED_REOPEN_MS, --unanswered-reopen-ms UNANSWERED_REOPEN_MS
+                        Sanity cap (ms) for reopening a soft-ended speculative
+                        turn that has not yet been answered by any assistant
+                        output. While a turn is uncommitted, resumed speech
+                        within this window reopens the same turn instead of
+                        starting a new one. Has no effect below
+                        speculative_reopen_ms and is clamped to
+                        smart_turn_max_wait_ms when Smart Turn is enabled.
+                        (default: 7000)
+  --short_segment_merge_ms SHORT_SEGMENT_MERGE_MS, --short-segment-merge-ms SHORT_SEGMENT_MERGE_MS
+                        When greater than 0, adjacent VAD segments below
+                        min_speech_ms are held and stitched for this many
+                        milliseconds before being discarded. Fragments shorter
+                        than 100 ms of active speech are never held. Useful
+                        with very low min_silence_ms values. (default: 0)
+  --smart_turn [SMART_TURN], --smart-turn [SMART_TURN]
+                        Use Smart Turn v3.2 after Silero finalizes a Realtime
+                        turn to choose how long assistant output remains
+                        speculative. Enabled by default; pass --no_smart_turn
+                        to disable it. (default: True)
+  --no_smart_turn, --no-smart-turn
+                        Use Smart Turn v3.2 after Silero finalizes a Realtime
+                        turn to choose how long assistant output remains
+                        speculative. Enabled by default; pass --no_smart_turn
+                        to disable it. (default: False)
+  --smart_turn_model_path SMART_TURN_MODEL_PATH, --smart-turn-model-path SMART_TURN_MODEL_PATH
+                        Optional path to a Smart Turn v3.x CPU ONNX model.
+                        When omitted, the latest supported v3.2 CPU model is
+                        downloaded from pipecat-ai/smart-turn-v3. (default:
+                        None)
+  --smart_turn_threshold SMART_TURN_THRESHOLD, --smart-turn-threshold SMART_TURN_THRESHOLD
+                        Smart Turn completion probability threshold. Higher
+                        values wait more readily on ambiguous pauses. Default
+                        is 0.5. (default: 0.5)
+  --smart_turn_max_wait_ms SMART_TURN_MAX_WAIT_MS, --smart-turn-max-wait-ms SMART_TURN_MAX_WAIT_MS
+                        Speculative reopen grace used when Smart Turn reports
+                        an incomplete turn. Resumed speech creates a newer
+                        turn revision; otherwise output may commit after this
+                        delay. Default is 2000 ms. (default: 2000)
+  --smart_turn_incomplete_delay_ms SMART_TURN_INCOMPLETE_DELAY_MS, --smart-turn-incomplete-delay-ms SMART_TURN_INCOMPLETE_DELAY_MS
+                        Delay STT and LLM processing after Smart Turn reports
+                        an incomplete turn, allowing resumed speech to
+                        invalidate the revision before expensive work begins.
+                        This delay runs within smart_turn_max_wait_ms. Default
+                        is 600 ms. (default: 600)
+  --smart_turn_cpu_count SMART_TURN_CPU_COUNT, --smart-turn-cpu-count SMART_TURN_CPU_COUNT
+                        Number of CPU threads ONNX Runtime may use for each
+                        Smart Turn inference. Default is 1. (default: 1)
+  --parakeet_tdt_model_name PARAKEET_TDT_MODEL_NAME, --parakeet-tdt-model-name PARAKEET_TDT_MODEL_NAME
+                        The Parakeet TDT model to use. Defaults to 'mlx-
+                        community/parakeet-tdt-0.6b-v3' for MPS or
+                        'nvidia/parakeet-tdt-0.6b-v3' for CUDA/CPU. (default:
+                        None)
+  --parakeet_tdt_device PARAKEET_TDT_DEVICE, --parakeet-tdt-device PARAKEET_TDT_DEVICE
+                        Device to run the model on. 'auto' will use MPS on
+                        macOS, otherwise CUDA, then NPU, then CPU. Options:
+                        'auto', 'cuda', 'npu', 'mps', 'cpu'. Default is
+                        'auto'. (default: auto)
+  --parakeet_tdt_language PARAKEET_TDT_LANGUAGE, --parakeet-tdt-language PARAKEET_TDT_LANGUAGE
+                        Accepted for compatibility with existing commands.
+                        Parakeet decoders always select the language
+                        automatically; this value does not constrain
+                        transcription or replace detected language metadata.
+                        Use 'auto' or leave unset for automatic language
+                        detection. (default: None)
+  --model_name MODEL_NAME, --model-name MODEL_NAME
+                        The MLX language model to use. Defaults to 4-bit
+                        Qwen3.5-4B. (default: mlx-community/Qwen3.5-4B-4bit)
+  --user_role USER_ROLE, --user-role USER_ROLE
+                        Role assigned to the user in the chat context. Default
+                        is 'user'. (default: user)
+  --init_chat_role INIT_CHAT_ROLE, --init-chat-role INIT_CHAT_ROLE
+                        Initial role for setting up the chat context. Default
+                        is 'system'. (default: system)
+  --init_chat_prompt INIT_CHAT_PROMPT, --init-chat-prompt INIT_CHAT_PROMPT
+                        The initial chat prompt to establish context for the
+                        language model. (default: You are a helpful and
+                        friendly AI assistant. You are polite, respectful, and
+                        aim to provide concise responses of less than 20
+                        words.)
+  --chat_size CHAT_SIZE, --chat-size CHAT_SIZE
+                        Number of interactions assistant-user to keep for the
+                        chat. (default: 30)
+  --stream_batch_sentences STREAM_BATCH_SENTENCES, --stream-batch-sentences STREAM_BATCH_SENTENCES
+                        Number of sentences to accumulate before yielding a
+                        batch during streaming. Set to 1 for sentence-by-
+                        sentence streaming. Default is 3. (default: 3)
+  --enable_lang_prompt [ENABLE_LANG_PROMPT], --enable-lang-prompt [ENABLE_LANG_PROMPT]
+                        When True, add a language instruction to the system
+                        prompt for the current turn (e.g. 'Please reply to my
+                        message in French.'). Default is False. (default:
+                        False)
+  --compact_history [COMPACT_HISTORY], --compact-history [COMPACT_HISTORY]
+                        When True, summarize older turns in the background
+                        once the chat exceeds chat_size, instead of
+                        synchronously evicting them. Adds an extra LLM call
+                        per compaction. Default is True. (default: True)
+  --no_compact_history, --no-compact-history
+                        When True, summarize older turns in the background
+                        once the chat exceeds chat_size, instead of
+                        synchronously evicting them. Adds an extra LLM call
+                        per compaction. Default is True. (default: False)
+  --llm_device LLM_DEVICE, --llm-device LLM_DEVICE
+                        Device for the MLX backend on Apple Silicon. Default
+                        is 'mps'. (default: mps)
+  --llm_torch_dtype LLM_TORCH_DTYPE, --llm-torch-dtype LLM_TORCH_DTYPE
+                        The PyTorch data type for the model and input tensors.
+                        One of `float32` (full-precision), `float16` or
+                        `bfloat16` (both half-precision). (default: float16)
+  --llm_gen_max_new_tokens LLM_GEN_MAX_NEW_TOKENS, --llm-gen-max-new-tokens LLM_GEN_MAX_NEW_TOKENS
+                        Maximum number of new tokens to generate in a single
+                        completion. Default is 1024. (default: 1024)
+  --llm_gen_min_new_tokens LLM_GEN_MIN_NEW_TOKENS, --llm-gen-min-new-tokens LLM_GEN_MIN_NEW_TOKENS
+                        Minimum number of new tokens to generate in a single
+                        completion. Default is 0. (default: 0)
+  --llm_gen_temperature LLM_GEN_TEMPERATURE, --llm-gen-temperature LLM_GEN_TEMPERATURE
+                        Controls the randomness of the output. Set to 0.0 for
+                        deterministic (repeatable) outputs. Default is 0.0.
+                        (default: 0.0)
+  --llm_gen_do_sample [LLM_GEN_DO_SAMPLE], --llm-gen-do-sample [LLM_GEN_DO_SAMPLE]
+                        Whether to use sampling; set this to False for
+                        deterministic outputs. Default is False. (default:
+                        False)
+  --llm_is_vlm [LLM_IS_VLM], --llm-is-vlm [LLM_IS_VLM]
+                        Set to True when using a Vision Language Model (VLM)
+                        that accepts image inputs. Loads AutoProcessor +
+                        AutoModelForImageTextToText instead of the default
+                        text-only model. Default is False. (default: False)
+  --qwen3_tts_model_name QWEN3_TTS_MODEL_NAME, --qwen3-tts-model-name QWEN3_TTS_MODEL_NAME
+                        The Qwen3-TTS model to use (HuggingFace Hub ID or
+                        local path). Default is
+                        'Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice'. On Apple
+                        Silicon, Qwen/* model IDs are auto-mapped to the
+                        corresponding mlx-community/* model when possible,
+                        defaulting to the 6bit MLX variant unless the model
+                        name already pins a specific suffix. (default:
+                        Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)
+  --qwen3_tts_device QWEN3_TTS_DEVICE, --qwen3-tts-device QWEN3_TTS_DEVICE
+                        Device for the Qwen3-TTS torch backend: 'cuda' or
+                        'auto'. Default is 'cuda'. The GGML backend picks its
+                        own device, and on Apple Silicon the mlx-audio backend
+                        is selected automatically. (default: cuda)
+  --qwen3_tts_dtype QWEN3_TTS_DTYPE, --qwen3-tts-dtype QWEN3_TTS_DTYPE
+                        Data type for inference. Options: 'auto', 'float16',
+                        'bfloat16', 'float32'. Default is 'auto'. (default:
+                        auto)
+  --qwen3_tts_attn_implementation QWEN3_TTS_ATTN_IMPLEMENTATION, --qwen3-tts-attn-implementation QWEN3_TTS_ATTN_IMPLEMENTATION
+                        Attention implementation. Options: 'eager',
+                        'flash_attention_2', 'sdpa'. Use 'eager' on Jetson.
+                        Default is 'eager'. (default: eager)
+  --qwen3_tts_backend {ggml,torch}, --qwen3-tts-backend {ggml,torch}
+                        faster-qwen3-tts backend on non-macOS platforms.
+                        Options: 'ggml' or 'torch'. Default is 'ggml'. On
+                        Apple Silicon, mlx-audio is selected automatically and
+                        this option is ignored. (default: ggml)
+  --qwen3_tts_ggml_quantization QWEN3_TTS_GGML_QUANTIZATION, --qwen3-tts-ggml-quantization QWEN3_TTS_GGML_QUANTIZATION
+                        GGUF quantization for the faster-qwen3-tts GGML
+                        backend. Supported values: 'BF16', 'Q8_0', 'Q4_K_M',
+                        'F32'. Default is 'BF16'. (default: BF16)
+  --qwen3_tts_gguf_talker_path QWEN3_TTS_GGUF_TALKER_PATH, --qwen3-tts-gguf-talker-path QWEN3_TTS_GGUF_TALKER_PATH
+                        Optional local qwentts.cpp talker GGUF path. Must be
+                        provided together with qwen3_tts_gguf_codec_path and
+                        requires the GGML backend. (default: None)
+  --qwen3_tts_gguf_codec_path QWEN3_TTS_GGUF_CODEC_PATH, --qwen3-tts-gguf-codec-path QWEN3_TTS_GGUF_CODEC_PATH
+                        Optional local qwentts.cpp codec GGUF path. Must be
+                        provided together with qwen3_tts_gguf_talker_path and
+                        requires the GGML backend. (default: None)
+  --qwen3_tts_ref_cache_dir QWEN3_TTS_REF_CACHE_DIR, --qwen3-tts-ref-cache-dir QWEN3_TTS_REF_CACHE_DIR
+                        Optional directory for automatically cached GGML voice
+                        references (.spk/.rvq). The faster-qwen3-tts default
+                        cache is used when unset. (default: None)
+  --qwen3_tts_ref_audio QWEN3_TTS_REF_AUDIO, --qwen3-tts-ref-audio QWEN3_TTS_REF_AUDIO
+                        Optional path to reference audio file for voice
+                        cloning. Leave unset when using a CustomVoice model.
+                        (default: None)
+  --qwen3_tts_ref_spk QWEN3_TTS_REF_SPK, --qwen3-tts-ref-spk QWEN3_TTS_REF_SPK
+                        Optional precomputed qwentts.cpp .spk speaker
+                        embedding for GGML voice cloning. Mutually exclusive
+                        with qwen3_tts_ref_audio. (default: None)
+  --qwen3_tts_ref_rvq QWEN3_TTS_REF_RVQ, --qwen3-tts-ref-rvq QWEN3_TTS_REF_RVQ
+                        Optional precomputed qwentts.cpp .rvq acoustic codes
+                        for GGML ICL voice cloning. Requires qwen3_tts_ref_spk
+                        and qwen3_tts_ref_text. (default: None)
+  --qwen3_tts_ref_text QWEN3_TTS_REF_TEXT, --qwen3-tts-ref-text QWEN3_TTS_REF_TEXT
+                        Transcription of the reference audio for voice
+                        cloning. (default: I'm confused why some people have
+                        super short timelines, yet at the same time are
+                        bullish on scaling up reinforcement learning atop
+                        LLMs. If we're actually close to a human-like learner,
+                        then this whole approach of training on verifiable
+                        outcomes.)
+  --qwen3_tts_speaker QWEN3_TTS_SPEAKER, --qwen3-tts-speaker QWEN3_TTS_SPEAKER
+                        Speaker name for CustomVoice models. Default is
+                        'Aiden'. If not provided, the first supported speaker
+                        is used when available. (default: Aiden)
+  --qwen3_tts_instruct QWEN3_TTS_INSTRUCT, --qwen3-tts-instruct QWEN3_TTS_INSTRUCT
+                        Instruction text for VoiceDesign models (optional,
+                        required for voice design). (default: None)
+  --qwen3_tts_xvec_only [QWEN3_TTS_XVEC_ONLY], --qwen3-tts-xvec-only [QWEN3_TTS_XVEC_ONLY]
+                        Use x-vector only voice cloning mode (recommended for
+                        cleaner starts and language switching). Default is
+                        False. (default: False)
+  --qwen3_tts_parity_mode [QWEN3_TTS_PARITY_MODE], --qwen3-tts-parity-mode [QWEN3_TTS_PARITY_MODE]
+                        Disable CUDA-graph streaming path and use parity mode
+                        for stability. Default is False. (default: False)
+  --qwen3_tts_non_streaming_mode [QWEN3_TTS_NON_STREAMING_MODE], --qwen3-tts-non-streaming-mode [QWEN3_TTS_NON_STREAMING_MODE]
+                        Optional override for Qwen3-TTS text prefill behavior.
+                        Default is true, which pre-fills the full target text
+                        before decode on faster-qwen3-tts. Currently ignored
+                        on Apple Silicon because mlx-audio does not expose
+                        this yet. (default: True)
+  --no_qwen3_tts_non_streaming_mode, --no-qwen3-tts-non-streaming-mode
+                        Optional override for Qwen3-TTS text prefill behavior.
+                        Default is true, which pre-fills the full target text
+                        before decode on faster-qwen3-tts. Currently ignored
+                        on Apple Silicon because mlx-audio does not expose
+                        this yet. (default: False)
+  --qwen3_tts_mlx_quantization QWEN3_TTS_MLX_QUANTIZATION, --qwen3-tts-mlx-quantization QWEN3_TTS_MLX_QUANTIZATION
+                        Optional MLX quantization override on Apple Silicon.
+                        Supported values: 'bf16', '4bit', '6bit', '8bit'.
+                        Default is '6bit'. (default: 6bit)
+  --qwen3_tts_language QWEN3_TTS_LANGUAGE, --qwen3-tts-language QWEN3_TTS_LANGUAGE
+                        Target language for synthesis. Default is 'auto'.
+                        (default: auto)
+  --qwen3_tts_streaming_chunk_size QWEN3_TTS_STREAMING_CHUNK_SIZE, --qwen3-tts-streaming-chunk-size QWEN3_TTS_STREAMING_CHUNK_SIZE
+                        Codec steps per streaming chunk. If unset, the handler
+                        uses a backend-specific default: 8 on faster-qwen3-tts
+                        and 4 on mlx-audio. (default: None)
+  --qwen3_tts_max_new_tokens QWEN3_TTS_MAX_NEW_TOKENS, --qwen3-tts-max-new-tokens QWEN3_TTS_MAX_NEW_TOKENS
+                        Upper cap for Qwen3-TTS codec tokens. The handler
+                        estimates a per-utterance budget from the text and
+                        clamps it to this ceiling (~12 tokens per second of
+                        audio). Raise this above 1536 if you want to allow
+                        longer utterances. (default: 1536)
+  --qwen3_tts_blocksize QWEN3_TTS_BLOCKSIZE, --qwen3-tts-blocksize QWEN3_TTS_BLOCKSIZE
+                        Audio chunk size in samples for streaming output.
+                        Default is 512. (default: 512)

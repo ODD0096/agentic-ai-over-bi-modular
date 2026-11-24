@@ -1,0 +1,87 @@
+part: cockpit  # Budgeting & FP&A, the FP&A cockpit's part of the contract (data/contract.cockpit.yaml)
+# Scenario Planning: the market drivers as they stand, and the promoted Group EBITDA driver model rerun with drivers the
+# reader moves (the scenario tile is drawn by the app from /api/fpa-cockpit/scenario; it reads no SQL here).
+id: fpa-scenarios
+title: Scenario Planning
+subtitle: The market drivers this month against a year ago, and what the driver model says the year does when they move
+question: Which drivers have moved, and what does the model say the year does if they move further?
+# the period and the header's filters do not change these figures (a what-if of a fiscal year with its own segment and
+# region chips): neither is offered, the window is named instead (screen audit, 20 Nov 2026)
+fixed_period: true
+filters: []
+window_label: What-if on one fiscal year · drivers as of the last month loaded · never changes an official version
+# the header's status badges, the same on every cockpit dashboard (screen audit, 20 Nov 2026, priority 2): the close
+# of the last month in the data (open: that month's figures are preliminary; the newest interval close, workflow W3, is
+# the close of the last month loaded), when the data last loaded, and the forecast version in force with its status
+badges:
+- label: Close status
+  sql: |
+    WITH c AS (
+      SELECT project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked
+        FROM process_task WHERE workflow_id = 'W3' GROUP BY project_id, project_name
+       ORDER BY max(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT CASE WHEN c.done = c.n THEN to_char(:asof::date, 'FMMonth YYYY') || ' closed'
+                ELSE to_char(:asof::date, 'FMMonth YYYY') || ' preliminary · close ' || c.done || ' of ' || c.n || ' steps'
+                     || CASE WHEN c.blocked THEN ', blocked' ELSE '' END END AS value,
+           CASE WHEN c.done = c.n THEN 'plain' ELSE 'warn' END AS tone
+      FROM c
+- label: Data freshness
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load
+                   ORDER BY source_system, started_at DESC)
+    SELECT 'Data loaded ' || to_char((SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded'), 'DD Mon HH24:MI')
+           || CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0
+                   THEN ' · ' || count(*) FILTER (WHERE load_status <> 'Succeeded') || ' source not current' ELSE '' END AS value,
+           CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0 THEN 'warn' ELSE 'plain' END AS tone
+      FROM last
+- label: Forecast
+  sql: |
+    SELECT 'Forecast ' || vname.le
+           || CASE WHEN vname.le_status <> 'published' THEN ' · last published ' || coalesce(
+                (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+                    AND status = 'published' ORDER BY status_date DESC LIMIT 1), 'none') ELSE '' END AS value,
+           'plain' AS tone
+      FROM vname
+# one block below the KPI row, filling the screen (owner, 19 Nov 2026)
+fit: [1]
+tiles:
+# owner, 19 Nov 2026 ("the Scenario Planning tab must look exactly like this", the photo of the earlier build): no KPI
+# row above the planner; the market prices are kept here as a detail tile and stand beside each driver's slider
+- id: kpis
+  type: kpis
+  detail: true
+  cards: [Brent, Crack spread, Gas price]
+  sql: |
+    WITH m AS (SELECT max(price_month) AS m FROM market_price WHERE price_month <= :asof),
+    cur AS (SELECT p.* FROM market_price p, m WHERE p.price_month = m.m),
+    ago AS (SELECT p.* FROM market_price p, m WHERE p.price_month = (m.m - INTERVAL '12 months')::date)
+    SELECT 'Brent' AS label, cur.brent_usd_bbl AS value, ago.brent_usd_bbl AS prev, 'a year ago' AS vs, 'USD/bbl' AS unit,
+           'number1' AS format, 'up' AS better, 'monthly average Brent, latest month against the same month a year earlier' AS how,
+           NULL AS sub
+      FROM cur LEFT JOIN ago ON true
+    UNION ALL SELECT 'Crack spread', cur.crack_321_usd_bbl, ago.crack_321_usd_bbl, 'a year ago', 'USD/bbl', 'number1', 'up',
+           '3-2-1 crack spread, latest month against the same month a year earlier', NULL
+      FROM cur LEFT JOIN ago ON true
+    UNION ALL SELECT 'Gas price', cur.gas_price_usd_mmbtu, ago.gas_price_usd_mmbtu, 'a year ago', 'USD/MMBtu', 'number2', 'up',
+           'monthly average gas price, latest month against the same month a year earlier', NULL
+      FROM cur LEFT JOIN ago ON true
+- id: planner
+  type: scenario_planner
+  row: 1
+  cols: 1
+  title: What-if · the year by metric, segment and region
+  subtitle: Net revenue, operating costs, EBITDA and operating cash flow against the baseline, the prior forecast and the plan, USD m
+# the driver bridge on the next twelve months (19 Nov 2026), kept as a detail tile; the planner replaces it on the screen
+- id: bridge
+  detail: true
+  type: scenario_bridge
+  title: What-if · Group EBITDA, next 12 months
+  subtitle: Finance's plan path with the drivers moved, through a driver bridge each step of which is stated, USD m
+# the earlier what-if on the driver model's two open months, kept as a detail tile (owner, 19 Nov 2026: the driver bridge
+# replaces it on the screen)
+- id: scenario
+  type: scenario
+  detail: true
+  title: What-if on the driver model · Group EBITDA
+  subtitle: Actual to date plus the driver model (not an approved forecast) for the open months, with the drivers you set, USD m

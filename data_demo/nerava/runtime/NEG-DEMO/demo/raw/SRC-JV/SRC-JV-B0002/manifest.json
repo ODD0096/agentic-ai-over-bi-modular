@@ -1,0 +1,100 @@
+{
+  "batch_id": "SRC-JV-B0002",
+  "checksum": "d54565f9b56c23b08abf52b97d2377107de3fcfd9443581a40d96ae19eb401d3",
+  "effective_period": null,
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [
+    {
+      "path": "OPR-Q/2026-10/v2/jv_master.csv",
+      "sha256": "3f1a22cfa1eda7bc21f48867b224fdb560672b94d67f20084d6cf1bf8c7a972c"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/jv_master.csv",
+      "sha256": "fd27c3e130031ac2f0cd124c8313d7e14434b82f9db30f3be5096944c3497210"
+    },
+    {
+      "path": "OPR-Q/2026-10/v2/wi_schedule.csv",
+      "sha256": "7c113b7bc4ca98581b127b26c62657b4b94e8147a20b077efd42ac95d9b5dcb3"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/wi_schedule.csv",
+      "sha256": "bed73c2ac55c228e71d26c1e7060967c2212c749f54aa8182930c90a955db2ec"
+    },
+    {
+      "path": "OPR-Q/2026-10/v2/jib.xlsx",
+      "sha256": "722ec4e2ee52ec13dbadd8aed9c9a3dd5346c29d3f471cf3f867688a5df74eed"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/jib.xlsx",
+      "sha256": "f6e9e36e1b8c5ba2e0f9302b0699e29805ee0ce1da141bec9295a1927eae4fc4"
+    },
+    {
+      "path": "OPR-Q/2026-10/v2/cash_calls.csv",
+      "sha256": "d607e6999516b136467f75b41504958742513d10da5fa7cc893ae59c335cdb7a"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/cash_calls.csv",
+      "sha256": "d941c713f5611e474dd4c66719d3c6f756dfcc1923a9891e0a081ce92dec7a38"
+    },
+    {
+      "path": "OPR-Q/2026-10/v2/partner_invoice.csv",
+      "sha256": "64030c9e5d8253449aa25b64d8f684b07d1c3bf132aff64962459127a567a0be"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/partner_invoice.csv",
+      "sha256": "b7d8c8b2cfed299a9da01f70b119b3296fafa738f97e865c5cbbb44e2970dbd6"
+    },
+    {
+      "path": "OPR-Q/2026-10/v2/production_allocation.csv",
+      "sha256": "ddfd472f924fb342b3b725afc6277e2ef67fd83a7f7f465059a8cc6eed172be4"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/production_allocation.csv",
+      "sha256": "ccf823c23b16326e2e59607596f8a0d45c7f01ff04d3014a889d51d600e5fa40"
+    },
+    {
+      "path": "OPR-Q/2026-10/v2/disputes.csv",
+      "sha256": "3a195aba9afd24fc7744aa06d426e13550f222f7b4d8c87e7ed67eb6619ba68d"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/disputes.csv",
+      "sha256": "5ab31ee3ccafd967c5379650f95bd1f87ec9db4d4e7b1f9c503aa3dfccf58b5c"
+    },
+    {
+      "path": "OPR-Q/2026-10/v2/operator_budget.xlsx",
+      "sha256": "5da184150850311b4f47e0b9c44e6329d7420eeca49112068d6a38970547e8a4"
+    },
+    {
+      "path": "OPR-U/2026-10/v2/operator_budget.xlsx",
+      "sha256": "982789ccbf155128c599d15336cc342a8c3193e871a969762e7073f0b87b2604"
+    }
+  ],
+  "high_water_mark": "2026-11-12T14:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "cash_calls": 2,
+    "disputes": 2,
+    "jib": 12,
+    "jv_master": 2,
+    "operator_budget": 120,
+    "partner_invoice": 2,
+    "production_allocation": 2,
+    "wi_schedule": 6
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-JV",
+  "status": "committed",
+  "table_hwm": {},
+  "tables": {
+    "cash_calls": "4a90147bbd50f7a006b1f1d868c3699e138e8601c23363503893e12c1446eb5c",
+    "disputes": "789a38a85b5b021bfba3018969493357e013b83d95d3bb23b7d4a411ad7a9bb9",
+    "jib": "60bb81291db5af9346eeef8fc18d8ba94eff237d1018ac7677cffec852e35ceb",
+    "jv_master": "c6aa756f7e0086227bcefeb4152be0c09b53127185fc97caaee75fa0e396ec37",
+    "operator_budget": "962933881f83be8735c266ddd8595c4242f4b6aeb6c181b25acbe0eb939641c6",
+    "partner_invoice": "0a758760706f9e8e9311666702e79d37ff0c15e1a17c896fb0eaf5e2d5d7c638",
+    "production_allocation": "0676d3cd1a522de11a81a2154c22627d7ea50e1a0d81dd30dccfc05dbbec301e",
+    "wi_schedule": "5480f882ae9b948d8d3e1c4f789b777dd4a66438cf977b38d2031bc3d31bf373"
+  }
+}

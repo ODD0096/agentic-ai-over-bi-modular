@@ -1,0 +1,5977 @@
+/* Dashboard packs: the same house style as the credit-risk dashboard (white ground, soft grey tiles, violet lead,
+   lime accent, Inter Tight), scrolling instead of one screen because a pack can hold more tiles. */
+.page {
+	--ff-violet: var(--ff-accent);
+	--ff-violet-deep: var(--ff-accent-deep);
+	--ff-lavender: var(--ff-accent-pale);
+	--ff-ink: var(--ff-fg);
+	--ff-muted: var(--ff-fg-muted);
+	--ff-card: var(--ff-surface-2);
+	--ff-line: var(--ff-border);
+	--ff-good: var(--ff-ok-text);
+	--ff-bad: var(--ff-bad-text);
+	--ff-font: var(--font-ff), 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+	height: 100%;
+	overflow: hidden auto;
+	background: var(--ff-bg);
+	color: var(--ff-fg);
+	font-family: var(--ff-font);
+}
+.inner {
+	max-width: var(--ff-page-max);
+	margin: 0 auto;
+	padding: var(--ff-page-top) var(--ff-page-x) 48px;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(16px, 2vh, 26px);
+}
+.top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 10px 24px;
+}
+.titleBlock {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.h1 {
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	line-height: 1;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: -0.03em;
+	margin: 0;
+}
+.subline {
+	margin: 0;
+	font-size: 0.88rem;
+	color: var(--ff-fg-muted);
+}
+.question {
+	margin: 0;
+	font-size: 0.86rem;
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.select {
+	appearance: none;
+	font: inherit;
+	font-size: 0.85rem;
+	padding: 8px 34px 8px 15px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-input)
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.6'/%3E%3C/svg%3E")
+		no-repeat right 13px center;
+	color: var(--ff-fg);
+	cursor: pointer;
+}
+.pills {
+	display: inline-flex;
+	padding: 3px;
+	gap: 2px;
+	border-radius: 999px;
+	background: var(--ff-card);
+}
+.pill,
+.pillOn {
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 999px;
+	padding: 6px 13px;
+	cursor: pointer;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	white-space: nowrap;
+}
+.pillOn {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.select:focus-visible,
+.pill:focus-visible,
+.pillOn:focus-visible,
+.ask:focus-visible {
+	outline: 2px solid var(--ff-violet);
+	outline-offset: 2px;
+}
+.window {
+	font-size: 0.8rem;
+	color: var(--ff-fg-muted);
+}
+.notice {
+	margin: 0;
+	padding: 9px 14px;
+	border-radius: 14px;
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+	font-size: 0.82rem;
+}
+.error {
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 14px;
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+	font-size: 0.86rem;
+}
+/* kpi strip */
+.kpis {
+	display: grid;
+	/* one row of figures (ECL Narrator layout); a long row scrolls inside itself, the page never does */
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(110px, 1fr);
+	border-top: 1px solid var(--ff-border);
+	border-bottom: 1px solid var(--ff-border);
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+}
+.kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 9px 16px 10px;
+	min-width: 0;
+	border-left: 1px solid var(--ff-border);
+	margin-left: -1px;
+}
+.kpiLabel {
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+/* the version, status or period a headline figure is of, beside its label */
+.kpiTag {
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	font-size: 0.66rem;
+	white-space: nowrap;
+}
+.kpiVal {
+	font-size: clamp(1.3rem, 1.9vw, 1.85rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+	white-space: nowrap;
+}
+.kpiDots {
+	/* the figures in ink, not grey (owner, 18 Nov 2026: "these numbers black, easier to read") */
+	color: var(--ff-title, #1c1c1f);
+	display: inline-block;
+	vertical-align: -2px;
+	margin-right: 4px;
+}
+.kpiUnit {
+	font-size: 0.72rem;
+	font-weight: 500;
+	color: var(--ff-fg-muted);
+	margin-left: 4px;
+	letter-spacing: 0;
+}
+.kpiSub {
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+	/* a comparison ("vs $4.46B budget") reads in full: up to two lines, never cut mid-figure */
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.good {
+	color: var(--ff-ok-text);
+	font-weight: 700;
+}
+.bad {
+	color: var(--ff-bad-text);
+	font-weight: 700;
+}
+/* the same on the violet analysis pop-up: fixed light colours, readable on any palette's accent */
+.goodDark,
+.badDark,
+.flatDark {
+	display: inline-block;
+	margin-top: 3px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	font-weight: 700;
+}
+.goodDark {
+	background: #d4ff3f;
+	color: #0b0b0f;
+}
+.badDark {
+	background: #fff;
+	color: #b42318;
+}
+.flatDark {
+	background: rgba(255, 255, 255, 0.2);
+	color: #fff;
+}
+.flat {
+	color: var(--ff-fg-muted);
+	font-weight: 700;
+}
+.target {
+	display: inline-block;
+	margin-top: 2px;
+	font-size: 0.66rem;
+	font-weight: 700;
+	padding: 1px 7px;
+	border-radius: 999px;
+	width: fit-content;
+}
+.targetMet {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.targetMissed {
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+}
+/* tiles */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-flow: row dense;
+	gap: clamp(16px, 1.8vw, 32px);
+}
+.span2 {
+	grid-column: span 2;
+}
+.span3 {
+	grid-column: span 3;
+}
+.card {
+	background: var(--ff-card);
+	border-radius: 22px;
+	padding: clamp(18px, 1.6vw, 28px) clamp(20px, 1.8vw, 30px) clamp(16px, 1.4vw, 24px);
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(10px, 1.1vh, 14px);
+}
+.cardHead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+}
+.cardTitle {
+	font-size: 1.05rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	margin: 0;
+}
+.cardNote {
+	font-size: 0.78rem;
+	color: var(--ff-fg-muted);
+	margin: 2px 0 0;
+}
+.status {
+	flex: none;
+	font-size: 0.66rem;
+	font-weight: 700;
+	padding: 3px 9px;
+	border-radius: 999px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.status_certified {
+	background: var(--ff-surface-3);
+	color: var(--ff-lime);
+}
+.status_provisional {
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+}
+.cardBody {
+	min-width: 0;
+	flex: 1;
+}
+.cardFoot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 12px;
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+	border-top: 1px solid var(--ff-border);
+	padding-top: 8px;
+}
+.sources {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.ask {
+	font-size: 0.74rem;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.ask:hover {
+	text-decoration: underline;
+}
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+.legend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.legend i {
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	display: inline-block;
+}
+.legendDash {
+	width: 14px !important;
+	height: 0 !important;
+	border-top: 2px dashed;
+	border-radius: 0 !important;
+}
+/* the legend with ticks (owner decision, 19 Nov 2026): a glass box with a thin ink tick, a straight swatch, the name */
+.tLegend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin-bottom: 4px;
+}
+.tItem {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 2px 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 0.74rem;
+	color: var(--ff-fg-2, var(--ff-fg));
+	cursor: pointer;
+	transition: opacity 0.2s var(--ios-ease, ease);
+}
+.tItem[aria-pressed='false'] {
+	opacity: 0.5;
+}
+.tItem:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+.tBox {
+	display: grid;
+	place-items: center;
+	width: 15px;
+	height: 15px;
+	border-radius: 5px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.6));
+	box-shadow:
+		inset 0 0 0 1px rgba(20, 20, 30, 0.12),
+		0 1px 2px rgba(20, 20, 30, 0.08);
+}
+:global([data-theme='dark']) .tBox {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.tItem[aria-pressed='false'] .tBox {
+	box-shadow: inset 0 0 0 1.2px var(--ff-fg-muted);
+}
+.tBox svg {
+	width: 11px;
+	height: 11px;
+	fill: none;
+	stroke: var(--ff-fg);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 14;
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset 0.35s var(--ios-spring, ease);
+}
+.tItem[aria-pressed='false'] .tBox svg {
+	stroke-dashoffset: 14;
+}
+.tLine {
+	display: inline-block;
+	width: 16px;
+	height: 0;
+	border-top-width: 2px;
+}
+.tBand {
+	display: inline-block;
+	width: 14px;
+	height: 8px;
+	border-radius: 2px;
+	opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+	.tBox svg {
+		transition: none;
+	}
+}
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+	font-family: var(--ff-font);
+}
+.empty {
+	font-size: 0.82rem;
+	color: var(--ff-fg-muted);
+	padding: 16px 0;
+}
+.tip {
+	position: absolute;
+	pointer-events: none;
+	/* the original hover card: white on near-black with a lime title, readable on light and dark pages */
+	background: #0b0b0f;
+	color: #fff;
+	border-radius: 9px;
+	padding: 5px 9px;
+	font-size: 0.7rem;
+	line-height: 1.4;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+	white-space: nowrap;
+	z-index: 5;
+	transform: translate(-50%, calc(-100% - 10px));
+}
+.tip b {
+	color: var(--ff-lime);
+	display: block;
+	margin-bottom: 2px;
+}
+.chartWrap {
+	position: relative;
+}
+/* bars, waterfall, balance: rows */
+.rows {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.8rem;
+}
+.rowLabel {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.track {
+	position: relative;
+	height: 18px;
+}
+.bar {
+	position: absolute;
+	top: 2px;
+	height: 14px;
+	border-radius: 6px;
+	background: var(--ff-bar, var(--ff-violet));
+}
+.barPrev {
+	position: absolute;
+	top: -1px;
+	width: 2px;
+	height: 20px;
+	background: var(--ff-ink-series);
+	border-radius: 1px;
+}
+.zero {
+	position: absolute;
+	top: -3px;
+	bottom: -3px;
+	width: 1px;
+	background: var(--ff-track);
+}
+.rowVal {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	font-weight: 600;
+}
+.rowVal small {
+	font-weight: 600;
+	margin-left: 6px;
+	font-size: 0.68rem;
+}
+.wfEnd {
+	background: var(--ff-ink-series);
+}
+.wfUp {
+	background: var(--ff-ok-fill);
+}
+.wfDown {
+	background: var(--ff-bad-fill);
+}
+.check {
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+	margin-top: 4px;
+}
+.balance {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.balanceHead {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.8rem;
+	font-weight: 600;
+	margin-bottom: 5px;
+}
+.balanceBar {
+	display: flex;
+	height: 26px;
+	border-radius: 8px;
+	overflow: hidden;
+	gap: 2px;
+}
+.balanceBar span {
+	min-width: 3px;
+}
+/* heatmap */
+.heat {
+	display: grid;
+	gap: 3px;
+	font-size: 0.68rem;
+}
+.heatCell {
+	border-radius: 5px;
+	min-height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+.heatHead {
+	color: var(--ff-fg-muted);
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.heatRow {
+	color: var(--ff-fg);
+	/* a long row name (an entity, a peer) wraps onto a second line instead of being cut off */
+	white-space: normal;
+	overflow-wrap: anywhere;
+	line-height: 1.2;
+	padding-right: 6px;
+	display: flex;
+	align-items: center;
+}
+.heatScroll {
+	overflow-x: auto;
+}
+/* events */
+.events {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.event {
+	display: grid;
+	grid-template-columns: 82px 12px minmax(0, 1fr);
+	gap: 8px;
+	font-size: 0.8rem;
+	align-items: start;
+}
+.eventDate {
+	color: var(--ff-fg-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	margin-top: 4px;
+	background: var(--ff-lavender);
+}
+.dot_bad {
+	background: var(--ff-bad-fill);
+}
+.eventTitle {
+	font-weight: 600;
+}
+.eventDetail {
+	color: var(--ff-fg-muted);
+}
+/* table */
+.tableWrap {
+	overflow-x: auto;
+}
+/* a long table on a dashboard card scrolls inside its own box, never the page (fit and scroll, CLAUDE.md) */
+.cardBody .tableWrap {
+	max-height: clamp(220px, 42vh, 460px);
+	overflow: auto;
+}
+.cardBody .tableWrap thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--ff-card);
+}
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+.table th {
+	text-align: left;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+	padding: 4px 8px 6px 0;
+	border-bottom: 1px solid var(--ff-border);
+	white-space: nowrap;
+}
+.table td {
+	padding: 6px 8px 6px 0;
+	border-bottom: 1px solid var(--ff-border);
+	white-space: nowrap;
+}
+.num {
+	text-align: right !important;
+}
+/* methodology */
+.method {
+	border-top: 1px solid var(--ff-border);
+	padding-top: 10px;
+	font-size: 0.8rem;
+}
+.method summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.methodGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 10px;
+	margin-top: 10px;
+}
+.methodItem {
+	background: var(--ff-card);
+	border-radius: 14px;
+	padding: 10px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	font-size: 0.76rem;
+}
+.methodItem b {
+	font-size: 0.82rem;
+}
+.dataset {
+	margin-top: 10px;
+	color: var(--ff-fg-muted);
+	font-size: 0.74rem;
+}
+.skeleton {
+	background: linear-gradient(
+		90deg,
+		var(--ff-surface-3) 0%,
+		var(--ff-surface-2) 50%,
+		var(--ff-surface-3) 100%
+	);
+	background-size: 200% 100%;
+	animation: shimmer 1.3s infinite;
+	border-radius: 22px;
+	min-height: 260px;
+}
+@keyframes shimmer {
+	from {
+		background-position: 200% 0;
+	}
+	to {
+		background-position: -200% 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.skeleton {
+		animation: none;
+	}
+}
+@media (max-width: 1100px) {
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.span3 {
+		grid-column: span 2;
+	}
+}
+@media (max-width: 760px) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.span2,
+	.span3 {
+		grid-column: auto;
+	}
+	.kpis {
+		grid-auto-flow: row;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.row {
+		grid-template-columns: minmax(0, 34%) minmax(0, 1fr) auto;
+		gap: 6px;
+	}
+}
+
+/* ---------------------------------------------------------------- your own dashboards */
+.cardHeadText {
+	min-width: 0;
+	flex: 1;
+}
+.aiBadge {
+	display: inline-block;
+	font-size: 0.64rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--ff-violet);
+	color: var(--ff-on-accent, #fff);
+	margin-right: 2px;
+}
+.sqlBox {
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+	min-width: 0;
+}
+.sqlBox summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.sqlBox pre {
+	margin: 6px 0 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-border);
+	color: var(--ff-fg);
+	font-size: 0.72rem;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	max-height: 240px;
+	overflow: auto;
+}
+.editBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.btn,
+.btnDark,
+.btnAi,
+.btnDanger,
+.btnDangerGhost,
+.switch {
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 600;
+	padding: 8px 15px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	cursor: pointer;
+	white-space: nowrap;
+}
+.btn:hover {
+	background: var(--ff-card);
+}
+.btnDark {
+	background: var(--ff-solid);
+	border-color: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.btnAi {
+	background: var(--ff-violet);
+	border-color: var(--ff-violet);
+	color: var(--ff-on-accent, #fff);
+}
+.btnDanger {
+	background: var(--ff-bad-fill);
+	border-color: var(--ff-bad-fill);
+	color: #fff;
+}
+.btnDangerGhost {
+	color: var(--ff-bad-text);
+	border-color: var(--ff-bad-border);
+}
+.btn:disabled,
+.btnDark:disabled,
+.btnAi:disabled,
+.btnDanger:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+.switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.switch i {
+	position: relative;
+	width: 30px;
+	height: 18px;
+	border-radius: 999px;
+	background: var(--ff-track);
+	transition: background 0.15s;
+	flex: none;
+}
+.switch i::after {
+	content: '';
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--ff-surface);
+	transition: transform 0.15s;
+}
+.switch[aria-checked='true'] i {
+	background: var(--ff-violet);
+}
+.switch[aria-checked='true'] i::after {
+	transform: translateX(12px);
+}
+.btn:focus-visible,
+.btnDark:focus-visible,
+.btnAi:focus-visible,
+.btnDanger:focus-visible,
+.btnDangerGhost:focus-visible,
+.switch:focus-visible,
+.switchArrow:focus-visible,
+.switchNew:focus-visible,
+.switchDash:focus-visible,
+.switchPill:focus-visible,
+.toolBtn:focus-visible,
+.libItem:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible {
+	outline: 2px solid var(--ff-violet);
+	outline-offset: 2px;
+}
+.cardEditing {
+	box-shadow: inset 0 0 0 1px var(--ff-lavender);
+}
+.tileTools {
+	flex: none;
+	display: flex;
+	gap: 4px;
+}
+.toolBtn {
+	font: inherit;
+	font-size: 0.85rem;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	cursor: pointer;
+	display: inline-grid;
+	place-items: center;
+}
+.toolBtn:hover:not(:disabled) {
+	border-color: var(--ff-violet);
+	color: var(--ff-accent-text);
+}
+.toolBtn:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.emptyCard {
+	background: var(--ff-card);
+	border-radius: 22px;
+	padding: 22px 22px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+/* dialogs */
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 60;
+	background: rgba(11, 11, 15, 0.38);
+	display: grid;
+	place-items: center;
+	padding: 12px;
+	overflow-y: auto;
+}
+.dialog {
+	width: min(460px, 100%);
+	max-height: calc(var(--ff-dvh) - 24px);
+	overflow: auto;
+	background: var(--ff-surface);
+	border-radius: 22px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+	padding: 20px 22px;
+	color: var(--ff-fg);
+	font-family: var(--ff-font);
+	box-sizing: border-box;
+}
+.dialogWide {
+	width: min(980px, 100%);
+}
+.dialogForm {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+.dialogEyebrow {
+	margin: 0;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--ff-accent-text);
+}
+.dialogTitle {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+.dialogText {
+	margin: 0;
+	font-size: 0.82rem;
+	color: var(--ff-fg-muted);
+	line-height: 1.45;
+}
+.dialogActions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+.fieldLabel {
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+}
+.input,
+.textarea {
+	font: inherit;
+	font-size: 0.92rem;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 14px;
+	border-radius: 14px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-input);
+	color: var(--ff-fg);
+}
+.textarea {
+	resize: vertical;
+	min-height: 76px;
+}
+.libLayout {
+	display: grid;
+	grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+	gap: 14px;
+	align-items: start;
+}
+.libSide {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+.libSide .select {
+	width: 100%;
+}
+.libList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 52vh;
+	overflow-y: auto;
+}
+.libItem {
+	font: inherit;
+	width: 100%;
+	text-align: left;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	padding: 8px 12px;
+	border-radius: 14px;
+	border: 1px solid transparent;
+	background: var(--ff-card);
+	color: var(--ff-fg);
+	cursor: pointer;
+}
+.libItem b {
+	font-size: 0.84rem;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.libItem span {
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+}
+.libItemOn {
+	border-color: var(--ff-violet);
+	background: var(--ff-accent-soft);
+}
+.libPreview {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+.previewWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+.previewCard {
+	grid-column: auto;
+}
+@media (max-width: 760px) {
+	.libLayout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.libList {
+		max-height: 30vh;
+	}
+	.dialog {
+		padding: 16px;
+	}
+}
+
+/* ---------------------------------------------------------------- the dashboard switcher */
+.switchRow {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+.switcher {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	max-width: min(100%, 760px);
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--ff-glass);
+	-webkit-backdrop-filter: saturate(180%) blur(18px);
+	backdrop-filter: saturate(180%) blur(18px);
+	border: 1px solid var(--ff-border);
+	box-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.3),
+		0 8px 28px rgba(0, 0, 0, 0.3);
+}
+.switchArrow,
+.switchNew {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border-radius: 50%;
+	border: 0;
+	background: var(--ff-surface-2);
+	color: var(--ff-fg);
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		transform 0.15s;
+}
+.switchArrow:hover:not(:disabled),
+.switchNew:hover {
+	background: var(--ff-surface-3);
+}
+.switchArrow:active:not(:disabled),
+.switchNew:active {
+	transform: scale(0.94);
+}
+.switchArrow:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.switchNew {
+	width: 42px;
+	height: 42px;
+	background: var(--ff-glass);
+	-webkit-backdrop-filter: saturate(180%) blur(18px);
+	backdrop-filter: saturate(180%) blur(18px);
+	border: 1px solid var(--ff-border);
+	box-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.3),
+		0 8px 28px rgba(0, 0, 0, 0.3);
+}
+.switchTrack {
+	list-style: none;
+	margin: 0;
+	padding: 0 6px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+.switchDashItem {
+	/* the width makes the dash count in the capsule's own size; the dashes give way before the name does */
+	flex: 0 8 20px;
+	width: 20px;
+	min-width: 6px;
+	display: flex;
+}
+.switchPillItem {
+	flex: 0 1 auto;
+	min-width: 56px;
+	display: flex;
+}
+.switchDash {
+	flex: 1;
+	height: 28px;
+	display: flex;
+	align-items: center;
+	border-radius: 999px;
+	cursor: pointer;
+}
+.switchDash::before {
+	content: '';
+	display: block;
+	width: 100%;
+	height: 4px;
+	border-radius: 999px;
+	background: var(--ff-track);
+	transition:
+		background 0.15s,
+		height 0.15s;
+}
+.switchDashOwn::before {
+	background: #7f95e0;
+}
+.switchDash:hover::before {
+	height: 6px;
+	background: #8e8e93;
+}
+.switchDashOwn:hover::before {
+	background: #5f78d4;
+}
+.switchPill {
+	min-width: 0;
+	max-width: 240px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	padding: 7px 14px;
+	border-radius: 999px;
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+	font-size: 0.84rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+}
+@media (max-width: 480px) {
+	.switchTrack {
+		gap: 3px;
+		padding: 0 3px;
+	}
+	.switchPill {
+		padding: 6px 11px;
+		font-size: 0.8rem;
+	}
+	.switchArrow {
+		width: 30px;
+		height: 30px;
+	}
+	.switchNew {
+		width: 38px;
+		height: 38px;
+	}
+}
+
+/* the person's own dashboards fold into "⋯" on a phone (audit F10): the bar keeps the organisation's dashes and the
+   current pill, the rest opens as a glass list under the bar */
+.switcher {
+	position: relative;
+}
+.switchMoreWrap {
+	display: none;
+	flex: none;
+}
+.switchMore {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--ff-fg);
+	cursor: pointer;
+}
+.switchMore[aria-expanded='true'] {
+	background: rgba(127, 127, 140, 0.16);
+}
+.switchMore:focus-visible {
+	outline: 2px solid var(--ff-fg);
+	outline-offset: 2px;
+}
+.switchSheet {
+	position: absolute;
+	z-index: 45;
+	top: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(320px, calc(100vw - 32px));
+	max-height: min(60dvh, 420px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	list-style: none;
+	margin: 0;
+	padding: 6px;
+	border-radius: 22px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(246, 246, 248, 0.8));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid rgba(255, 255, 255, 0.92);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 22px 44px -22px rgba(20, 20, 30, 0.32);
+}
+:global([data-theme='dark']) .switchSheet {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.92), rgba(30, 32, 36, 0.88));
+	border-color: rgba(255, 255, 255, 0.09);
+}
+.switchSheet a {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 1px;
+	min-height: 44px;
+	padding: 6px 12px;
+	border-radius: 14px;
+	color: var(--ff-fg);
+	font-size: 0.86rem;
+	text-decoration: none;
+}
+.switchSheet a span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.switchSheet a small {
+	color: var(--ff-fg-muted);
+	font-size: 0.72rem;
+}
+.switchSheet a:hover,
+.switchSheet a:focus-visible {
+	background: rgba(127, 127, 140, 0.12);
+	outline: none;
+}
+@media (max-width: 640px) {
+	.switchFoldable {
+		display: none;
+	}
+	.switchMoreWrap {
+		display: flex;
+	}
+}
+
+/* touch screens (audit F10 + M2): every control in the bar and the header pills get a 44 px tap area; the dashes keep
+   their thin line and gain the height around it */
+@media (pointer: coarse) {
+	.switchArrow,
+	.switchMore,
+	.switchNew {
+		width: 44px;
+		height: 44px;
+	}
+	.switchTrack {
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.switchTrack::-webkit-scrollbar {
+		display: none;
+	}
+	.switchDashItem {
+		flex: 0 0 24px;
+		width: 24px;
+		min-width: 24px;
+	}
+	.switchDash {
+		height: 44px;
+	}
+	.switchPill {
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
+		max-width: 52vw;
+	}
+	.select,
+	.pill,
+	.pillOn {
+		min-height: 44px;
+	}
+}
+
+/* ---------------------------------------------------------------- forecast tiles */
+.aiTag {
+	display: inline-block;
+	font-size: 0.66rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--ff-info-soft);
+	color: var(--ff-info-text);
+}
+/* the forecast widget sits inside the tile: the tile carries the title, so the widget's own frame and head step back */
+.forecastBody > article {
+	border: 0;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+}
+.forecastBody > article > div:first-child {
+	display: none;
+}
+.fieldRow {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+/* the tile's "✦ Analyse" pill, as on the bank's dashboard: opens the tile large with the AI analysis */
+.analyse {
+	flex: none;
+	border: 0;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 600;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--ff-surface);
+	color: var(--ff-accent-text);
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+.analyse:hover,
+.analyse:focus-visible {
+	background: var(--ff-violet, var(--ff-accent));
+	color: var(--ff-on-accent, #fff);
+	outline: none;
+}
+
+/* donut, pair bars and radar: the look of the credit-risk dashboard's charts */
+.tipDot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	margin-right: 5px;
+}
+.donutWrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	flex-wrap: wrap;
+}
+.donut {
+	width: min(200px, 100%);
+	height: auto;
+	aspect-ratio: 1;
+	flex: none;
+	font-family: var(--ff-font);
+}
+.donut circle {
+	transition: opacity 0.15s;
+}
+.donutBig {
+	font-size: 22px;
+	font-weight: 500;
+	fill: var(--ff-ink, var(--ff-fg));
+}
+.donutSmall {
+	font-size: 8.5px;
+	letter-spacing: 0.08em;
+	fill: var(--ff-muted, var(--ff-fg-muted));
+}
+.donutSide {
+	min-width: 0;
+	flex: 1 1 160px;
+	max-width: 280px;
+}
+.donutList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+	font-size: 0.82rem;
+}
+.donutList li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-rows: auto auto;
+	column-gap: 6px;
+	align-items: center;
+}
+.donutList li > span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.donutList i {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+.donutList b {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	justify-self: end;
+	padding-left: 8px;
+}
+.donutList em {
+	grid-column: 2 / 4;
+	font-style: normal;
+	font-size: 0.72rem;
+	color: var(--ff-muted, var(--ff-fg-muted));
+	font-variant-numeric: tabular-nums;
+}
+.pairBars {
+	display: grid;
+	row-gap: 5px;
+	margin-top: 8px;
+}
+.pairRow {
+	display: grid;
+	grid-template-columns: minmax(70px, 34%) minmax(0, 1fr);
+	align-items: center;
+	gap: 10px;
+	min-height: 26px;
+}
+.pairLabel {
+	font-size: 0.78rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.pairTrack {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	height: 18px;
+	min-width: 0;
+}
+.pairSeg {
+	height: 100%;
+	border-radius: 5px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	min-width: 14px;
+	overflow: hidden;
+}
+.pairSeg em,
+.pairTotal {
+	font-style: normal;
+	font-size: 0.68rem;
+	font-weight: 600;
+	padding: 0 5px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.onViolet {
+	color: var(--ff-on-accent, #fff);
+}
+.onInk {
+	/* light text on the ink bar in the light theme, dark text on the light "ink" of the dark theme */
+	color: var(--ff-surface, #fff);
+}
+.onSlate {
+	color: #1c1c1f;
+}
+.pairTotal {
+	color: var(--ff-muted, var(--ff-fg-muted));
+	padding-left: 6px;
+}
+.pairDelta {
+	font-size: 0.68rem;
+	white-space: nowrap;
+}
+.radarLabel {
+	font-size: 11px;
+	fill: var(--ff-muted, var(--ff-fg-muted));
+}
+.radarPct {
+	font-weight: 700;
+	fill: var(--ff-ink, var(--ff-fg));
+}
+.radarGood,
+.radarBad,
+.radarFlat {
+	font-size: 10px;
+	font-weight: 700;
+}
+.radarGood {
+	fill: var(--ff-good, var(--ff-ok-text));
+}
+.radarBad {
+	fill: var(--ff-bad, var(--ff-bad-text));
+}
+.radarFlat {
+	fill: var(--ff-muted, var(--ff-fg-muted));
+}
+@media (max-width: 480px) {
+	.donut {
+		width: min(170px, 100%);
+	}
+	.donutSide {
+		max-width: none;
+	}
+	.pairSeg em {
+		font-size: 0.62rem;
+		padding: 0 3px;
+	}
+}
+
+/* verdict badges next to the title (e.g. Coverage band, Risk level), as on the bank's dashboard */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	border-radius: 999px;
+	padding: 3px 10px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.badgeLabel {
+	font-weight: 400;
+	opacity: 0.8;
+}
+.badgeLime {
+	background: var(--ff-lime);
+	color: #0b0b0f;
+}
+/* the original ink badge: lime on near-black, in both themes */
+.badgeInk {
+	background: #0b0b0f;
+	color: var(--ff-lime);
+}
+.badgeViolet {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+}
+
+.badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+/* ---------------------------------------------------------------- tabs (prediction pages) */
+.tabs {
+	display: flex;
+	gap: 4px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	padding-bottom: 2px;
+}
+.tabs::-webkit-scrollbar {
+	display: none;
+}
+.tab,
+.tabOn {
+	flex: none;
+	font: inherit;
+	font-size: 0.86rem;
+	font-weight: 500;
+	padding: 7px 14px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	white-space: nowrap;
+	text-decoration: none;
+}
+.tab:hover {
+	color: var(--ff-fg);
+	background: var(--ff-hover-bg);
+}
+.tabOn {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+	font-weight: 600;
+}
+.tab:focus-visible,
+.tabOn:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- columns and exposures (the original ECL look) */
+.cols {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 8px;
+	height: 230px;
+	margin-top: 8px;
+}
+.col {
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+}
+.colTrack {
+	flex: 1;
+	min-height: 0;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 4px;
+}
+.colVal {
+	font-size: 0.66rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.colFill {
+	width: 100%;
+	max-width: 30px;
+	border-radius: 8px;
+}
+.colLabel {
+	font-size: 0.7rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+	text-align: center;
+	line-height: 1.15;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 100%;
+}
+.colDelta {
+	font-size: 0.58rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	white-space: nowrap;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: clip;
+}
+.stage2,
+.stage3 {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	height: 18px;
+	border-radius: 999px;
+	font-size: 0.64rem;
+	font-weight: 700;
+	margin-inline-end: 7px;
+	color: var(--ff-fg);
+	background: var(--ff-col, var(--ff-track));
+}
+.stage3 {
+	background: var(--ff-series-1, var(--ff-ink-series));
+	color: var(--ff-surface, #fff);
+}
+.onPale {
+	color: var(--ff-fg);
+}
+.eclValue {
+	flex: none;
+	color: var(--ff-ink, var(--ff-fg));
+	font-size: 0.72rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	margin-inline-start: 6px;
+	white-space: nowrap;
+}
+.limeChip {
+	flex: none;
+	background: var(--ff-lime);
+	color: #0b0b0f;
+	border-radius: 6px;
+	padding: 1px 6px;
+	font-size: 0.68rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	margin-inline-start: 4px;
+	white-space: nowrap;
+}
+.wasTag {
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+	margin-inline-start: 6px;
+	white-space: nowrap;
+}
+
+.pills[hidden] {
+	display: none;
+}
+
+/* ---------------------------------------------------------------- dashboard tabs (ECL Narrator layout, CLAUDE.md) */
+.tabsRow {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid var(--ff-border);
+	min-width: 0;
+}
+.tabs {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+	display: none;
+}
+.tab,
+.tabOn {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.84rem;
+	font-weight: 600;
+	border-radius: 999px;
+	padding: 7px 15px;
+	max-width: 260px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-decoration: none;
+	color: var(--ff-fg-muted);
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+.tab:hover {
+	color: var(--ff-fg);
+	background: var(--ff-card);
+}
+.tabOn {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.tabOwnDot {
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--ff-accent);
+}
+.tabAdd {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+	cursor: pointer;
+}
+.tabAdd:hover {
+	background: var(--ff-accent-deep);
+}
+.tab:focus-visible,
+.tabOn:focus-visible,
+.tabAdd:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+
+/* the header line beside the title: organisation, compared period, status badges */
+.titleRow {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	min-width: 0;
+}
+.metaLine {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	font-size: 0.88rem;
+}
+.metaOrg {
+	font-weight: 600;
+	color: var(--ff-fg);
+}
+.metaMuted {
+	color: var(--ff-fg-muted);
+}
+/* a version or basis badge on the line under a module dashboard's title: neutral, the accent stays free */
+.metaBadge,
+.metaBadgeInk {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 11px;
+	border-radius: 999px;
+	font-size: 0.76rem;
+	font-weight: 500;
+	white-space: nowrap;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+}
+.metaBadgeInk {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+	border-color: transparent;
+}
+/* a status that qualifies the figures (an open close: the last month is preliminary) */
+.metaBadgeWarn {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 11px;
+	border-radius: 999px;
+	font-size: 0.76rem;
+	font-weight: 500;
+	white-space: nowrap;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-bad-text, #b42318);
+	color: var(--ff-bad-text, #b42318);
+}
+.badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 11px;
+	border-radius: 999px;
+	font-size: 0.76rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.badge_violet {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+}
+.badge_lime {
+	background: var(--ff-lime);
+	color: #0b0b0f;
+}
+.badge_ink {
+	background: #0b0b0f;
+	color: var(--ff-lime);
+}
+.badge_soft {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+}
+
+/* ---------------------------------------------------------------- the glass look on the dashboards (with Home's top
+   bar: one grey ground, frosted cards with a white edge, squircle corners, light figures, glass pills) */
+:global(body:has(.ff-topbar-glass)) .page {
+	--g-top: rgba(255, 255, 255, 0.66);
+	--g-bottom: rgba(255, 255, 255, 0.42);
+	--g-edge: rgba(255, 255, 255, 0.85);
+	--g-well: rgba(255, 255, 255, 0.8);
+	--g-shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 22px 44px -22px rgba(20, 20, 30, 0.22);
+	--g-shadow-sm: 0 1px 1px rgba(20, 20, 30, 0.04), 0 10px 22px -12px rgba(20, 20, 30, 0.22);
+	--ff-card: transparent;
+	background: transparent;
+	font-family: 'Helvetica Neue', var(--font-ff), 'Inter Tight', Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+:global([data-theme='dark'] body:has(.ff-topbar-glass)) .page {
+	--g-top: rgba(46, 48, 54, 0.62);
+	--g-bottom: rgba(30, 32, 36, 0.5);
+	--g-edge: rgba(255, 255, 255, 0.09);
+	--g-well: rgba(58, 60, 67, 0.62);
+	--g-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+	--g-shadow-sm: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+:global(body:has(.ff-topbar-glass)) .card,
+:global(body:has(.ff-topbar-glass)) .kpis,
+:global(body:has(.ff-topbar-glass)) .skeleton {
+	background: linear-gradient(180deg, var(--g-top), var(--g-bottom));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid var(--g-edge);
+	box-shadow:
+		inset 0 1px 0 var(--g-edge),
+		var(--g-shadow);
+	border-radius: 28px;
+}
+:global(body:has(.ff-topbar-glass)) .card {
+	padding: 20px 22px 18px;
+	gap: 10px;
+}
+:global(body:has(.ff-topbar-glass)) .kpis {
+	padding: 4px 6px;
+}
+:global(body:has(.ff-topbar-glass)) .kpi {
+	padding: 12px 18px 13px;
+	border-left-color: rgba(127, 127, 140, 0.14);
+}
+:global(body:has(.ff-topbar-glass)) .kpi:first-child {
+	border-left-color: transparent;
+}
+:global(body:has(.ff-topbar-glass)) .kpiLabel {
+	font-size: 0.76rem;
+}
+:global(body:has(.ff-topbar-glass)) .kpiVal {
+	font-weight: 300;
+	font-size: clamp(1.45rem, 2.1vw, 2.1rem);
+	letter-spacing: -0.035em;
+}
+:global(body:has(.ff-topbar-glass)) .cardTitle {
+	font-weight: 400;
+	font-size: 1.08rem;
+	letter-spacing: -0.015em;
+}
+:global(body:has(.ff-topbar-glass)) .h1 {
+	font-weight: 400;
+	letter-spacing: -0.04em;
+}
+:global(body:has(.ff-topbar-glass)) .analyse,
+:global(body:has(.ff-topbar-glass)) .select,
+:global(body:has(.ff-topbar-glass)) .pills {
+	background-color: var(--g-well);
+	border: 1px solid var(--g-edge);
+	box-shadow:
+		inset 0 1px 0 var(--g-edge),
+		var(--g-shadow-sm);
+}
+:global(body:has(.ff-topbar-glass)) .analyse {
+	padding: 6px 12px;
+	font-weight: 500;
+}
+:global(body:has(.ff-topbar-glass)) .method {
+	border-top: 0;
+	padding: 14px 18px;
+	border-radius: 24px;
+	background: linear-gradient(180deg, var(--g-top), var(--g-bottom));
+	border: 1px solid var(--g-edge);
+}
+:global(body:has(.ff-topbar-glass)) .methodItem {
+	background: var(--g-well);
+	border: 1px solid var(--g-edge);
+	border-radius: 18px;
+}
+@supports (corner-shape: squircle) {
+	:global(body:has(.ff-topbar-glass)) .card,
+	:global(body:has(.ff-topbar-glass)) .skeleton {
+		border-radius: 46px;
+		corner-shape: squircle;
+	}
+	:global(body:has(.ff-topbar-glass)) .kpis {
+		border-radius: 36px;
+		corner-shape: squircle;
+	}
+}
+
+/* the dashboard toggle bar in the glass look (Home's look on the dashboards): a frosted bar with a white edge and
+   a long soft shadow, round glass arrows, the current dashboard a raised white pill with a pink dot, light dashes */
+:global(body:has(.ff-topbar-glass)) .switcher,
+:global(body:has(.ff-topbar-glass)) .switchNew {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 1px 2px rgba(20, 20, 30, 0.04),
+		0 22px 44px -22px rgba(20, 20, 30, 0.28);
+}
+:global(body:has(.ff-topbar-glass)) .switcher {
+	padding: 5px;
+}
+:global(body:has(.ff-topbar-glass)) .switchArrow {
+	background: rgba(255, 255, 255, 0.85);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 6px 14px -8px rgba(20, 20, 30, 0.3);
+	color: #1c1c1f;
+}
+:global(body:has(.ff-topbar-glass)) .switchNew {
+	color: #1c1c1f;
+	font-weight: 300;
+}
+:global(body:has(.ff-topbar-glass)) .switchPill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: #ffffff;
+	color: #1c1c1f;
+	font-weight: 500;
+	padding: 8px 16px;
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 8px 18px -10px rgba(20, 20, 30, 0.35);
+}
+:global(body:has(.ff-topbar-glass)) .switchPill::before {
+	content: '';
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--ff-accent);
+	flex: none;
+}
+:global(body:has(.ff-topbar-glass)) .switchDash::before {
+	height: 3px;
+	background: rgba(28, 28, 31, 0.16);
+}
+:global(body:has(.ff-topbar-glass)) .switchDashOwn::before {
+	background: var(--ff-accent-pale);
+}
+:global(body:has(.ff-topbar-glass)) .switchDash:hover::before {
+	background: rgba(28, 28, 31, 0.4);
+}
+:global([data-theme='dark'] body:has(.ff-topbar-glass)) .switcher,
+:global([data-theme='dark'] body:has(.ff-topbar-glass)) .switchNew {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.75), rgba(30, 32, 36, 0.65));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 22px 44px -22px rgba(0, 0, 0, 0.6);
+	color: #f1f2f4;
+}
+:global([data-theme='dark'] body:has(.ff-topbar-glass)) .switchArrow,
+:global([data-theme='dark'] body:has(.ff-topbar-glass)) .switchPill {
+	background: rgba(78, 81, 90, 0.9);
+	border-color: rgba(255, 255, 255, 0.1);
+	color: #f1f2f4;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+:global([data-theme='dark'] body:has(.ff-topbar-glass)) .switchDash::before {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+/* a hoverable chart row: the row lifts into a soft highlight while the tooltip shows its figures */
+.hoverRow {
+	border-radius: 10px;
+	margin-inline: -6px;
+	padding-inline: 6px;
+	cursor: default;
+	transition: background-color 0.25s var(--ios-ease, ease);
+}
+.hoverRow:hover {
+	background: rgba(127, 127, 140, 0.1);
+}
+
+/* a retired legacy screen (LegacyFpaGate) */
+.retired {
+	max-width: 560px;
+	margin: 12vh auto 0;
+	padding: 0 16px;
+}
+.retiredEyebrow {
+	/* sentence case: no ALL-CAPS labels (frontier design system) */
+	font-size: 13px;
+	color: var(--muted, #6b7280);
+	margin: 0 0 8px;
+}
+.retiredTitle {
+	font-size: 26px;
+	line-height: 1.2;
+	margin: 0 0 12px;
+}
+.retiredText {
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--muted, #4b5563);
+	margin: 0 0 20px;
+}
+.retiredActions {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+.retiredActions a {
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* the fit grid (owner, 18 Nov 2026: "below the KPIs a grid you do not see; the widgets fit in it, with room to the
+   edges; I never want to scroll"): the page is exactly the screen below the top bar; the header and KPI row keep
+   their height; the grid takes the rest in rows of the dashboard's fractions on 12 columns. A tile clips nothing it
+   needs: its body fills the tile and a chart takes the tile's height. */
+.fitPage {
+	height: calc(var(--ff-dvh) - 76px);
+	overflow: hidden;
+}
+.fitBody {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.fitGrid {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(12px, 1.2vw, 22px);
+	margin-top: clamp(10px, 1.4vh, 18px);
+}
+.fitRow > * {
+	grid-column: auto !important;
+}
+.fitRow {
+	flex-basis: 0;
+	min-height: 0;
+	display: grid;
+	gap: inherit;
+	gap: clamp(12px, 1.2vw, 22px);
+}
+.fitCard {
+	min-height: 0;
+	overflow: hidden;
+	padding: clamp(12px, 1.1vw, 20px) clamp(14px, 1.2vw, 22px);
+	gap: clamp(6px, 0.8vh, 10px);
+	transition:
+		transform 0.45s var(--ios-spring),
+		box-shadow 0.45s var(--ios-spring);
+}
+.fitCard:hover {
+	transform: translateY(-2px);
+}
+.fitCard .cardBody {
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+}
+.fitCard .cardNote {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.chartFit {
+	height: 100%;
+	overflow: hidden;
+}
+/* on the fit grid a chart's footnote (axis start, colour key) lives in its Analyse pop-up */
+.fitCard .check {
+	display: none;
+}
+/* fit density: a tile on the fit grid keeps its head to one line and its rows close together, sized by the screen's
+   height, so a laptop (1366 × 768) shows every row without a scroll and without tiny type */
+.fitCard .cardHead {
+	align-items: center;
+}
+.fitCard .cardHeadText {
+	min-width: 0;
+}
+.fitCard .cardTitle {
+	font-size: clamp(0.86rem, 1.7vh, 1.02rem);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.fitCard .cardNote {
+	font-size: clamp(0.68rem, 1.35vh, 0.78rem);
+}
+.fitCard .analyse {
+	flex: none;
+	padding: 3px 10px;
+	font-size: 0.72rem;
+}
+.fitCard .table {
+	font-size: clamp(0.7rem, 1.4vh, 0.8rem);
+}
+.fitCard .table th {
+	padding: 2px 6px 3px 0;
+}
+.fitCard .table td {
+	padding: clamp(2px, 0.45vh, 6px) 6px clamp(2px, 0.45vh, 6px) 0;
+}
+.fitCard .rows {
+	gap: clamp(2px, 0.5vh, 7px);
+}
+.fitCard .row {
+	font-size: clamp(0.7rem, 1.4vh, 0.8rem);
+}
+.fitCard .track {
+	height: clamp(12px, 1.8vh, 18px);
+}
+.fitCard .bar {
+	top: 1px;
+	height: calc(100% - 2px);
+}
+.fitCard .heatCell {
+	min-height: clamp(14px, 2.4vh, 24px);
+	font-size: clamp(0.6rem, 1.2vh, 0.68rem);
+}
+.fitCard .heat {
+	gap: 2px;
+}
+/* the operational strip: its title on the left, its figures in one line beside it */
+.fitStrip {
+	flex-direction: row;
+	align-items: center;
+	gap: clamp(14px, 1.6vw, 28px);
+}
+.fitStrip .cardHead {
+	flex: 0 0 auto;
+	max-width: 24%;
+}
+.fitStrip .cardNote {
+	white-space: normal;
+}
+.fitStrip .cardBody {
+	flex: 1;
+	min-width: 0;
+}
+.fitStrip .kpis {
+	border: 0;
+}
+.fitStrip .kpi {
+	padding-block: 2px;
+}
+.fitStrip .kpiVal {
+	font-size: clamp(1rem, 2.2vh, 1.4rem);
+}
+
+/* a short screen (a 13–14-inch laptop, ≤ 920 px tall): a tile's subtitle moves into its Analyse pop-up, the edges
+   come in a little, and the ranked lists show their top three (the rest is in Analyse) */
+@media (max-height: 920px) and (min-width: 1024px) {
+	.fitGrid,
+	.fitRow {
+		gap: clamp(10px, 1vw, 16px);
+		margin-top: 10px;
+	}
+	.fitCard {
+		padding: 10px 14px;
+		gap: 6px;
+	}
+	.fitCard:not(.fitStrip) .cardNote {
+		display: none;
+	}
+	.fitCard .table td {
+		padding-block: 1px;
+	}
+	.fitCard .table tbody tr:nth-child(n + 4) {
+		display: none;
+	}
+	.fitCard .tableAll tbody tr:nth-child(n + 4) {
+		display: table-row;
+	}
+}
+
+/* phones and tablets: the grid becomes a column of cards and the page scrolls as before */
+@media (max-width: 1023px) {
+	.fitPage {
+		height: auto;
+		overflow: visible;
+	}
+	.fitRow {
+		grid-template-columns: minmax(0, 1fr) !important;
+		flex-basis: auto;
+	}
+	.fitCard {
+		overflow: visible;
+	}
+}
+
+/* premium bars and heatmap (owner, 18 Nov 2026, from the reference): a soft rounded track, the zero axis in ink,
+   favourable bars in green and unfavourable in red with a light sheen, values signed and coloured by meaning */
+.rowsDiverging .track {
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 7%, transparent);
+}
+.rowsDiverging .zero {
+	top: -4px;
+	bottom: -4px;
+	width: 2px;
+	background: color-mix(in srgb, var(--ff-fg) 55%, transparent);
+	border-radius: 1px;
+	z-index: 1;
+}
+.rowsDiverging .bar {
+	top: 2px;
+	height: calc(100% - 4px);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 70%, transparent);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	transition: filter 0.25s var(--ios-ease);
+}
+.rowsDiverging .row:hover .bar {
+	filter: brightness(1.08) saturate(1.1);
+}
+.barGood {
+	background: linear-gradient(90deg, #2fb36c, #45cf86) !important;
+}
+.barBad {
+	background: linear-gradient(90deg, #f0705a, #e2484d) !important;
+}
+.rowsDiverging .rowLabel {
+	font-weight: 500;
+}
+.heatCell {
+	border-radius: 8px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	transition:
+		transform 0.35s var(--ios-spring),
+		filter 0.25s var(--ios-ease);
+}
+.heatCell:hover {
+	transform: scale(1.06);
+	filter: saturate(1.25);
+}
+.heatHead {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-weight: 600;
+	font-size: 0.62rem;
+}
+/* tiles on the fit grid fill their space: lists and tables spread over the tile's height, no empty band below */
+.fitCard .cardBody > .rows,
+.fitCard .cardBody > .heatScroll,
+.fitCard .cardBody > .tableWrap {
+	height: 100%;
+}
+/* a column chart takes the card's height, not its fixed 230 px, so its labels stay inside the card */
+.fitCard .cardBody > .cols {
+	height: 100%;
+	margin-top: 0;
+}
+.fitCard .cardBody > .rows {
+	justify-content: space-evenly;
+}
+.fitCard .tableWrap .table {
+	height: 100%;
+}
+.fitCard .heatScroll {
+	display: flex;
+	flex-direction: column;
+}
+.fitCard .heat {
+	flex: 1;
+}
+
+/* the three statements: three soft panels, figures right-aligned, the gap as a coloured chip */
+.stmts {
+	display: grid;
+	gap: clamp(10px, 1vw, 16px);
+	height: 100%;
+	container-type: inline-size;
+}
+/* too narrow for three tables of five columns side by side (the Analyse pop-up's chart card): one under the other,
+   rather than the columns running into the next statement */
+@container (max-width: 760px) {
+	.stmts > .stmt {
+		grid-column: 1 / -1;
+	}
+}
+.stmt {
+	min-width: 0;
+	/* a table never runs over the next statement (clip only sideways, so the card's height is untouched) */
+	overflow-x: clip;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: clamp(8px, 1vh, 14px) clamp(10px, 0.9vw, 16px);
+	border-radius: 18px;
+	background: color-mix(in srgb, var(--ff-fg) 3.5%, transparent);
+	border: 1px solid var(--ff-border);
+	transition:
+		transform 0.45s var(--ios-spring),
+		background 0.25s var(--ios-ease);
+}
+.stmt:hover {
+	transform: translateY(-2px);
+	background: color-mix(in srgb, var(--ff-fg) 5.5%, transparent);
+}
+.stmtTitle {
+	margin: 0;
+	font-size: clamp(0.78rem, 1.5vh, 0.9rem);
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.stmtTable {
+	width: 100%;
+	flex: 1;
+	border-collapse: collapse;
+	font-size: clamp(0.68rem, 1.35vh, 0.78rem);
+	font-variant-numeric: tabular-nums;
+}
+.stmtTable thead th {
+	font-size: 0.6rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+	text-align: right;
+	padding: 0 0 4px 6px;
+	white-space: nowrap;
+}
+.stmtTable tbody th {
+	text-align: left;
+	font-weight: 500;
+	max-width: 0;
+	width: 34%;
+	/* the whole line name, on two lines where the card is narrow (owner: no clipped text) */
+	white-space: normal;
+	line-height: 1.2;
+	hyphens: auto;
+	padding-right: 6px;
+}
+.stmtTable td {
+	text-align: right;
+	padding: 2px 0 2px 6px;
+	white-space: nowrap;
+}
+.stmtTable tbody tr {
+	border-top: 1px solid var(--ff-border);
+}
+.stmtActual {
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.gapChip {
+	display: inline-block;
+	padding: 1px 7px;
+	border-radius: 999px;
+	font-size: 0.66rem;
+	font-weight: 650;
+}
+.gapGood {
+	color: #157347;
+	background: rgba(47, 179, 108, 0.14);
+}
+.gapBad {
+	color: #b42318;
+	background: rgba(226, 72, 77, 0.13);
+}
+.gapOn {
+	color: var(--ff-fg-muted);
+	background: color-mix(in srgb, var(--ff-fg) 6%, transparent);
+}
+@media (max-width: 1023px) {
+	.stmts {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+/* a narrow tile on the fit grid: ✦ Analyse becomes the round ✦ so the title keeps its room; the colour keys and
+   heatmap headings tighten */
+.fitCard {
+	container-type: inline-size;
+}
+@container (max-width: 300px) {
+	.analyseWord {
+		display: none;
+	}
+	.fitCard .analyse {
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		display: inline-grid;
+		place-items: center;
+	}
+}
+.fitCard .heatHead {
+	font-size: 0.56rem;
+	letter-spacing: 0.02em;
+}
+.fitCard .heat {
+	/* the heatmap's own number of columns (it was fixed at 5, Executive's, and broke any other heatmap) */
+	grid-template-columns: minmax(64px, 1fr) repeat(var(--heat-cols, 5), minmax(26px, 1fr)) !important;
+}
+.fitStrip .kpi {
+	padding-top: 0;
+	padding-bottom: 0;
+	justify-content: center;
+}
+
+/* short screens: the three statements' panels tighten their padding and rows */
+@media (max-height: 820px) and (min-width: 1024px) {
+	.stmt {
+		padding: 5px 10px;
+		gap: 0;
+	}
+	.stmtTitle {
+		line-height: 1.2;
+	}
+	.stmtTable td,
+	.stmtTable tbody th {
+		padding-top: 1px;
+		padding-bottom: 1px;
+	}
+	.stmtTable thead th {
+		padding-bottom: 2px;
+	}
+	.gapChip {
+		padding: 0 6px;
+	}
+}
+
+/* the strip on a short screen: the figure and its label only (the sub-line is in Analyse) */
+@media (max-height: 920px) and (min-width: 1024px) {
+	.fitStrip .kpiSub {
+		display: none;
+	}
+	.fitStrip .kpiLabel {
+		font-size: 0.68rem;
+		line-height: 1.2;
+	}
+	.fitStrip .cardHead .cardNote {
+		display: none;
+	}
+}
+
+/* clickable figures and statements: a KPI and a statement panel open their pop-up */
+.kpiOpen,
+.stmtOpen {
+	cursor: pointer;
+	transition:
+		background 0.25s var(--ios-ease),
+		transform 0.45s var(--ios-spring);
+}
+.kpiOpen:hover {
+	background: color-mix(in srgb, var(--ff-accent) 12%, transparent);
+}
+.kpiOpen:focus-visible,
+.stmtOpen:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: -2px;
+}
+
+/* the three statements' monthly breakdown (StatementsWorkspace) */
+.sw {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-width: 0;
+}
+.swTabs {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.swTab,
+.swTabOn {
+	font: inherit;
+	font-size: 0.82rem;
+	padding: 6px 16px;
+	border-radius: 999px;
+	cursor: pointer;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-title);
+	transition: background 0.25s var(--ios-ease);
+}
+.swTab:hover {
+	background: color-mix(in srgb, var(--ff-accent) 18%, var(--ff-surface));
+}
+.swTabOn {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #1c1c1f);
+	border-color: transparent;
+	font-weight: 600;
+}
+.swTop {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+	gap: 14px;
+}
+.swChart,
+.swLines {
+	border-radius: 18px;
+	border: 1px solid var(--ff-border);
+	background: color-mix(in srgb, var(--ff-fg) 3%, transparent);
+	padding: 12px 14px;
+	min-width: 0;
+}
+.swChartHead {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 0.8rem;
+	margin-bottom: 6px;
+}
+.swChartHead b {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-size: 0.74rem;
+}
+.swNote {
+	margin: 4px 0 0;
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+}
+.swLines {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 0.8rem;
+}
+.swLine,
+.swLineOn {
+	font: inherit;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 10px;
+	border-radius: 12px;
+	cursor: pointer;
+	text-align: left;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-title);
+	transition:
+		background 0.25s var(--ios-ease),
+		transform 0.35s var(--ios-spring);
+}
+.swLine:hover {
+	transform: translateX(2px);
+}
+.swLineOn {
+	background: color-mix(in srgb, var(--ff-accent) 30%, var(--ff-surface));
+	border-color: color-mix(in srgb, var(--ff-accent) 60%, transparent);
+	font-weight: 600;
+}
+.swTableWrap {
+	overflow-x: auto;
+	border-radius: 18px;
+	border: 1px solid var(--ff-border);
+}
+.swTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.74rem;
+	font-variant-numeric: tabular-nums;
+}
+.swTable th,
+.swTable td {
+	padding: 4px 8px;
+	text-align: right;
+	white-space: nowrap;
+	border-bottom: 1px solid var(--ff-border);
+}
+.swTable thead th {
+	font-size: 0.66rem;
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.swTable thead small {
+	display: block;
+	font-size: 0.56rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.swTable tbody th {
+	text-align: left;
+}
+.swActualCol {
+	background: color-mix(in srgb, var(--ff-accent) 10%, transparent);
+}
+.swRowOn td,
+.swRowOn th {
+	background: color-mix(in srgb, var(--ff-accent) 16%, transparent);
+}
+.swKind {
+	text-align: left !important;
+	color: var(--ff-fg-muted);
+}
+.swLineTag {
+	font: inherit;
+	font-size: 0.74rem;
+	font-weight: 600;
+	padding: 3px 10px;
+	border-radius: 999px;
+	cursor: pointer;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-title);
+}
+.swEnd {
+	text-align: right;
+}
+.swEnd small {
+	display: block;
+	font-size: 0.64rem;
+	color: var(--ff-fg-muted);
+	margin-top: 2px;
+}
+@media (max-width: 900px) {
+	.swTop {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* D2: the variance tree, the column waterfall, bullets and commentary */
+.tree .row {
+	border-radius: 8px;
+	padding: 1px 4px;
+	transition: background 0.2s var(--ios-ease);
+}
+.tree .row:hover {
+	background: color-mix(in srgb, var(--ff-fg) 5%, transparent);
+}
+.treeTop {
+	font-weight: 650;
+}
+.treeTop .rowLabel {
+	color: var(--ff-title);
+}
+.treeCaret {
+	display: inline-block;
+	width: 12px;
+	color: var(--ff-fg-muted);
+}
+.wfCol rect {
+	transition: filter 0.2s var(--ios-ease);
+}
+.wfCol:hover rect {
+	filter: brightness(1.06) saturate(1.15);
+}
+.bullets {
+	gap: clamp(4px, 1vh, 12px);
+}
+.bulletRow {
+	display: grid;
+	grid-template-columns: minmax(70px, 22%) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px;
+	font-size: clamp(0.72rem, 1.4vh, 0.82rem);
+}
+.bulletTrack {
+	position: relative;
+	height: clamp(10px, 1.6vh, 14px);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 7%, transparent);
+}
+.bulletTrack i {
+	position: absolute;
+	inset: 0 auto 0 0;
+	border-radius: 999px;
+}
+.bulletTrack b {
+	position: absolute;
+	top: -4px;
+	bottom: -4px;
+	width: 3px;
+	margin-left: -1px;
+	border-radius: 2px;
+	background: var(--ff-title);
+}
+.bulletVal {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+.bulletVal small {
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+	font-weight: 400;
+}
+.comments {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	justify-content: space-evenly;
+}
+.comments li {
+	display: grid;
+	grid-template-columns: minmax(180px, 30%) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 14px;
+	padding: 4px 0;
+	border-bottom: 1px solid var(--ff-border);
+	font-size: clamp(0.72rem, 1.4vh, 0.82rem);
+}
+.comments li b {
+	font-weight: 600;
+	color: var(--ff-title);
+}
+.commentText {
+	color: var(--ff-fg-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.statusChip {
+	font-size: 0.66rem;
+	font-weight: 650;
+	padding: 2px 10px;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+.chipAccepted {
+	color: #157347;
+	background: rgba(47, 179, 108, 0.14);
+}
+.chipOwner {
+	color: #a15c07;
+	background: rgba(242, 160, 59, 0.18);
+}
+.chipDraft {
+	color: var(--ff-fg-muted);
+	background: color-mix(in srgb, var(--ff-fg) 7%, transparent);
+}
+/* a tree that opens deeper than its tile scrolls inside the tile (never the page), its scrollbar hidden */
+.fitCard .cardBody:has(> .tree),
+.fitCard .cardBody:has(> .comments) {
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.fitCard .cardBody:has(> .tree)::-webkit-scrollbar,
+.fitCard .cardBody:has(> .comments)::-webkit-scrollbar {
+	display: none;
+}
+.fitCard .cardBody > .comments {
+	height: auto;
+	justify-content: flex-start;
+}
+.fitCard .cardBody > .tree {
+	height: auto;
+	justify-content: flex-start;
+}
+/* commentary in a narrow tile: the variance and its chip on one line, the text under it */
+.fitCard .comments li {
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-rows: auto auto;
+	gap: 0 10px;
+	padding: 3px 0;
+}
+.fitCard .comments li .commentText {
+	grid-column: 1 / -1;
+	grid-row: 2;
+	font-size: 0.92em;
+}
+.fitCard .comments li .statusChip {
+	grid-column: 2;
+	grid-row: 1;
+}
+.fitCard .comments li b {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* tables on the fit grid never scroll sideways: fixed columns, long text ends in an ellipsis (whole in Analyse) */
+.fitCard .tableWrap {
+	overflow: hidden;
+}
+.fitCard .table {
+	table-layout: fixed;
+}
+.fitCard .table th,
+.fitCard .table td {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* text runs over two lines before it ends in an ellipsis, headers wrap (review, 19 Nov 2026: "Recommend…",
+   "Cover…", "AFE-UP-2291 Field …" cut after a few letters) */
+.fitCard .table th {
+	white-space: normal;
+	vertical-align: bottom;
+	line-height: 1.2;
+	/* a header or row label never ends in an ellipsis (owner: no clipped text): a long word breaks with a hyphen */
+	text-overflow: clip;
+	hyphens: auto;
+}
+/* text cells wrap too: a cell is never cut off, with or without an ellipsis (owner: no clipped text, 22 Nov 2026) */
+.fitCard .table td {
+	white-space: normal;
+	text-overflow: clip;
+	hyphens: auto;
+	line-height: 1.25;
+}
+.fitCard .table td:has(.cellText) {
+	white-space: normal;
+}
+.fitCard .cellText {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	line-height: 1.25;
+	word-break: normal;
+	overflow-wrap: normal;
+}
+/* a figure is never cut: "18.0" shortened to "1…" reads as another number (review, 19 Nov 2026); number columns
+   take the width of a seven-digit figure and the text columns share what is left */
+.fitCard .table th.num {
+	width: 8.5ch;
+}
+.fitCard .table td.num {
+	overflow: visible;
+	text-overflow: clip;
+}
+.fitCard .table .num {
+	width: 12%;
+}
+
+/* a tile's chart inside the Analyse pop-up takes the chart card's height */
+.modalFill {
+	flex: 1;
+	min-height: clamp(260px, 38vh, 420px);
+	display: flex;
+	flex-direction: column;
+}
+.modalFill > * {
+	flex: 1;
+	min-height: 0;
+}
+/* a table needs no chart height: a short table stays short, no empty panel below it */
+.modalFill:has(> table, > div > table:only-child) {
+	min-height: 0;
+	flex: none;
+}
+
+/* the line chart's hover card opens downwards from the top of the plot, so a tile's edge never cuts it off */
+.tipDown .tip {
+	transform: translate(-50%, 0);
+}
+
+/* the operational strip shows only its figures (owner, 19 Nov 2026: "the room for the title, Analyse and description
+   can go, to make place for more metrics"); each figure opens its own graph; the name stays for screen readers */
+.fitStrip > .cardHead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.fitStrip {
+	padding-block: 6px;
+}
+.fitStrip .kpis {
+	grid-auto-columns: minmax(96px, 1fr);
+}
+.fitStrip .kpiLabel {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* the strip's dotted figures at a smaller size, so nine fit side by side with their units */
+.fitStrip .kpiDots svg {
+	height: clamp(14px, 2.2vh, 20px);
+	width: auto;
+}
+.fitStrip .kpiUnit {
+	font-size: 0.66rem;
+}
+/* the strip's own spacing wins over the glass look's card and KPI padding, which stood the figures 21–30 px taller
+   than the strip so they were cut off (review, 19 Nov 2026); the hidden head keeps its name for screen readers but no
+   button a pointer cannot reach */
+:global(body:has(.ff-topbar-glass)) .fitStrip {
+	padding-block: 6px;
+}
+:global(body:has(.ff-topbar-glass)) .fitStrip .kpis {
+	padding-block: 0;
+}
+:global(body:has(.ff-topbar-glass)) .fitStrip .kpi {
+	padding-block: 0;
+}
+.fitStrip > .cardHead button {
+	display: none;
+}
+
+/* the variance tree's comparison switch: vs Budget · vs Prior year · vs Forecast */
+.treeWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+}
+.treeSeg {
+	display: inline-flex;
+	align-self: flex-start;
+	padding: 3px;
+	gap: 2px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 6%, transparent);
+}
+.treeSeg button {
+	font: inherit;
+	font-size: 0.7rem;
+	padding: 3px 10px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	transition:
+		background 0.25s var(--ios-ease),
+		color 0.25s var(--ios-ease);
+}
+.treeSeg .treeSegOn {
+	background: var(--ff-title);
+	color: #fff;
+}
+/* the dark theme's title is light: dark text on it */
+:global([data-theme='dark']) .treeSeg .treeSegOn {
+	color: #1c1c1f;
+}
+.fitCard .cardBody > .treeWrap {
+	height: auto;
+}
+/* driver analysis */
+.daHead {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: space-between;
+}
+.daMeta {
+	display: inline;
+	margin-left: 6px;
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+	font-weight: 400;
+}
+.daSig {
+	margin-left: 4px;
+	font-size: 0.6rem;
+	color: var(--ff-fg-muted);
+}
+.daSigOff {
+	visibility: hidden;
+}
+.daPos {
+	background: var(--ff-title) !important;
+}
+.daNeg {
+	background: color-mix(in srgb, var(--ff-title) 45%, #9aa3ad) !important;
+}
+.daNote {
+	margin: 4px 0 0;
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+}
+.fitCard .cardBody:has(> .treeWrap) {
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.daSelect {
+	border: 1px solid var(--ff-border, rgba(0, 0, 0, 0.1));
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 6%, transparent);
+	color: var(--ff-title);
+	font: inherit;
+	font-size: 0.72rem;
+	padding: 3px 10px;
+	max-width: 100%;
+}
+.daModel {
+	font-size: 0.74rem;
+	color: var(--ff-title);
+	align-self: center;
+}
+/* metric explorer (D3): metrics · the chosen metric's models, tabs and chart · its AI Insights */
+.mx {
+	display: grid;
+	grid-template-columns: minmax(0, 0.95fr) minmax(0, 2fr) minmax(0, 0.95fr);
+	/* the metrics, the chart and the AI on top; the chosen metric's drivers, model health and lineage below */
+	grid-template-rows: minmax(0, 1.45fr) minmax(0, 1fr);
+	gap: clamp(12px, 1.4vw, 24px) clamp(14px, 1.6vw, 28px);
+	height: 100%;
+	min-height: 0;
+}
+.mxMain > .mxCands {
+	flex: none;
+}
+.mxBelow {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	padding-top: 10px;
+	border-top: 1px solid var(--ff-chart-grid);
+}
+.mxBelowBody {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.mxBelowBody > * {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+/* the Drivers tab shows only which drivers move with the metric (owner, 19 Nov 2026), in one readable column */
+.mxDrivers {
+	display: grid;
+	grid-template-columns: minmax(0, 720px);
+	gap: clamp(14px, 1.6vw, 28px);
+	min-height: 0;
+}
+.mxDrivers > .mxSplitChart {
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.mxHealthRow {
+	display: grid;
+	grid-template-columns: minmax(0, 0.55fr) minmax(0, 2fr);
+	gap: clamp(14px, 1.6vw, 28px);
+	min-height: 0;
+}
+.mxHealthRow .mxCands {
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+}
+.mxList,
+.mxAi {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.mxHead,
+.mxRow,
+.mxRowOn {
+	display: grid;
+	grid-template-columns: minmax(0, 2.3fr) repeat(3, minmax(0, 1fr));
+	gap: 6px;
+	align-items: center;
+}
+.mxHead {
+	padding: 0 8px 6px;
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+	border-bottom: 1px solid var(--ff-chart-grid);
+}
+.mxHead > span:not(:first-child) {
+	text-align: right;
+}
+.mxRow,
+.mxRowOn {
+	flex: 1 1 0;
+	min-height: 32px;
+	max-height: 58px;
+	padding: 4px 8px;
+	border: 0;
+	border-bottom: 1px solid var(--ff-chart-grid);
+	border-radius: 10px;
+	background: transparent;
+	color: var(--ff-title);
+	font: inherit;
+	font-size: 0.76rem;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		background 0.25s var(--ios-spring, ease),
+		transform 0.25s var(--ios-spring, ease);
+}
+.mxRow:hover {
+	background: color-mix(in srgb, var(--ff-fg) 5%, transparent);
+	transform: translateX(2px);
+}
+.mxRowOn {
+	background: color-mix(in srgb, var(--ff-fg) 8%, transparent);
+	box-shadow: inset 3px 0 0 var(--ff-accent, #f2dc3b);
+}
+.mxName {
+	font-weight: 600;
+	line-height: 1.25;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.mxName small {
+	margin-left: 5px;
+	font-weight: 400;
+	font-size: 0.64rem;
+	color: var(--ff-fg-muted);
+}
+.mxNum {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.mxNote {
+	margin: 4px 0 0;
+	font-size: 0.64rem;
+	line-height: 1.4;
+	color: var(--ff-fg-muted);
+}
+.mxMain {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	min-width: 0;
+	gap: 8px;
+}
+.mxCands {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+.mxCand,
+.mxCandOn {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px 10px;
+	border-radius: 14px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 10%, transparent);
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+	color: var(--ff-title);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		transform 0.25s var(--ios-spring, ease),
+		box-shadow 0.25s ease;
+}
+.mxCand:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.mxCandOn {
+	border-color: var(--ff-title);
+	box-shadow: 0 0 0 1px var(--ff-title);
+}
+.mxCandHead {
+	display: flex;
+	justify-content: space-between;
+	gap: 6px;
+	font-size: 0.72rem;
+}
+.mxCandHead b {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.mxCandHead em {
+	flex: none;
+	font-style: normal;
+	font-size: 0.6rem;
+	font-weight: 650;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--ff-accent, #f2dc3b);
+	color: #1c1c1f;
+}
+.mxCandFigs {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	row-gap: 4px;
+	gap: 4px;
+	font-size: 0.8rem;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
+.mxCandFigs small {
+	display: block;
+	font-size: 0.58rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.mxTabsRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+}
+.mxTabs {
+	display: flex;
+	gap: 14px;
+}
+.mxTab,
+.mxTabOn {
+	padding: 4px 0 6px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	font: inherit;
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+}
+.mxTab:hover {
+	color: var(--ff-title);
+}
+.mxTabOn {
+	color: var(--ff-title);
+	font-weight: 650;
+	border-bottom-color: var(--ff-title);
+}
+.mxFilters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	align-items: center;
+	padding-bottom: 4px;
+}
+.mxChip,
+.mxChipOn {
+	font: inherit;
+	font-size: 0.68rem;
+	padding: 3px 10px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 14%, transparent);
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+.mxChip:hover {
+	background: color-mix(in srgb, var(--ff-fg) 6%, transparent);
+}
+.mxChipOn {
+	background: var(--ff-title);
+	border-color: var(--ff-title);
+	color: #fff;
+}
+:global([data-theme='dark']) .mxChipOn {
+	color: #1c1c1f;
+}
+.mxPlot {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.mxPlot > :first-child {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+.mxSplit {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	gap: 14px;
+	min-height: 0;
+	height: 100%;
+}
+.mxSplitChart {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.mxSplitChart > :first-child {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+.mxTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.72rem;
+	align-self: start;
+}
+.mxTable th {
+	text-align: right;
+	font-weight: 500;
+	font-size: 0.64rem;
+	color: var(--ff-fg-muted);
+	padding: 0 4px 5px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+}
+.mxTable th:first-child,
+.mxTable td:first-child {
+	text-align: left;
+}
+.mxTable td {
+	text-align: right;
+	padding: 5px 4px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+	color: var(--ff-title);
+	font-variant-numeric: tabular-nums;
+}
+.mxTable td small {
+	display: block;
+	font-size: 0.6rem;
+	color: var(--ff-fg-muted);
+}
+.mxTrOn td {
+	font-weight: 650;
+}
+.mxLineage {
+	margin: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 2px 18px;
+	align-content: start;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.mxLineage > div {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 8px;
+	padding: 6px 0;
+	border-bottom: 1px solid var(--ff-chart-grid);
+	font-size: 0.72rem;
+}
+.mxLineage dt {
+	color: var(--ff-fg-muted);
+}
+.mxLineage dd {
+	margin: 0;
+	color: var(--ff-title);
+	overflow-wrap: anywhere;
+}
+.mxLineage > p {
+	grid-column: 1 / -1;
+}
+.mxAi {
+	padding-left: clamp(12px, 1.2vw, 22px);
+	border-left: 1px solid var(--ff-chart-grid);
+	gap: 6px;
+}
+.mxAiHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.mxAi h4 {
+	margin: 0;
+	font-size: 0.86rem;
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.mxAiLead {
+	margin: 0;
+	font-size: 0.74rem;
+	line-height: 1.45;
+	font-weight: 600;
+	color: var(--ff-title);
+}
+.mxAiList {
+	margin: 0 0 4px;
+	padding-left: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.7rem;
+	line-height: 1.45;
+	color: var(--ff-title);
+}
+.mxAiList b {
+	font-weight: 650;
+}
+.mxAiList small {
+	color: var(--ff-fg-muted);
+}
+.mxSkel {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.mxSkel span {
+	height: 9px;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--ff-fg) 8%, transparent);
+	animation: mxPulse 1.4s ease-in-out infinite;
+}
+@keyframes mxPulse {
+	50% {
+		opacity: 0.45;
+	}
+}
+@media (max-width: 1100px) {
+	.mx {
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+	}
+	.mxAi {
+		grid-column: 1 / -1;
+		border-left: 0;
+		padding-left: 0;
+		max-height: 220px;
+	}
+}
+@media (max-width: 760px) {
+	.mx {
+		grid-template-columns: minmax(0, 1fr);
+		height: auto;
+	}
+	.mxPlot {
+		min-height: 240px;
+	}
+	.mxSplit {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.mxCands {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.mxLineage {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.mxDrivers,
+	.mxHealthRow,
+	.mxDrivers .mxInputs {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+/* model health (D3) */
+.mh {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	height: 100%;
+	justify-content: space-between;
+}
+/* more metrics than the card holds on a smaller screen: the list scrolls inside its card, never cut off */
+.fitCard .cardBody:has(> .mh) {
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.fitCard .cardBody > .mh {
+	height: auto;
+	min-height: 100%;
+}
+.mhRow {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto minmax(0, 1.1fr);
+	gap: 8px;
+	align-items: center;
+	font-size: 0.74rem;
+	padding: 3px 0;
+}
+.mhTrack {
+	height: 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 7%, transparent);
+	overflow: hidden;
+}
+.mhTrack i {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--ff-title);
+}
+.mhVal {
+	font-variant-numeric: tabular-nums;
+	color: var(--ff-title);
+	min-width: 3.4em;
+	text-align: right;
+}
+.mhOk,
+.mhWarn,
+.mhBad {
+	justify-self: start;
+	max-width: 100%;
+	/* the whole verdict, on two lines where the card is narrow (owner: no clipped text) */
+	white-space: normal;
+	line-height: 1.25;
+	font-size: 0.62rem;
+	padding: 2px 8px;
+	border-radius: 999px;
+}
+.mhOk {
+	background: rgba(47, 179, 108, 0.14);
+	color: #1f8a55;
+}
+.mhWarn {
+	background: rgba(242, 180, 59, 0.2);
+	color: #8a5a00;
+}
+.mhBad {
+	background: rgba(214, 69, 65, 0.14);
+	color: #b3261e;
+}
+.mxSub {
+	font-size: 0.74rem;
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.mxInputs {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.mxInputs > .mxSplitChart {
+	min-height: 150px;
+	flex: 1 1 auto;
+}
+.mxHealth {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	height: 100%;
+	min-height: 0;
+}
+.mxHealth > .mxSplit {
+	flex: 1 1 auto;
+}
+.mxVerdict {
+	margin: 0;
+	font-size: 0.76rem;
+	color: var(--ff-title);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+.mxVerdict b {
+	font-size: 1.05rem;
+}
+.mxAddedRow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+}
+.mxRemove {
+	border: 0;
+	background: none;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	font-size: 0.7rem;
+	padding: 0 4px;
+}
+.mxAdd {
+	position: relative;
+	margin-top: 8px;
+}
+.mxAddPop {
+	position: absolute;
+	z-index: 5;
+	left: 0;
+	top: calc(100% + 6px);
+	width: min(280px, 90vw);
+	max-height: 240px;
+	overflow-y: auto;
+	padding: 10px;
+	border-radius: 14px;
+	background: var(--ff-surface-solid, #fff);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.mxAddItem {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--ff-title);
+	font: inherit;
+	font-size: 0.74rem;
+	text-align: left;
+	cursor: pointer;
+}
+.mxAddItem:hover {
+	background: color-mix(in srgb, var(--ff-fg) 6%, transparent);
+}
+.mxAddItem small {
+	color: var(--ff-fg-muted);
+}
+.mxReg {
+	grid-column: 2 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+}
+/* the variance tree's metric switches: removable, the rest added */
+.treeMetrics {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+.treeMetric {
+	display: inline-flex;
+	align-items: center;
+}
+.treeSeg .treeMetricX {
+	padding: 2px 4px;
+	margin-left: -4px;
+	font-size: 0.58rem;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+.treeMetric:hover .treeMetricX,
+.treeMetric:focus-within .treeMetricX {
+	opacity: 1;
+}
+@media (hover: none) {
+	.treeSeg .treeMetricX {
+		opacity: 1;
+	}
+}
+/* the forecast block's detail switch: centred, a frosted segmented control with a lifted ink pill */
+.mxBelow > .mxSeg {
+	align-self: center;
+}
+.mxSeg {
+	display: inline-flex;
+	gap: 4px;
+	padding: 5px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-surface-solid, #fff) 65%, transparent);
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 8%, transparent);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.7) inset,
+		0 8px 24px rgba(0, 0, 0, 0.06);
+	backdrop-filter: blur(14px) saturate(1.4);
+}
+.mxSegBtn,
+.mxSegOn {
+	padding: 7px 20px;
+	border: 0;
+	border-radius: 999px;
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 550;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	transition:
+		background 0.35s var(--ios-spring, ease),
+		color 0.25s ease,
+		transform 0.35s var(--ios-spring, ease),
+		box-shadow 0.35s ease;
+}
+.mxSegBtn {
+	background: transparent;
+	color: var(--ff-fg-muted);
+}
+.mxSegBtn:hover {
+	color: var(--ff-title);
+	background: color-mix(in srgb, var(--ff-fg) 5%, transparent);
+	transform: translateY(-1px);
+}
+.mxSegOn {
+	background: var(--ff-title);
+	color: #fff;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+:global([data-theme='dark']) .mxSegOn {
+	color: #1c1c1f;
+}
+/* a click leaves no ring; the keyboard keeps a soft one */
+.mxSegBtn:focus,
+.mxSegOn:focus,
+.mxChip:focus,
+.mxChipOn:focus {
+	outline: none;
+}
+.mxSegBtn:focus-visible,
+.mxSegOn:focus-visible,
+.mxChip:focus-visible,
+.mxChipOn:focus-visible {
+	outline: 2px solid color-mix(in srgb, var(--ff-title) 35%, transparent);
+	outline-offset: 2px;
+}
+/* the forecast block, the photo's details: the promoted model's yellow dot, a question over each drivers view */
+.mxDot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: var(--ff-accent, #f2dc3b);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ff-accent, #f2dc3b) 30%, transparent);
+	vertical-align: 1px;
+}
+.mxQ,
+.mxSplitChart > .mxQ,
+.mxInputs > .mxQ {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 2px;
+	margin-bottom: 6px;
+	min-height: auto;
+}
+.mxQ b {
+	font-size: 0.82rem;
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.mxQ span {
+	font-size: 0.68rem;
+	line-height: 1.4;
+	color: var(--ff-fg-muted);
+}
+.mxDrivers .mxInputs > .mxQ {
+	grid-column: 1 / -1;
+}
+/* compact model cards so the forecast chart keeps the spotlight */
+.mxMain > .mxCands .mxCand,
+.mxMain > .mxCands .mxCandOn {
+	padding: 6px 10px;
+	gap: 2px;
+}
+.mxMain > .mxCands .mxCandFigs {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 10px;
+	row-gap: 1px;
+	font-size: 0.74rem;
+}
+.mxMain > .mxCands .mxCandFigs small {
+	font-size: 0.54rem;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+.mxMain .mxTabsRow > b {
+	font-size: 0.95rem;
+}
+/* Scenario Planning's driver bridge: scenarios and drivers · the result in the spotlight · the bridge */
+.sb {
+	display: grid;
+	grid-template-columns: minmax(0, 0.95fr) minmax(0, 2fr) minmax(0, 1fr);
+	gap: clamp(14px, 1.6vw, 28px);
+	height: 100%;
+	min-height: 0;
+}
+.sbLeft,
+.sbRight {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.sbPresets {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 6px;
+}
+.sbPreset,
+.sbPresetOn {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px 10px;
+	border-radius: 14px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 10%, transparent);
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+	color: var(--ff-title);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		transform 0.25s var(--ios-spring, ease),
+		box-shadow 0.25s ease;
+}
+.sbPreset:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.sbPresetOn {
+	border-color: var(--ff-title);
+	box-shadow: 0 0 0 1px var(--ff-title);
+}
+.sbPreset b,
+.sbPresetOn b {
+	font-size: 0.76rem;
+}
+.sbPreset span,
+.sbPresetOn span {
+	font-size: 0.62rem;
+	color: var(--ff-fg-muted);
+	line-height: 1.35;
+}
+.sbDriversHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 4px;
+	font-size: 0.8rem;
+	color: var(--ff-title);
+}
+.sbDrivers {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.sbDriver {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 0.72rem;
+	color: var(--ff-title);
+}
+.sbDriverTop {
+	display: flex;
+	justify-content: space-between;
+}
+.sbDriver input[type='range'] {
+	width: 100%;
+	accent-color: var(--ff-title);
+}
+.sbDriver small {
+	font-size: 0.62rem;
+	color: var(--ff-fg-muted);
+}
+.sbMain {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	min-width: 0;
+}
+.sbHero {
+	display: grid;
+	grid-template-columns: 1.3fr 1fr 1fr;
+	gap: 10px;
+}
+.sbHero > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 14px;
+	border-radius: 16px;
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 8%, transparent);
+}
+.sbHero > div:first-child {
+	background: var(--ff-title);
+	color: #fff;
+}
+:global([data-theme='dark']) .sbHero > div:first-child {
+	color: #1c1c1f;
+}
+.sbHero small {
+	font-size: 0.64rem;
+	opacity: 0.75;
+}
+.sbHero b {
+	font-size: clamp(1.2rem, 1.9vw, 1.9rem);
+	font-weight: 650;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+.sbHero span {
+	font-size: 0.7rem;
+	font-weight: 600;
+}
+.sbHero > div:first-child .good {
+	color: #8ff0b8;
+}
+.sbHero > div:first-child .bad {
+	color: #ffb3a8;
+}
+.sbChart {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.sbChart > * {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+.sbRight {
+	padding-left: clamp(12px, 1.2vw, 22px);
+	border-left: 1px solid var(--ff-chart-grid);
+}
+.sbBridge {
+	min-height: 180px;
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+}
+.sbBridge > * {
+	flex: 1 1 auto;
+}
+.sbHow {
+	margin: 0;
+	padding-left: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.66rem;
+	line-height: 1.4;
+	color: var(--ff-fg-muted);
+}
+.sbHow b {
+	color: var(--ff-title);
+}
+@media (max-width: 1100px) {
+	.sb {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+	}
+	.sbRight {
+		grid-column: 1 / -1;
+		border-left: 0;
+		padding-left: 0;
+	}
+}
+@media (max-width: 760px) {
+	.sb {
+		grid-template-columns: minmax(0, 1fr);
+		height: auto;
+	}
+	.sbHero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.sbChart {
+		min-height: 240px;
+	}
+}
+/* the dark theme: the lead result card on the light "ink" of the dark theme, with readable good/bad colours */
+:global([data-theme='dark']) .sbHero > div:first-child .good {
+	color: #1f8a55;
+}
+:global([data-theme='dark']) .sbHero > div:first-child .bad {
+	color: #c43d2f;
+}
+/* the lower half of the forecast block: denser rows, so drivers, model health and lineage fit beside each other */
+.mxBelow .mxQ {
+	margin-bottom: 2px;
+}
+.mxBelow .mxQ span {
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.mxBelow .rows .row {
+	min-height: 0;
+	padding-block: 1px;
+}
+.mxBelow .mxSeg {
+	padding: 3px;
+}
+.mxBelow .mxSegBtn,
+.mxBelow .mxSegOn {
+	padding: 5px 16px;
+	font-size: 0.74rem;
+}
+.sbAi {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding-top: 8px;
+	border-top: 1px solid var(--ff-chart-grid);
+}
+.sbAi h4 {
+	margin: 0;
+	font-size: 0.86rem;
+	font-weight: 650;
+	color: var(--ff-title);
+}
+/* D2's variance investigation */
+.vi {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 0;
+}
+.viTop {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+.viBody {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: clamp(14px, 1.6vw, 28px);
+	min-height: 260px;
+}
+.viChart {
+	display: flex;
+	flex-direction: column;
+	min-height: 260px;
+}
+.viChart > * {
+	flex: 1 1 auto;
+}
+.viSide {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 14px 16px;
+	border-radius: 16px;
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+	color: var(--ff-title);
+	font-size: 0.76rem;
+}
+.viSide small {
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+}
+.viSide > b {
+	font-size: 1.8rem;
+	font-weight: 650;
+	letter-spacing: -0.02em;
+}
+.viSide p {
+	margin: 0;
+	line-height: 1.45;
+}
+/* the KPI that opened the pop-up, split into the part this investigation explains and the rest (VE-P0-06) */
+.viSide .viShare {
+	font-weight: 600;
+}
+.viChecks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: auto;
+}
+.viTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.76rem;
+}
+.viTable th {
+	text-align: right;
+	font-weight: 500;
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+	padding: 0 8px 6px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+}
+.viTable th:first-child,
+.viTable td:first-child {
+	text-align: left;
+}
+.viTable td {
+	text-align: right;
+	padding: 7px 8px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+	color: var(--ff-title);
+	font-variant-numeric: tabular-nums;
+}
+/* a change is green when it is good for profit and red when it is not (a higher cost is red); the cell colour above
+   must not hide it (business review FF-V-01: "+4.52" lifting cost showed in black) */
+.viTable td.good {
+	color: var(--ff-ok-text);
+}
+.viTable td.bad {
+	color: var(--ff-bad-text);
+}
+@media (max-width: 760px) {
+	.viBody {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+:global([data-theme='dark']) .mhOk {
+	background: rgba(47, 179, 108, 0.22);
+	color: #8ff0b8;
+}
+:global([data-theme='dark']) .mhWarn {
+	background: rgba(242, 180, 59, 0.22);
+	color: #ffd88a;
+}
+:global([data-theme='dark']) .mhBad {
+	background: rgba(214, 69, 65, 0.24);
+	color: #ffb4ab;
+}
+/* Scenario Planning's planner (the owner's photo of the earlier build): top filters · P&L variances · drivers panel */
+.sp {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	height: 100%;
+	min-height: 0;
+}
+.spTop {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.spTitle {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.spTitle h3 {
+	margin: 0;
+	font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+	font-weight: 650;
+	color: var(--ff-title);
+	display: flex;
+	align-items: baseline;
+}
+.spTitle h3 select {
+	border: 0;
+	background: transparent;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	padding: 0 2px;
+}
+.spTitle small {
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted);
+}
+.spFilters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+.spMetric {
+	min-width: 170px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 14%, transparent);
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+	color: var(--ff-title);
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+.spSep {
+	width: 1px;
+	height: 26px;
+	background: var(--ff-chart-grid);
+}
+.spChips,
+.spScenarios {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.spChip,
+.spChipOn {
+	padding: 4px 11px;
+	border-radius: 999px;
+	font: inherit;
+	font-size: 0.7rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		transform 0.25s var(--ios-spring, ease),
+		background 0.2s ease,
+		box-shadow 0.2s ease;
+}
+.spChip {
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 14%, transparent);
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+	color: var(--ff-title);
+}
+.spChip:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+.spChipOn {
+	border: 1px solid var(--ff-accent, #f2dc3b);
+	background: var(--ff-accent, #f2dc3b);
+	color: #1c1c1f;
+	box-shadow: 0 6px 16px color-mix(in srgb, var(--ff-accent, #f2dc3b) 35%, transparent);
+}
+.spChip:focus,
+.spChipOn:focus {
+	outline: none;
+}
+.spChip:focus-visible,
+.spChipOn:focus-visible {
+	outline: 2px solid color-mix(in srgb, var(--ff-title) 35%, transparent);
+	outline-offset: 2px;
+}
+.spBody,
+.spBodyFull {
+	display: grid;
+	grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+	gap: clamp(14px, 1.6vw, 28px);
+	flex: 1 1 auto;
+	min-height: 0;
+}
+.spBodyFull {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+.spCard,
+.spPanel {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 0;
+	padding: clamp(14px, 1.3vw, 22px);
+	border-radius: 22px;
+	background: color-mix(in srgb, var(--ff-fg) 3.5%, transparent);
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 8%, transparent);
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.spCardHead,
+.spPanelHead,
+.spBlockHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+.spCardHead b {
+	font-size: 1rem;
+	color: var(--ff-title);
+}
+.spBadge {
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 7%, transparent);
+	font-size: 0.7rem;
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.spTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.8rem;
+}
+.spTable thead th {
+	text-align: right;
+	font-size: 0.62rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+	padding: 0 8px 8px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+}
+.spTable thead th:first-child {
+	text-align: left;
+}
+.spRow,
+.spRowOn {
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+.spRow:hover {
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+}
+/* a figure of the year (Capex, Production volume): a row like the others, but nothing to open */
+.spRow.spRowFixed {
+	cursor: default;
+}
+.spRow.spRowFixed:hover {
+	background: none;
+}
+.spRowFixed th {
+	color: var(--ff-fg-muted);
+}
+/* the saved scenarios side by side, under the P&L table */
+.spCompare {
+	margin-top: 12px;
+	display: grid;
+	gap: 6px;
+	overflow-x: auto;
+}
+.spCompare th,
+.spCompare td {
+	white-space: nowrap;
+}
+.spRowOn {
+	background: color-mix(in srgb, var(--ff-fg) 6%, transparent);
+}
+.spRow th,
+.spRowOn th,
+.spRow td,
+.spRowOn td {
+	padding: 11px 8px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+	font-variant-numeric: tabular-nums;
+	color: var(--ff-title);
+}
+.spRow th,
+.spRowOn th {
+	text-align: left;
+	font-weight: 650;
+	font-size: 0.86rem;
+}
+.spRow th small,
+.spRowOn th small {
+	font-weight: 400;
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+}
+.spRow td,
+.spRowOn td {
+	text-align: right;
+}
+.spRow td small,
+.spRowOn td small {
+	font-size: 0.7rem;
+	font-weight: 600;
+	margin-left: 4px;
+}
+.spWork {
+	font-size: 0.95rem;
+	font-weight: 700;
+}
+.spChartRow > td {
+	padding: 6px 8px 12px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+}
+.spChart {
+	height: clamp(190px, 26vh, 300px);
+	display: flex;
+	flex-direction: column;
+}
+.spChart > * {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+.spFigures {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 6px;
+}
+.spFigures small {
+	display: block;
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+}
+.spFigures b {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--ff-title);
+	font-variant-numeric: tabular-nums;
+}
+.spPanelHead small,
+.spMuted {
+	font-size: 0.68rem;
+	color: var(--ff-fg-muted);
+}
+.spLink {
+	border: 0;
+	background: none;
+	padding: 0;
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--ff-title);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.spShow {
+	align-self: start;
+	writing-mode: vertical-rl;
+	padding: 14px 8px;
+	border-radius: 14px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 12%, transparent);
+	background: color-mix(in srgb, var(--ff-fg) 4%, transparent);
+	color: var(--ff-title);
+	font: inherit;
+	font-size: 0.72rem;
+	cursor: pointer;
+}
+.spTabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px;
+	padding: 4px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 6%, transparent);
+}
+.spTab,
+.spTabOn {
+	padding: 9px 0;
+	border: 0;
+	border-radius: 999px;
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 650;
+	cursor: pointer;
+	transition: background 0.3s var(--ios-spring, ease);
+}
+.spTab {
+	background: transparent;
+	color: var(--ff-title);
+}
+.spTabOn {
+	background: var(--ff-accent, #f2dc3b);
+	color: #1c1c1f;
+	box-shadow: 0 6px 16px color-mix(in srgb, var(--ff-accent, #f2dc3b) 35%, transparent);
+}
+.spRadar {
+	width: min(230px, 100%);
+	height: auto;
+	aspect-ratio: 1;
+	flex: none;
+	align-self: center;
+}
+.spBlockHead b {
+	font-size: 0.84rem;
+	color: var(--ff-title);
+}
+.spAdjust {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+}
+.spAdjust input {
+	display: block;
+	width: 100%;
+	margin-top: 2px;
+	padding: 5px 10px;
+	border-radius: 10px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 14%, transparent);
+	background: transparent;
+	color: var(--ff-title);
+	font: inherit;
+}
+.spDrivers {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.spDriver {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 0.74rem;
+	color: var(--ff-title);
+}
+.spDriverTop {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+.spDriverTop > b {
+	flex: 1;
+}
+.spDriverTop small {
+	font-weight: 400;
+	color: var(--ff-fg-muted);
+}
+.spDriverTop > span {
+	font-size: 0.7rem;
+	font-weight: 650;
+}
+.spScale {
+	position: relative;
+}
+.spScale small:nth-child(2):not(:last-child) {
+	position: absolute;
+	transform: translateX(-50%);
+	white-space: nowrap;
+}
+.spScale,
+.spLevels {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.6rem;
+	color: var(--ff-fg-muted);
+}
+.spSlider {
+	/* the design system's ThresholdSlider, compact (owner, 22 Nov 2026: less scrolling): a recessed track with fine
+	   ticks, the baseline as an ink mark and a glass handle with a glowing yellow bar; the native range sits invisibly
+	   on top, so drag and the arrow keys still work */
+	position: relative;
+	display: block;
+	height: 30px;
+	margin: 2px 0 0;
+	border-radius: 999px;
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--ff-fg) 4%, transparent),
+		color-mix(in srgb, var(--ff-fg) 8%, transparent)
+	);
+	box-shadow:
+		inset 0 2px 5px rgba(0, 0, 0, 0.1),
+		inset 0 0 0 1px color-mix(in srgb, var(--ff-fg) 8%, transparent);
+}
+:global([data-theme='dark']) .spSlider {
+	background: #0d0e10;
+	box-shadow:
+		inset 0 2px 8px rgba(0, 0, 0, 0.6),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.spSlider:has(input:focus-visible) {
+	outline: 2px solid var(--ff-accent, #f2dc3b);
+	outline-offset: 2px;
+}
+.spSlider input[type='range'] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+	z-index: 2;
+}
+.spTick,
+.spTickLong {
+	position: absolute;
+	top: 50%;
+	width: 1px;
+	transform: translateY(-50%);
+	background: var(--ff-fg-muted);
+	opacity: 0.5;
+	height: 8px;
+}
+.spTickLong {
+	height: 14px;
+}
+.spBase {
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	width: 2px;
+	border-radius: 2px;
+	background: var(--ff-title);
+	opacity: 0.55;
+}
+.spHandle {
+	position: absolute;
+	top: 3px;
+	bottom: 3px;
+	width: 56px;
+	margin-left: -28px;
+	border-radius: 12px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.12));
+	backdrop-filter: blur(3px) saturate(1.4);
+	-webkit-backdrop-filter: blur(3px) saturate(1.4);
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 6px 14px -8px rgba(0, 0, 0, 0.35);
+	pointer-events: none;
+	transition: left 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+:global([data-theme='dark']) .spHandle {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+		0 6px 14px -8px rgba(0, 0, 0, 0.8);
+}
+.spHandle::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 18%;
+	bottom: 18%;
+	width: 4px;
+	margin-left: -2px;
+	border-radius: 2px;
+	background: var(--ff-accent, #f2dc3b);
+	box-shadow: 0 0 8px 2px var(--ff-accent, #f2dc3b);
+}
+.spVal {
+	min-width: 64px;
+	text-align: right;
+	font-size: 0.95rem;
+	font-weight: 300;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	color: var(--ff-title);
+}
+.spVal small {
+	margin-left: 3px;
+	font-size: 0.62rem;
+	color: var(--ff-fg-muted);
+}
+.spTopRow {
+	display: grid;
+	grid-template-columns: 150px 1fr;
+	align-items: center;
+	gap: 12px;
+}
+.spTopRow .spRadar {
+	width: 150px;
+}
+.spChat {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+/* the conversation scrolls inside the panel; the chips and the question box stay at the bottom */
+.spChatLog {
+	flex: 1 1 auto;
+	min-height: 180px;
+	overflow-y: auto;
+	scrollbar-width: none;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.spTurn {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.spAsk {
+	align-self: flex-end;
+	max-width: 85%;
+	margin: 0;
+	padding: 8px 14px;
+	border-radius: 16px 16px 4px 16px;
+	background: var(--ff-title);
+	color: var(--ff-surface-solid, #fff);
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+.spReply {
+	display: grid;
+	grid-template-columns: 12px minmax(0, 1fr);
+	gap: 8px;
+	align-items: start;
+}
+.spDot {
+	width: 10px;
+	height: 10px;
+	margin-top: 6px;
+	border-radius: 50%;
+	background: var(--ff-accent, #f2dc3b);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ff-accent, #f2dc3b) 30%, transparent);
+}
+.spReply > div {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+.spCard {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 12px;
+	border-radius: 14px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 10%, transparent);
+	background: color-mix(in srgb, var(--ff-surface-solid, #fff) 70%, transparent);
+	font-size: 0.76rem;
+}
+.spCard > b {
+	color: var(--ff-title);
+}
+.spCard > small {
+	color: var(--ff-fg-muted);
+	font-size: 0.68rem;
+}
+.spCard table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.spCard td {
+	padding: 3px 0;
+	font-variant-numeric: tabular-nums;
+}
+.spCard td:last-child {
+	text-align: right;
+	font-weight: 650;
+}
+.spAnswer {
+	margin: 0;
+	font-size: 0.8rem;
+	line-height: 1.5;
+	color: var(--ff-title);
+}
+.spSuggest {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+.spSuggest > span {
+	color: var(--ff-fg-muted);
+	font-size: 0.8rem;
+}
+.spChatForm {
+	display: flex;
+	gap: 6px;
+	padding: 4px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--ff-fg) 12%, transparent);
+	background: var(--ff-surface-solid, #fff);
+}
+.spChatForm input {
+	flex: 1 1 auto;
+	min-width: 0;
+	border: 0;
+	background: transparent;
+	padding: 6px 12px;
+	font: inherit;
+	font-size: 0.8rem;
+	color: var(--ff-title);
+	outline: none;
+}
+.spChatForm button {
+	border: 0;
+	border-radius: 999px;
+	padding: 6px 16px;
+	font: inherit;
+	font-size: 0.76rem;
+	font-weight: 650;
+	background: var(--ff-title);
+	color: var(--ff-surface-solid, #fff);
+	cursor: pointer;
+}
+.spChatForm button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+@media (max-width: 1100px) {
+	.spBody {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 760px) {
+	.spFigures {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.spTable thead th:nth-child(4),
+	.spRow td:nth-child(4),
+	.spRowOn td:nth-child(4) {
+		display: none;
+	}
+}
+/* a table's status pill and total row (Table in charts.tsx) */
+.statusPill {
+	display: inline-block;
+	font-size: 0.68rem;
+	font-weight: 700;
+	padding: 2px 9px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+}
+.statusBad {
+	color: var(--ff-bad-text);
+	background: var(--ff-bad-soft);
+	border-color: var(--ff-bad-border);
+}
+.statusWarn {
+	color: #b4690e;
+	background: rgba(240, 164, 58, 0.14);
+	border-color: rgba(240, 164, 58, 0.45);
+}
+.statusGood {
+	color: var(--ff-ok-text);
+	background: var(--ff-ok-soft);
+	border-color: var(--ff-ok-border);
+}
+.totalRow td {
+	font-weight: 700;
+	border-bottom: none;
+}
+/* a tile's secondary parts (ff-wide: extra columns, keys, explanations) show in its ✦ Analyse pop-up, not on the fit
+   grid, so the dashboard fits the screen without a scroll */
+:global([data-fit] .ff-wide) {
+	display: none !important;
+}
+/* a long text column wraps on the fit grid too: never cut off (owner: no clipped text, 22 Nov 2026) */
+:global([data-fit] .ff-wrap) {
+	white-space: normal !important;
+	max-width: clamp(84px, 8vw, 180px);
+	line-height: 1.25;
+	hyphens: auto;
+}
+/* the forecast detail pop-up: the chosen metric only (no list), the chart and its AI side by side, details below */
+.mxDetail {
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.mxDetail > .mxList {
+	display: none;
+}
+/* in the pop-up: the candidates, the figures and the tabs on top; Metrics shows the chart and the months, another tab
+   its own view; the column scrolls inside itself */
+.mxDetail {
+	grid-template-rows: minmax(0, 1fr);
+	height: min(72vh, 760px);
+}
+.mxDetail .mxMain {
+	overflow-y: auto;
+	scrollbar-width: none;
+	gap: 12px;
+}
+.mxDetail .mxMain > .mxSeg {
+	flex: none;
+	align-self: flex-start;
+}
+.mxDetail .mxPlot {
+	flex: none;
+	height: clamp(240px, 36vh, 380px);
+}
+.mxDetail .mxMonths {
+	flex: none;
+	height: auto;
+	overflow: visible;
+}
+.mxDetailBody {
+	flex: 1 1 auto;
+	min-height: 360px;
+	display: flex;
+	flex-direction: column;
+}
+.mxDetailBody > * {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+/* the forecast detail's KPI line under the candidate cards */
+.mxKpis {
+	flex: none;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	margin: 0;
+	padding: 10px 0;
+	border-block: 1px solid var(--ff-chart-grid);
+}
+.mxKpis > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	padding-inline: 12px;
+}
+.mxKpis > div + div {
+	border-left: 1px solid var(--ff-chart-grid);
+}
+.mxKpis dt {
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+}
+.mxKpis dd {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 650;
+	color: var(--ff-title);
+	font-variant-numeric: tabular-nums;
+}
+.mxKpis small {
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.mxMonths {
+	height: 100%;
+	min-height: 0;
+	overflow: auto;
+	scrollbar-width: none;
+}
+.mxKpis dd.good {
+	color: var(--ff-ok-text);
+}
+.mxKpis dd.bad {
+	color: var(--ff-bad-text);
+}
+.mxMonthNow td {
+	font-weight: 650;
+	background: var(--ff-chart-grid);
+}
+@media (max-width: 760px) {
+	/* on a phone the pop-up's body scrolls as one column: no fixed height, the AI below the figures */
+	.mxDetail {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+		height: auto;
+	}
+	.mxDetail .mxMain {
+		overflow: visible;
+	}
+	.mxDetail .mxCands {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.mxDetail .mxMain > .mxSeg {
+		align-self: stretch;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.mxDetail .mxSeg > button {
+		flex: none;
+		white-space: nowrap;
+		padding-inline: 14px;
+	}
+	.mxKpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 10px;
+	}
+	.mxKpis > div:nth-child(odd) {
+		border-left: 0;
+	}
+}
+/* Forecasts by metric (D3) */
+.ft {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	height: 100%;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+.ftTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.82rem;
+}
+.ftTable thead th {
+	text-align: right;
+	font-size: 0.62rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+	padding: 0 10px 8px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+}
+.ftTable thead th:first-child,
+.ftTable thead th:nth-child(3) {
+	text-align: left;
+}
+.ftRow {
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+.ftRow:hover,
+.ftRow:focus-visible {
+	background: color-mix(in srgb, var(--ff-fg) 5%, transparent);
+	outline: none;
+}
+.ftRow th,
+.ftRow td {
+	padding: 12px 10px;
+	border-bottom: 1px solid var(--ff-chart-grid);
+	color: var(--ff-title);
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.ftRow th {
+	text-align: left;
+	font-size: 0.92rem;
+	font-weight: 650;
+}
+.ftRow th small,
+.ftRow td small {
+	font-size: 0.68rem;
+	font-weight: 500;
+	color: var(--ff-fg-muted);
+}
+.ftRow td small.good,
+.ftRow td small.bad {
+	font-weight: 650;
+}
+.ftRow td:nth-child(3) {
+	text-align: left;
+}
+.ftFc {
+	font-size: 1rem;
+	font-weight: 700;
+}
+.ftDetails {
+	margin-left: 8px;
+	font-size: 0.66rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+.ftRow:hover .ftDetails,
+.ftRow:focus-visible .ftDetails {
+	opacity: 1;
+}
+.ftPending {
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+}
+
+/* a tile's title with its ⓘ: the subtitle opens on hover or focus (InfoTip.tsx; owner, 19 Nov 2026) */
+.cardTitleRow {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+.cardTitleRow .cardTitle {
+	min-width: 0;
+}
+.infoTip {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: help;
+	transition:
+		color 0.2s ease,
+		background 0.2s ease;
+}
+.infoTip:hover,
+.infoTip:focus-visible {
+	color: var(--ff-fg);
+	background: var(--ff-hover-bg);
+}
+.infoTip:focus-visible {
+	outline: 2px solid var(--ff-fg);
+	outline-offset: 1px;
+}
+.infoTipText {
+	position: fixed;
+	z-index: 1000;
+	transform: translate(-50%, -100%);
+	max-width: 320px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+	font-size: 0.78rem;
+	font-weight: 500;
+	line-height: 1.45;
+	box-shadow: var(--ff-shadow, 0 8px 24px rgba(0, 0, 0, 0.18));
+	pointer-events: none;
+	animation: infoTipIn 0.16s ease-out;
+}
+.infoTipBelow {
+	transform: translate(-50%, 0);
+}
+@keyframes infoTipIn {
+	from {
+		opacity: 0;
+	}
+}
+
+/* the variance tree's unit beside each value (USD m, kboe/d, ML, pp) */
+.treeUnit {
+	margin-left: 4px;
+	font-size: 0.68em;
+	font-weight: 500;
+	color: var(--ff-fg-muted);
+}
+
+/* All dashboards (owner, 19 Nov 2026): three cards across, and under each headline figure its change against a year
+   ago and against the forecast, one under the other, green for good news and red for bad */
+.allThree {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+@media (max-width: 1100px) {
+	.allThree {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 760px) {
+	.allThree {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.changes {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-top: 4px;
+}
+.change {
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.changeGood {
+	color: var(--ff-ok-text);
+}
+.changeBad {
+	color: var(--ff-bad-text);
+}
+.changeFlat {
+	color: var(--ff-fg-muted);
+}
+.changeVs {
+	font-weight: 400;
+	color: var(--ff-fg-muted);
+}
+.changeSub {
+	display: block;
+	margin-top: 4px;
+	font-size: 11px;
+	color: var(--ff-fg-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* exception list (design system ExceptionList): row cards sorted by risk, the highest outlined */
+.exList {
+	display: grid;
+	gap: 8px;
+	overflow-y: auto;
+	min-height: 0;
+}
+.exRow {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr) 56px 120px;
+	gap: 14px;
+	align-items: center;
+	padding: 11px 14px;
+	border-radius: 16px;
+	background: color-mix(in srgb, var(--ff-fg) 3.5%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ff-fg) 6%, transparent);
+	transition: transform 0.35s var(--ios-spring, ease);
+}
+.exRow:hover {
+	transform: translateY(-1px);
+}
+.exTop {
+	background: color-mix(in srgb, var(--ff-accent) 12%, transparent);
+	box-shadow: inset 0 0 0 1.5px var(--ff-accent-deep, #d9c225);
+}
+.exId {
+	font-family: ui-monospace, Menlo, monospace;
+	font-size: 11px;
+	color: var(--ff-fg-muted);
+}
+.exBody {
+	font-size: 13px;
+	color: var(--ff-fg);
+	min-width: 0;
+}
+.exFix {
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+	margin-top: 3px;
+}
+.exFix b {
+	font-weight: 400;
+	color: var(--ff-fg-2, var(--ff-fg));
+}
+.exAmt {
+	text-align: right;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+.exRisk {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.exRisk > span {
+	flex: 1;
+	height: 6px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 8%, transparent);
+	overflow: hidden;
+}
+.exRisk i {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ff-fg) 40%, transparent);
+}
+.exRisk i.exHigh {
+	background: var(--ff-bad-text, #c53b3b);
+}
+.exRisk i.exMid {
+	background: #ff8a3d;
+}
+.exRisk b {
+	font-weight: 400;
+	font-size: 12px;
+	width: 30px;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+	.exRow {
+		grid-template-columns: minmax(0, 1fr) 56px;
+	}
+	.exId,
+	.exRisk {
+		display: none;
+	}
+}
+/* chart toggle: a quiet text row at the top right (design system) */
+.ctWrap {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	flex: 1;
+}
+.ctRow {
+	display: flex;
+	justify-content: flex-end;
+	gap: 14px;
+	margin: -4px 0 6px;
+}
+.ct,
+.ctOn {
+	border: 0;
+	border-bottom: 1.5px solid transparent;
+	background: none;
+	padding: 2px 0;
+	font: inherit;
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	transition: color 0.2s var(--ios-ease, ease);
+}
+.ct:hover {
+	color: var(--ff-fg);
+}
+.ctOn {
+	color: var(--ff-fg);
+	border-bottom-color: var(--ff-accent-deep, #d9c225);
+}
+/* target dots */
+.tdRows {
+	display: grid;
+	gap: 12px;
+	align-content: start;
+}
+.tdRow {
+	display: grid;
+	grid-template-columns: minmax(96px, auto) minmax(0, 2fr) minmax(64px, auto);
+	gap: 12px;
+	align-items: center;
+}
+.tdLabel {
+	font-size: 12.5px;
+	color: var(--ff-fg);
+	line-height: 1.25;
+}
+.tdDots {
+	display: grid;
+	grid-template-columns: repeat(20, minmax(0, 1fr));
+	gap: 2px;
+	align-items: center;
+	min-width: 0;
+}
+.tdDots i {
+	width: min(7px, 100%);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	justify-self: center;
+}
+.tdDots i.tdOff {
+	background: color-mix(in srgb, var(--ff-fg) 12%, transparent);
+}
+.tdDots i.tdOk,
+.tdVal b.tdOk {
+	background: var(--ff-ok-text);
+	color: var(--ff-ok-text);
+}
+.tdDots i.tdBad,
+.tdVal b.tdBad {
+	background: var(--ff-bad-text);
+	color: var(--ff-bad-text);
+}
+.tdDots i.tdNeu,
+.tdVal b.tdNeu {
+	background: var(--ff-fg);
+	color: var(--ff-fg);
+}
+.tdVal b {
+	background: none !important;
+}
+.tdDots i.tdTarget {
+	box-shadow:
+		0 0 0 2px var(--ff-surface, #fff),
+		0 0 0 3.6px var(--ff-accent);
+}
+.tdVal {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	font-variant-numeric: tabular-nums;
+}
+.tdVal b {
+	font-weight: 500;
+	font-size: 13px;
+}
+.tdVal small {
+	font-size: 10px;
+	color: var(--ff-fg-muted);
+	white-space: nowrap;
+}
+/* pareto dots */
+.pdWrap {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-around;
+	gap: 10px;
+	flex: 1;
+	min-height: 0;
+}
+.pdCol {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	flex: 1;
+}
+.pdVal {
+	font-size: 11.5px;
+	color: var(--ff-fg);
+	font-variant-numeric: tabular-nums;
+}
+.pdStack {
+	display: grid;
+	grid-template-columns: repeat(2, 6px);
+	gap: 3px;
+	direction: rtl;
+}
+.pdStack i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--ff-fg) 22%, transparent);
+}
+.pdStack i.pdHot {
+	background: var(--ff-accent);
+}
+.pdShare {
+	font-size: 10.5px;
+	color: var(--ff-fg-muted);
+}
+.pdLabel {
+	font-size: 11px;
+	color: var(--ff-fg-2, var(--ff-fg));
+	text-align: center;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* the forecast table's reference figure beside a coloured difference (owner, 20 Nov 2026) */
+.ftRef {
+	color: var(--ff-fg-muted);
+	font-size: 12px;
+}
+
+/* Dumbbell (design system, batch 2): actual dot against a reference ring, joined by a line coloured by meaning */
+.dbWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.dbLegend {
+	display: flex;
+	gap: 14px;
+	font-size: 0.7rem;
+	color: var(--ff-chart-label);
+}
+.dbLegend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.dbLegend .dbDot,
+.dbLegend .dbRing {
+	position: static;
+	transform: none;
+}
+.dbRow {
+	display: grid;
+	grid-template-columns: minmax(90px, 30%) 1fr auto;
+	align-items: center;
+	gap: 12px;
+	font-size: 0.78rem;
+}
+.dbTrack {
+	position: relative;
+	height: 18px;
+}
+.dbTrack em {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-left: 1px dashed var(--ff-chart-grid);
+}
+.dbTrack b {
+	position: absolute;
+	top: 50%;
+	height: 4px;
+	transform: translateY(-50%);
+	border-radius: 2px;
+	opacity: 0.55;
+}
+.dbDot,
+.dbRing {
+	position: absolute;
+	top: 50%;
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	display: inline-block;
+}
+.dbDot {
+	background: var(--ff-title);
+}
+.dbRing {
+	border: 2px solid var(--ff-series-3);
+	background: var(--ff-surface-solid, #fff);
+}
+.dbVal {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	text-align: right;
+}
+.dbScale {
+	position: relative;
+	height: 14px;
+	margin-left: calc(30% + 12px);
+	margin-right: 70px;
+	font-size: 0.62rem;
+	color: var(--ff-chart-label);
+}
+.dbScale small {
+	position: absolute;
+	transform: translateX(-50%);
+}
+
+/* PairedBars: two values overlaid on one row, the larger hatched behind, the smaller solid in front */
+.pbWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+.pbRow {
+	display: grid;
+	grid-template-columns: minmax(80px, 30%) 1fr auto;
+	align-items: center;
+	gap: 12px;
+	font-size: 0.78rem;
+}
+.pbTrack {
+	position: relative;
+	height: 14px;
+}
+.pbTrack i {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	border-radius: 4px;
+}
+.pbA {
+	--pb: var(--ff-series-2);
+}
+.pbB {
+	--pb: var(--ff-series-3);
+}
+.pbBack {
+	background: repeating-linear-gradient(135deg, var(--pb) 0 3px, transparent 3px 6px);
+	border: 1px solid var(--pb);
+}
+.pbFront {
+	background: var(--pb);
+	top: 3px !important;
+	bottom: 3px !important;
+}
+.pbKeyA,
+.pbKeyB {
+	display: inline-block;
+	width: 12px;
+	height: 8px;
+	border-radius: 2px;
+}
+.pbKeyA {
+	background: var(--ff-series-2);
+}
+.pbKeyB {
+	background: var(--ff-series-3);
+}
+
+/* DotWaterfall: the bridge in dots */
+.dwWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	height: 100%;
+}
+.dwNote {
+	margin: 0;
+	font-size: 0.66rem;
+	color: var(--ff-chart-label);
+}
+.dwGrid {
+	flex: 1;
+	display: grid;
+	grid-auto-columns: 1fr;
+	grid-auto-flow: column;
+	column-gap: 8px;
+	min-height: 160px;
+}
+.dwCol {
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 2px;
+}
+.dwCol i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	flex: 0 0 auto;
+}
+.dwVal {
+	align-self: end;
+	text-align: center;
+	font-size: 0.68rem;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
+.dwLabel {
+	text-align: center;
+	font-size: 0.64rem;
+	color: var(--ff-chart-label);
+	line-height: 1.2;
+}
+
+/* PeerSlope: us against the peers between two periods */
+.psWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.psFacets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+}
+.ps,
+.psOn {
+	border: 0;
+	background: none;
+	padding: 2px 0;
+	font: inherit;
+	font-size: 0.74rem;
+	cursor: pointer;
+	color: var(--ff-fg-muted);
+}
+.psOn {
+	color: var(--ff-title);
+	box-shadow: inset 0 -2px 0 var(--ff-accent, #f2dc3b);
+}
+.psSvg {
+	width: 100%;
+	height: auto;
+}
+
+/* CycleTimeline: cycles as glass pills over the months */
+.tlWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.tlHead,
+.tlRow {
+	display: grid;
+	grid-template-columns: minmax(96px, 36%) 1fr;
+	gap: 12px;
+	align-items: center;
+	font-size: 0.76rem;
+}
+.tlAxis {
+	position: relative;
+	height: 14px;
+	overflow: hidden;
+}
+.tlAxis small {
+	position: absolute;
+	font-size: 0.62rem;
+	color: var(--ff-chart-label);
+	white-space: nowrap;
+}
+.tlTrack {
+	position: relative;
+	height: 16px;
+}
+.tlTrack em {
+	position: absolute;
+	top: -6px;
+	bottom: -6px;
+	border-left: 1px dashed var(--ff-title);
+	opacity: 0.5;
+}
+.tlTrack b {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-radius: 999px;
+	overflow: hidden;
+	background: color-mix(in srgb, var(--ff-fg) 7%, transparent);
+	box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ff-fg) 12%, transparent);
+}
+.tlTrack b i {
+	position: absolute;
+	inset: 0 auto 0 0;
+	border-radius: 999px;
+}
+
+/* SmallMultiples: nine measures against plan, Grid · Table · One, no boxes */
+.smWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.smGrid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.smCell {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-areas: 'n c' 'v v' 'l l';
+	gap: 4px 8px;
+	padding: 12px 14px;
+	border: 0;
+	background: none;
+	text-align: left;
+	font: inherit;
+	cursor: pointer;
+	border-right: 1px solid var(--ff-border);
+	border-bottom: 1px solid var(--ff-border);
+}
+.smCell:nth-child(3n) {
+	border-right: 0;
+}
+.smCell:nth-last-child(-n + 3) {
+	border-bottom: 0;
+}
+.smCell:hover {
+	background: color-mix(in srgb, var(--ff-fg) 3%, transparent);
+}
+.smName {
+	grid-area: n;
+	font-size: 0.78rem;
+	color: var(--ff-title);
+}
+.smName small,
+.smTable th small {
+	color: var(--ff-fg-muted);
+	font-weight: 400;
+}
+.smChip {
+	grid-area: c;
+	font-size: 0.68rem;
+	font-weight: 650;
+	color: var(--ff-fg-muted);
+	white-space: nowrap;
+}
+.smVal {
+	grid-area: v;
+	color: var(--ff-title);
+}
+.smSvg {
+	grid-area: l;
+	width: 100%;
+	height: auto;
+	display: block;
+}
+.smTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+.smTable th,
+.smTable td {
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--ff-border);
+	text-align: right;
+	font-weight: 400;
+}
+.smTable thead th {
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+}
+.smTable th[scope='row'],
+.smTable thead th:first-child {
+	text-align: left;
+	color: var(--ff-title);
+}
+.smTable td:nth-child(2) {
+	width: 130px;
+}
+.smOne {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.smOneHead {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+.smOneHead small {
+	color: var(--ff-fg-muted);
+	font-size: 0.72rem;
+}
+@media (max-width: 720px) {
+	.smGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.smCell:nth-child(3n) {
+		border-right: 1px solid var(--ff-border);
+	}
+	.smCell:nth-child(2n) {
+		border-right: 0;
+	}
+}
+.smOneChart {
+	height: 300px;
+	display: flex;
+	flex-direction: column;
+}
+
+/* liquid charts (owner, 22 Nov 2026: "they change very static"): when a scenario, driver or filter changes, the
+   lines, the range and the labels flow to their new place on the ios spring instead of jumping */
+.liquid path {
+	transition:
+		d 0.75s cubic-bezier(0.32, 0.72, 0, 1),
+		opacity 0.3s ease;
+}
+.liquid text,
+.liquid circle,
+.liquid line {
+	transition:
+		x 0.75s cubic-bezier(0.32, 0.72, 0, 1),
+		y 0.75s cubic-bezier(0.32, 0.72, 0, 1),
+		cx 0.75s cubic-bezier(0.32, 0.72, 0, 1),
+		cy 0.75s cubic-bezier(0.32, 0.72, 0, 1),
+		y1 0.75s cubic-bezier(0.32, 0.72, 0, 1),
+		y2 0.75s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+	.liquid path,
+	.liquid text,
+	.liquid circle,
+	.liquid line {
+		transition: none;
+	}
+}
+
+/* the scenarios: three in view, the rest under More, opened with the liquid reveal (rows 0fr → 1fr on the ios
+   spring, the chips rising from blur) */
+.spMore {
+	padding: 4px 11px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	font: inherit;
+	font-size: 0.7rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	box-shadow: inset 0 -2px 0 var(--ff-accent, #f2dc3b);
+}
+.spRest {
+	flex-basis: 100%;
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.spRest > div {
+	min-height: 0;
+	overflow: hidden;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	opacity: 0;
+	filter: blur(6px);
+	transform: translateY(6px);
+	transition:
+		opacity 0.35s ease,
+		filter 0.45s cubic-bezier(0.34, 1.45, 0.5, 1),
+		transform 0.45s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+.spRest[data-open] {
+	grid-template-rows: 1fr;
+}
+.spRest[data-open] > div {
+	opacity: 1;
+	filter: none;
+	transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.spRest,
+	.spRest > div {
+		transition: none;
+	}
+}
+
+/* the rest of a cost centre under a comparison, after its accounts (business review FF-V-02) */
+.treeOther .rowLabel {
+	color: var(--ff-fg-muted);
+	font-style: italic;
+}

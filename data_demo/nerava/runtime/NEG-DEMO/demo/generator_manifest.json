@@ -1,0 +1,339 @@
+{
+  "calibration": {
+    "budget_plug": {
+      "amount_aed_c": 564581746,
+      "amount_usd_c": 153732267,
+      "record": "BUD-2026 NEG-002 530200 CC-NEG-002-ADMIN 2026-10 central allocation"
+    },
+    "fx": {
+      "amount_gbp_c": 242617867,
+      "rate_actual": 1.371327,
+      "rate_budget": 1.21,
+      "record": "GBP subsea repair receipt GR-AE-OF-2600197-01-261022"
+    },
+    "lift_interv": {
+      "afe_approved_usd": 9100000.0,
+      "amount_usd_c": 809332118,
+      "record": "intervention receipt on AFE-26-0146"
+    },
+    "other": {
+      "amount_aed_c": 2233143860,
+      "amount_usd_c": 608071853,
+      "record": "incident response receipt GR-AE-OF-2600199-01-261018"
+    },
+    "price": {
+      "base_osp": 0.8,
+      "calibrated_osp": 1.9174,
+      "effect_usd": 25999986.959999993,
+      "record": "OSP ALPHA-BLEND 2026-10 (SRC-MKT realised price adjustment)"
+    },
+    "result": {
+      "actual_ebitda": 431000006.56,
+      "budget_ebitda": 468000000.0,
+      "fx": -3000000.0,
+      "lift_interv": -11000000.0,
+      "other": -5000000.0,
+      "price": 25999986.96,
+      "residual": 0.0,
+      "variance": -36999993.44,
+      "volume": -43999980.4
+    },
+    "volume": {
+      "base_heel_bbl": 184919,
+      "calibrated_heel_bbl": 66711,
+      "effect_usd": -43999980.400000006,
+      "extra_lifted_bbl": 118208,
+      "record": "FLD-OMN-A terminal heel at 2026-10-31"
+    }
+  },
+  "control_totals": {
+    "afes": 150,
+    "fingerprint": "bfba9a3402579cae2f8727461fa17681f88609c795dde883b7ff87d24fbf5626",
+    "gl_debit_usd": 215549188913.14,
+    "gl_documents": 21487,
+    "gl_lines": 48953,
+    "goods_receipts": 3869,
+    "liftings": 698,
+    "plan_lines": {
+      "BUD-2024": 3148,
+      "BUD-2025": 3298,
+      "BUD-2026": 3477,
+      "BUD-2027-WRK": 3294,
+      "LE1-2026": 3439,
+      "LE2-2026": 3386,
+      "LE3-2026": 3333,
+      "LE4-2026-WRK": 3300,
+      "STRAT-2028-2030-WRK": 8649
+    },
+    "positions": 3000,
+    "purchase_orders": 895,
+    "sales_invoices": 2330,
+    "vendor_invoices": 6322,
+    "wells": 100
+  },
+  "params": {
+    "as_of": "2026-11-13",
+    "generator_version": "1.0.0",
+    "namespace": "NEG-DEMO",
+    "profile": "demo",
+    "seed": 20261113
+  },
+  "stages": {
+    "base": {
+      "revisions": {
+        "capex_revision": {
+          "change_no": "CO-26-0132-3",
+          "decided_on": "2026-10-06",
+          "entered": "2026-11-12T16:00:00Z"
+        },
+        "comm_revision": {
+          "lifting_no": "L-UAEA-20261104-1",
+          "outturn_qty": 449588
+        },
+        "erp_revision": {
+          "belnr": "5000000308",
+          "bukrs": "5100",
+          "buzei": 1,
+          "from_kostl": "0051000100",
+          "gjahr": 2026,
+          "to_kostl": "0051000300"
+        },
+        "proc_revision": {
+          "from": 17934712.69,
+          "line_no": 1,
+          "po_no": "PO-AE-MS-2600023",
+          "to": 19369489.71
+        }
+      },
+      "sources": {
+        "SRC-CAPEX": {
+          "kind": "sqlite",
+          "rows_written": {
+            "afe_changes": 198,
+            "afes": 148,
+            "carryover_allocations": 7,
+            "carryover_candidates": 35,
+            "carryover_rules": 4,
+            "commitments": 77,
+            "cost_actuals": 1102,
+            "eac_versions": 1102,
+            "forecast_spend": 395,
+            "milestones": 592,
+            "phasing": 1479,
+            "projects": 148,
+            "wbs_elements": 148
+          },
+          "sha256": "baa8f7d7b276902dcf79f7024ec31ba27f955422b7b1194d5b912b3b4a8b0bca"
+        },
+        "SRC-COMM": {
+          "kind": "sqlite",
+          "rows_written": {
+            "contracts": 37,
+            "counterparties": 46,
+            "crude_receipts": 214,
+            "liftings": 698,
+            "refinery_daily": 1046,
+            "refinery_yields": 5230,
+            "sales_invoices": 2330,
+            "stock_daily": 11506,
+            "turnarounds": 3
+          },
+          "sha256": "c8d5e0ede5973d2e78e2ff2f6ef1eab023724801887a6cbc7a41277038e196ca"
+        },
+        "SRC-DOC": {
+          "items_written": 274,
+          "kind": "doc_store"
+        },
+        "SRC-ERP": {
+          "kind": "sqlite",
+          "rows_written": {
+            "bkpf": 21473,
+            "bseg": 48925,
+            "budget_transfers": 30,
+            "cepc": 24,
+            "close_reconciliations": 546,
+            "close_versions": 34,
+            "csks": 50,
+            "fiscal_periods": 84,
+            "kna1": 43,
+            "lfa1": 132,
+            "mara": 8,
+            "period_status": 35,
+            "plan_lines": 35324,
+            "plan_submissions": 109,
+            "plan_targets": 47,
+            "plan_versions": 10,
+            "ska1": 58,
+            "t001": 16,
+            "tb_balances": 9661,
+            "variance_comments": 26
+          },
+          "sha256": "bd770597eb961487bc9f4c40c334240dd11346a9a479cf02a804b9bc18925a53"
+        },
+        "SRC-HR": {
+          "items_written": 34,
+          "kind": "file_drop"
+        },
+        "SRC-JV": {
+          "items_written": 68,
+          "kind": "file_drop"
+        },
+        "SRC-MKT": {
+          "items_written": 48,
+          "kind": "file_drop"
+        },
+        "SRC-PROC": {
+          "kind": "sqlite",
+          "rows_written": {
+            "commitment_snapshot": 203,
+            "goods_receipts": 3869,
+            "po_lines": 895,
+            "project_allocations": 293,
+            "purch_orgs": 16,
+            "purchase_orders": 895,
+            "requisitions": 895,
+            "suppliers": 116,
+            "vendor_invoices": 6309
+          },
+          "sha256": "7859a21d74c1c622fe45dac3612ebd4b7e7d1a7576de95093434d14f68fda0d3"
+        },
+        "SRC-PROD": {
+          "items_written": 216,
+          "kind": "file_drop"
+        }
+      }
+    },
+    "incremental": {
+      "revisions": {
+        "capex_revision": {
+          "change_no": "CO-26-0132-3",
+          "decided_on": "2026-10-06",
+          "entered": "2026-11-12T16:00:00Z"
+        },
+        "comm_revision": {
+          "lifting_no": "L-UAEA-20261104-1",
+          "outturn_qty": 449588
+        },
+        "erp_revision": {
+          "belnr": "5000000308",
+          "bukrs": "5100",
+          "buzei": 1,
+          "from_kostl": "0051000100",
+          "gjahr": 2026,
+          "to_kostl": "0051000300"
+        },
+        "proc_revision": {
+          "from": 17934712.69,
+          "line_no": 1,
+          "po_no": "PO-AE-MS-2600023",
+          "to": 19369489.71
+        },
+        "prod_revision": {
+          "days": [
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07"
+          ],
+          "meter": "MTR-UAEA-001"
+        }
+      },
+      "sources": {
+        "SRC-CAPEX": {
+          "kind": "sqlite",
+          "rows_written": {
+            "afe_changes": 1,
+            "afes": 1,
+            "carryover_allocations": 0,
+            "carryover_candidates": 0,
+            "carryover_rules": 0,
+            "commitments": 77,
+            "cost_actuals": 0,
+            "eac_versions": 1,
+            "forecast_spend": 0,
+            "milestones": 4,
+            "phasing": 14,
+            "projects": 1,
+            "wbs_elements": 1
+          },
+          "sha256": "a3601839c75653ed2f51ade74688de1ee97f9afedf521960600e53241529ae5a"
+        },
+        "SRC-COMM": {
+          "kind": "sqlite",
+          "rows_written": {
+            "contracts": 0,
+            "counterparties": 0,
+            "crude_receipts": 0,
+            "liftings": 1,
+            "refinery_daily": 1,
+            "refinery_yields": 5,
+            "sales_invoices": 0,
+            "stock_daily": 11,
+            "turnarounds": 0
+          },
+          "sha256": "a2653019052f87b1d1a70fd79d3c778288a1994ea62af144157b06164b1e6ab6"
+        },
+        "SRC-DOC": {
+          "items_written": 2,
+          "kind": "doc_store"
+        },
+        "SRC-ERP": {
+          "kind": "sqlite",
+          "rows_written": {
+            "bkpf": 14,
+            "bseg": 29,
+            "budget_transfers": 0,
+            "cepc": 0,
+            "close_reconciliations": 0,
+            "close_versions": 0,
+            "csks": 0,
+            "fiscal_periods": 0,
+            "kna1": 0,
+            "lfa1": 0,
+            "mara": 0,
+            "period_status": 0,
+            "plan_lines": 0,
+            "plan_submissions": 0,
+            "plan_targets": 0,
+            "plan_versions": 0,
+            "ska1": 0,
+            "t001": 0,
+            "tb_balances": 19,
+            "variance_comments": 0
+          },
+          "sha256": "01b983bf6e230aeef55436a3070c83a06f2d5353fa40198d038eac76077087a3"
+        },
+        "SRC-HR": {
+          "items_written": 1,
+          "kind": "file_drop"
+        },
+        "SRC-JV": {
+          "items_written": 2,
+          "kind": "file_drop"
+        },
+        "SRC-MKT": {
+          "items_written": 2,
+          "kind": "file_drop"
+        },
+        "SRC-PROC": {
+          "kind": "sqlite",
+          "rows_written": {
+            "commitment_snapshot": 203,
+            "goods_receipts": 0,
+            "po_lines": 1,
+            "project_allocations": 0,
+            "purch_orgs": 0,
+            "purchase_orders": 0,
+            "requisitions": 0,
+            "suppliers": 0,
+            "vendor_invoices": 13
+          },
+          "sha256": "16b4a4c51bf0d039be6d370e314597a82aeecdc65233074ea630f50177d43684"
+        },
+        "SRC-PROD": {
+          "items_written": 7,
+          "kind": "file_drop"
+        }
+      }
+    }
+  }
+}

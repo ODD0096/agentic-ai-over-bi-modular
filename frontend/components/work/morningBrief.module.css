@@ -1,0 +1,732 @@
+/* The Morning brief card of the AI Cockpit (MorningBrief.tsx) and the prompt editor with its versions
+   (MorningBriefPrompt.tsx). Shares the glass card, wells and round buttons of components/home/home.module.css; only
+   what is new lives here. Ink carries the text; no second accent. */
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(8px, 0.8vw, 12px);
+	min-height: 0;
+}
+
+/* the sections stand in the column as they are (owner, 20 Nov 2026: no scrolling inside the brief); the column
+   itself scrolls when a section is opened */
+.sections {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(8px, 0.8vw, 12px);
+}
+
+.summary {
+	margin: 0;
+	line-height: 1.55;
+}
+
+.bullets {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.bullets > li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 8px;
+	line-height: 1.5;
+}
+
+.kind {
+	flex: none;
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	padding: 1px 8px;
+	border-radius: 999px;
+	color: var(--ff-title, #1c1c1f);
+	background: color-mix(in srgb, var(--ff-title, #1c1c1f) 8%, transparent);
+}
+
+.kind[data-kind='risk'] {
+	color: #b42318;
+	background: rgba(180, 35, 24, 0.09);
+}
+
+.kind[data-kind='changed'] {
+	color: var(--ff-series-3, #5b6573);
+}
+
+.chip {
+	font: inherit;
+	font-size: 0.7rem;
+	padding: 1px 9px;
+	border-radius: 999px;
+	cursor: pointer;
+	color: var(--ff-title, #1c1c1f);
+	background: rgba(255, 255, 255, 0.7);
+	border: 1px solid rgba(20, 20, 30, 0.12);
+}
+
+.chip:hover,
+.chip[aria-expanded='true'] {
+	background: #fff;
+	border-color: rgba(20, 20, 30, 0.22);
+}
+
+.evidence {
+	flex-basis: 100%;
+	margin: 2px 0 0;
+	padding: 0 0 0 14px;
+	font-size: 0.78rem;
+	line-height: 1.45;
+	color: var(--ff-fg-muted, #6b6f76);
+}
+
+.evidence a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.asOf {
+	opacity: 0.75;
+}
+
+.meta {
+	margin: 0;
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted, #6b6f76);
+}
+
+.error {
+	margin: 0;
+	font-size: 0.8rem;
+	color: #b42318;
+}
+
+.spin {
+	animation: briefSpin 1.1s linear infinite;
+}
+
+@keyframes briefSpin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.spin {
+		animation: none;
+		opacity: 0.6;
+	}
+}
+
+/* a block of the day's plan: headline and one line; the whole block opens its pop-up, ✕ (on hover) takes it off Home */
+.block {
+	position: relative;
+	padding: 0 !important;
+	display: block !important;
+	transition:
+		transform 0.45s var(--ios-spring),
+		box-shadow 0.45s var(--ios-spring),
+		background 0.3s var(--ios-ease);
+}
+.block:hover {
+	transform: translateY(-1px);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.95),
+		0 14px 28px -16px rgba(20, 20, 30, 0.35);
+}
+.blockOpen {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+	padding: 10px 34px 10px 14px;
+	cursor: pointer;
+	border-radius: inherit;
+}
+.blockOpen:focus-visible {
+	outline: 2px solid var(--ff-accent, #f2dc3b);
+	outline-offset: 2px;
+}
+.blockHead {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+.blockTitle {
+	font-weight: 600;
+	color: var(--ff-title, #1c1c1f);
+}
+/* the link from a block to the one item it is about (its decision is taken there, never twice) */
+.blockItem {
+	display: inline-block;
+	margin: -4px 14px 10px;
+	font-size: 0.74rem;
+	color: var(--ff-title, #1c1c1f);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.blockItem:hover {
+	opacity: 0.75;
+}
+
+.blockText {
+	font-size: 0.84rem;
+	line-height: 1.5;
+	color: color-mix(in srgb, var(--ff-fg, #1f2023) 84%, transparent);
+	text-align: left;
+}
+.blockHide {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 22px;
+	height: 22px;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	font-size: 0.95rem;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--ff-fg-muted, #6b6f76);
+	background: rgba(20, 20, 30, 0.06);
+	opacity: 0;
+	transform: scale(0.7);
+	transition:
+		opacity 0.25s var(--ios-ease),
+		transform 0.45s cubic-bezier(0.34, 1.45, 0.5, 1),
+		background 0.2s var(--ios-ease);
+}
+.block:hover .blockHide,
+.block:focus-within .blockHide {
+	opacity: 1;
+	transform: none;
+}
+.blockHide:hover {
+	background: rgba(180, 35, 24, 0.12);
+	color: #b42318;
+}
+.undo {
+	all: unset;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	color: var(--ff-title, #1c1c1f);
+}
+@media (hover: none) {
+	.blockHide {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* "Edit the prompt" appears when the pointer rests on the card (owner, 18 Nov 2026: liquid, Apple-like): the row
+   grows open on a spring while a frosted pill rises out of a blur; it melts away again when the pointer leaves.
+   Keyboard focus inside the card shows it too, and touch screens (no hover) always show it. */
+.reveal {
+	display: grid;
+	grid-template-rows: 0fr;
+	margin-top: calc(-1 * clamp(8px, 0.8vw, 12px));
+	transition:
+		grid-template-rows 0.55s var(--ios-spring),
+		margin-top 0.55s var(--ios-spring);
+}
+.reveal > div {
+	min-height: 0;
+	overflow: hidden;
+	padding: 2px;
+}
+.editPrompt {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	color: var(--ff-title, #1c1c1f);
+	text-decoration: none;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.5));
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.95),
+		0 8px 18px -10px rgba(20, 20, 30, 0.35);
+	backdrop-filter: blur(16px) saturate(1.6);
+	-webkit-backdrop-filter: blur(16px) saturate(1.6);
+	opacity: 0;
+	transform: translateY(8px) scale(0.86);
+	filter: blur(6px);
+	transform-origin: left center;
+	transition:
+		opacity 0.35s var(--ios-ease),
+		transform 0.6s cubic-bezier(0.34, 1.45, 0.5, 1),
+		filter 0.45s var(--ios-ease),
+		background 0.25s var(--ios-ease);
+}
+.editPrompt::before {
+	content: '✎';
+	font-size: 0.85em;
+	opacity: 0.7;
+}
+.editPrompt:hover {
+	background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.75));
+}
+.card:hover .reveal,
+.card:focus-within .reveal {
+	grid-template-rows: 1fr;
+	margin-top: 0;
+}
+.card:hover .editPrompt,
+.card:focus-within .editPrompt {
+	opacity: 1;
+	transform: none;
+	filter: none;
+	transition-delay: 0.05s;
+}
+@media (hover: none) {
+	.reveal {
+		grid-template-rows: 1fr;
+		margin-top: 0;
+	}
+	.editPrompt {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.editPrompt {
+		transition: opacity 0.2s linear;
+	}
+	.editPrompt {
+		transform: none;
+		filter: none;
+	}
+}
+:global([data-theme='dark']) .editPrompt {
+	background: linear-gradient(180deg, rgba(70, 72, 80, 0.7), rgba(46, 48, 54, 0.5));
+	border-color: rgba(255, 255, 255, 0.12);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.1),
+		0 8px 18px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------- the prompt editor (Personalization, Admin) */
+
+.editor {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.source {
+	font-size: 0.8rem;
+	color: var(--ff-fg-muted, #6b6f76);
+}
+
+.textarea {
+	width: 100%;
+	min-height: clamp(180px, 30vh, 320px);
+	resize: vertical;
+	font: inherit;
+	font-size: 0.86rem;
+	line-height: 1.55;
+	padding: 12px 14px;
+	border-radius: 14px;
+	border: 1px solid rgba(20, 20, 30, 0.14);
+	background: rgba(255, 255, 255, 0.85);
+	color: inherit;
+}
+
+.note {
+	font: inherit;
+	font-size: 0.86rem;
+	padding: 8px 12px;
+	border-radius: 999px;
+	border: 1px solid rgba(20, 20, 30, 0.14);
+	background: rgba(255, 255, 255, 0.85);
+	color: inherit;
+	min-width: 0;
+	flex: 1 1 220px;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+}
+
+.count {
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted, #6b6f76);
+	margin-left: auto;
+}
+
+.primary,
+.secondary {
+	font: inherit;
+	font-size: 0.82rem;
+	padding: 7px 16px;
+	border-radius: 999px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.primary {
+	background: var(--ff-title, #1c1c1f);
+	color: #fff;
+	border: 1px solid transparent;
+}
+
+.secondary {
+	background: rgba(255, 255, 255, 0.8);
+	color: inherit;
+	border: 1px solid rgba(20, 20, 30, 0.14);
+}
+
+.primary:disabled,
+.secondary:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.versions {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-height: clamp(220px, 34vh, 380px);
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+.version {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 4px 12px;
+	padding: 8px 12px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.7);
+	border: 1px solid rgba(20, 20, 30, 0.08);
+	font-size: 0.82rem;
+}
+
+.vNo {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.vText {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.vText > span:last-child {
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted, #6b6f76);
+}
+
+.current {
+	font-size: 0.68rem;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--ff-accent, #f2dc3b);
+	color: var(--ff-on-accent, #1c1c1f);
+	margin-left: 6px;
+}
+
+.h3 {
+	margin: 6px 0 0;
+	font-size: 0.92rem;
+	font-weight: 650;
+	color: var(--ff-title, #1c1c1f);
+}
+
+:global([data-theme='dark']) .chip,
+:global([data-theme='dark']) .textarea,
+:global([data-theme='dark']) .note,
+:global([data-theme='dark']) .secondary,
+:global([data-theme='dark']) .version {
+	background: rgba(255, 255, 255, 0.06);
+	border-color: rgba(255, 255, 255, 0.14);
+}
+
+:global([data-theme='dark']) .primary {
+	color: #111214;
+}
+
+:global([data-theme='dark']) .kind[data-kind='risk'] {
+	color: #f97066;
+}
+
+@media (max-width: 520px) {
+	.version {
+		grid-template-columns: auto 1fr;
+	}
+	.version > button {
+		grid-column: 1 / -1;
+		justify-self: start;
+	}
+}
+
+/* the four sections of the brief (owner, 20 Nov 2026) */
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 14px;
+}
+.sectionTitle {
+	margin: 0;
+	font-size: 0.92rem;
+	font-weight: 600;
+}
+.sectionSub {
+	margin: 0 0 4px;
+	font-size: 0.74rem;
+	color: var(--h-muted, #8a8f98);
+}
+
+/* "Show n more" under a section: the rest of its blocks open on a click, never on hover (owner, 20 Nov 2026) */
+/* the blocks after the first two (owner, 22 Nov 2026): they grow open on --ios-spring while the pointer rests on
+   the section, or after a press of the centred "+n"; each rises from a blur. Nothing moves the card's other parts. */
+.extra {
+	display: grid;
+	grid-template-rows: 0fr;
+	margin-top: -6px;
+	transition:
+		grid-template-rows 0.6s var(--ios-spring),
+		margin-top 0.6s var(--ios-spring);
+}
+.extraInner {
+	min-height: 0;
+	overflow: hidden;
+}
+.extraInner .bullets {
+	padding-top: 8px;
+}
+.extraInner .bullets > * {
+	opacity: 0;
+	filter: blur(6px);
+	translate: 0 8px;
+	transition:
+		opacity 0.45s var(--ios-ease),
+		filter 0.45s var(--ios-ease),
+		translate 0.6s var(--ios-spring);
+}
+/* a keyboard reaches the hidden blocks too: focus inside the section opens them */
+.extraOpen,
+.section:focus-within .extra {
+	grid-template-rows: 1fr;
+	margin-top: 0;
+}
+.section:focus-within .extraInner .bullets > *,
+.extraOpen .extraInner .bullets > * {
+	opacity: 1;
+	filter: none;
+	translate: 0 0;
+}
+/* the centred "+n": a small round pill; "−" closes what a press opened */
+.more {
+	all: unset;
+	align-self: center;
+	box-sizing: border-box;
+	min-width: 34px;
+	height: 22px;
+	max-height: 22px;
+	overflow: hidden;
+	/* tucked into the last block's own bottom padding: no extra band of space under the section (owner, 22 Nov 2026) */
+	margin: -10px 0 -4px;
+	padding: 0 10px;
+	border-radius: 999px;
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	font-size: 0.76rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--ff-title, #1c1c1f);
+	background: rgba(20, 20, 30, 0.06);
+	transition:
+		opacity 0.35s var(--ios-ease),
+		scale 0.45s var(--ios-spring),
+		max-height 0.5s var(--ios-spring),
+		margin 0.5s var(--ios-spring),
+		background 0.2s var(--ios-ease);
+}
+.more:hover {
+	background: rgba(20, 20, 30, 0.1);
+}
+.more:active {
+	scale: 0.94;
+}
+.more:focus-visible {
+	outline: 2px solid var(--ff-accent, #f2dc3b);
+	outline-offset: 2px;
+}
+:global([data-theme='dark']) .more {
+	background: rgba(255, 255, 255, 0.1);
+}
+@media (hover: hover) {
+	.section:hover .extra {
+		grid-template-rows: 1fr;
+		margin-top: 0;
+	}
+	.section:hover .extraInner .bullets > * {
+		opacity: 1;
+		filter: none;
+		translate: 0 0;
+	}
+	/* hovering already shows them: the "+n" melts away (it stays as "−" after a press, to close) */
+	.section:hover .more:not([aria-expanded='true']) {
+		opacity: 0;
+		scale: 0.7;
+		max-height: 0;
+		margin: -6px 0 0;
+		pointer-events: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.extra,
+	.extraInner .bullets > *,
+	.more {
+		transition: none;
+	}
+}
+/* text colours (owner, 22 Nov 2026: readable in the dark theme): the body and muted lines follow the theme's
+   --ff-fg / --ff-fg-muted; the --ff-text and --ff-muted they used are not defined, so their fixed greys sank into the
+   dark ground */
+/* the brief in the owner's form (20 Nov 2026): counts, a bold lead-in per line, bullets, the top priority's status */
+.counts {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	padding: 4px 0 14px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid rgba(20, 20, 30, 0.08);
+	text-align: center;
+}
+.count b {
+	display: block;
+	font-size: 1.7rem;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	color: var(--ff-title, #1c1c1f);
+}
+.count span {
+	font-size: 0.78rem;
+	color: var(--ff-fg-muted, #6b6f76);
+}
+.section + .section {
+	padding-top: 14px;
+	border-top: 1px solid rgba(20, 20, 30, 0.08);
+}
+.blockDot {
+	list-style: disc;
+	margin-left: 18px;
+}
+.blockDot .blockOpen,
+.blockTop .blockOpen {
+	padding: 2px 30px 2px 0;
+}
+.topMeta {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 6px 0 2px;
+}
+.status {
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 0.74rem;
+	font-weight: 500;
+	color: #a64a0c;
+	background: rgba(255, 138, 61, 0.16);
+}
+.owner {
+	font-size: 0.76rem;
+	color: var(--ff-fg-muted, #6b6f76);
+}
+.nextStep {
+	margin: 4px 0 0;
+	font-size: 0.82rem;
+	line-height: 1.5;
+	color: color-mix(in srgb, var(--ff-fg, #1f2023) 84%, transparent);
+}
+:global([data-theme='dark']) .counts,
+:global([data-theme='dark']) .section + .section {
+	border-color: rgba(255, 255, 255, 0.08);
+}
+:global([data-theme='dark']) .status {
+	color: #ffb27a;
+}
+
+/* the title's grey pop-up (owner, 22 Nov 2026): how the brief was written and "Edit the prompt", shown while the pointer
+   rests on "Morning brief" or it has focus; it rises from a blur on --ios-spring and floats, so nothing moves */
+.headTip {
+	position: relative;
+	z-index: 40; /* above the brief card under the title */
+	display: inline-flex;
+	/* the column head clips its children (home.module.css `.colHead > :not(.colTitle)`); the pop-up must float out */
+	overflow: visible !important;
+}
+.headTip > h2 {
+	cursor: default;
+	outline: none;
+}
+.headTip > h2:focus-visible {
+	outline: 2px solid var(--ff-accent, #f2dc3b);
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+.headPop {
+	position: absolute;
+	top: 50%;
+	left: calc(100% + 10px);
+	z-index: 30;
+	white-space: nowrap;
+	opacity: 0;
+	filter: blur(6px);
+	translate: -6px -50%;
+	scale: 0.94;
+	transform-origin: left center;
+	pointer-events: none;
+	transition:
+		opacity 0.3s var(--ios-ease),
+		filter 0.3s var(--ios-ease),
+		translate 0.5s var(--ios-spring),
+		scale 0.5s var(--ios-spring);
+}
+/* a bridge over the gap, so the pointer can travel from the title onto the pill */
+.headPop::before {
+	content: '';
+	position: absolute;
+	inset: 0 auto 0 -12px;
+	width: 12px;
+}
+.headTip:hover .headPop,
+.headTip:focus-within .headPop {
+	opacity: 1;
+	filter: none;
+	translate: 0 -50%;
+	scale: 1;
+	pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+	.headPop {
+		transition: none;
+	}
+}

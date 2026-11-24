@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "title": "Annual reports",
+  "required": [
+    "sources_confirmed"
+  ],
+  "properties": {
+    "sources_confirmed": {
+      "type": "boolean",
+      "title": "Every filing comes from an official source we may use"
+    },
+    "note": {
+      "type": "string",
+      "title": "Note",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "sources_confirmed",
+    "note"
+  ]
+}

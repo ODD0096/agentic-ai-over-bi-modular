@@ -1,0 +1,14 @@
+# Eval cases for the Health, safety and environment module, run per organisation:
+#   python -m modules._platform.evals.run hse --tenant demo_mena_energy_001
+# figure: a dashboard figure against an independent query on the contract; analysis: grounded and judged (rubric.yaml)
+cases:
+- id: worked-hours
+  kind: figure
+  dashboard: hse
+  tile: kpis
+  label: Worked hours
+  expected_sql: SELECT sum(worked_hours) FROM worked_hours WHERE hours_month BETWEEN :cur_start AND :cur_end
+- id: kpis-analysis
+  kind: analysis
+  dashboard: hse
+  tile: kpis

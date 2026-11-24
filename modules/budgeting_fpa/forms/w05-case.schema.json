@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "title": "Business case",
+  "required": [
+    "problem",
+    "investment",
+    "benefits"
+  ],
+  "properties": {
+    "problem": {
+      "type": "string",
+      "title": "Problem and scope",
+      "format": "textarea",
+      "minLength": 20,
+      "maxLength": 4000
+    },
+    "investment": {
+      "type": "number",
+      "title": "Investment (capex)",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "benefits": {
+      "type": "string",
+      "title": "Expected benefits",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 4000
+    },
+    "benefit_evidence": {
+      "type": "string",
+      "title": "Evidence for the benefits (document, study, quote)",
+      "format": "textarea",
+      "maxLength": 4000
+    }
+  },
+  "x-order": [
+    "problem",
+    "investment",
+    "benefits",
+    "benefit_evidence"
+  ]
+}

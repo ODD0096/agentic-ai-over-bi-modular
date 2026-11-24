@@ -1,0 +1,710 @@
+{
+  "batch_id": "SRC-HR-B0001",
+  "checksum": "36700ba3a16fda17206c5b00c805fe5ccc001e9f89380a24988cc541ae39f9f4",
+  "effective_period": null,
+  "extracted_at": "2026-11-12T06:00:00Z",
+  "files": [
+    {
+      "path": "2024-01/v1/positions.parquet",
+      "sha256": "d8e02fb029079376c04c60df48d7e293bb74652e8824889d471d3fd17955930d"
+    },
+    {
+      "path": "2024-02/v1/positions.parquet",
+      "sha256": "713552f8bf40309215f963e169e45123a65019ec6695fbbc39a8cac7670d29b6"
+    },
+    {
+      "path": "2024-03/v1/positions.parquet",
+      "sha256": "d277c6d587cae951276ce249c690427a6e6479e4261c51d6b19e461c343a7fa5"
+    },
+    {
+      "path": "2024-04/v1/positions.parquet",
+      "sha256": "f0357c282f0d3cdea32a619e9f20705e2eb22caada6336478588bbd041be5f13"
+    },
+    {
+      "path": "2024-05/v1/positions.parquet",
+      "sha256": "1f4547d9d486738a40bc5206bf44a69420f52ef29fa02c7bd210474e76d837d1"
+    },
+    {
+      "path": "2024-06/v1/positions.parquet",
+      "sha256": "0a4f7fefd2d6ac8f44967c9796bc41e3058fe089d25076915e4298ae05f412a9"
+    },
+    {
+      "path": "2024-07/v1/positions.parquet",
+      "sha256": "76e17aeaaa6a18b128cb85a03790bdbb76e2152c9eaf3e9d2f89f0dad77f8f63"
+    },
+    {
+      "path": "2024-08/v1/positions.parquet",
+      "sha256": "8b4376d42fea9467e53add8ce2f17162f1ff825177e41304115e6846c0c94038"
+    },
+    {
+      "path": "2024-09/v1/positions.parquet",
+      "sha256": "3c9360ba53ba850a208da5c5e0801121589abde0b870d5d1b7fd12254b4e9bd5"
+    },
+    {
+      "path": "2024-10/v1/positions.parquet",
+      "sha256": "15173b9448539fcbbf181484fa77d68584c49a5dca29b215f3a6660937efaca1"
+    },
+    {
+      "path": "2024-11/v1/positions.parquet",
+      "sha256": "68c8ad5fc961dbbb47860cb322a5b823fb008c08088a1f671ed296baa5da7dea"
+    },
+    {
+      "path": "2024-12/v1/positions.parquet",
+      "sha256": "f2cf2de480948055877b19e50945e131dc684d3d85da34da9a74c967fc33da14"
+    },
+    {
+      "path": "2025-01/v1/positions.parquet",
+      "sha256": "0e3745d97295c2216ef67a7154dc5edfca4764851b19ef60132588dd7dceb3fa"
+    },
+    {
+      "path": "2025-02/v1/positions.parquet",
+      "sha256": "ab562518b550c228bd5822b2b270b973b92afd24ee62dfe928bbff7844bb4212"
+    },
+    {
+      "path": "2025-03/v1/positions.parquet",
+      "sha256": "6611edf4ba878270ca1f134500cabf710930c164787ce1c0f83bd75f70b8084f"
+    },
+    {
+      "path": "2025-04/v1/positions.parquet",
+      "sha256": "a0b02c0428f80e98d9093a54938cc4547f910ed2deca5ce3e23d71546932a700"
+    },
+    {
+      "path": "2025-05/v1/positions.parquet",
+      "sha256": "73fabf8e6b497224ea2bcce250ebe1e27a6cc643c99cf5c64efd127345f937d8"
+    },
+    {
+      "path": "2025-06/v1/positions.parquet",
+      "sha256": "3f6e91c6d45766a443a2ddd29f1c3e5a4808f16bf7c02e8cc1cc78872beeb9d7"
+    },
+    {
+      "path": "2025-07/v1/positions.parquet",
+      "sha256": "7f2951263f063d5067b1a5b09f4c811983f9eb04601d834390eb9b6b1b0f7044"
+    },
+    {
+      "path": "2025-08/v1/positions.parquet",
+      "sha256": "590d443ce95331befb3c3950331de839b57bcee148da2d6cf271d7e2406e5a93"
+    },
+    {
+      "path": "2025-09/v1/positions.parquet",
+      "sha256": "409100edc39716e302a4af277ed1d890d846b72e9dff1291bbc7070e9b7aeac6"
+    },
+    {
+      "path": "2025-10/v1/positions.parquet",
+      "sha256": "3f90793ecdf6425a559c1c709563e0ce4fce34683fce4511773bb8f6d9d2559e"
+    },
+    {
+      "path": "2025-11/v1/positions.parquet",
+      "sha256": "2da3741e7b0c6cb05de264fdd8de623b60a724f7d4b36e2cc538f99b46b1bca4"
+    },
+    {
+      "path": "2025-12/v1/positions.parquet",
+      "sha256": "6bb4ae4f5612f861777d1a58b7b8b264eea2068b3cdbada7c9c75e30024f3c4f"
+    },
+    {
+      "path": "2026-01/v1/positions.parquet",
+      "sha256": "e3379f057a459713edd71f04877190913f1700c3a13a7f5ea490d515e7d82ad4"
+    },
+    {
+      "path": "2026-02/v1/positions.parquet",
+      "sha256": "4ca6f34a5ed6ef833070c4ac78db89afe68af27794d3ae2be2c228d33ae7cffc"
+    },
+    {
+      "path": "2026-03/v1/positions.parquet",
+      "sha256": "7929c787ddacfbb7bfacab41a173159adbf1bb69beaecea0b03ab08c9d96e097"
+    },
+    {
+      "path": "2026-04/v1/positions.parquet",
+      "sha256": "06a5fc02f0c894072afd96cee1ddd742632af37fe28d7ea65f1841b0baf95467"
+    },
+    {
+      "path": "2026-05/v1/positions.parquet",
+      "sha256": "aac3c5ddfefd52758706cb3971bbff10e5721ff25519475f95c378cf3712816a"
+    },
+    {
+      "path": "2026-06/v1/positions.parquet",
+      "sha256": "d0aaa1ce5f73ee71f4b47f15a57515276f51e86be4243ad75b8d3ec1c09dd82a"
+    },
+    {
+      "path": "2026-07/v1/positions.parquet",
+      "sha256": "99d3c7bdb86c87140fd0867b6d1be07f771bb7191aa6f56ee09076481aaa4fdf"
+    },
+    {
+      "path": "2026-08/v1/positions.parquet",
+      "sha256": "6c1e787c892a1c01a8be05f7ea5e4049883b1bb0508f51cf9c939d442603cb1e"
+    },
+    {
+      "path": "2026-09/v1/positions.parquet",
+      "sha256": "e905c1d6def985f71d8df4fc9384e7bb5869a89ca1a2b6ffe6ed79ee18cc57fe"
+    },
+    {
+      "path": "2026-10/v1/positions.parquet",
+      "sha256": "25457610a0b4f6ecffb7a141aa7bc3ce5e1b7060e92924d6c6f5964fd783d111"
+    },
+    {
+      "path": "2024-01/v1/headcount.csv",
+      "sha256": "13eb559917b5407f8ee1daf5fef613830035a876dda8b784e5d7515b5a9f9cf3"
+    },
+    {
+      "path": "2024-02/v1/headcount.csv",
+      "sha256": "8f34e19a70b0f04841c2d97e36c5e478ab456e5fbfd915d15aeea863abea175b"
+    },
+    {
+      "path": "2024-03/v1/headcount.csv",
+      "sha256": "6155b93c37a21f727dfde8750e81bccda590898355e4c96547a087f19e87bcb6"
+    },
+    {
+      "path": "2024-04/v1/headcount.csv",
+      "sha256": "834707324c48af2838cabf4df1c332c1a2e9fc8f6bae109841781ef6b7973798"
+    },
+    {
+      "path": "2024-05/v1/headcount.csv",
+      "sha256": "992ab4031abdfb06dd97cedbf607683cad70b5c79ecabfbabc4c807439c111ca"
+    },
+    {
+      "path": "2024-06/v1/headcount.csv",
+      "sha256": "e8aed47fa4f2f716021a42ca6f39b2cdf63291ff6e56b20a83b1cfea91ab1268"
+    },
+    {
+      "path": "2024-07/v1/headcount.csv",
+      "sha256": "bafbeee7f62b68f8715a23c810ae7dd1835755ea604671a47563090967209c52"
+    },
+    {
+      "path": "2024-08/v1/headcount.csv",
+      "sha256": "af688469fc7e4ce60b1aa05c0414c6495891b680005cb80626637b2c7a4d0e9a"
+    },
+    {
+      "path": "2024-09/v1/headcount.csv",
+      "sha256": "557c98a8ac8ab4c5348c398cb9b37d540dd7b07ecf85dfc9e2fc666071c9b2ba"
+    },
+    {
+      "path": "2024-10/v1/headcount.csv",
+      "sha256": "fa2480d5acc938b78d28820a780a36b48898083b3e3c93f2456187dae67b99b1"
+    },
+    {
+      "path": "2024-11/v1/headcount.csv",
+      "sha256": "5fad5109296929511c60288f2ecd5099ace117fddb8521433ecf534d35278044"
+    },
+    {
+      "path": "2024-12/v1/headcount.csv",
+      "sha256": "46f8b83279cb7408958bf8843fe1103a55ea408af4eeb9c82129badf7bd3b936"
+    },
+    {
+      "path": "2025-01/v1/headcount.csv",
+      "sha256": "3d58a32ef3a63a95210c54ecfb19628ef4de998336257b1d130f6ed44aafb088"
+    },
+    {
+      "path": "2025-02/v1/headcount.csv",
+      "sha256": "f90bc3e409f46df23592e4fe25c21f1c1345813cb7a28726bb4874c2a1e1bc84"
+    },
+    {
+      "path": "2025-03/v1/headcount.csv",
+      "sha256": "c94aacd7f72caa244fe7d6acb28c7ac9b58ad88d37036477068dd3a56ed146ee"
+    },
+    {
+      "path": "2025-04/v1/headcount.csv",
+      "sha256": "8814209a4afd0bd8719dceb73ee9967aa0137ef467940c95869cedc9b0a8992b"
+    },
+    {
+      "path": "2025-05/v1/headcount.csv",
+      "sha256": "59f5662f2b6ba64f8b8db5fbb284806b9f7c3fdbef9f1d8a4400338736d800e2"
+    },
+    {
+      "path": "2025-06/v1/headcount.csv",
+      "sha256": "1d90bae5568e5f33903c0813d977072c13ecb2a1ac686f618fee8278d4452b78"
+    },
+    {
+      "path": "2025-07/v1/headcount.csv",
+      "sha256": "55dc4106e2d2a81b5c60c53229af96651a6eed190a39725339484603f423b30c"
+    },
+    {
+      "path": "2025-08/v1/headcount.csv",
+      "sha256": "6a07a587bd2de4de0a7299db5ecf564d9d4095e6f890e8aaca9c82d6dca72f7b"
+    },
+    {
+      "path": "2025-09/v1/headcount.csv",
+      "sha256": "a9f0fdab77e84035b8bba8865bc732ed6238531999d60858decb16996f15bd2a"
+    },
+    {
+      "path": "2025-10/v1/headcount.csv",
+      "sha256": "a53d57acbf19c8294dc8b6b3eca754d31f0f4e0a6fa68fc6a7ff8950f227e395"
+    },
+    {
+      "path": "2025-11/v1/headcount.csv",
+      "sha256": "826f0145131990a7ffefb25d1ee30c448883553491ef3ac53a10b09a276fdb39"
+    },
+    {
+      "path": "2025-12/v1/headcount.csv",
+      "sha256": "7f68750e10eefeb744d5208136d35a315f12ac7d2364ce91ddcfdf863fe8e24c"
+    },
+    {
+      "path": "2026-01/v1/headcount.csv",
+      "sha256": "c279ebb262a8a4ffdc5eb156b8915516e1494e0d3330369d3ed5dfac6ea13297"
+    },
+    {
+      "path": "2026-02/v1/headcount.csv",
+      "sha256": "3b31d9fc9ea365d41b1faff1861fa7cb8fb116a0b0c0e78ceed04bf93bf0ce28"
+    },
+    {
+      "path": "2026-03/v1/headcount.csv",
+      "sha256": "3c8c19a70092cfbbf289b8e62f9d159c032fc7181ec8fc000c4f7aec0b5aa049"
+    },
+    {
+      "path": "2026-04/v1/headcount.csv",
+      "sha256": "64c44cb1173a37b7a7e27a0636d80f1f2e5298636bac1fd33d2bfdb01b148e3c"
+    },
+    {
+      "path": "2026-05/v1/headcount.csv",
+      "sha256": "bd264db9cdb61c290d28504bfcb21dd2cefb0614cdb65cff97f74735f81246bd"
+    },
+    {
+      "path": "2026-06/v1/headcount.csv",
+      "sha256": "84f63adcae2479c6ba21f93763f84dc56310280d19369ec49f4c0c14181f95cc"
+    },
+    {
+      "path": "2026-07/v1/headcount.csv",
+      "sha256": "78953c98d036c9c2418c7c15d55ece387ac9b25f8acbdd9046fd5ebd50ab2467"
+    },
+    {
+      "path": "2026-08/v1/headcount.csv",
+      "sha256": "08e8f91a68279386e7f41b6504bd5893d77d87cef9bcd36ca026e4a0a397534e"
+    },
+    {
+      "path": "2026-09/v1/headcount.csv",
+      "sha256": "16d9d54a2c214ba897c216e01ee79150fe92469a8b480e02a3fc80d80eb083bf"
+    },
+    {
+      "path": "2026-10/v1/headcount.csv",
+      "sha256": "84f5ff3fa661c7b994573f1d6c226737d73f8070808bfd84cb92ada772bdcf4d"
+    },
+    {
+      "path": "2024-01/v1/movements.csv",
+      "sha256": "94a6df0c44f4882c3459b8ccdc9e7d5531888aa0344f4d9a37b011339cb9eaf2"
+    },
+    {
+      "path": "2024-02/v1/movements.csv",
+      "sha256": "f059c3c11853c38b4ccd6e32cbea19f2cef1097073a1934c42a1574c3c004b79"
+    },
+    {
+      "path": "2024-03/v1/movements.csv",
+      "sha256": "9d40ca5cc1653e1741e921aab259583e5cb4f1e0874acf351525e17bf70846b8"
+    },
+    {
+      "path": "2024-04/v1/movements.csv",
+      "sha256": "6ef90dab468b811cbd798f643b38b0df405ae93882ed8241a5ee4b3ccdf85a5d"
+    },
+    {
+      "path": "2024-05/v1/movements.csv",
+      "sha256": "c6bf866180503ef752086303400c4950929b9531629f9963c0e0bd14b7ddb82c"
+    },
+    {
+      "path": "2024-06/v1/movements.csv",
+      "sha256": "6eb12111254b181ac95dbf8a1bd84dd6afa0a34d64d694de7ed5e510d4904b4a"
+    },
+    {
+      "path": "2024-07/v1/movements.csv",
+      "sha256": "a0eb7215f3b9454e96b7a8329c5e1d095034656cf346ed321887a765abb92b09"
+    },
+    {
+      "path": "2024-08/v1/movements.csv",
+      "sha256": "60809f081b8a6aca2a078a64c42984c57cf1320e4de2d602fa9f4aabe8ed29f2"
+    },
+    {
+      "path": "2024-09/v1/movements.csv",
+      "sha256": "31ab6a02f00c223a3ce1ad065d4d12606acd4905bcdb24c8ad55280e2209ef45"
+    },
+    {
+      "path": "2024-10/v1/movements.csv",
+      "sha256": "3e11e8bfa2f1452586c3d280811742fc55f3000df75ab338ce3a0aef7921c425"
+    },
+    {
+      "path": "2024-11/v1/movements.csv",
+      "sha256": "6ece1dbdcd12d9888ade46f50879d46ab6431361a72807e39ddd87418befb957"
+    },
+    {
+      "path": "2024-12/v1/movements.csv",
+      "sha256": "e0a2534be28568e09dd0e0534ba7667ebd11afc14f3a04f2d6d8c4ae559ca34e"
+    },
+    {
+      "path": "2025-01/v1/movements.csv",
+      "sha256": "3e610e1533c2da5e95aed9a873d5e66a065790f1970334c7981e7c39f76d7a17"
+    },
+    {
+      "path": "2025-02/v1/movements.csv",
+      "sha256": "8508612d2afe7d0bc31ae3ef8db34c4892e502d974f69d5406536789649f681c"
+    },
+    {
+      "path": "2025-03/v1/movements.csv",
+      "sha256": "eb99609913a92608cfc368954393c214a4836e713ca76c3fd0b91f988797bef4"
+    },
+    {
+      "path": "2025-04/v1/movements.csv",
+      "sha256": "b8dd00a702b57f628bc2d7212aaf9f2c17c399b78651cd49be9bf86bc0afaacd"
+    },
+    {
+      "path": "2025-05/v1/movements.csv",
+      "sha256": "f8ca738ba850d8dddd19b5cc50fd49b79a3e990bf5c96542ca76395911ae429d"
+    },
+    {
+      "path": "2025-06/v1/movements.csv",
+      "sha256": "1711419df0137008da853cd2460b59d4b6146a42e0c01943c0d310293b34e7b9"
+    },
+    {
+      "path": "2025-07/v1/movements.csv",
+      "sha256": "3dd7255193dcd1d1b463f2b815a9a8facd5daf0aeff7411ac932955683951601"
+    },
+    {
+      "path": "2025-08/v1/movements.csv",
+      "sha256": "0f6ec9d597e43e3a43ec35c9865ee2f420a6d6b8910a6f3867d57ebd8d13ffb9"
+    },
+    {
+      "path": "2025-09/v1/movements.csv",
+      "sha256": "33ac85263ee8bb51b4747fb710aa4acd45c7045d94f2302366faea11ad2aad8c"
+    },
+    {
+      "path": "2025-10/v1/movements.csv",
+      "sha256": "57440586b1b51f1433e4c8353d6d0ea32ccaa0a82852f34c5391a4da6c79cc86"
+    },
+    {
+      "path": "2025-11/v1/movements.csv",
+      "sha256": "82cec1164fab5618c2cc3fb2b88d6702a354fdaca210299b9bbcff563f845c19"
+    },
+    {
+      "path": "2025-12/v1/movements.csv",
+      "sha256": "356e1ae12751938025f4257e4b6c0e72326c9066ed279cbeeac0ed8afaa16fb1"
+    },
+    {
+      "path": "2026-01/v1/movements.csv",
+      "sha256": "b7d19f8a88387316c0f317d2f01486d1032f144ca529a12812d081fae3f1e489"
+    },
+    {
+      "path": "2026-02/v1/movements.csv",
+      "sha256": "e3d3a8b87beb5bf6d26632bccb34d13fb907bbaae23c30d2dba1e740835db081"
+    },
+    {
+      "path": "2026-03/v1/movements.csv",
+      "sha256": "c52a865f2f8e88217911c7f6e7869ad7e74554301444b62da7ce0d9ce428f678"
+    },
+    {
+      "path": "2026-04/v1/movements.csv",
+      "sha256": "ad974de54934e25f1b741bd66f39ff499abad69bc1370174b730b911a72b9f18"
+    },
+    {
+      "path": "2026-05/v1/movements.csv",
+      "sha256": "c91b93b081d340ada5c6353e1b97c531a29735d2f88a6fa47a158eb08ed50276"
+    },
+    {
+      "path": "2026-06/v1/movements.csv",
+      "sha256": "12f93fd327eeb4bf417e88f2b495d05687ef17eb66b66fbd2a98b6968f402e5f"
+    },
+    {
+      "path": "2026-07/v1/movements.csv",
+      "sha256": "9edd86a32bebda94f0a0aa2af1e29c0c9b5811c4bdbe8f196b9d641d006d00a6"
+    },
+    {
+      "path": "2026-08/v1/movements.csv",
+      "sha256": "6e988c70e9dff45c49d7f41beae28cd737c35262bcb572aeceea990e2f9d5d38"
+    },
+    {
+      "path": "2026-09/v1/movements.csv",
+      "sha256": "8a3e015a269d7d3573df5fb87a0ec1c120bbb4653af21dd4b38b18c319827b51"
+    },
+    {
+      "path": "2026-10/v1/movements.csv",
+      "sha256": "c3b9ad1a1e0fc4ed284f8456aa6401dc2ad11f7b86d4b911aede9ca10d5c6cda"
+    },
+    {
+      "path": "2024-01/v1/payroll_actual.csv",
+      "sha256": "189980a9bb94317c9032926dc55df7c935bb6dd7285346c426d38fc52ebf4d2e"
+    },
+    {
+      "path": "2024-02/v1/payroll_actual.csv",
+      "sha256": "2bd14f478514516e5dd28764358659f75988c9ee29f8fb6e59f4cf44ca1c6bc3"
+    },
+    {
+      "path": "2024-03/v1/payroll_actual.csv",
+      "sha256": "0583d65edccb1beaa392a2c915f9288027de7e122fa20c878b824f036254d936"
+    },
+    {
+      "path": "2024-04/v1/payroll_actual.csv",
+      "sha256": "1c77ba16c1cabc539ac5cee48ada090faf1a043840fc27dd5579977451af5a40"
+    },
+    {
+      "path": "2024-05/v1/payroll_actual.csv",
+      "sha256": "e8534903d87280bbc99ea473a784ef477b7891150ac608bf93f901dbd7438440"
+    },
+    {
+      "path": "2024-06/v1/payroll_actual.csv",
+      "sha256": "8073c00bc9e05d2c35f86d706cc4b01eca827b41ef04ebbcfa24ce7a2dd63fc1"
+    },
+    {
+      "path": "2024-07/v1/payroll_actual.csv",
+      "sha256": "45bac13f20b2ceebd27b859225208d8715f8b4afd056906721eb32e45f5c4f37"
+    },
+    {
+      "path": "2024-08/v1/payroll_actual.csv",
+      "sha256": "898ee1d0fc39c949b4bdaa08b3c63326ed2c9298df1cc754053e6eba6848008a"
+    },
+    {
+      "path": "2024-09/v1/payroll_actual.csv",
+      "sha256": "d7bb736717cc0fdefecd598c1b0ee5b29131be2dbd0026d35fd1e1fa5dba6a07"
+    },
+    {
+      "path": "2024-10/v1/payroll_actual.csv",
+      "sha256": "7c90709d9b18ac1ff3faf12e1be108e17c4c51ad98be4a87ea286cebf524a703"
+    },
+    {
+      "path": "2024-11/v1/payroll_actual.csv",
+      "sha256": "d6e78a8ed6767b13b691c49c8dc8362ec7c16179cadc124ff13a5a14e3a2aaa7"
+    },
+    {
+      "path": "2024-12/v1/payroll_actual.csv",
+      "sha256": "533ff94abc5755cc6e1e467a53bd7b7f238dbc949f4432338331dcbf267185a3"
+    },
+    {
+      "path": "2025-01/v1/payroll_actual.csv",
+      "sha256": "7e42ca6201c502ec7c77a3dd3a95c3be26dc118761e450402cced3518c5b7ff0"
+    },
+    {
+      "path": "2025-02/v1/payroll_actual.csv",
+      "sha256": "d8e40416570a90fb3102ac91841138dc5d38779f46a990409be0b114f0c630bc"
+    },
+    {
+      "path": "2025-03/v1/payroll_actual.csv",
+      "sha256": "d309a63e3101e461b902923dc3606b1b5884a9deadec043d25f0ad7a7c1b8d42"
+    },
+    {
+      "path": "2025-04/v1/payroll_actual.csv",
+      "sha256": "30175938f56ed566198c9aff1349aed391f6f5040b5eca341830364bddb1f4a0"
+    },
+    {
+      "path": "2025-05/v1/payroll_actual.csv",
+      "sha256": "f20787b14668512620ebf6b69279ac981f4f6448c97d21f34ba4034ef2b57dd6"
+    },
+    {
+      "path": "2025-06/v1/payroll_actual.csv",
+      "sha256": "71e0a395e5c6b2119542e99f8c01f318e4972cd0cde2f48965b1264ab662441c"
+    },
+    {
+      "path": "2025-07/v1/payroll_actual.csv",
+      "sha256": "10d61d3e245b3ba9cbbee8fc5ac2b97ce819ebddc03d4dfa176d73f648cbcf0a"
+    },
+    {
+      "path": "2025-08/v1/payroll_actual.csv",
+      "sha256": "7c22cf0bd166baaef067684b78c10d8d4c9f52a71f98cc4d0ad65044252ffa8c"
+    },
+    {
+      "path": "2025-09/v1/payroll_actual.csv",
+      "sha256": "c598b68bb7e193920983e092e403c320aa1cca175ab0f4fe77f5dde065e8f0b0"
+    },
+    {
+      "path": "2025-10/v1/payroll_actual.csv",
+      "sha256": "709407ed1e16d3b7f6c4590f0ed7d38dafbb028ff19116092feed93cbefabf09"
+    },
+    {
+      "path": "2025-11/v1/payroll_actual.csv",
+      "sha256": "170a3bf62423a954a05fa08f479727d3906790f60c1192eaf064f3eefead7ae2"
+    },
+    {
+      "path": "2025-12/v1/payroll_actual.csv",
+      "sha256": "367d7e89a7d4f7624415128e2263e5676f7fbf0c1446674d6fce29d9a7cf3a7a"
+    },
+    {
+      "path": "2026-01/v1/payroll_actual.csv",
+      "sha256": "2100219c15ac1f0df92294f030cf4ca7db34cae028ec6182b0d8e9aaf12b753e"
+    },
+    {
+      "path": "2026-02/v1/payroll_actual.csv",
+      "sha256": "2d6d79fc34cf213eb8b288b86c140ccd6250c469ef7fe6b931e87c259587c8d2"
+    },
+    {
+      "path": "2026-03/v1/payroll_actual.csv",
+      "sha256": "45734167daf69dfc4ffa695c628fbec62ef7a586fbb595ed5c0827b53c8d571b"
+    },
+    {
+      "path": "2026-04/v1/payroll_actual.csv",
+      "sha256": "b44f7119038344a023d821983e5cd937d1514b09f38a032c457c09e1cbbf33cf"
+    },
+    {
+      "path": "2026-05/v1/payroll_actual.csv",
+      "sha256": "7c6a3091be62ff8118437d08969b8ef0c1dd831a2fa8e0e75016368c3af2da69"
+    },
+    {
+      "path": "2026-06/v1/payroll_actual.csv",
+      "sha256": "8259e46e6ee64d7e1631f013b95495a18e30ea05c835298f7245f8430638d3ee"
+    },
+    {
+      "path": "2026-07/v1/payroll_actual.csv",
+      "sha256": "677ed56bf8c5cee8c105e2d88983c00a9c8ba08bcb768a4fee50c0cd0e9ab2ec"
+    },
+    {
+      "path": "2026-08/v1/payroll_actual.csv",
+      "sha256": "5f1853d39b5e14c8f3c443a551110decd66f328e6e54c6309e02b56be7c6f384"
+    },
+    {
+      "path": "2026-09/v1/payroll_actual.csv",
+      "sha256": "d279d166f10737ee41b38ac096b730d24b0df77c6a736376d51e8d2e6973f14f"
+    },
+    {
+      "path": "2026-10/v1/payroll_actual.csv",
+      "sha256": "889a7cd9adb96c759ca393b7131e1d2aa34b64e4c142dd2e872f9ab8d71eb2ed"
+    },
+    {
+      "path": "2024-01/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-02/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-03/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-04/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-05/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-06/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-07/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-08/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-09/v1/payroll_plan.csv",
+      "sha256": "7c90b5714b019218da135fa952194e46f9a73ee4705305f345949fda47f8672c"
+    },
+    {
+      "path": "2024-10/v1/payroll_plan.csv",
+      "sha256": "e0fe5df8de790d10558cfa3af72208d7bc38c01aa132bc4cf0a6e361b154bf44"
+    },
+    {
+      "path": "2024-11/v1/payroll_plan.csv",
+      "sha256": "e0fe5df8de790d10558cfa3af72208d7bc38c01aa132bc4cf0a6e361b154bf44"
+    },
+    {
+      "path": "2024-12/v1/payroll_plan.csv",
+      "sha256": "e0fe5df8de790d10558cfa3af72208d7bc38c01aa132bc4cf0a6e361b154bf44"
+    },
+    {
+      "path": "2025-01/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-02/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-03/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-04/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-05/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-06/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-07/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-08/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-09/v1/payroll_plan.csv",
+      "sha256": "3eb6c09d336ae95500054e6da8c916c91d4cf61076e549acdefa54791c3904fe"
+    },
+    {
+      "path": "2025-10/v1/payroll_plan.csv",
+      "sha256": "adf82b279dfa8ddbbf7e0b8d965f88c6afdeefce5ddda59563fa6fd2de5c5a4b"
+    },
+    {
+      "path": "2025-11/v1/payroll_plan.csv",
+      "sha256": "adf82b279dfa8ddbbf7e0b8d965f88c6afdeefce5ddda59563fa6fd2de5c5a4b"
+    },
+    {
+      "path": "2025-12/v1/payroll_plan.csv",
+      "sha256": "adf82b279dfa8ddbbf7e0b8d965f88c6afdeefce5ddda59563fa6fd2de5c5a4b"
+    },
+    {
+      "path": "2026-01/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-02/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-03/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-04/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-05/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-06/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-07/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-08/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-09/v1/payroll_plan.csv",
+      "sha256": "21fd716f732231ea1b08cf2fdccbe4dc35d3c7b639733fda790883e7ac755a6e"
+    },
+    {
+      "path": "2026-10/v1/payroll_plan.csv",
+      "sha256": "156f524169c9a294e5240ee4a42a554fd04129368e8246c3a3a8c181c3a24e87"
+    }
+  ],
+  "high_water_mark": "2026-11-03T09:00:00Z",
+  "ingested_at": "2026-11-13T18:14:50Z",
+  "mode": "full",
+  "row_counts": {
+    "headcount": 1700,
+    "movements": 855,
+    "payroll_actual": 1700,
+    "payroll_plan": 24600,
+    "positions": 98647
+  },
+  "schema_version": "1",
+  "seq": 1,
+  "source_id": "SRC-HR",
+  "status": "committed",
+  "table_hwm": {},
+  "tables": {
+    "headcount": "adbd71b770f99c2187efe8e89bf4d37e578ec38faa0b44d00ffc9a4ed6b80a9e",
+    "movements": "6168624db9da79ca83242100bac60cf7f935b10def30c0e660aeb446be7078aa",
+    "payroll_actual": "a8c6ce6b5ee26b2cbca67e2dd40de6b2dc7d463faaf8ac926d5ec1ed0f6fe736",
+    "payroll_plan": "fda8f3ede263c55c8cd92e05eb359c9c10d2c3a700ec1e54f119107036c030b0",
+    "positions": "7b63db896a082f257b4f82e6bc06bfe2712e448c5128d6bf8740dd7191491d0e"
+  }
+}

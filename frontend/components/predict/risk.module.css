@@ -1,0 +1,215 @@
+/* Model risk checks (Predictive Admin V3, slice 2): rounded cards, large values, status by colour of meaning. */
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin-top: 16px;
+	border-top: 1px solid var(--ff-border);
+	padding-top: 16px;
+	min-width: 0;
+}
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px;
+	align-items: flex-end;
+}
+.eyebrow {
+	margin: 0 0 4px;
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	color: var(--ff-title, var(--ff-fg));
+}
+.sub,
+.note {
+	margin: 6px 0 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--ff-fg-muted);
+	max-width: 70ch;
+}
+.note {
+	margin: 0;
+	border-radius: 16px;
+	padding: 10px 14px;
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+}
+.pick {
+	display: flex;
+	gap: 6px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	max-width: 100%;
+	/* a strip that continues fades at its right edge */
+	mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+	padding-right: 24px;
+}
+.pickItem,
+.pickOn {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font: inherit;
+	font-size: 12.5px;
+	border-radius: 999px;
+	padding: 7px 12px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		background 0.2s,
+		transform 0.2s;
+}
+.pickItem:hover {
+	transform: translateY(-1px);
+	background: var(--ff-card);
+}
+.pickOn {
+	background: var(--ff-fg);
+	border-color: var(--ff-fg);
+	color: var(--ff-surface);
+}
+.ver {
+	opacity: 0.6;
+}
+.count {
+	display: inline-grid;
+	place-items: center;
+	min-width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	font-size: 11px;
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+}
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+	gap: 10px;
+}
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	border: 1px solid var(--ff-border);
+	border-radius: 22px;
+	padding: 14px 16px;
+	background: var(--ff-surface);
+	min-width: 0;
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s;
+}
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+}
+.s_review {
+	border-color: var(--ff-bad-text);
+}
+.cardHead {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 6px 8px;
+}
+.label {
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.chip {
+	flex: none;
+	font-size: 10.5px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+.c_pass {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.c_review {
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+}
+.c_not_measured {
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+}
+.c_na {
+	background: var(--ff-card);
+	color: var(--ff-fg-muted);
+}
+.value {
+	font-size: clamp(24px, 2vw, 30px);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+.limit {
+	font-size: 12px;
+	color: var(--ff-fg-muted);
+}
+.detail {
+	margin: 2px 0 0;
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+.basis {
+	margin: 0;
+	font-size: 11.5px;
+	line-height: 1.45;
+	color: var(--ff-fg-muted);
+}
+.more {
+	align-self: flex-start;
+	font: inherit;
+	font-size: 12px;
+	border: 0;
+	background: transparent;
+	padding: 2px 0;
+	color: var(--ff-fg);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.segs {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+}
+.segs li {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 8px;
+}
+.segN {
+	color: var(--ff-fg-muted);
+}
+.segV {
+	font-variant-numeric: tabular-nums;
+	min-width: 5ch;
+	text-align: right;
+}

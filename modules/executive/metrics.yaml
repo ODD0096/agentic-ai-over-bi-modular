@@ -1,0 +1,125 @@
+# The Executive module's registered metrics (spec 1.2): each one defined once, over this module's data contract, so
+# every organisation that binds the module gets the same definition. The metric registry
+# (auto_ontology/server/metrics/) compiles them through the organisation's binding; the dashboards, the chat's
+# definitions and the verification gate read them from there. A change goes through Admin → Data → Metrics
+# (proposed, approved, versioned), never by editing a figure here.
+#
+# expression   one aggregate over the entity's own columns (sum, count, avg, min, max, nullif, coalesce)
+# where        a fixed condition on the entity's columns, part of the definition
+# time_basis   flow: the rows dated in the period; snapshot: the rows of the last date on or before the period's end
+# period_dates how one row's date stands for its period: month_start, month_end or day
+# per_day      the value is divided by the number of days in the period (a daily average)
+# formula      a metric made of other registered metrics (arithmetic only)
+# dimensions   what a figure may be split or filtered by: a column of the entity, or of an entity it joins (via)
+# shown_on     the dashboard cards that show this metric: <dashboard>/<tile>/<card label>
+metrics:
+  revenue:
+    name: Revenue
+    synonyms: [sales, turnover, top line, allocated revenue, omzet, opbrengst, revenus, chiffre d'affaires,
+               الإيرادات, إيرادات, المبيعات]
+    description: Revenue allocated to the fields and products per month, in USD.
+    entity: revenue_allocation_monthly
+    expression: sum(allocated_revenue_usd)
+    time_column: revenue_month
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: true
+    dimensions:
+      product: {column: product}
+      field: {column: field_name, via: {entity: field, key: field_id}}
+      division: {column: division_id, via: {entity: field, key: field_id}}
+    source: The monthly revenue allocation is the table the management and flash reports use for allocated revenue.
+    decided: >-
+      Product owner decision, 9 Nov 2026: revenue is the monthly revenue allocation, not the sum of commercial
+      invoices (those are registered separately as invoiced amount).
+    shown_on: [executive/kpis/Revenue]
+  allocated_revenue:
+    name: Allocated revenue
+    synonyms: [revenue allocation]
+    description: Revenue allocated to the fields and products per month, in USD (the management report's line).
+    entity: revenue_allocation_monthly
+    expression: sum(allocated_revenue_usd)
+    time_column: revenue_month
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: true
+    dimensions:
+      product: {column: product}
+      field: {column: field_name, via: {entity: field, key: field_id}}
+      division: {column: division_id, via: {entity: field, key: field_id}}
+    source: The management and flash reports' 'Allocated revenue' (total and per product) is this sum per revenue month.
+  operating_cost:
+    name: Operating costs
+    synonyms: [operating cost, opex, operating expenses, costs, bedrijfskosten, kosten, coûts d'exploitation,
+               التكاليف التشغيلية, تكاليف التشغيل, المصاريف التشغيلية]
+    description: All operating cost categories per month, in USD (no depreciation, tax or royalties).
+    entity: operating_cost_monthly
+    expression: sum(amount_usd)
+    time_column: cost_month
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: false
+    dimensions:
+      cost_category: {column: cost_category}
+      division: {column: division_id}
+    source: The management report's 'Operating cost' (total and by cost category) is this sum per cost month.
+    shown_on: [executive/kpis/Operating costs]
+  operating_margin:
+    name: Operating margin
+    synonyms: [ebitda, ebitda-like margin, operating profit, bedrijfsresultaat, marge opérationnelle, هامش التشغيل,
+               الربح التشغيلي]
+    description: Allocated revenue minus operating costs, in USD.
+    formula: revenue - operating_cost
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: true
+    dimensions:
+      division: {}
+    source: Operating margin is allocated revenue minus all operating cost categories (no depreciation, tax or royalties).
+    shown_on: [executive/kpis/Operating margin]
+  production_boe:
+    name: Production (BOE)
+    synonyms: [production, output, boe, barrels of oil equivalent, productie, الإنتاج, إنتاج, production totale]
+    description: Oil barrels plus gas Mscf divided by 6, as an average per day.
+    entity: production_daily
+    expression: sum(oil_bbl + gas_mscf / 6)
+    time_column: prod_date
+    time_basis: flow
+    period_dates: day
+    per_day: true
+    unit: quantity
+    unit_label: boe/d
+    grain: day
+    higher_is_better: true
+    dimensions:
+      field: {column: field_name, via: {entity: field, key: field_id}}
+      division: {column: division_id, via: {entity: field, key: field_id}}
+    source: BOE factor of 6 Mscf per barrel of oil equivalent (the documented conversion), averaged over the days of the period.
+    shown_on: [executive/kpis/Production]
+  unplanned_downtime:
+    name: Unplanned downtime
+    synonyms: [downtime, outage hours, ongeplande stilstand, stilstand, temps d'arrêt, التوقف غير المخطط, التوقف]
+    description: Hours of unplanned downtime events of wells and equipment.
+    entity: downtime_event
+    expression: sum(duration_hours)
+    where: downtime_category = 'unplanned'
+    time_column: start_date
+    time_basis: flow
+    period_dates: day
+    unit: quantity
+    unit_label: hours
+    grain: event
+    higher_is_better: false
+    dimensions: {}
+    source: Planned, unplanned and unknown downtime are kept apart; only unplanned events count.
+    shown_on: [executive/kpis/Unplanned downtime]

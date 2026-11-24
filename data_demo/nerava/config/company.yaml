@@ -1,0 +1,255 @@
+# Nerava Energy Group (NEG) — fully fictional integrated oil & gas company. DEMO DATA ONLY.
+# No real company, person, place-specific asset, contact detail or identifier is represented.
+namespace: NEG-DEMO
+company:
+  group_id: NEG
+  name: Nerava Energy Group (DEMO)
+  reporting_currency: USD
+  fiscal_year_start_month: 1
+  label: "SYNTHETIC DEMO DATA — fictional company"
+
+countries:
+  - {id: AE, name: United Arab Emirates, currency: AED}
+  - {id: OM, name: Oman, currency: OMR}
+  - {id: QA, name: Qatar, currency: QAR}
+  - {id: GB, name: United Kingdom, currency: GBP}
+  - {id: NL, name: Netherlands, currency: EUR}
+
+currencies:
+  - {id: USD, name: US dollar, decimals: 2, pegged_to: null}
+  - {id: AED, name: UAE dirham, decimals: 2, pegged_to: USD, peg_units_per_usd: 3.6725}
+  - {id: OMR, name: Omani rial, decimals: 3, pegged_to: USD, peg_units_per_usd: 0.3845}
+  - {id: QAR, name: Qatari riyal, decimals: 2, pegged_to: USD, peg_units_per_usd: 3.64}
+  - {id: GBP, name: Pound sterling, decimals: 2, pegged_to: null}
+  - {id: EUR, name: Euro, decimals: 2, pegged_to: null}
+
+segments:
+  - {id: SEG-UP, name: Upstream}
+  - {id: SEG-MID, name: Midstream}
+  - {id: SEG-DOWN, name: Downstream}
+  - {id: SEG-CORP, name: Corporate}
+
+# Native codes per source are listed here so every mapping is explicit (never joined on labels).
+# fx_rationale is given wherever the functional currency is USD rather than the local currency.
+entities:
+  - {id: NEG-001, name: Nerava Energy Holdings, country: AE, ccy: AED, segment: SEG-CORP, role: parent / corporate, bu: BU-CORP, erp: "1000", hr: ORG-HOLD, proc: PUR-AE-HQ, capex: C001}
+  - {id: NEG-002, name: Nerava UAE Upstream, country: AE, ccy: AED, segment: SEG-UP, role: operated upstream, bu: BU-UP-AE, erp: "1100", hr: ORG-AEUP, proc: PUR-AE-UP, capex: C002}
+  - {id: NEG-003, name: Nerava Offshore Operations, country: AE, ccy: AED, segment: SEG-UP, role: offshore operated upstream, bu: BU-UP-AE, erp: "1200", hr: ORG-AEOF, proc: PUR-AE-OF, capex: C003}
+  - {id: NEG-004, name: Nerava UAE Midstream, country: AE, ccy: AED, segment: SEG-MID, role: gas processing / pipelines, bu: BU-MID, erp: "1300", hr: ORG-AEMS, proc: PUR-AE-MS, capex: C004}
+  - {id: NEG-005, name: Nerava Energy Trading, country: AE, ccy: USD, segment: SEG-DOWN, role: marketing / trading, bu: BU-MKT, erp: "1400", hr: ORG-AETR, proc: PUR-AE-TR, capex: C005, fx_rationale: "trades and settles crude in USD; USD functional by IAS 21 primary-economic-environment test"}
+  - {id: NEG-006, name: Nerava Corporate Services, country: AE, ccy: AED, segment: SEG-CORP, role: shared services, bu: BU-CORP, erp: "1500", hr: ORG-AESS, proc: PUR-AE-SS, capex: C006}
+  - {id: NEG-007, name: Nerava Oman Exploration, country: OM, ccy: OMR, segment: SEG-UP, role: exploration, bu: BU-UP-OM, erp: "2000", hr: ORG-OMEX, proc: PUR-OM-EX, capex: C007}
+  - {id: NEG-008, name: Nerava Oman Production, country: OM, ccy: OMR, segment: SEG-UP, role: operated upstream, bu: BU-UP-OM, erp: "2100", hr: ORG-OMPR, proc: PUR-OM-PR, capex: C008}
+  - {id: NEG-009, name: Nerava Oman Pipeline, country: OM, ccy: OMR, segment: SEG-MID, role: midstream transport, bu: BU-MID, erp: "2200", hr: ORG-OMPL, proc: PUR-OM-PL, capex: C009}
+  - {id: NEG-010, name: Nerava Qatar JV Investments, country: QA, ccy: USD, segment: SEG-UP, role: non-operated JV, bu: BU-UP-QA, erp: "3000", hr: ORG-QAJV, proc: PUR-QA-JV, capex: C010, fx_rationale: "JV operator bills, cash calls and liftings are all USD-denominated"}
+  - {id: NEG-011, name: Nerava Qatar Gas, country: QA, ccy: QAR, segment: SEG-MID, role: gas interest / processing, bu: BU-MID, erp: "3100", hr: ORG-QAGS, proc: PUR-QA-GS, capex: C011}
+  - {id: NEG-012, name: Nerava UK Treasury, country: GB, ccy: USD, segment: SEG-CORP, role: treasury planning only (no payments), bu: BU-CORP, erp: "4000", hr: ORG-GBTR, proc: PUR-GB-TR, capex: C012, fx_rationale: "holds the group's USD borrowings; planning entity in the reporting currency"}
+  - {id: NEG-013, name: Nerava UK Energy Services, country: GB, ccy: GBP, segment: SEG-CORP, role: oilfield services, bu: BU-SVC, erp: "4100", hr: ORG-GBES, proc: PUR-GB-ES, capex: C013}
+  - {id: NEG-014, name: Nerava UK Projects, country: GB, ccy: GBP, segment: SEG-CORP, role: project services, bu: BU-SVC, erp: "4200", hr: ORG-GBPJ, proc: PUR-GB-PJ, capex: C014}
+  - {id: NEG-015, name: Nerava Netherlands Refining, country: NL, ccy: EUR, segment: SEG-DOWN, role: refinery, bu: BU-REF, erp: "5000", hr: ORG-NLRF, proc: PUR-NL-RF, capex: C015}
+  - {id: NEG-016, name: Nerava Netherlands Marketing, country: NL, ccy: EUR, segment: SEG-DOWN, role: refined products distribution, bu: BU-REF, erp: "5100", hr: ORG-NLMK, proc: PUR-NL-MK, capex: C016}
+
+business_units:
+  - {id: BU-CORP, name: Corporate Centre}
+  - {id: BU-UP-AE, name: Upstream UAE}
+  - {id: BU-UP-OM, name: Upstream Oman}
+  - {id: BU-UP-QA, name: Upstream Qatar (non-operated)}
+  - {id: BU-MID, name: Midstream}
+  - {id: BU-MKT, name: Marketing & Trading}
+  - {id: BU-REF, name: Refining & Marketing Europe}
+  - {id: BU-SVC, name: Services UK}
+
+# Entity ownership (legal/equity), effective-dated. Kept separate from asset working interests.
+ownership:
+  - {entity: NEG-002, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-003, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-004, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-005, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-006, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-007, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-008, owner: NEG-001, share: 0.70, from: "2020-01-01", minority_holder: "Minority Holder OM-1 (DEMO)"}
+  - {entity: NEG-009, owner: NEG-008, share: 0.60, from: "2020-01-01", to: "2025-06-30", minority_holder: "Minority Holder OM-2 (DEMO)"}
+  - {entity: NEG-009, owner: NEG-008, share: 0.75, from: "2025-07-01", minority_holder: "Minority Holder OM-2 (DEMO)"}
+  - {entity: NEG-010, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-011, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-012, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-013, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-014, owner: NEG-013, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-015, owner: NEG-001, share: 1.0, from: "2020-01-01"}
+  - {entity: NEG-016, owner: NEG-015, share: 1.0, from: "2020-01-01"}
+
+# Producing fields. capacity_* are gross rates around the reference date; a decline curve applies by date.
+# Working interest (WI) is effective-dated per asset and separate from entity ownership.
+fields:
+  - id: FLD-UAE-A
+    name: Field UAE-A (onshore)
+    entity: NEG-002
+    operated: true
+    operator: NEG-002
+    oil_bpd: 84000
+    gas_mmscfd: 36
+    decline: 0.04
+    wells: 40
+    grade: ALPHA-BLEND
+    parcel_bbl: 450000
+    prod_code: UAEA
+    gas_buyer: NEG-004
+    wi: [{share: 1.0, from: "2018-01-01"}]
+  - id: FLD-UAE-B
+    name: Field UAE-B (offshore)
+    entity: NEG-003
+    operated: true
+    operator: NEG-003
+    oil_bpd: 61000
+    gas_mmscfd: 24
+    decline: 0.05
+    wells: 25
+    grade: BRAVO-OFFSHORE
+    parcel_bbl: 400000
+    prod_code: UAEB
+    gas_buyer: NEG-004
+    wi: [{share: 1.0, from: "2018-01-01"}]
+  - id: FLD-OMN-A
+    name: Field OMN-A (onshore)
+    entity: NEG-008
+    operated: true
+    operator: NEG-008
+    oil_bpd: 70000
+    gas_mmscfd: 30
+    decline: 0.06
+    wells: 35
+    grade: OMAN-C
+    parcel_bbl: 400000
+    prod_code: OMNA
+    gas_buyer: CUS-GAS-OM
+    wi: [{share: 0.70, from: "2018-01-01"}]
+  - id: FLD-QAT-JV
+    name: Field QAT-JV (non-operated)
+    entity: NEG-010
+    operated: false
+    operator: OPR-Q
+    oil_bpd: 50000
+    gas_mmscfd: 180
+    decline: 0.03
+    wells: 0
+    grade: QJV-CONDENSATE
+    parcel_bbl: 250000
+    prod_code: QATJV
+    gas_buyer: CUS-GAS-QA
+    jv: JV-QAT
+    wi: [{share: 0.30, from: "2018-01-01", to: "2026-06-30"}, {share: 0.325, from: "2026-07-01"}]
+  - id: FLD-UAE-JV
+    name: Field UAE-JV (non-operated)
+    entity: NEG-002
+    operated: false
+    operator: OPR-U
+    oil_bpd: 100000
+    gas_mmscfd: 60
+    decline: 0.035
+    wells: 0
+    grade: UJV-LIGHT
+    parcel_bbl: 500000
+    prod_code: UAEJV
+    gas_buyer: CUS-GAS-AE
+    jv: JV-UAE
+    wi: [{share: 0.30, from: "2018-01-01"}]
+
+# Planned (P) and unplanned (U) field outages. availability is the producing share of the day.
+outages:
+  - {field: FLD-UAE-A, start: "2024-05-12", end: "2024-05-15", kind: P, availability: 0.35, cause: planned compressor maintenance}
+  - {field: FLD-UAE-B, start: "2024-09-03", end: "2024-09-04", kind: U, availability: 0.40, cause: power trip offshore}
+  - {field: FLD-OMN-A, start: "2025-02-17", end: "2025-02-24", kind: P, availability: 0.50, cause: planned gathering-station tie-in}
+  - {field: FLD-UAE-A, start: "2025-08-06", end: "2025-08-07", kind: U, availability: 0.60, cause: export pump failure}
+  - {field: FLD-UAE-B, start: "2026-03-09", end: "2026-03-12", kind: P, availability: 0.55, cause: planned platform inspection}
+  - {field: FLD-OMN-A, start: "2026-06-22", end: "2026-06-23", kind: U, availability: 0.70, cause: sandstorm power interruption}
+  # Fixture A: the ~9-day unplanned FLD-UAE-B shutdown (gas lift compressor fire alarm, full field shut-in), ramp-up on day 10.
+  - {field: FLD-UAE-B, start: "2026-10-07", end: "2026-10-15", kind: U, availability: 0.0, cause: "unplanned shutdown — gas-lift compressor trip and riser inspection", incident: INC-2026-UAEB-01}
+  - {field: FLD-UAE-B, start: "2026-10-16", end: "2026-10-16", kind: U, availability: 0.5, cause: "restart ramp-up after INC-2026-UAEB-01", incident: INC-2026-UAEB-01}
+  - {field: FLD-UAE-A, start: "2027-04-05", end: "2027-04-12", kind: P, availability: 0.40, cause: planned debottlenecking tie-in}
+
+jv:
+  - {id: JV-QAT, name: Qatar JV (DEMO), field: FLD-QAT-JV, operator: OPR-Q, operator_name: "Operator Q (DEMO)", neg_entity: NEG-010, opex_usd_per_boe: 7.0,
+     partners: [{id: JVP-Q1, name: "Partner Q1 (DEMO)", wi: [{share: 0.45, from: "2018-01-01"}]},
+                {id: JVP-Q2, name: "Partner Q2 (DEMO)", wi: [{share: 0.25, from: "2018-01-01", to: "2026-06-30"}, {share: 0.225, from: "2026-07-01"}]}]}
+  - {id: JV-UAE, name: UAE JV (DEMO), field: FLD-UAE-JV, operator: OPR-U, operator_name: "Operator U (DEMO)", neg_entity: NEG-002, opex_usd_per_boe: 8.5,
+     partners: [{id: JVP-U1, name: "Partner U1 (DEMO)", wi: [{share: 0.55, from: "2018-01-01"}]},
+                {id: JVP-U2, name: "Partner U2 (DEMO)", wi: [{share: 0.15, from: "2018-01-01"}]}]}
+
+facilities:
+  - {id: FAC-GP-AE, name: Gas Processing Plant AE-1, entity: NEG-004, kind: gas_plant, capacity: 120, unit: MMSCF}
+  - {id: FAC-PL-OM, name: Oman Crude Trunkline (1,020 km), entity: NEG-009, kind: pipeline, capacity: 150000, unit: BBL, length_km: 1020, tariff_usd_bbl: 1.10}
+  - {id: FAC-REF-NL, name: Refinery NL-1, entity: NEG-015, kind: refinery, capacity: 160000, unit: BBL}
+
+refinery:
+  utilisation: 0.87
+  yields: {PRD-GASOLINE: 0.30, PRD-DIESEL: 0.34, PRD-JET: 0.11, PRD-FUELOIL: 0.12, PRD-NAPHTHA: 0.08}
+  cracks_usd_bbl: {PRD-GASOLINE: 16.0, PRD-DIESEL: 22.0, PRD-JET: 19.0, PRD-FUELOIL: -9.0, PRD-NAPHTHA: -3.0}
+  turnarounds:
+    - {id: TA-2025-CDU, start: "2025-03-10", end: "2025-04-03", availability: 0.0, scope: "crude distillation unit full turnaround", kind: P}
+    - {id: TA-2026-FCC, start: "2026-05-04", end: "2026-05-17", availability: 0.62, scope: "FCC unit turnaround (partial throughput)", kind: P}
+    - {id: TA-2027-HDS, start: "2027-09-06", end: "2027-09-26", availability: 0.70, scope: "hydrotreater turnaround (planned)", kind: P}
+
+products:
+  - {id: PRD-CRUDE, name: Crude oil, unit: BBL, boe_factor: 1.0}
+  - {id: PRD-GAS, name: Natural gas, unit: MSCF, boe_factor: 0.1666667}
+  - {id: PRD-NGL, name: Natural gas liquids, unit: BBL, boe_factor: 1.0}
+  - {id: PRD-GASOLINE, name: Gasoline, unit: BBL, boe_factor: null}
+  - {id: PRD-DIESEL, name: Diesel / gasoil, unit: BBL, boe_factor: null}
+  - {id: PRD-JET, name: Jet fuel, unit: BBL, boe_factor: null}
+  - {id: PRD-FUELOIL, name: Fuel oil, unit: BBL, boe_factor: null}
+  - {id: PRD-NAPHTHA, name: Naphtha, unit: BBL, boe_factor: null}
+
+units:
+  - {id: BBL, name: barrel, dimension: volume}
+  - {id: MSCF, name: thousand standard cubic feet, dimension: gas volume}
+  - {id: MMSCF, name: million standard cubic feet, dimension: gas volume}
+  - {id: MMBTU, name: million British thermal units, dimension: energy}
+  - {id: BOE, name: barrel of oil equivalent, dimension: energy-equivalent volume}
+  - {id: FTE, name: full-time equivalent, dimension: people}
+  - {id: HC, name: headcount, dimension: people}
+  - {id: HOUR, name: hour, dimension: time}
+  - {id: PCT, name: percent, dimension: ratio}
+  - {id: KM, name: kilometre, dimension: length}
+unit_conversions:
+  - {from: MSCF, to: BOE, factor: 0.1666667, basis: "6 mscf = 1 boe"}
+  - {from: MMSCF, to: MSCF, factor: 1000}
+  - {from: MSCF, to: MMBTU, factor: 1.05, basis: "contract heating value 1.05 mmbtu/mscf"}
+  - {from: BBL, to: BOE, factor: 1.0}
+
+gas_prices_usd_mmbtu: {NEG-004: 2.50, CUS-GAS-OM: 3.00, CUS-GAS-QA: 3.20, CUS-GAS-AE: 2.80}
+gas_shrinkage: 0.03
+oil_loss_rate: 0.0015
+
+# Reference data only (no login, no approval functionality). position refs are synthetic position IDs.
+personas:
+  - {id: PER-CFO, name: Chief Financial Officer, entity: NEG-001}
+  - {id: PER-FPA-MGR, name: FP&A Manager, entity: NEG-006}
+  - {id: PER-FPA-ANL, name: FP&A Analyst, entity: NEG-006}
+  - {id: PER-FIN-CTRL, name: Financial Controller, entity: NEG-006}
+  - {id: PER-BUD-OWN, name: Budget Owner, entity: null}
+  - {id: PER-BU-HEAD, name: BU Head, entity: null}
+  - {id: PER-PLAT-ADM, name: Platform Administrator, entity: NEG-006}
+  - {id: PER-INT-AUD, name: Internal Audit, entity: NEG-001}
+
+# Delegation of authority thresholds (USD, reference only).
+doa:
+  - {id: DOA-TRF-1, action: budget_transfer, max_usd: 250000, approver_persona: PER-BUD-OWN}
+  - {id: DOA-TRF-2, action: budget_transfer, max_usd: 1000000, approver_persona: PER-FPA-MGR}
+  - {id: DOA-TRF-3, action: budget_transfer, max_usd: 5000000, approver_persona: PER-CFO}
+  - {id: DOA-TRF-4, action: budget_transfer, max_usd: null, approver_persona: BOARD}
+  - {id: DOA-AFE-1, action: afe_approval, max_usd: 2000000, approver_persona: PER-BU-HEAD}
+  - {id: DOA-AFE-2, action: afe_approval, max_usd: 25000000, approver_persona: PER-CFO}
+  - {id: DOA-AFE-3, action: afe_approval, max_usd: null, approver_persona: BOARD}
+  - {id: DOA-ADJ-1, action: management_adjustment, max_usd: 1000000, approver_persona: PER-FIN-CTRL}
+  - {id: DOA-ADJ-2, action: management_adjustment, max_usd: null, approver_persona: PER-CFO}
+
+# Materiality / variance threshold reference (used to derive threshold-breach facts).
+materiality:
+  - {id: MAT-CC, level: cost_centre, abs_usd: 250000, pct: 0.10}
+  - {id: MAT-ENT, level: entity, abs_usd: 2000000, pct: 0.05}
+  - {id: MAT-SEG, level: segment, abs_usd: 10000000, pct: 0.03}
+
+management_policy:
+  consolidation: "full consolidation of controlled entities at 100%; minority interests shown separately, not deducted from EBITDA"
+  eliminations: "intercompany revenue and cost matched by partner company code, account pair and period are eliminated at group level only; unmatched differences stay visible"
+  unrealised_profit: "not eliminated (IC crude and products priced at market and consumed within the month) — documented simplification"

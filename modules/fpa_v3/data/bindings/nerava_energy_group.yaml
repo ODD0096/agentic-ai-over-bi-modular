@@ -1,0 +1,5 @@
+# Nerava Energy Group (NEG-DEMO, fictional): its database nerava_energy_group holds the canonical layer itself
+# (python -m data_demo.nerava.app.load_postgres), so the contract's tables are read as they are, in schema public.
+tenant_id: nerava_energy_group
+database: nerava_energy_group
+schema: public

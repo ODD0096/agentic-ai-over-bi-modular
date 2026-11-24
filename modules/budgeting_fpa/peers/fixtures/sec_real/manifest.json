@@ -1,0 +1,197 @@
+{
+ "dataset": "sec_edgar_companyfacts",
+ "synthetic": false,
+ "review_status": "not_reviewed",
+ "extraction_status": "extracted_xbrl",
+ "label": "REAL SEC EDGAR XBRL facts - extracted, NOT reviewed until a person reviews them in the app",
+ "generator": "modules.budgeting_fpa.peers.build_fixtures",
+ "metric_definition_version": "metric-v1",
+ "fiscal_years_requested": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "base_year_kept": 2020,
+ "user_agent": "default (FrontierFinance-PeerBenchmark/0.1, organisational demo contact)",
+ "rate_limit_requests_per_second": 5,
+ "terms": "Public information disseminated by the US SEC through its EDGAR APIs; the figures are reported by the issuers in their filings. Access follows SEC fair access: identifying User-Agent, at most 5 requests/second here (SEC limit 10/s), cached, no unbounded crawling. Only the facts the KPI catalogue needs are kept, not the full responses. A software licence of any parsing tool grants no rights over data.",
+ "ticker_map": {
+  "url": "https://www.sec.gov/files/company_tickers.json",
+  "sha256": "391effc6a807ae1752c9d2c351dbecab8f15aa1c59b035a9a28f7955a94feb0f",
+  "fetched_at": "2026-11-11T21:21:04Z"
+ },
+ "baskets": [
+  {
+   "basket_id": "us_distribution_logistics_v1",
+   "sector": "distribution_logistics",
+   "name": "US-listed distribution & logistics (SEC XBRL)",
+   "for_company": "Cedarline Group (fictional demo tenant)",
+   "members": [
+    {
+     "ticker": "GXO",
+     "cik": "0001852244",
+     "issuer_name": "GXO Logistics, Inc.",
+     "file": "sec_real/GXO.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 213,
+     "cik_check": "matches expected CIK"
+    },
+    {
+     "ticker": "CHRW",
+     "cik": "0001043277",
+     "issuer_name": "C.H. ROBINSON WORLDWIDE, INC.",
+     "file": "sec_real/CHRW.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 226,
+     "cik_check": "matches expected CIK"
+    },
+    {
+     "ticker": "EXPD",
+     "cik": "0000746515",
+     "issuer_name": "EXPEDITORS INTERNATIONAL OF WASHINGTON, INC.",
+     "file": "sec_real/EXPD.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 193,
+     "cik_check": "matches expected CIK"
+    },
+    {
+     "ticker": "R",
+     "cik": "0000085961",
+     "issuer_name": "RYDER SYSTEM INC",
+     "file": "sec_real/R.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 225,
+     "cik_check": "matches expected CIK"
+    },
+    {
+     "ticker": "HUBG",
+     "cik": "0000940942",
+     "issuer_name": "HUB GROUP, INC.",
+     "file": "sec_real/HUBG.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024
+     ],
+     "facts": 186,
+     "cik_check": "matches expected CIK"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "basket_id": "us_oil_gas_upstream_v1",
+   "sector": "oil_gas_upstream",
+   "name": "US-listed oil & gas exploration and production (SEC XBRL)",
+   "for_company": "Qarnet Energy Group (fictional demo tenant)",
+   "members": [
+    {
+     "ticker": "COP",
+     "cik": "0001163165",
+     "issuer_name": "ConocoPhillips",
+     "file": "sec_real/COP.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 217,
+     "cik_check": "matches expected CIK"
+    },
+    {
+     "ticker": "EOG",
+     "cik": "0000821189",
+     "issuer_name": "EOG RESOURCES, INC.",
+     "file": "sec_real/EOG.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 205,
+     "cik_check": "matches expected CIK"
+    },
+    {
+     "ticker": "DVN",
+     "cik": "0001090012",
+     "issuer_name": "DEVON ENERGY CORP/DE",
+     "file": "sec_real/DVN.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 244,
+     "cik_check": "matches expected CIK"
+    },
+    {
+     "ticker": "OXY",
+     "cik": "0000797468",
+     "issuer_name": "OCCIDENTAL PETROLEUM CORPORATION",
+     "file": "sec_real/OXY.json",
+     "fiscal_year_end": "12-31",
+     "fiscal_years_covered": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "facts": 305,
+     "cik_check": "matches expected CIK"
+    }
+   ],
+   "dropped": [
+    {
+     "ticker": "APA",
+     "cik": "0001841666",
+     "reason": "no revenue fact (catalogue tags) for FY2021-2025 in companyfacts"
+    }
+   ]
+  }
+ ],
+ "requests_sent_this_run": 0,
+ "responses_from_cache_this_run": 11,
+ "fetch_note": "Each source's fetched_at is when SEC served it; a rebuild from the on-disk cache sends no request."
+}

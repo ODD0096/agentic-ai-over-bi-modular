@@ -1,0 +1,27 @@
+# The data the Credit risk module reads. An organisation's binding provides each entity as a SQL CTE with exactly
+# these columns (more are allowed); the module's dashboards, agents and evals read nothing else.
+entities:
+  loan_book:
+    description: One row per credit account per month-end snapshot.
+    grain: [snapshot_date, account_id]
+    columns:
+      snapshot_date: {type: date, meaning: The month-end the balances are taken at}
+      account_id: {type: text, meaning: The credit account}
+      outstanding_balance: {type: money, meaning: Gross carrying amount at the snapshot}
+      exposure_at_default: {type: money, meaning: EAD at the snapshot}
+      ifrs9_stage: {type: integer, meaning: IFRS 9 stage 1, 2 or 3}
+      pd_12m: {type: share, meaning: 12-month probability of default}
+      ecl_amount: {type: money, meaning: Expected credit loss allowance}
+      customer_name: {type: text, meaning: The borrower's name}
+      sector: {type: text, meaning: The borrower's economic sector}
+      product_name: {type: text, meaning: The credit product}
+      region_name: {type: text, meaning: The region the borrower belongs to}
+      country_name: {type: text, meaning: The borrower's country}
+      country_code: {type: text, meaning: ISO country code}
+  account:
+    description: One row per credit account, with its limit (spec 1.2, the credit limit metric).
+    key: account_id
+    columns:
+      account_id: {type: text, meaning: The credit account}
+      credit_limit: {type: money, meaning: The account's credit limit, in its own currency}
+      currency: {type: text, meaning: The currency of the account and its limit}

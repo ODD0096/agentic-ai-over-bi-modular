@@ -1,0 +1,13 @@
+# Budgeting & FP&A V3 (owner's V3 build, Nov 2026): planning and performance dashboards computed from an organisation's
+# canonical finance layer (the NEG-DEMO model, data_demo/nerava: GL, plan versions with their register, close,
+# AFEs, JVs, production). Its dashboards are served by the platform's dashboard engine like every other dashboard
+# (provider: fpa_v3 -> auto_ontology/server/fpa_v3/tiles.py): the same toggle bar, KPI row, card grid, ✦ Analyse and
+# glass pop-up. An organisation binds its database in data/bindings/<tenant>.yaml; without a binding the module's
+# dashboards show a calm empty state. D1 Executive Overview is the first dashboard; D2–D5 are not built yet.
+id: fpa_v3
+title: Budgeting & FP&A V3
+status: deprecated  # owner, 20 Nov 2026: only Budgeting & FP&A stays active; listed in the Agent Store as deprecated
+functions: [finance, executive]
+description: Executive overview of budget, actuals, latest estimate, risks and the finance cycle, from the canonical finance layer.
+provider: fpa_v3
+dashboards: [executive-overview]

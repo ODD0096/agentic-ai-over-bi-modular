@@ -1,0 +1,60 @@
+{
+  "batch_id": "SRC-PROD-B0002",
+  "checksum": "eeed80fbe3dd728abd9d2b4b8044661bb2737c3f01b5ed2562806104c4c46c2d",
+  "effective_period": "2026-11..2026-11",
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [
+    {
+      "path": "field_daily/2026-11/part-0002-incr.parquet",
+      "sha256": "7810d3e707ad6334a79ae714579928866d251f22a49ff39df996176c75ba75fe"
+    },
+    {
+      "path": "nonop_daily/2026-11/part-0002-incr.parquet",
+      "sha256": "34693c9cc01ae22e2868835be80e8aea7eb5a56c2aeef2e30af17bd31f17149b"
+    },
+    {
+      "path": "well_daily/2026-11/part-0002-incr.parquet",
+      "sha256": "44b0bdaef68bed14ed034c9208593326eae4d389a406a82d1db9d1a7671a7bde"
+    },
+    {
+      "path": "meter_readings/2026-11/part-0002-incr.parquet",
+      "sha256": "51688624cd02a834b325ef7386e7dbc9bcd757b825df74816429e634c917b7be"
+    },
+    {
+      "path": "meter_readings/2026-11/part-0003-rev.parquet",
+      "sha256": "fafb9b018b75d8b1a597e80e583611360ba70cf345427d4a2c7e28d90f4e2121"
+    },
+    {
+      "path": "well_downtime/2026-11/part-0002-incr.parquet",
+      "sha256": "4f3689e74c9823f1c4026f522d2a111f8621b5b8d93a7f52d541a269afb4193c"
+    },
+    {
+      "path": "facility_daily/2026-11/part-0002-incr.parquet",
+      "sha256": "8e9b72e4551f7b643cf2304d38d500022909fae894b3815667be2aa6478bd87a"
+    }
+  ],
+  "high_water_mark": "2026-11-13T05:30:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "facility_daily": 2,
+    "field_daily": 3,
+    "meter_readings": 103,
+    "nonop_daily": 2,
+    "well_daily": 100,
+    "well_downtime": 3
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-PROD",
+  "status": "committed",
+  "table_hwm": {},
+  "tables": {
+    "facility_daily": "8c1ea7fe7f66a7f9f9f59b30205080a2ac70a427200265723b6d494939eedf79",
+    "field_daily": "487461d27ef84b932be0f20d480605e6cfcb3b0dd69ffa1701b63f30223170ee",
+    "meter_readings": "2205a6224ee3f4ad7b0d50d52fa6f8ab5c42dd9c93bd8df95ea380c9c689d3b8",
+    "nonop_daily": "e5c34fa700fb4974b78cdf4c529a6fc4752a9846563dd638bc929f96881758c3",
+    "well_daily": "d04f3ba5a388c5e6c6403d4587473e2dd1ace3a24b46a6ee064767e8a4068eba",
+    "well_downtime": "1a457e2acb709af08ccb100fe7d2842ee869eb668b0a3c48263eac3b247fb412"
+  }
+}

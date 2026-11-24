@@ -1,0 +1,141 @@
+# The data the Executive overview module reads. An organisation's binding provides each entity as a SQL CTE with at least
+# these columns; the module's dashboards read nothing else. Column meanings are read from the column names
+# (Azirra's warehouse carries no column comments); refine them when the module is reworked.
+entities:
+  downtime_event:
+    description: Downtime event.
+    key: downtime_id
+    columns:
+      downtime_id:
+        type: text
+        meaning: Downtime (identifier)
+      location_id:
+        type: text
+        meaning: Location (identifier)
+      start_date:
+        type: date
+        meaning: Start date
+      duration_hours:
+        type: number
+        meaning: Duration, hours
+      downtime_category:
+        type: text
+        meaning: Downtime category
+  facility:
+    description: Facility.
+    key: facility_id
+    columns:
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      division_id:
+        type: text
+        meaning: Division (identifier)
+  flaring_daily:
+    description: Flaring daily.
+    columns:
+      flare_date:
+        type: date
+        meaning: Flare date
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      flared_mscf:
+        type: number
+        meaning: Flared, Mscf
+  operating_cost_monthly:
+    description: Operating cost monthly.
+    columns:
+      cost_month:
+        type: date
+        meaning: Cost month (first day)
+      cost_center_id:
+        type: text
+        meaning: Cost center (identifier)
+      division_id:
+        type: text
+        meaning: Division (identifier)
+      cost_category:
+        type: text
+        meaning: Cost category
+      amount_usd:
+        type: money
+        meaning: Amount, USD
+  revenue_allocation_monthly:
+    description: Revenue allocation monthly.
+    columns:
+      revenue_month:
+        type: date
+        meaning: Revenue month (first day)
+      field_id:
+        type: text
+        meaning: Field (identifier)
+      product:
+        type: text
+        meaning: Product
+      allocated_revenue_usd:
+        type: money
+        meaning: Allocated revenue, USD
+  safety_event:
+    description: Safety event.
+    key: event_id
+    columns:
+      event_id:
+        type: text
+        meaning: Event (identifier)
+      event_date:
+        type: date
+        meaning: Event date
+      event_type:
+        type: text
+        meaning: Event type
+      location_id:
+        type: text
+        meaning: Location (identifier)
+  worked_hours:
+    description: Worked hours.
+    columns:
+      hours_month:
+        type: date
+        meaning: Hours month (first day)
+      worked_hours:
+        type: number
+        meaning: Worked, hours
+  division:
+    description: Division.
+    key: division_id
+    columns:
+      division_id:
+        type: text
+        meaning: Division (identifier)
+      division_name:
+        type: text
+        meaning: Division name
+  field:
+    description: Field.
+    key: field_id
+    columns:
+      field_id:
+        type: text
+        meaning: Field (identifier)
+      field_name:
+        type: text
+        meaning: Field name
+      division_id:
+        type: text
+        meaning: Division (identifier)
+  production_daily:
+    description: Production daily.
+    columns:
+      field_id:
+        type: text
+        meaning: Field (identifier)
+      prod_date:
+        type: date
+        meaning: Prod date
+      oil_bbl:
+        type: number
+        meaning: Oil, barrels
+      gas_mscf:
+        type: number
+        meaning: Gas, Mscf

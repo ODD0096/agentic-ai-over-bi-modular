@@ -1,0 +1,17 @@
+# Operations: a placeholder module (product owner, 8 Nov 2026) — it works and serves Azirra Basin Energy's
+# dashboards today, and its contents will be reworked. Switched on per organisation (Admin → Modules); an organisation
+# binds its own tables onto the data contract in data/bindings/<tenant>.yaml.
+id: operations
+title: Operations
+status: deprecated  # owner, 20 Nov 2026: only Budgeting & FP&A stays active; listed in the Agent Store as deprecated
+functions: [operations, executive]
+description: Production, uptime, processing capacity and downtime.
+
+# the dashboards in the order the switcher shows them
+dashboards: [field-well, gas-processing]
+
+# the division filter on the contract's division entity (value = id, label = name)
+filters:
+  - {id: division, label: Division, all_label: All divisions, entity: division, value: division_id, label_column: division_name}
+
+asof_sql: SELECT max(prod_date) AS asof FROM production_daily

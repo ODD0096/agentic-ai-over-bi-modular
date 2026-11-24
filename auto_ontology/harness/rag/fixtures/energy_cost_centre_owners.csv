@@ -1,0 +1,6 @@
+cost_centre,name,owner_role,region
+CC-110,Upstream drilling,Drilling Director,North field
+CC-120,Pipeline operations,Pipeline Operations Manager,Coastal corridor
+CC-130,Compressor stations,Maintenance Manager,North field
+CC-210,Fuel and logistics,Supply Chain Manager,All regions
+CC-310,Group finance,Group Financial Controller,Head office

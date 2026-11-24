@@ -1,0 +1,756 @@
+{
+  "about": "Dutch to English finance and corporate vocabulary for the document search (rag/search.py). Used only when a question is likely Dutch: a Dutch content word counts as found in an English passage when the word itself or one of its English equivalents occurs there (term overlap), and the same words are swapped for their first equivalent to build an English rendering of the question. Plain dictionary translations, not answers: built from the words of the Dutch questions in golden_independent.json and from general finance, accounting, credit-risk and energy-operations vocabulary. Each value lists English equivalents, most common first; a multi-word equivalent matches when all its words occur. Keys are lower-case Dutch words as the search tokenises them (\\w+, so \"valuta's\" is \"valuta\"). Reviewed by hand on 2026-11-09; add words, never figures.",
+  "reviewed": "2026-11-09",
+  "terms": {
+    "aandeelhouder": [
+      "shareholder"
+    ],
+    "aandeelhouders": [
+      "shareholders"
+    ],
+    "aankoop": [
+      "purchase",
+      "procurement"
+    ],
+    "aankopen": [
+      "purchases",
+      "procurement"
+    ],
+    "aanpassing": [
+      "adjustment"
+    ],
+    "aanpassingen": [
+      "adjustments"
+    ],
+    "aansprakelijkheid": [
+      "liability"
+    ],
+    "achterstand": [
+      "arrears",
+      "past due"
+    ],
+    "achterstanden": [
+      "arrears",
+      "past due"
+    ],
+    "actief": [
+      "asset"
+    ],
+    "activa": [
+      "assets"
+    ],
+    "afboeking": [
+      "write-off"
+    ],
+    "afboekingen": [
+      "write-offs"
+    ],
+    "affakkelen": [
+      "flaring",
+      "flare"
+    ],
+    "afgefakkeld": [
+      "flared"
+    ],
+    "afgeschreven": [
+      "written off",
+      "depreciated",
+      "write-off"
+    ],
+    "afschrijving": [
+      "depreciation",
+      "write-off"
+    ],
+    "afschrijvingen": [
+      "depreciation",
+      "write-offs"
+    ],
+    "afschrijvingsmethode": [
+      "depreciation method"
+    ],
+    "afsluiting": [
+      "close",
+      "closing"
+    ],
+    "afwijking": [
+      "variance",
+      "deviation"
+    ],
+    "afwijkingen": [
+      "variances",
+      "deviations"
+    ],
+    "akkoord": [
+      "approval",
+      "agreement"
+    ],
+    "april": [
+      "april"
+    ],
+    "augustus": [
+      "august"
+    ],
+    "begroting": [
+      "budget"
+    ],
+    "begrotingen": [
+      "budgets"
+    ],
+    "beleid": [
+      "policy"
+    ],
+    "beoordeling": [
+      "review",
+      "assessment"
+    ],
+    "berekend": [
+      "calculated"
+    ],
+    "berekening": [
+      "calculation"
+    ],
+    "bestuur": [
+      "board",
+      "management"
+    ],
+    "betaling": [
+      "payment"
+    ],
+    "betalingen": [
+      "payments"
+    ],
+    "betalingstermijn": [
+      "payment terms"
+    ],
+    "betalingstermijnen": [
+      "payment terms"
+    ],
+    "bevoegdheden": [
+      "authorities",
+      "delegated authority"
+    ],
+    "bevoegdheid": [
+      "authority"
+    ],
+    "blootstelling": [
+      "exposure"
+    ],
+    "blootstellingen": [
+      "exposures"
+    ],
+    "boeking": [
+      "posting",
+      "journal entry"
+    ],
+    "boekingen": [
+      "postings",
+      "journals"
+    ],
+    "boekjaar": [
+      "financial year",
+      "fiscal year"
+    ],
+    "bonuspool": [
+      "bonus pool"
+    ],
+    "boven": [
+      "above",
+      "over"
+    ],
+    "brandstof": [
+      "fuel"
+    ],
+    "budget": [
+      "budget"
+    ],
+    "contract": [
+      "contract"
+    ],
+    "contracten": [
+      "contracts"
+    ],
+    "creditcard": [
+      "credit card"
+    ],
+    "creditcardschuld": [
+      "credit card debt",
+      "credit card"
+    ],
+    "debiteur": [
+      "debtor",
+      "receivable"
+    ],
+    "debiteuren": [
+      "receivables",
+      "debtors"
+    ],
+    "december": [
+      "december"
+    ],
+    "declaratie": [
+      "expense claim"
+    ],
+    "declaraties": [
+      "expense claims",
+      "expenses"
+    ],
+    "derde": [
+      "third"
+    ],
+    "dividend": [
+      "dividend"
+    ],
+    "dividendbeleid": [
+      "dividend policy"
+    ],
+    "doorlooptijd": [
+      "lead time",
+      "duration"
+    ],
+    "drempel": [
+      "threshold"
+    ],
+    "drempelwaarde": [
+      "threshold"
+    ],
+    "eerste": [
+      "first"
+    ],
+    "eigen": [
+      "own"
+    ],
+    "eigenaar": [
+      "owner"
+    ],
+    "eigenaren": [
+      "owners"
+    ],
+    "eind": [
+      "end"
+    ],
+    "einde": [
+      "end"
+    ],
+    "facturen": [
+      "invoices"
+    ],
+    "factuur": [
+      "invoice"
+    ],
+    "fase": [
+      "stage",
+      "phase"
+    ],
+    "februari": [
+      "february"
+    ],
+    "gas": [
+      "gas"
+    ],
+    "gasnominatie": [
+      "gas nomination"
+    ],
+    "gasnominaties": [
+      "gas nominations"
+    ],
+    "geboekt": [
+      "recognised",
+      "recognized",
+      "booked",
+      "posted"
+    ],
+    "gefactureerd": [
+      "invoiced"
+    ],
+    "gelden": [
+      "apply"
+    ],
+    "geldt": [
+      "applies"
+    ],
+    "geplaatst": [
+      "placed",
+      "classified"
+    ],
+    "gewicht": [
+      "weight"
+    ],
+    "gewichten": [
+      "weights"
+    ],
+    "goedgekeurd": [
+      "approved"
+    ],
+    "goedgekeurde": [
+      "approved"
+    ],
+    "goedkeuren": [
+      "approve"
+    ],
+    "goedkeuring": [
+      "approval"
+    ],
+    "grootboek": [
+      "general ledger",
+      "ledger"
+    ],
+    "herwaardering": [
+      "revaluation"
+    ],
+    "hoog": [
+      "high"
+    ],
+    "hoogte": [
+      "amount",
+      "level"
+    ],
+    "huur": [
+      "lease",
+      "rent"
+    ],
+    "jaar": [
+      "year",
+      "years"
+    ],
+    "jaarrekening": [
+      "financial statements",
+      "annual accounts"
+    ],
+    "januari": [
+      "january"
+    ],
+    "jaren": [
+      "years"
+    ],
+    "juli": [
+      "july"
+    ],
+    "juni": [
+      "june"
+    ],
+    "kasstroom": [
+      "cash flow"
+    ],
+    "keurt": [
+      "approves",
+      "approve",
+      "approval"
+    ],
+    "klant": [
+      "customer"
+    ],
+    "klanten": [
+      "customers"
+    ],
+    "kosten": [
+      "cost",
+      "costs",
+      "expenses"
+    ],
+    "kostenplaats": [
+      "cost centre",
+      "cost center"
+    ],
+    "kostenplaatsen": [
+      "cost centres",
+      "cost centers"
+    ],
+    "kostenpost": [
+      "cost line",
+      "cost item",
+      "cost"
+    ],
+    "krediet": [
+      "credit",
+      "loan"
+    ],
+    "kredieten": [
+      "loans",
+      "lending",
+      "credit"
+    ],
+    "kredietgeschonden": [
+      "credit-impaired",
+      "impaired"
+    ],
+    "kredietrisico": [
+      "credit risk"
+    ],
+    "kustpijpleiding": [
+      "coastal pipeline"
+    ],
+    "kwartaal": [
+      "quarter"
+    ],
+    "leasecontract": [
+      "lease contract",
+      "lease"
+    ],
+    "leasecontracten": [
+      "lease contracts",
+      "leases"
+    ],
+    "lening": [
+      "loan"
+    ],
+    "leningen": [
+      "loans"
+    ],
+    "leverancier": [
+      "supplier",
+      "vendor"
+    ],
+    "leveranciers": [
+      "suppliers",
+      "vendors"
+    ],
+    "levering": [
+      "delivery",
+      "supply"
+    ],
+    "looptijd": [
+      "term",
+      "maturity"
+    ],
+    "maand": [
+      "month"
+    ],
+    "maandafsluiting": [
+      "month-end close",
+      "month end"
+    ],
+    "maanden": [
+      "months"
+    ],
+    "maart": [
+      "march"
+    ],
+    "medewerker": [
+      "employee"
+    ],
+    "medewerkers": [
+      "employees",
+      "staff"
+    ],
+    "mei": [
+      "may"
+    ],
+    "miljard": [
+      "billion"
+    ],
+    "miljoen": [
+      "million"
+    ],
+    "nominatie": [
+      "nomination"
+    ],
+    "nominaties": [
+      "nominations"
+    ],
+    "november": [
+      "november"
+    ],
+    "nu": [
+      "now",
+      "current"
+    ],
+    "oktober": [
+      "october"
+    ],
+    "omzet": [
+      "revenue",
+      "sales"
+    ],
+    "omzetverantwoording": [
+      "revenue recognition"
+    ],
+    "onderhoud": [
+      "maintenance"
+    ],
+    "onderhoudskosten": [
+      "maintenance cost"
+    ],
+    "opbrengst": [
+      "revenue",
+      "proceeds"
+    ],
+    "opbrengsten": [
+      "revenues",
+      "proceeds"
+    ],
+    "opzegtermijn": [
+      "notice period"
+    ],
+    "overlay": [
+      "overlay"
+    ],
+    "periode": [
+      "period"
+    ],
+    "pijpleiding": [
+      "pipeline"
+    ],
+    "pijpleidingen": [
+      "pipelines"
+    ],
+    "prijs": [
+      "price"
+    ],
+    "prijsstijging": [
+      "price escalation",
+      "price increase"
+    ],
+    "prognose": [
+      "forecast"
+    ],
+    "prognosemodel": [
+      "forecast model",
+      "forecasting model"
+    ],
+    "prognoses": [
+      "forecasts"
+    ],
+    "rapportage": [
+      "reporting",
+      "report"
+    ],
+    "rente": [
+      "interest"
+    ],
+    "risico": [
+      "risk"
+    ],
+    "risicos": [
+      "risks"
+    ],
+    "scenario": [
+      "scenario"
+    ],
+    "scenariogewicht": [
+      "scenario weight"
+    ],
+    "scenariogewichten": [
+      "scenario weights"
+    ],
+    "scenarios": [
+      "scenarios"
+    ],
+    "schuld": [
+      "debt",
+      "liability"
+    ],
+    "schulden": [
+      "debts",
+      "liabilities"
+    ],
+    "sector": [
+      "sector"
+    ],
+    "sectoren": [
+      "sectors"
+    ],
+    "september": [
+      "september"
+    ],
+    "stadium": [
+      "stage"
+    ],
+    "stijging": [
+      "increase",
+      "rise"
+    ],
+    "taxatie": [
+      "valuation",
+      "appraisal"
+    ],
+    "termijn": [
+      "term",
+      "period"
+    ],
+    "tweede": [
+      "second"
+    ],
+    "uitgaven": [
+      "expenses",
+      "expenditure",
+      "spend"
+    ],
+    "uitgedrukt": [
+      "denominated",
+      "expressed"
+    ],
+    "uitstel": [
+      "deferral",
+      "postponement",
+      "deferred"
+    ],
+    "valuta": [
+      "currency",
+      "currencies"
+    ],
+    "valutakoers": [
+      "exchange rate",
+      "fx rate"
+    ],
+    "vergeleken": [
+      "compared"
+    ],
+    "verkocht": [
+      "sold",
+      "divested",
+      "divest"
+    ],
+    "verkoop": [
+      "sale",
+      "sales",
+      "divestment"
+    ],
+    "verkoopcontract": [
+      "sales contract"
+    ],
+    "verkoopcontracten": [
+      "sales contracts"
+    ],
+    "verlies": [
+      "loss"
+    ],
+    "verliezen": [
+      "losses"
+    ],
+    "verwerking": [
+      "accounting treatment",
+      "processing"
+    ],
+    "verwerkt": [
+      "accounted",
+      "treated",
+      "processed"
+    ],
+    "vijftien": [
+      "fifteen",
+      "15"
+    ],
+    "voorraad": [
+      "inventory",
+      "stock"
+    ],
+    "voorspeld": [
+      "forecast",
+      "predicted"
+    ],
+    "voorspelde": [
+      "forecast",
+      "predicted"
+    ],
+    "voorstel": [
+      "proposal"
+    ],
+    "voorziening": [
+      "provision",
+      "allowance"
+    ],
+    "voorzieningen": [
+      "provisions",
+      "allowances"
+    ],
+    "vorderingen": [
+      "receivables",
+      "claims"
+    ],
+    "waardering": [
+      "valuation",
+      "measurement"
+    ],
+    "waardevermindering": [
+      "impairment"
+    ],
+    "watchlist": [
+      "watchlist"
+    ],
+    "weging": [
+      "weighting",
+      "weight"
+    ],
+    "winst": [
+      "profit"
+    ],
+    "zakelijk": [
+      "corporate",
+      "business"
+    ],
+    "zakelijke": [
+      "corporate",
+      "business"
+    ],
+    "zekerheden": [
+      "collateral"
+    ],
+    "zekerheid": [
+      "collateral",
+      "security"
+    ],
+    "verhoging": [
+      "increase",
+      "escalation",
+      "rise"
+    ],
+    "verlaging": [
+      "decrease",
+      "reduction"
+    ]
+  },
+  "function_words": {
+    "wat": "what",
+    "wie": "who",
+    "welke": "which",
+    "welk": "which",
+    "hoe": "how",
+    "hoeveel": "how many",
+    "wanneer": "when",
+    "waar": "where",
+    "waarom": "why",
+    "na": "after",
+    "voor": "for",
+    "van": "of",
+    "met": "with",
+    "zonder": "without",
+    "tot": "until",
+    "volgens": "according to",
+    "onder": "under",
+    "tussen": "between",
+    "naar": "to",
+    "terug": "back",
+    "per": "per",
+    "op": "on",
+    "aan": "to",
+    "in": "in",
+    "de": "the",
+    "het": "the",
+    "een": "a",
+    "en": "and",
+    "of": "or",
+    "is": "is",
+    "zijn": "are",
+    "wordt": "is",
+    "worden": "are",
+    "werd": "was",
+    "moet": "must",
+    "keurt": "approves",
+    "gaat": "goes",
+    "er": "there",
+    "dit": "this",
+    "deze": "this",
+    "dat": "that",
+    "die": "that",
+    "als": "as",
+    "staan": "are",
+    "staat": "is",
+    "ook": "also",
+    "niet": "not",
+    "geen": "no",
+    "hebben": "have",
+    "heeft": "has",
+    "zegt": "says",
+    "zeggen": "say"
+  }
+}

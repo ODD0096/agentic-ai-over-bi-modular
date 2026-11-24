@@ -1,0 +1,14 @@
+# Eval cases for the Operations module, run per organisation:
+#   python -m modules._platform.evals.run operations --tenant demo_mena_energy_001
+# figure: a dashboard figure against an independent query on the contract; analysis: grounded and judged (rubric.yaml)
+cases:
+- id: oil-per-day
+  kind: figure
+  dashboard: field-well
+  tile: kpis
+  label: Oil
+  expected_sql: SELECT sum(oil_bbl) / (:cur_end - :cur_start + 1) FROM production_daily WHERE prod_date BETWEEN :cur_start AND :cur_end AND field_id IN (SELECT field_id FROM field)
+- id: kpis-analysis
+  kind: analysis
+  dashboard: field-well
+  tile: kpis

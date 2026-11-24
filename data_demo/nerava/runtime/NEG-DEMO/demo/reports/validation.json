@@ -1,0 +1,2829 @@
+{
+  "clock": "2026-11-13T06:00:00Z",
+  "exceptions": [],
+  "fixtures": [
+    {
+      "assertions": [
+        {
+          "assertion": "bridge_matches_targets",
+          "detail": {
+            "computed_usd_m": {
+              "actual_ebitda": 431.000007,
+              "budget_ebitda": 468.0,
+              "fx": -3.0,
+              "lift_interv": -11.0,
+              "other": -5.0,
+              "price": 25.999987,
+              "residual": -0.0,
+              "variance": -36.999993,
+              "volume": -43.99998
+            },
+            "off_target": {}
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "bridge_sql_equals_python",
+          "detail": {
+            "python_minus_sql_usd": {
+              "actual_ebitda": 0.0,
+              "budget_ebitda": 0.0,
+              "fx": -0.0,
+              "lift_interv": -0.0,
+              "other": 0.0,
+              "price": -0.0,
+              "volume": -0.0
+            }
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "uaeb_shutdown_nine_days",
+          "detail": {
+            "events": 2,
+            "ramp_day": 1,
+            "zero_days": 9
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "intervention_afe_linked",
+          "detail": {
+            "afe": "AFE-26-0146",
+            "gl_usd": 24279963.54,
+            "linked_docs": 3
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "oct_closed_and_locked",
+          "detail": {
+            "budget_locked_unchanged": [
+              [
+                true,
+                true
+              ]
+            ],
+            "close_version_ok": [
+              [
+                true
+              ]
+            ],
+            "period": [
+              [
+                "closed",
+                "ACT-2026-10"
+              ]
+            ]
+          },
+          "status": "pass"
+        }
+      ],
+      "fixture_id": "FX-A-OCT2026-UPSTREAM-EBITDA",
+      "status": "pass"
+    },
+    {
+      "assertions": [
+        {
+          "assertion": "decks_versioned",
+          "detail": {
+            "decks": [
+              [
+                "PD27-BASE",
+                "1",
+                "superseded",
+                "2026-07-01",
+                "78.0"
+              ],
+              [
+                "PD27-BASE",
+                "2",
+                "approved",
+                "2026-10-15",
+                "80.0"
+              ],
+              [
+                "PD27-HIGH",
+                "1",
+                "superseded",
+                "2026-07-01",
+                "90.0"
+              ],
+              [
+                "PD27-HIGH",
+                "2",
+                "approved",
+                "2026-10-15",
+                "90.0"
+              ],
+              [
+                "PD27-LOW",
+                "1",
+                "superseded",
+                "2026-07-01",
+                "65.0"
+              ],
+              [
+                "PD27-LOW",
+                "2",
+                "approved",
+                "2026-10-15",
+                "65.0"
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "scenario_results_differ_and_ordered",
+          "detail": {
+            "BASE": {
+              "brent_usd_bbl": 80.0,
+              "ebitda_usd": 5102602479.38,
+              "fcf_usd": 2042014726.82,
+              "headroom_usd": 13911428802.65,
+              "net_debt_to_ebitda": 0.2737
+            },
+            "HIGH": {
+              "brent_usd_bbl": 90.0,
+              "ebitda_usd": 5938527985.58,
+              "fcf_usd": 2777629172.28,
+              "headroom_usd": 17154819766.71,
+              "net_debt_to_ebitda": 0.1113
+            },
+            "LOW": {
+              "brent_usd_bbl": 65.0,
+              "ebitda_usd": 3848714220.08,
+              "fcf_usd": 1443173526.92,
+              "headroom_usd": 9550922824.85,
+              "net_debt_to_ebitda": 0.5184
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "fixture_id": "FX-B-BRENT-DECKS-2027",
+      "status": "pass"
+    },
+    {
+      "assertions": [
+        {
+          "assertion": "budget_locked_and_unchanged",
+          "detail": {
+            "versions": [
+              [
+                "BUD-2024",
+                "True",
+                "True"
+              ],
+              [
+                "BUD-2025",
+                "True",
+                "True"
+              ],
+              [
+                "BUD-2026",
+                "True",
+                "True"
+              ],
+              [
+                "BUD-2027-WRK",
+                "False",
+                "True"
+              ],
+              [
+                "TGT-2027",
+                "True",
+                "True"
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "returned_submissions_present",
+          "detail": {
+            "resubmitted": 9,
+            "returned": 9
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "hr_plan_matches_budget_staff_cost",
+          "detail": {
+            "budget_staff_func": 267728225.48,
+            "hr_plan_func": 267728225.48
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "cc_owner_mapping_complete",
+          "detail": {
+            "cost_centres": 50,
+            "with_owner": 50
+          },
+          "status": "pass"
+        }
+      ],
+      "fixture_id": "FX-C-BUDGET-INPUTS",
+      "status": "pass"
+    },
+    {
+      "assertions": [
+        {
+          "assertion": "oct_close_items_present",
+          "detail": {
+            "documents": 2,
+            "recon_kinds": {
+              "IC_MATCH": 1,
+              "TB_VS_GL": 16,
+              "UNALLOCATED": 1
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "fixture_id": "FX-C-CLOSE-OCT2026",
+      "status": "pass"
+    },
+    {
+      "assertions": [
+        {
+          "assertion": "comments_with_refs",
+          "detail": {
+            "by_kind": [
+              [
+                "draft",
+                17,
+                17
+              ],
+              [
+                "owner",
+                9,
+                9
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "le_versions_with_cutover",
+          "detail": {
+            "versions": [
+              [
+                "LE1-2026",
+                "superseded",
+                "True",
+                "2026-02"
+              ],
+              [
+                "LE2-2026",
+                "approved",
+                "True",
+                "2026-05"
+              ],
+              [
+                "LE3-2026",
+                "approved",
+                "True",
+                "2026-08"
+              ],
+              [
+                "LE4-2026-WRK",
+                "working",
+                "False",
+                "2026-10"
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "forecast_accuracy_computable",
+          "detail": {
+            "mape": [
+              [
+                "LE1-2026",
+                "97",
+                "0.1535"
+              ],
+              [
+                "LE2-2026",
+                "60",
+                "0.1665"
+              ],
+              [
+                "LE3-2026",
+                "24",
+                "0.181"
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "threshold_breaches_present",
+          "detail": {
+            "NEG-003_variance": -56247775.04,
+            "by_level": {
+              "cost_centre": 12,
+              "entity": 3
+            }
+          },
+          "status": "pass"
+        }
+      ],
+      "fixture_id": "FX-C-VARIANCE-FORECAST",
+      "status": "pass"
+    },
+    {
+      "assertions": [
+        {
+          "assertion": "transfers_follow_doa",
+          "detail": {
+            "by_status": {
+              "approved": 22,
+              "candidate": 5,
+              "rejected": 3
+            },
+            "doa_violations": []
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "available_funds_computed",
+          "detail": {
+            "cost_centres": 50,
+            "with_transfers": 28
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "carryover_separate_and_eligible",
+          "detail": {
+            "allocations": 7,
+            "candidates": 35,
+            "eligible": 11
+          },
+          "status": "pass"
+        }
+      ],
+      "fixture_id": "FX-C-TRANSFERS-CARRYOVER",
+      "status": "pass"
+    },
+    {
+      "assertions": [
+        {
+          "assertion": "jv_wi_difference_equals_dispute",
+          "detail": {
+            "dispute": 1655580.09,
+            "qat_wi_difference": 1655580.09
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "jv_operator_dispute_present",
+          "detail": {
+            "disputes": [
+              [
+                "DSP-QJV-2026-01",
+                "WI_MISMATCH",
+                "open",
+                "1655580.09"
+              ],
+              [
+                "DSP-UJV-2026-02",
+                "NON_CHARGEABLE",
+                "open",
+                "2700000.00"
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        {
+          "assertion": "afe_overrun_and_90pct",
+          "detail": {
+            "flag_90pct": 135,
+            "jv_compression": "AFE-25-0147",
+            "overrun_risk": 83
+          },
+          "status": "pass"
+        }
+      ],
+      "fixture_id": "FX-C-JV-CAPEX-RISK",
+      "status": "pass"
+    }
+  ],
+  "generated_at": "2026-11-13T18:14:58Z",
+  "known_business_exceptions": [
+    {
+      "amount_usd": 1655580.09,
+      "jv": "JV-QAT",
+      "kind": "JV dispute (open)",
+      "ref": "DSP-QJV-2026-01",
+      "type": "WI_MISMATCH"
+    },
+    {
+      "amount_usd": 2700000.0,
+      "jv": "JV-UAE",
+      "kind": "JV dispute (open)",
+      "ref": "DSP-UJV-2026-02",
+      "type": "NON_CHARGEABLE"
+    },
+    {
+      "amount_usd": 136147.04,
+      "explanation": "invoice in transit: receiver books in the following period",
+      "kind": "close reconciliation item",
+      "ref": "REC-2026-10-1500-5100-IC",
+      "status": "explained",
+      "type": "IC_MATCH"
+    },
+    {
+      "amount_usd": 420013.62,
+      "explanation": "IT licence true-up on clearing 599990",
+      "kind": "close reconciliation item",
+      "ref": "REC-2026-10-1500-SUSP",
+      "status": "open - adjustment proposed",
+      "type": "UNALLOCATED"
+    }
+  ],
+  "params": {
+    "as_of": "2026-11-13",
+    "generator_version": "1.0.0",
+    "namespace": "NEG-DEMO",
+    "profile": "demo",
+    "seed": 20261113
+  },
+  "reconciliations": [
+    {
+      "columns": [
+        "bukrs",
+        "belnr",
+        "gjahr",
+        "diff_txn",
+        "diff_func",
+        "diff_usd"
+      ],
+      "file": "sql/recon/R01_gl_document_balance.sql",
+      "id": "R01",
+      "kind": "violations",
+      "name": "R01_gl_document_balance",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "entity_id",
+        "period_id",
+        "account_native",
+        "gl_net_usd",
+        "tb_net_usd",
+        "gl_net_func",
+        "tb_net_func",
+        "gl_lines",
+        "tb_lines"
+      ],
+      "file": "sql/recon/R02_tb_vs_gl.sql",
+      "id": "R02",
+      "kind": "violations",
+      "name": "R02_tb_vs_gl",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "entity_id",
+        "doc_no",
+        "fiscal_year",
+        "line_no",
+        "posting_date",
+        "txn_ccy",
+        "amount_txn",
+        "amount_usd",
+        "fx_rate_usd",
+        "mkt_date",
+        "mkt_rate"
+      ],
+      "file": "sql/recon/R03_gl_fx_dated_rate.sql",
+      "id": "R03",
+      "kind": "violations",
+      "name": "R03_gl_fx_dated_rate",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "key",
+        "v"
+      ],
+      "file": "sql/recon/R04_hierarchy_rollup.sql",
+      "id": "R04",
+      "kind": "violations",
+      "name": "R04_hierarchy_rollup",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "asset_id",
+        "key",
+        "diff"
+      ],
+      "file": "sql/recon/R05_production_net_entitlement.sql",
+      "id": "R05",
+      "kind": "violations",
+      "name": "R05_production_net_entitlement",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "location",
+        "product_id",
+        "stock_date",
+        "diff"
+      ],
+      "file": "sql/recon/R06_inventory_equation.sql",
+      "id": "R06",
+      "kind": "violations",
+      "name": "R06_inventory_equation",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "key",
+        "diff"
+      ],
+      "file": "sql/recon/R07_revenue.sql",
+      "id": "R07",
+      "kind": "violations",
+      "name": "R07_revenue",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "entity_id",
+        "cost_centre_id",
+        "period_id",
+        "hr_cost",
+        "gl_cost"
+      ],
+      "file": "sql/recon/R08_payroll.sql",
+      "id": "R08",
+      "kind": "violations",
+      "name": "R08_payroll",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "key",
+        "diff"
+      ],
+      "file": "sql/recon/R09_commitments.sql",
+      "id": "R09",
+      "kind": "violations",
+      "name": "R09_commitments",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "key",
+        "diff"
+      ],
+      "file": "sql/recon/R10_afe.sql",
+      "id": "R10",
+      "kind": "violations",
+      "name": "R10_afe",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "key",
+        "diff"
+      ],
+      "file": "sql/recon/R11_jv.sql",
+      "id": "R11",
+      "kind": "violations",
+      "name": "R11_jv",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "key",
+        "status"
+      ],
+      "file": "sql/recon/R12_versions.sql",
+      "id": "R12",
+      "kind": "violations",
+      "name": "R12_versions",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "tbl",
+        "n"
+      ],
+      "file": "sql/recon/R13_currency_unit_presence.sql",
+      "id": "R13",
+      "kind": "violations",
+      "name": "R13_currency_unit_presence",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "seller",
+        "buyer",
+        "period_id",
+        "diff"
+      ],
+      "file": "sql/recon/R14_intercompany.sql",
+      "id": "R14",
+      "kind": "violations",
+      "name": "R14_intercompany",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "issue",
+        "key"
+      ],
+      "file": "sql/recon/R15_documents.sql",
+      "id": "R15",
+      "kind": "violations",
+      "name": "R15_documents",
+      "sample": [],
+      "status": "pass",
+      "violations": 0
+    },
+    {
+      "columns": [
+        "period_id",
+        "sum_entity_ebitda",
+        "ic_revenue_eliminated",
+        "ic_cost_eliminated",
+        "group_ebitda_after_eliminations",
+        "unmatched_ic_margin"
+      ],
+      "file": "sql/recon/R16_eliminations.sql",
+      "id": "R16",
+      "kind": "report",
+      "name": "R16_eliminations",
+      "sample": [
+        [
+          "2026-10",
+          "429762435.94",
+          "206091677.70",
+          "205955530.66",
+          "429626288.90",
+          "136147.04"
+        ]
+      ],
+      "status": "report",
+      "violations": 0
+    }
+  ],
+  "rules": [
+    {
+      "description": "SRC-ERP.t001: not-null columns ['bukrs']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-t001",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.t001: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-t001",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.ska1: not-null columns ['saknr']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-ska1",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.ska1: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-ska1",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.csks: not-null columns ['kostl']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-csks",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.csks: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-csks",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.cepc: not-null columns ['prctr']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-cepc",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.cepc: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-cepc",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.mara: not-null columns ['matnr']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-mara",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.mara: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-mara",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.lfa1: not-null columns ['lifnr']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-lfa1",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.lfa1: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-lfa1",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.kna1: not-null columns ['kunnr']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-kna1",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.kna1: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-kna1",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.fiscal_periods: not-null columns ['gjahr', 'monat']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-fiscal_periods",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.fiscal_periods: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-fiscal_periods",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.bkpf: not-null columns ['bukrs', 'belnr', 'gjahr', 'monat', 'budat', 'blart', 'waers', 'xblnr', 'cpudt']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-bkpf",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.bkpf: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-bkpf",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.bseg: not-null columns ['bukrs', 'belnr', 'gjahr', 'buzei', 'hkont', 'shkzg', 'wrbtr', 'waers', 'dmbtr', 'hwaer', 'dmbe2', 'kursf']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-bseg",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.bseg: allowed values",
+      "exceptions": 0,
+      "rule_id": "CON-AV-SRC-ERP-bseg",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.bseg: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-ERP-bseg",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.bseg: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-bseg",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.tb_balances: not-null columns ['bukrs', 'gjahr', 'monat', 'hkont']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-tb_balances",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.tb_balances: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-ERP-tb_balances",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.tb_balances: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-tb_balances",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.period_status: not-null columns ['gjahr', 'monat']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-period_status",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.period_status: allowed values",
+      "exceptions": 0,
+      "rule_id": "CON-AV-SRC-ERP-period_status",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.period_status: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-period_status",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.close_versions: not-null columns ['close_version']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-close_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.close_versions: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-close_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.close_reconciliations: not-null columns ['recon_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-close_reconciliations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.close_reconciliations: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-ERP-close_reconciliations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.close_reconciliations: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-close_reconciliations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_versions: not-null columns ['version']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-plan_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_versions: allowed values",
+      "exceptions": 0,
+      "rule_id": "CON-AV-SRC-ERP-plan_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_versions: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-plan_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_lines: not-null columns ['version', 'line_no', 'bukrs', 'gjahr', 'monat', 'hkont', 'plan_ccy', 'amount_txn', 'plan_rate', 'amount_usd']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-plan_lines",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_lines: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-ERP-plan_lines",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_lines: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-plan_lines",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_targets: not-null columns ['version', 'bukrs', 'metric']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-plan_targets",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_targets: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-ERP-plan_targets",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_targets: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-plan_targets",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_submissions: not-null columns ['submission_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-plan_submissions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.plan_submissions: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-plan_submissions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.budget_transfers: not-null columns ['transfer_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-budget_transfers",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.budget_transfers: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-ERP-budget_transfers",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.budget_transfers: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-budget_transfers",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.variance_comments: not-null columns ['comment_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-ERP-variance_comments",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP.variance_comments: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-ERP-variance_comments",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.suppliers: not-null columns ['supplier_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-suppliers",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.suppliers: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-suppliers",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.purch_orgs: not-null columns ['purch_org']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-purch_orgs",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.purch_orgs: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-purch_orgs",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.requisitions: not-null columns ['pr_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-requisitions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.requisitions: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-requisitions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.purchase_orders: not-null columns ['po_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-purchase_orders",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.purchase_orders: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-purchase_orders",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.po_lines: not-null columns ['po_no', 'line_no', 'gl_account', 'cost_object', 'net_value', 'currency']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-po_lines",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.po_lines: allowed values",
+      "exceptions": 0,
+      "rule_id": "CON-AV-SRC-PROC-po_lines",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.po_lines: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROC-po_lines",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.po_lines: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-po_lines",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.goods_receipts: not-null columns ['gr_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-goods_receipts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.goods_receipts: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROC-goods_receipts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.goods_receipts: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-goods_receipts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.vendor_invoices: not-null columns ['invoice_doc', 'supplier_no', 'vendor_invoice_ref', 'invoice_date', 'amount', 'currency']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-vendor_invoices",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.vendor_invoices: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROC-vendor_invoices",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.vendor_invoices: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-vendor_invoices",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.project_allocations: not-null columns ['po_no', 'line_no', 'afe_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-project_allocations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.project_allocations: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-project_allocations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.commitment_snapshot: not-null columns ['as_of', 'po_no', 'line_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROC-commitment_snapshot",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.commitment_snapshot: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROC-commitment_snapshot",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC.commitment_snapshot: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROC-commitment_snapshot",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.positions: not-null columns ['snapshot_date', 'position_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-HR-positions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.positions: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-HR-positions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.positions: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-HR-positions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.headcount: not-null columns ['snapshot_date', 'cost_centre']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-HR-headcount",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.headcount: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-HR-headcount",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.headcount: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-HR-headcount",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.movements: not-null columns ['period', 'cost_centre']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-HR-movements",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.movements: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-HR-movements",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.payroll_actual: not-null columns ['period', 'cost_centre']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-HR-payroll_actual",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.payroll_actual: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-HR-payroll_actual",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.payroll_actual: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-HR-payroll_actual",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.payroll_plan: not-null columns ['plan_version', 'period', 'cost_centre']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-HR-payroll_plan",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.payroll_plan: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-HR-payroll_plan",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR.payroll_plan: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-HR-payroll_plan",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.field_daily: not-null columns ['field_tag', 'prod_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-field_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.field_daily: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-field_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.field_daily: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-field_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.nonop_daily: not-null columns ['field_tag', 'prod_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-nonop_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.nonop_daily: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-nonop_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.nonop_daily: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-nonop_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.well_daily: not-null columns ['well_tag', 'prod_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-well_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.well_daily: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-well_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.well_daily: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-well_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.meter_readings: not-null columns ['meter_tag', 'reading_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-meter_readings",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.meter_readings: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-meter_readings",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.meter_readings: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-meter_readings",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.well_downtime: not-null columns ['well_tag', 'down_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-well_downtime",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.well_downtime: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-well_downtime",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.well_downtime: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-well_downtime",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.facility_daily: not-null columns ['facility_tag', 'op_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-facility_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.facility_daily: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-facility_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.facility_daily: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-facility_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.downtime_events: not-null columns ['event_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-downtime_events",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.downtime_events: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-downtime_events",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.nominations: not-null columns ['facility_tag', 'period', 'shipper_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-nominations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.nominations: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-nominations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.nominations: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-nominations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.production_plan: not-null columns ['plan_version', 'field_tag', 'plan_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-PROD-production_plan",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.production_plan: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-PROD-production_plan",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD.production_plan: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-PROD-production_plan",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.projects: not-null columns ['project_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-projects",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.projects: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-projects",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.afes: not-null columns ['afe_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-afes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.afes: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-afes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.afes: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-afes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.wbs_elements: not-null columns ['wbs']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-wbs_elements",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.wbs_elements: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-wbs_elements",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.afe_changes: not-null columns ['change_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-afe_changes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.afe_changes: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-afe_changes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.afe_changes: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-afe_changes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.phasing: not-null columns ['afe_no', 'period']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-phasing",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.phasing: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-phasing",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.phasing: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-phasing",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.forecast_spend: not-null columns ['afe_no', 'period']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-forecast_spend",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.forecast_spend: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-forecast_spend",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.forecast_spend: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-forecast_spend",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.cost_actuals: not-null columns ['afe_no', 'wbs', 'period']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-cost_actuals",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.cost_actuals: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-cost_actuals",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.cost_actuals: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-cost_actuals",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.commitments: not-null columns ['afe_no', 'as_of']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-commitments",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.commitments: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-commitments",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.commitments: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-commitments",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.eac_versions: not-null columns ['afe_no', 'version']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-eac_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.eac_versions: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-eac_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.eac_versions: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-eac_versions",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.milestones: not-null columns ['afe_no', 'seq']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-milestones",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.milestones: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-milestones",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_rules: not-null columns ['rule_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-carryover_rules",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_rules: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-carryover_rules",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_candidates: not-null columns ['candidate_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-carryover_candidates",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_candidates: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-carryover_candidates",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_candidates: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-carryover_candidates",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_allocations: not-null columns ['allocation_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-CAPEX-carryover_allocations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_allocations: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-CAPEX-carryover_allocations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX.carryover_allocations: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-CAPEX-carryover_allocations",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.jv_master: not-null columns ['jv_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-jv_master",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.jv_master: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-jv_master",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.wi_schedule: not-null columns ['jv_code', 'period', 'partner_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-wi_schedule",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.wi_schedule: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-wi_schedule",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.jib: not-null columns ['jv_code', 'period', 'line', 'partner_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-jib",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.jib: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-JV-jib",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.jib: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-jib",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.cash_calls: not-null columns ['cash_call_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-cash_calls",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.cash_calls: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-JV-cash_calls",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.cash_calls: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-cash_calls",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.partner_invoice: not-null columns ['invoice_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-partner_invoice",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.partner_invoice: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-JV-partner_invoice",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.partner_invoice: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-partner_invoice",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.production_allocation: not-null columns ['jv_code', 'period', 'partner_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-production_allocation",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.production_allocation: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-JV-production_allocation",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.production_allocation: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-production_allocation",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.disputes: not-null columns ['query_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-disputes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.disputes: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-JV-disputes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.disputes: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-disputes",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.operator_budget: not-null columns ['jv_code', 'budget_year', 'budget_version', 'period', 'cost_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-JV-operator_budget",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.operator_budget: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-JV-operator_budget",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV.operator_budget: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-JV-operator_budget",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.market_price: not-null columns ['series_code', 'price_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-MKT-market_price",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.market_price: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-MKT-market_price",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.market_price: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-MKT-market_price",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.fx_rate: not-null columns ['series_code', 'rate_date', 'rate_type']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-MKT-fx_rate",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.fx_rate: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-MKT-fx_rate",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.osp_adjustment: not-null columns ['grade', 'period']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-MKT-osp_adjustment",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.osp_adjustment: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-MKT-osp_adjustment",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.cpi: not-null columns ['country', 'period']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-MKT-cpi",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.cpi: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-MKT-cpi",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.rate_curve: not-null columns ['curve', 'tenor', 'as_of']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-MKT-rate_curve",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.rate_curve: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-MKT-rate_curve",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.deck: not-null columns ['deck_id', 'version']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-MKT-deck",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.deck: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-MKT-deck",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.deck_point: not-null columns ['deck_id', 'version', 'series', 'period']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-MKT-deck_point",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.deck_point: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-MKT-deck_point",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT.deck_point: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-MKT-deck_point",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.counterparties: not-null columns ['cp_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-counterparties",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.counterparties: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-counterparties",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.contracts: not-null columns ['contract_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-contracts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.contracts: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-contracts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.liftings: not-null columns ['lifting_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-liftings",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.liftings: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-COMM-liftings",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.liftings: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-liftings",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.sales_invoices: not-null columns ['invoice_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-sales_invoices",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.sales_invoices: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-COMM-sales_invoices",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.sales_invoices: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-sales_invoices",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.crude_receipts: not-null columns ['receipt_no']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-crude_receipts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.crude_receipts: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-COMM-crude_receipts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.crude_receipts: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-crude_receipts",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.stock_daily: not-null columns ['location', 'product_code', 'stock_date']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-stock_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.stock_daily: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-COMM-stock_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.stock_daily: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-stock_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.refinery_daily: not-null columns ['run_date', 'unit_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-refinery_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.refinery_daily: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-COMM-refinery_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.refinery_daily: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-refinery_daily",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.refinery_yields: not-null columns ['run_date', 'unit_code', 'product_code']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-refinery_yields",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.refinery_yields: every measure has its currency/unit",
+      "exceptions": 0,
+      "rule_id": "CON-CU-SRC-COMM-refinery_yields",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.refinery_yields: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-refinery_yields",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.turnarounds: not-null columns ['ta_id']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-COMM-turnarounds",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM.turnarounds: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-COMM-turnarounds",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-DOC.documents: not-null columns ['doc_id', 'version']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-DOC-documents",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-DOC.documents: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-DOC-documents",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-DOC.document_links: not-null columns ['doc_id', 'version', 'source_id', 'ref_type', 'ref']",
+      "exceptions": 0,
+      "rule_id": "CON-NN-SRC-DOC-document_links",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-DOC.document_links: primary key unique after dedup",
+      "exceptions": 0,
+      "rule_id": "CON-PK-SRC-DOC-document_links",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native entity code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-ENTITY",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native account code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-ACCOUNT",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native cost_centre code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-COST_CENTRE",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native profit_centre code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-PROFIT_CENTRE",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native partner code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-PARTNER",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native vendor code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-VENDOR",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native customer code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-CUSTOMER",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native wbs code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-WBS",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native material code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-MATERIAL",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every native unit code maps to a master ID (else quarantined)",
+      "exceptions": 0,
+      "rule_id": "MAP-UNIT",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_sale.entity_id: COMM seller maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_sale-entity_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_sale.customer_id: COMM counterparty maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_sale-customer_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_production_daily.asset_id: historian field tag maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_production_daily-asset_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_well_production_daily.well_id: well tag maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_well_production_daily-well_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_po_line.entity_id: PROC purchasing org maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_po_line-entity_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_po_line.supplier_id: PROC supplier maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_po_line-supplier_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_jv_jib.jv_id: JV code maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_jv_jib-jv_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_jv_jib.entity_id: JV partner code maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_jv_jib-entity_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_payroll.cost_centre_id: HR cost centre maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_payroll-cost_centre_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "dim_afe.afe_id: AFE number maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-dim_afe-afe_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_plan.entity_id: plan company code maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_plan-entity_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_plan.account_id: plan account maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_plan-account_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_inventory_daily.product_id: COMM product maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_inventory_daily-product_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fact_inventory_daily.asset_id: stock location maps to a master ID",
+      "exceptions": 0,
+      "rule_id": "MAP-fact_inventory_daily-asset_id",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-ERP",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-ERP data newer than its freshness SLA (30 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-ERP",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-PROC",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROC data newer than its freshness SLA (30 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-PROC",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-HR",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-HR data newer than its freshness SLA (1080 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-HR",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-PROD",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-PROD data newer than its freshness SLA (54 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-PROD",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-CAPEX",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-CAPEX data newer than its freshness SLA (54 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-CAPEX",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-JV",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-JV data newer than its freshness SLA (1080 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-JV",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-MKT",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-MKT data newer than its freshness SLA (96 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-MKT",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-COMM",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-COMM data newer than its freshness SLA (54 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-COMM",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-DOC available at the last extraction",
+      "exceptions": 0,
+      "rule_id": "AVAIL-SRC-DOC",
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "description": "SRC-DOC data newer than its freshness SLA (2160 h)",
+      "exceptions": 0,
+      "rule_id": "FRESH-SRC-DOC",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "a market FX rate exists for every non-USD GL line (same day or up to 3 days before)",
+      "exceptions": 0,
+      "rule_id": "FX-AVAILABLE",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "no vendor invoice entered twice (same supplier, vendor reference, amount, currency)",
+      "exceptions": 0,
+      "rule_id": "PROC-DUP-INVOICE",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "no document entered into a closed period after its close",
+      "exceptions": 0,
+      "rule_id": "ERP-OUT-OF-PERIOD",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "current planning decks are at most 120 days old",
+      "exceptions": 0,
+      "rule_id": "MKT-STALE-DECK",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "the HR extract covers the last closed period",
+      "exceptions": 0,
+      "rule_id": "HR-STALE",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "daily meter delta equals the well's allocated oil",
+      "exceptions": 0,
+      "rule_id": "PROD-METER",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every raw batch file still matches its manifest checksum",
+      "exceptions": 0,
+      "rule_id": "RAW-IMMUTABLE",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "every document file matches its metadata sha256",
+      "exceptions": 0,
+      "rule_id": "DOC-CHECKSUM",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R01_gl_document_balance",
+      "exceptions": 0,
+      "rule_id": "REC-R01",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R02_tb_vs_gl",
+      "exceptions": 0,
+      "rule_id": "REC-R02",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R03_gl_fx_dated_rate",
+      "exceptions": 0,
+      "rule_id": "REC-R03",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R04_hierarchy_rollup",
+      "exceptions": 0,
+      "rule_id": "REC-R04",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R05_production_net_entitlement",
+      "exceptions": 0,
+      "rule_id": "REC-R05",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R06_inventory_equation",
+      "exceptions": 0,
+      "rule_id": "REC-R06",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R07_revenue",
+      "exceptions": 0,
+      "rule_id": "REC-R07",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R08_payroll",
+      "exceptions": 0,
+      "rule_id": "REC-R08",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R09_commitments",
+      "exceptions": 0,
+      "rule_id": "REC-R09",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R10_afe",
+      "exceptions": 0,
+      "rule_id": "REC-R10",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R11_jv",
+      "exceptions": 0,
+      "rule_id": "REC-R11",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R12_versions",
+      "exceptions": 0,
+      "rule_id": "REC-R12",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R13_currency_unit_presence",
+      "exceptions": 0,
+      "rule_id": "REC-R13",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R14_intercompany",
+      "exceptions": 0,
+      "rule_id": "REC-R14",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "R15_documents",
+      "exceptions": 0,
+      "rule_id": "REC-R15",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion bridge_matches_targets",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-A-OCT2026-UPSTREAM-EBITDA-bridge_matches_targets",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion bridge_sql_equals_python",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-A-OCT2026-UPSTREAM-EBITDA-bridge_sql_equals_python",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion uaeb_shutdown_nine_days",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-A-OCT2026-UPSTREAM-EBITDA-uaeb_shutdown_nine_days",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion intervention_afe_linked",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-A-OCT2026-UPSTREAM-EBITDA-intervention_afe_linked",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion oct_closed_and_locked",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-A-OCT2026-UPSTREAM-EBITDA-oct_closed_and_locked",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion decks_versioned",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-B-BRENT-DECKS-2027-decks_versioned",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion scenario_results_differ_and_ordered",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-B-BRENT-DECKS-2027-scenario_results_differ_and_ordered",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion budget_locked_and_unchanged",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-BUDGET-INPUTS-budget_locked_and_unchanged",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion returned_submissions_present",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-BUDGET-INPUTS-returned_submissions_present",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion hr_plan_matches_budget_staff_cost",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-BUDGET-INPUTS-hr_plan_matches_budget_staff_cost",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion cc_owner_mapping_complete",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-BUDGET-INPUTS-cc_owner_mapping_complete",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion oct_close_items_present",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-CLOSE-OCT2026-oct_close_items_present",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion comments_with_refs",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-VARIANCE-FORECAST-comments_with_refs",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion le_versions_with_cutover",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-VARIANCE-FORECAST-le_versions_with_cutover",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion forecast_accuracy_computable",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-VARIANCE-FORECAST-forecast_accuracy_computable",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion threshold_breaches_present",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-VARIANCE-FORECAST-threshold_breaches_present",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion transfers_follow_doa",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-TRANSFERS-CARRYOVER-transfers_follow_doa",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion available_funds_computed",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-TRANSFERS-CARRYOVER-available_funds_computed",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion carryover_separate_and_eligible",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-TRANSFERS-CARRYOVER-carryover_separate_and_eligible",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion jv_wi_difference_equals_dispute",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-JV-CAPEX-RISK-jv_wi_difference_equals_dispute",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion jv_operator_dispute_present",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-JV-CAPEX-RISK-jv_operator_dispute_present",
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "description": "fixture assertion afe_overrun_and_90pct",
+      "exceptions": 0,
+      "rule_id": "FIX-FX-C-JV-CAPEX-RISK-afe_overrun_and_90pct",
+      "severity": "error",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_clean": true,
+    "errors": 0,
+    "exception_counts": {},
+    "failed": 0,
+    "not_run": 0,
+    "passed": 300,
+    "rules": 300,
+    "warnings": 0
+  }
+}

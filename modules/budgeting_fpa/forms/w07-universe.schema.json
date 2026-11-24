@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "title": "Peer universe",
+  "required": [
+    "rationale"
+  ],
+  "properties": {
+    "rationale": {
+      "type": "string",
+      "title": "Why these peers (business model, region, size, reporting basis)",
+      "format": "textarea",
+      "minLength": 20,
+      "maxLength": 4000
+    },
+    "exclusions": {
+      "type": "string",
+      "title": "Candidates excluded and why",
+      "format": "textarea",
+      "maxLength": 3000
+    }
+  },
+  "x-order": [
+    "rationale",
+    "exclusions"
+  ]
+}

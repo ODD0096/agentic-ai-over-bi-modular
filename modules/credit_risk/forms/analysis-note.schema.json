@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "title": "Additional analysis",
+  "required": ["findings"],
+  "properties": {
+    "findings": {"type": "string", "title": "Findings", "format": "textarea", "minLength": 20, "maxLength": 4000},
+    "confident": {"type": "boolean", "title": "The findings are complete enough to decide"}
+  }
+}

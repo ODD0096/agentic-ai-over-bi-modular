@@ -1,0 +1,207 @@
+%% The Budgeting & FP&A module's logical model (data/contract.yaml, docs/fpa/DESIGN.md section 3) and what the demo
+%% bindings map it from (warehouse schemas erp_master, erp_gl, erp_proc, erp_ap, hr_core, treasury, market, ops).
+erDiagram
+  COMPANY {
+    text company_id PK
+    text company_name
+    text reporting_currency
+    text amount_scale
+    int fiscal_year_start_month
+    text sector
+    text entity_type
+  }
+  LEGAL_ENTITY {
+    text entity_id PK
+    text entity_code
+    text entity_name
+    text functional_currency
+    text parent_entity_id FK
+    text segment
+  }
+  BUSINESS_UNIT {
+    text bu_id PK
+    text entity_id FK
+    text bu_code
+    text bu_name
+    text owner_email
+  }
+  COST_CENTER {
+    text cost_center_id PK
+    text bu_id FK
+    text cc_code
+    text cc_name
+  }
+  GL_ACCOUNT {
+    text account_id PK
+    text account_code
+    text account_name
+    text statement
+    text line
+    text normal_sign
+  }
+  FISCAL_PERIOD {
+    period period PK
+    date period_start
+    date period_end
+    int fiscal_year
+    text status
+    timestamp closed_at
+  }
+  PL_ACTUAL {
+    period period PK
+    text entity_id PK
+    text bu_id PK
+    text cost_center_id PK
+    text account_id PK
+    text line
+    money amount
+    text source_system
+    text source_record_id
+  }
+  BS_BALANCE {
+    period period PK
+    text entity_id PK
+    text account_id PK
+    text line
+    money balance
+    text source_system
+    text source_record_id
+  }
+  DRIVER_ACTUAL {
+    period period PK
+    text entity_id PK
+    text driver_code PK
+    number value
+    text unit
+    text source_system
+  }
+  BUDGET_CODE {
+    text budget_code PK
+    text cost_center_id FK
+    text account_id FK
+    text description
+  }
+  PR_LINE {
+    text pr_id PK
+    int pr_line_no PK
+    text entity_id FK
+    text cost_center_id FK
+    text budget_code FK
+    money amount
+    text status
+    date created_on
+    text requester_email
+  }
+  PO_LINE {
+    text po_id PK
+    int po_line_no PK
+    text pr_id FK
+    int pr_line_no FK
+    text supplier_name
+    text budget_code FK
+    money amount
+    text status
+    date created_on
+  }
+  GOODS_RECEIPT {
+    text gr_id PK
+    text po_id FK
+    int po_line_no FK
+    money amount
+    date received_on
+    text reversal_of_gr_id FK
+  }
+  AP_INVOICE {
+    text invoice_id PK
+    text po_id FK
+    int po_line_no FK
+    money amount
+    date invoice_date
+    text gl_journal_id
+    text status
+  }
+  HEADCOUNT_MONTHLY {
+    period period PK
+    text entity_id PK
+    text bu_id PK
+    text department PK
+    number opening_fte
+    number hires
+    number exits
+    number transfers_in
+    number transfers_out
+    number closing_fte
+    money payroll_cost
+    money benefits_cost
+    money bonus_accrual
+    money bonus_paid
+  }
+  POSITION {
+    text position_id PK
+    text entity_id FK
+    text bu_id FK
+    text department
+    text job_title
+    text grade
+    number fte
+    text status
+    money annual_cost "HR-restricted"
+    date start_date
+  }
+  DEBT_FACILITY {
+    text facility_id PK
+    text entity_id FK
+    text facility_kind
+    money limit_amount
+    money drawn_amount
+    number rate_pct
+    date maturity_date
+    money monthly_repayment
+  }
+  FX_RATE {
+    date rate_date PK
+    text from_currency PK
+    text to_currency PK
+    number rate
+    text source
+  }
+  EXTERNAL_SERIES {
+    text series_id PK
+    period period PK
+    text series_name
+    text unit
+    number value
+    date published_on
+    text source
+  }
+  COMPANY ||--|{ LEGAL_ENTITY : "consists of"
+  LEGAL_ENTITY ||--o{ LEGAL_ENTITY : "parent of"
+  LEGAL_ENTITY ||--|{ BUSINESS_UNIT : "books"
+  BUSINESS_UNIT ||--|{ COST_CENTER : "has"
+  FISCAL_PERIOD ||--o{ PL_ACTUAL : "closed month of"
+  FISCAL_PERIOD ||--o{ BS_BALANCE : "month end of"
+  FISCAL_PERIOD ||--o{ DRIVER_ACTUAL : "month of"
+  FISCAL_PERIOD ||--o{ HEADCOUNT_MONTHLY : "month of"
+  FISCAL_PERIOD ||--o{ EXTERNAL_SERIES : "month of"
+  LEGAL_ENTITY ||--o{ PL_ACTUAL : "posts"
+  BUSINESS_UNIT ||--o{ PL_ACTUAL : "posts"
+  COST_CENTER ||--o{ PL_ACTUAL : "posts"
+  GL_ACCOUNT ||--o{ PL_ACTUAL : "classifies"
+  LEGAL_ENTITY ||--o{ BS_BALANCE : "holds"
+  GL_ACCOUNT ||--o{ BS_BALANCE : "classifies"
+  LEGAL_ENTITY ||--o{ DRIVER_ACTUAL : "measures"
+  COST_CENTER ||--o{ BUDGET_CODE : "controls"
+  GL_ACCOUNT ||--o{ BUDGET_CODE : "books to"
+  BUDGET_CODE ||--o{ PR_LINE : "charged by"
+  PR_LINE ||--o| PO_LINE : "converted to"
+  BUDGET_CODE ||--o{ PO_LINE : "charged by"
+  PO_LINE ||--o{ GOODS_RECEIPT : "received by"
+  GOODS_RECEIPT ||--o| GOODS_RECEIPT : "reversed by"
+  PO_LINE |o--o{ AP_INVOICE : "matched to"
+  BUSINESS_UNIT ||--o{ HEADCOUNT_MONTHLY : "employs"
+  BUSINESS_UNIT ||--o{ POSITION : "funds"
+  LEGAL_ENTITY ||--o{ DEBT_FACILITY : "borrows"
+  ERP_GL_JOURNAL_LINE ||--|| PL_ACTUAL : "binding maps (sign: -amount_dc)"
+  ERP_GL_BALANCE_SNAPSHOT ||--|| BS_BALANCE : "binding maps (normal side)"
+  ERP_PROC_PURCHASE_ORDER ||--|| PO_LINE : "binding maps (status codes)"
+  HR_CORE_POSITION ||--|| POSITION : "binding maps (status codes)"

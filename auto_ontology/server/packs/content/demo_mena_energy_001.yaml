@@ -1,0 +1,21 @@
+# Azirra Basin Energy (synthetic demo tenant demo_mena_energy_001): the organisation's own settings for its dashboards —
+# the as-of date, its metric glossary and policy targets, the data version, readable source names and the division
+# filter. The dashboards themselves are in the module folders (modules/executive, operations, commercial,
+# supply_chain, hse), on each module's contract, with Azirra's tables mapped in modules/<id>/data/bindings/.
+
+tenant_id: demo_mena_energy_001
+asof_sql: SELECT max(prod_date) AS asof FROM well_ops.production_daily
+glossary_sql: >-
+  SELECT metric_id, metric_name, version, status, owner, numerator, denominator, unit, grain, notes
+  FROM demo_meta.metric_definition WHERE status <> 'superseded'
+targets_sql: SELECT metric_id, target_value, unit, direction, applies_to, set_by, note FROM demo_meta.policy_target
+version_sql: SELECT demo_version, generator_seed, scale_profile, label FROM demo_meta.dataset_version
+# readable names for the source systems (schema -> description), shown next to a tile's source tables
+sources_sql: SELECT schema_name AS schema, description FROM demo_meta.source_system WHERE schema_name <> ''
+filters:
+  - id: division
+    label: Division
+    all_label: All divisions
+    options_sql: SELECT division_id AS value, division_name AS label FROM well_ops.division ORDER BY division_name
+
+dashboards: []

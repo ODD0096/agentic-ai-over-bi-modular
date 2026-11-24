@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "title": "Risk and alternatives",
+  "required": [
+    "risks"
+  ],
+  "properties": {
+    "risks": {
+      "type": "string",
+      "title": "Capex timing, downside and constraints",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 4000
+    },
+    "alternatives": {
+      "type": "string",
+      "title": "Alternatives considered",
+      "format": "textarea",
+      "maxLength": 3000
+    }
+  },
+  "x-order": [
+    "risks",
+    "alternatives"
+  ]
+}

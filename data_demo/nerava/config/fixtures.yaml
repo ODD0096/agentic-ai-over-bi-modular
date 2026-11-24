@@ -1,0 +1,56 @@
+# Fixture registry (version 1). Expected values are targets the generator calibrates natural source records to;
+# the canonical layer recomputes them from lower-grain rows. Assertions name checks in analytics/fixtures.py.
+version: 1
+fixtures:
+  - fixture_id: FX-A-OCT2026-UPSTREAM-EBITDA
+    description: October 2026 Upstream EBITDA, approved budget vs accepted actual, with driver decomposition
+    systems: [SRC-ERP, SRC-PROD, SRC-COMM, SRC-MKT, SRC-PROC, SRC-CAPEX, SRC-HR, SRC-JV, SRC-DOC]
+    key_records:
+      - "SRC-PROD downtime_events incident_ref INC-2026-UAEB-01 (FLD-UAE-B, 2026-10-07..2026-10-16)"
+      - "SRC-MKT mkt_2026-10 osp_adjustments grade ALPHA-BLEND (calibrated)"
+      - "SRC-COMM liftings/sales_invoices October 2026 (FLD-OMN-A end-October heel calibrated)"
+      - "SRC-PROC receipts: GBP subsea riser repair, AED incident response, USD intervention on the fixture AFE"
+      - "SRC-CAPEX AFE type WELL_INTERVENTION, expensed, title mentions INC-2026-UAEB-01"
+      - "SRC-ERP plan_lines BUD-2026 (locked) and GL period 2026-10 (close version ACT-2026-10)"
+    expected_usd_m: {budget_ebitda: 468.0, actual_ebitda: 431.0, variance: -37.0, price: 26.0, volume: -44.0, lift_interv: -11.0, fx: -3.0, other: -5.0}
+    tolerance_usd: 1000
+    method: FINANCIAL_LOGIC.md section 11 (sql/metrics/ebitda_bridge.sql)
+    evidence: [DOC-INC-INC-2026-UAEB-01, DOC-MVN-2026-10, DOC-CLOSE-2026-10]
+    assertions: [bridge_matches_targets, bridge_sql_equals_python, uaeb_shutdown_nine_days, intervention_afe_linked, oct_closed_and_locked]
+  - fixture_id: FX-B-BRENT-DECKS-2027
+    description: Brent planning decks low/base/high 65/80/90 USD/bbl, versioned, driving a repeatable batch calculation
+    systems: [SRC-MKT, SRC-PROD, SRC-ERP, SRC-CAPEX]
+    key_records: ["SRC-MKT decks PD27-LOW/BASE/HIGH v1 (superseded) and v2 (current, effective 2026-10-15)", "SRC-ERP plan_lines BUD-2027-WRK", "SRC-PROD production_plan PLAN-BUD-2027-WRK"]
+    expected: {brent_usd_bbl: {LOW: 65.0, BASE: 80.0, HIGH: 90.0}, ordering: "revenue, EBITDA, OCF and FCF strictly increase LOW < BASE < HIGH; LOW defers discretionary capex"}
+    evidence: [DOC-PRC-PD27-BASE-v2, DOC-PRC-PD27-LOW-v2, DOC-PRC-PD27-HIGH-v2]
+    assertions: [decks_versioned, scenario_results_differ_and_ordered]
+  - fixture_id: FX-C-BUDGET-INPUTS
+    description: 2026 approved budget by cost centre, HR-based people cost, AFE phasing, owner mappings, submission and version history
+    systems: [SRC-ERP, SRC-HR, SRC-CAPEX]
+    key_records: ["plan_versions BUD-2026 (locked)", "plan_submissions (returned + resubmitted for BUD-2027-WRK)", "HR payroll_plan HR-PLAN-2026", "capex phasing"]
+    evidence: [DOC-BAR-2026, DOC-BAR-2027]
+    assertions: [budget_locked_and_unchanged, returned_submissions_present, hr_plan_matches_budget_staff_cost, cc_owner_mapping_complete]
+  - fixture_id: FX-C-CLOSE-OCT2026
+    description: October 2026 close evidence - loads, reconciliation differences, unallocated-account exception, management adjustment proposal, accepted immutable version
+    systems: [SRC-ERP, SRC-DOC]
+    key_records: ["period_status 2026-10 closed/accepted", "close_versions ACT-2026-10", "close_reconciliations IC_MATCH 1500/5100 and UNALLOCATED 1500", "bseg 599990 MJ-2026-10-0042"]
+    evidence: [DOC-CLOSE-2026-10, DOC-MADJ-2026-10]
+    assertions: [oct_close_items_present]
+  - fixture_id: FX-C-VARIANCE-FORECAST
+    description: Variance commentary drafts (template, non-AI) and owner comments with source refs; LE versions with cutovers; forecast accuracy; threshold breaches
+    systems: [SRC-ERP]
+    key_records: ["variance_comments 2026-10", "plan_versions LE1..LE4 (LE4 working)"]
+    evidence: [DOC-MVN-2026-10]
+    assertions: [comments_with_refs, le_versions_with_cutover, forecast_accuracy_computable, threshold_breaches_present]
+  - fixture_id: FX-C-TRANSFERS-CARRYOVER
+    description: In-year transfer candidates and approved transfers with DoA approver; 2026 unspent AFE carryover candidates and separate approved 2027 allocations
+    systems: [SRC-ERP, SRC-CAPEX]
+    key_records: ["budget_transfers TRF-2026-*", "carryover_candidates CO27-*", "carryover_allocations CA27-*"]
+    evidence: []
+    assertions: [transfers_follow_doa, available_funds_computed, carryover_separate_and_eligible]
+  - fixture_id: FX-C-JV-CAPEX-RISK
+    description: JV operator-billing disagreement, non-operated WI difference, AFE cost-overrun risk with EAC versions, AFE >= 90% consumption
+    systems: [SRC-JV, SRC-CAPEX, SRC-ERP]
+    key_records: ["JV-QAT WI 30% billed vs 32.5% effective from 2026-07-01 (DSP-QJV-2026-01)", "JV-UAE Sep 2026 workover dispute (DSP-UJV-2026-02)", "QAT-JV compression AFE EAC versions"]
+    evidence: []
+    assertions: [jv_wi_difference_equals_dispute, jv_operator_dispute_present, afe_overrun_and_90pct]

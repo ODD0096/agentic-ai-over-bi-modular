@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "title": "Challenge and revise",
+  "required": [
+    "revisions"
+  ],
+  "properties": {
+    "revisions": {
+      "type": "string",
+      "title": "Revisions agreed with budget owners",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 4000
+    },
+    "open_actions": {
+      "type": "string",
+      "title": "Actions still open",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "revisions",
+    "open_actions"
+  ]
+}

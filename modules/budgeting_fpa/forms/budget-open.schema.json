@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "title": "Budget cycle opened",
+  "required": ["opened"],
+  "properties": {
+    "opened": {"type": "boolean", "title": "The budget cycle is open on the approved target set (the server checks it)"},
+    "note": {"type": "string", "title": "Note", "format": "textarea", "maxLength": 2000}
+  },
+  "x-order": ["opened", "note"]
+}

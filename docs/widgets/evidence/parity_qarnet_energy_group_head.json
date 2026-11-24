@@ -1,0 +1,722 @@
+{
+ "tenant_id": "qarnet_energy_group",
+ "generated_at": "2026-11-12T20:40:02.848683+00:00",
+ "compared": 30,
+ "equal": 30,
+ "with_figures": 29,
+ "rows": [
+  {
+   "alias_key": "budgeting_fpa:fpa:fpa-overview:kpis:revenue_fy",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "revenue_fy",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "DRAFT",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [
+    {
+     "field": "sub",
+     "legacy": "Nov 2026 \u2013 Oct 2027 \u00b7 independent of the period",
+     "adapter": "Nov 2026 \u2013 Oct 2027"
+    }
+   ],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:fpa-overview:kpis:ebitda_fy",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "ebitda_fy",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "DRAFT",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [
+    {
+     "field": "sub",
+     "legacy": "Nov 2026 \u2013 Oct 2027 \u00b7 independent of the period",
+     "adapter": "Nov 2026 \u2013 Oct 2027"
+    }
+   ],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:fpa-overview:kpis:ebitda_period",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "ebitda_period",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "ACTUAL",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:fpa-overview:kpis:available",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "available",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "CALCULATED",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [
+    {
+     "field": "label",
+     "legacy": "Budget still available",
+     "adapter": "Still available"
+    }
+   ],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:fpa-overview:revenue_path",
+   "logical_id": "FIN-02",
+   "config": {
+    "view": "revenue_path",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": null,
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 32,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:fpa-overview:ebitda_by_unit",
+   "logical_id": "FIN-04",
+   "config": {
+    "view": "ebitda_by_unit",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "ACTUAL",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 5,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "ebitda": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:fpa-overview:available_by_unit",
+   "logical_id": "FIN-04",
+   "config": {
+    "view": "available_by_unit",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "CALCULATED",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 5,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "ebitda": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:kpis:revenue_fy",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "revenue_fy",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "DRAFT",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:kpis:ebitda_fy",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "ebitda_fy",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "DRAFT",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:kpis:ebitda_margin",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "ebitda_margin",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "DRAFT",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:kpis:min_cash",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "min_cash",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "DRAFT",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:kpis:target_gap",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "target_gap",
+    "period": "ytd"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "DRAFT",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:revenue_path",
+   "logical_id": "FIN-02",
+   "config": {
+    "view": "revenue_path"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": null,
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 32,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:ebitda_path",
+   "logical_id": "FIN-02",
+   "config": {
+    "view": "ebitda_path"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": null,
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 12,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:cash_path",
+   "logical_id": "FIN-02",
+   "config": {
+    "view": "cash_path"
+   },
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": null,
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 36,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:planning:scenario_ebitda",
+   "logical_id": "PLAN-03",
+   "config": {},
+   "adapter_status": "QUALIFIED",
+   "adapter_value_class": "SIMULATION",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 2,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "ebitda": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:budget-control:kpis:approved",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "approved",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "APPROVED_BUDGET",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:budget-control:kpis:committed",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "committed",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "CALCULATED",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:budget-control:kpis:available",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "available",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "CALCULATED",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:budget-control:kpis:booked",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "booked",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "ACTUAL",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:budget-control:available_by_unit",
+   "logical_id": "FIN-04",
+   "config": {
+    "view": "available_by_unit",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "CALCULATED",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 5,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "ebitda": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:kpis:revenue_period",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "revenue_period",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "ACTUAL",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:kpis:ebitda_period",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "ebitda_period",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "ACTUAL",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:kpis:open_cases",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "open_cases",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "CALCULATED",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:kpis:reconciled",
+   "logical_id": "FIN-01",
+   "config": {
+    "kpi": "reconciled",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "CALCULATED",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 1,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "ebitda_margin": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:revenue_months",
+   "logical_id": "FIN-02",
+   "config": {
+    "view": "revenue_months",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": null,
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 30,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:ebitda_months",
+   "logical_id": "FIN-02",
+   "config": {
+    "view": "ebitda_months",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": null,
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 20,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "revenue": 1,
+    "ebitda": 1,
+    "cash": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:ebitda_bridge",
+   "logical_id": "FIN-03",
+   "config": {
+    "view": "ebitda_bridge",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": null,
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 6,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "ebitda": 1,
+    "revenue": 1,
+    "cost_of_sales": 1,
+    "personnel_cost": 1,
+    "opex": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:ebitda_by_unit",
+   "logical_id": "FIN-04",
+   "config": {
+    "view": "ebitda_by_unit",
+    "period": "ytd"
+   },
+   "adapter_status": "READY",
+   "adapter_value_class": "ACTUAL",
+   "adapter_reason": null,
+   "legacy_status": "ROWS",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 5,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "ebitda": 1
+   },
+   "actuals_cutoff": "2026-10"
+  },
+  {
+   "alias_key": "budgeting_fpa:fpa:actuals-variance:open_cases",
+   "logical_id": "FIN-03",
+   "config": {
+    "view": "open_cases",
+    "period": "ytd"
+   },
+   "adapter_status": "EMPTY",
+   "adapter_value_class": null,
+   "adapter_reason": "Nothing to show in your scope for this period.",
+   "legacy_status": "EMPTY",
+   "legacy_reason": null,
+   "equal": true,
+   "rows_compared": 0,
+   "differences": [],
+   "presentation_differences": [],
+   "metric_versions": {
+    "ebitda": 1,
+    "revenue": 1,
+    "cost_of_sales": 1,
+    "personnel_cost": 1,
+    "opex": 1
+   },
+   "actuals_cutoff": "2026-10"
+  }
+ ]
+}

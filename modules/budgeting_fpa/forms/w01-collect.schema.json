@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "title": "Submissions",
+  "required": [
+    "chased"
+  ],
+  "properties": {
+    "accepted_exceptions": {
+      "type": "string",
+      "title": "Late or missing submissions accepted as exceptions (and why)",
+      "format": "textarea",
+      "maxLength": 3000
+    },
+    "chased": {
+      "type": "boolean",
+      "title": "Every open submission was chased"
+    },
+    "note": {
+      "type": "string",
+      "title": "Note",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "accepted_exceptions",
+    "chased",
+    "note"
+  ]
+}

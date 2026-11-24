@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "title": "Maintenance exception",
+  "required": ["asset", "exception", "estimated_cost_usd", "materiality"],
+  "properties": {
+    "asset": {"type": "string", "title": "Asset or plant", "minLength": 2, "maxLength": 120},
+    "exception": {"type": "string", "title": "Exception", "enum": ["Availability below plan", "Unplanned downtime", "Capacity loss", "Safety-critical defect", "Other"]},
+    "estimated_cost_usd": {"type": "number", "title": "Estimated repair cost (USD)", "minimum": 0, "maximum": 100000000},
+    "materiality": {"type": "string", "title": "Materiality", "enum": ["low", "medium", "high", "critical"]},
+    "note": {"type": "string", "title": "Note", "format": "textarea", "maxLength": 2000}
+  }
+}

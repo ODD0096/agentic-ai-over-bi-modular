@@ -1,0 +1,198 @@
+/* 04 Approvals in the studio: progress, the version's summary, and the queue of who needs to decide. */
+.wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-width: 0;
+}
+.top {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+	gap: 12px;
+}
+.progress,
+.summary {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	border-radius: 24px;
+	padding: clamp(16px, 1.5vw, 22px);
+	min-width: 0;
+}
+.progress {
+	background: var(--ff-card);
+}
+.summary {
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+}
+.eyebrow {
+	margin: 0;
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.big {
+	margin-top: 8px;
+	font-size: clamp(44px, 4vw, 60px);
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+.big span {
+	font-size: 0.45em;
+	color: var(--ff-fg-muted);
+}
+.sub {
+	font-size: 12.5px;
+	color: var(--ff-fg-muted);
+}
+.bar {
+	display: block;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--ff-border);
+	overflow: hidden;
+	margin-top: 8px;
+}
+.bar span {
+	display: block;
+	height: 100%;
+	background: var(--ff-fg);
+}
+.title {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	color: var(--ff-title, var(--ff-fg));
+}
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.chip {
+	font-size: 11.5px;
+	border-radius: 999px;
+	padding: 3px 10px;
+	background: var(--ff-card);
+}
+.kv {
+	margin: 6px 0 0;
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 6px 16px;
+	font-size: 13px;
+}
+.kv dt {
+	color: var(--ff-fg-muted);
+}
+.kv dd {
+	margin: 0;
+	font-weight: 600;
+}
+.queueTitle {
+	margin: 2px 0 0;
+	font-size: clamp(22px, 2vw, 28px);
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	color: var(--ff-title, var(--ff-fg));
+}
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.row_done,
+.row_awaiting,
+.row_queued {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 12px;
+	border: 1px solid var(--ff-border);
+	border-radius: 20px;
+	padding: 12px 16px;
+	background: var(--ff-surface);
+}
+.row_awaiting {
+	box-shadow: inset 3px 0 0 #f2dc3b;
+}
+.row_queued {
+	opacity: 0.7;
+}
+.num {
+	width: 34px;
+	height: 34px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	display: grid;
+	place-items: center;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	font-size: 13.5px;
+}
+.detail,
+.who {
+	font-size: 12px;
+	color: var(--ff-fg-muted);
+}
+.st_done,
+.st_awaiting,
+.st_queued {
+	font-size: 11px;
+	border-radius: 999px;
+	padding: 3px 10px;
+	white-space: nowrap;
+}
+.st_done {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.st_awaiting {
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+}
+.st_queued {
+	background: var(--ff-card);
+	color: var(--ff-fg-muted);
+}
+.open {
+	font: inherit;
+	font-size: 12.5px;
+	border-radius: 999px;
+	padding: 7px 14px;
+	border: 1px solid var(--ff-fg);
+	background: var(--ff-fg);
+	color: var(--ff-surface);
+	cursor: pointer;
+	white-space: nowrap;
+}
+@media (max-width: 900px) {
+	.top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.row_done,
+	.row_awaiting,
+	.row_queued {
+		grid-template-columns: 34px minmax(0, 1fr);
+	}
+	.row_done > :nth-child(n + 3),
+	.row_awaiting > :nth-child(n + 3),
+	.row_queued > :nth-child(n + 3) {
+		grid-column: 2;
+		justify-self: start;
+	}
+}

@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "title": "Inspection",
+  "required": ["findings", "inspected_on"],
+  "properties": {
+    "findings": {"type": "string", "title": "Findings", "format": "textarea", "minLength": 20, "maxLength": 4000},
+    "inspected_on": {"type": "string", "title": "Inspected on", "format": "date"},
+    "safety_risk": {"type": "boolean", "title": "A safety risk was found"}
+  }
+}

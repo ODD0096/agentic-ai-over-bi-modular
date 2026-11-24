@@ -1,0 +1,543 @@
+/* Automation Center in the ECL Narrator house style (logical properties: Arabic reads right to left). */
+.page {
+	--ff-violet: var(--ff-accent);
+	--ff-ink: var(--ff-fg);
+	--ff-muted: var(--ff-fg-muted);
+	--ff-card: var(--ff-surface-2);
+	--ff-line: var(--ff-border);
+	--ok: var(--ff-ok-text);
+	--ko: var(--ff-bad-text);
+	height: 100%;
+	overflow-y: auto;
+	background: var(--ff-bg);
+	color: var(--ff-fg);
+	font-family: var(--font-ff), 'Inter Tight', sans-serif;
+}
+.inner {
+	max-width: var(--ff-page-max);
+	margin: 0 auto;
+	padding: var(--ff-page-top) var(--ff-page-x) 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.inner > * {
+	max-width: 1280px;
+}
+.top {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 12px 24px;
+}
+.h1 {
+	margin: 0;
+	font-size: clamp(1.9rem, 3vw, 2.6rem);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+.h2 {
+	margin: 0;
+	font-size: 1.2rem;
+	font-weight: 500;
+}
+.h3 {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+}
+.sub,
+.muted {
+	margin: 6px 0 0;
+	color: var(--ff-fg-muted);
+	font-size: 0.86rem;
+}
+.note {
+	margin: 0;
+	padding: 8px 14px;
+	border-radius: 12px;
+	background: var(--ff-surface-2);
+	color: var(--ff-fg-muted);
+	font-size: 0.82rem;
+}
+.summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	font-size: 0.78rem;
+	font-weight: 600;
+}
+.summary span {
+	padding: 4px 12px;
+	border-radius: 999px;
+}
+.sAsk {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.sRun {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+}
+.sNever {
+	background: var(--ff-card);
+	color: var(--ff-fg-muted);
+}
+.sFail {
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+}
+.okMsg,
+.error {
+	margin: 0;
+	padding: 8px 14px;
+	border-radius: 12px;
+	font-size: 0.85rem;
+}
+.okMsg {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.error {
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+}
+.errText {
+	color: var(--ff-bad-text) !important;
+}
+
+/* tabs */
+.tabs {
+	display: flex;
+	gap: 4px;
+	overflow-x: auto;
+	border-bottom: 1px solid var(--ff-border);
+}
+.tab,
+.tabOn {
+	font: inherit;
+	font-size: 0.88rem;
+	font-weight: 600;
+	background: none;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	padding: 8px 12px;
+	cursor: pointer;
+	color: var(--ff-fg-muted);
+	white-space: nowrap;
+	flex: none;
+}
+.tabOn {
+	color: var(--ff-accent-text);
+	border-bottom-color: var(--ff-violet);
+}
+.seg {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 3px;
+	border-radius: 16px;
+	background: var(--ff-surface);
+	align-self: flex-start;
+}
+.segBtn,
+.segOn {
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 999px;
+	padding: 5px 12px;
+	cursor: pointer;
+	background: transparent;
+	color: var(--ff-fg-muted);
+}
+.segBtn em,
+.segOn em {
+	font-style: normal;
+	opacity: 0.7;
+	margin-inline-start: 2px;
+}
+.segOn {
+	background: var(--ff-violet);
+	color: var(--ff-on-accent, #fff);
+}
+
+/* cards and lists */
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 18px;
+	border-radius: 22px;
+	background: var(--ff-card);
+	min-width: 0;
+}
+.cardHead {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+.list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 6px;
+}
+.list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px 12px;
+	background: var(--ff-surface);
+	border-radius: 14px;
+	padding: 10px 14px;
+	min-width: 0;
+}
+.unread {
+	box-shadow: inset 4px 0 0 var(--ff-lime);
+}
+.off {
+	opacity: 0.6;
+}
+.rowMain {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	flex: 1 1 280px;
+	min-width: 0;
+}
+.rowMain b {
+	font-weight: 600;
+	font-size: 0.92rem;
+	overflow-wrap: anywhere;
+}
+.rowMain small {
+	color: var(--ff-fg-muted);
+	font-size: 0.76rem;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+.rowMain textarea {
+	font: inherit;
+	font-size: 0.85rem;
+	border: 1px solid var(--ff-border);
+	border-radius: 12px;
+	padding: 8px 10px;
+	margin-top: 6px;
+	resize: vertical;
+	min-width: 0;
+}
+.rowActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+.decision {
+	align-items: stretch !important;
+}
+.status {
+	font-weight: 600;
+	color: var(--ff-fg);
+}
+.ver {
+	font-weight: 600;
+	color: var(--ff-accent-text);
+}
+.good {
+	color: var(--ff-ok-text);
+}
+.bad {
+	color: var(--ff-bad-text);
+}
+.dot {
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	margin-top: 5px;
+	background: var(--ff-track);
+}
+.d_upcoming,
+.d_queued {
+	background: var(--ff-track);
+}
+.d_running {
+	background: var(--ff-violet);
+	animation: pulse 0.8s ease-in-out infinite alternate;
+}
+.d_awaiting_approval {
+	background: var(--ff-lime);
+	box-shadow: 0 0 0 2px var(--ff-violet);
+}
+.d_approved,
+.d_delivered {
+	background: var(--ff-ok-fill);
+}
+.d_rejected,
+.d_failed {
+	background: var(--ff-bad-fill);
+}
+.d_changes_requested {
+	background: #e8a33d;
+}
+
+/* buttons */
+.primary,
+.ghost,
+.primarySm,
+.ghostSm,
+.dangerSm {
+	font: inherit;
+	font-weight: 600;
+	border-radius: 999px;
+	cursor: pointer;
+	border: 1px solid transparent;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+}
+.primary,
+.ghost {
+	font-size: 0.86rem;
+	padding: 8px 18px;
+}
+.primarySm,
+.ghostSm,
+.dangerSm {
+	font-size: 0.76rem;
+	padding: 5px 12px;
+}
+.primary,
+.primarySm {
+	background: var(--ff-violet);
+	color: var(--ff-on-accent, #fff);
+}
+.ghost,
+.ghostSm {
+	background: var(--ff-surface);
+	border-color: var(--ff-border);
+	color: var(--ff-fg);
+}
+.dangerSm {
+	background: var(--ff-surface);
+	border-color: var(--ff-bad-border);
+	color: var(--ff-bad-text);
+}
+.primary:disabled,
+.primarySm:disabled,
+.ghostSm:disabled,
+.dangerSm:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.primary:focus-visible,
+.ghost:focus-visible,
+.primarySm:focus-visible,
+.ghostSm:focus-visible,
+.dangerSm:focus-visible,
+.tab:focus-visible,
+.tabOn:focus-visible,
+.segBtn:focus-visible {
+	outline: 2px solid var(--ff-violet);
+	outline-offset: 2px;
+}
+.switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.76rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.switch input,
+.check input {
+	accent-color: var(--ff-violet);
+}
+
+/* forms */
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	background: var(--ff-surface);
+	border-radius: 18px;
+	padding: 16px;
+}
+.formGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+.formGrid label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+.formGrid label > span,
+.people legend,
+.days legend {
+	font-size: 0.68rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--ff-fg-muted);
+}
+.formGrid input,
+.formGrid select {
+	font: inherit;
+	font-size: 0.9rem;
+	border: 1px solid var(--ff-border);
+	border-radius: 12px;
+	padding: 8px 12px;
+	background: var(--ff-input);
+	color: var(--ff-fg);
+	min-width: 0;
+}
+.formGrid input[readonly] {
+	background: var(--ff-card);
+	color: var(--ff-fg-muted);
+}
+.formGrid input:focus-visible,
+.formGrid select:focus-visible,
+.rowMain textarea:focus-visible {
+	outline: 2px solid var(--ff-violet);
+	outline-offset: 1px;
+}
+.formGrid small {
+	color: var(--ff-fg-muted);
+	font-size: 0.72rem;
+}
+.people,
+.days {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+.people legend,
+.days legend {
+	margin-bottom: 4px;
+	width: 100%;
+}
+.chip,
+.chipOn {
+	font-size: 0.78rem;
+	font-weight: 600;
+	padding: 4px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	cursor: pointer;
+	color: var(--ff-fg-muted);
+	background: var(--ff-surface);
+	position: relative;
+}
+.chipOn {
+	border-color: var(--ff-violet);
+	color: var(--ff-accent-text);
+	background: var(--ff-accent-soft);
+}
+.chip input,
+.chipOn input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+.chip:has(input:focus-visible),
+.chipOn:has(input:focus-visible) {
+	outline: 2px solid var(--ff-violet);
+	outline-offset: 2px;
+}
+.check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.86rem;
+	cursor: pointer;
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* audit */
+.tableWrap {
+	overflow-x: auto;
+	background: var(--ff-surface);
+	border-radius: 14px;
+}
+.tableWrap table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 0.8rem;
+}
+.tableWrap th,
+.tableWrap td {
+	text-align: start;
+	padding: 6px 10px;
+	border-bottom: 1px solid var(--ff-border);
+	vertical-align: top;
+}
+.tableWrap th {
+	color: var(--ff-fg-muted);
+	font-weight: 600;
+	white-space: nowrap;
+}
+.tableWrap td:first-child {
+	white-space: nowrap;
+}
+.detail {
+	min-width: 220px;
+	overflow-wrap: anywhere;
+}
+
+@keyframes pulse {
+	to {
+		opacity: 0.4;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.d_running {
+		animation: none;
+	}
+}
+
+/* audit S3 / T2: the main action is ink (text on it the ink's own colour); a disabled button is a grey fill with
+   grey text — never a pale accent with white text */
+.primary,
+.primarySm {
+	background: var(--ff-solid);
+	border-color: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.primary:hover:not(:disabled),
+.primarySm:hover:not(:disabled) {
+	background: var(--ff-solid);
+	filter: brightness(1.12);
+}
+.primary:disabled,
+.primarySm:disabled,
+.ghostSm:disabled,
+.dangerSm:disabled {
+	opacity: 1;
+	background: var(--ff-track);
+	border-color: var(--ff-border);
+	color: var(--ff-fg-faint);
+	filter: none;
+	box-shadow: none;
+	cursor: not-allowed;
+}

@@ -1,0 +1,95 @@
+# The canonical product catalogue: nine business modules, 52 features (master outline §2, 17 Nov 2026).
+# Source: exports/the Frontier Finance module map in Frontier-Finance; `code` is the map's label, `domain`
+# the map's domain name. IDs are stable (module_id.feature_id); budgeting_fpa keeps its legacy technical id.
+# Catalogued is not implemented: a feature's status is derived in catalogue.py from the module folders that cite
+# its feature code, never written here.
+source: the Frontier Finance module map
+modules:
+  - id: budgeting_fpa
+    name: Budgeting & FP&A
+    domain: Planning & Performance
+    features:
+      - {id: budgeting, code: "01.01", name: "Budgeting"}
+      - {id: forecasting, code: "01.02", name: "Forecasting"}
+      - {id: performance_analysis, code: "01.03", name: "Performance Analysis"}
+      - {id: scenarios, code: "01.04", name: "Scenarios & Strategy"}
+      - {id: workforce_planning, code: "01.05", name: "Workforce Planning"}
+      - {id: project_capex, code: "01.06", name: "Project & CapEx Planning"}
+  - id: revenue_commercial
+    name: Revenue & Commercial
+    domain: Revenue & Commercial Finance
+    features:
+      - {id: revenue_planning, code: "02.01", name: "Revenue Planning"}
+      - {id: pricing_optimisation, code: "02.02", name: "Pricing & Optimisation"}
+      - {id: sales_gtm_planning, code: "02.03", name: "Sales & GTM Planning"}
+      - {id: commercial_performance, code: "02.04", name: "Commercial Performance"}
+  - id: cost_profitability
+    name: Cost & Profitability
+    domain: Cost, Spend & Profitability
+    features:
+      - {id: opex_planning, code: "03.01", name: "OpEx & Expense Planning"}
+      - {id: spend_vendor_analytics, code: "03.02", name: "Spend & Vendor Analytics"}
+      - {id: allocations_chargebacks, code: "03.03", name: "Allocations & Chargebacks"}
+      - {id: product_costing, code: "03.04", name: "Product Costing"}
+      - {id: profitability_cost_to_serve, code: "03.05", name: "Profitability & Cost-to-Serve"}
+  - id: record_to_report
+    name: Record-to-Report
+    domain: Record-to-Report
+    features:
+      - {id: gl_analyzer, code: "04.01", name: "GL Analyzer & Accounting"}
+      - {id: accruals_deferrals, code: "04.02", name: "Accruals & Deferrals"}
+      - {id: fixed_assets, code: "04.03", name: "Fixed Assets"}
+      - {id: lease_accounting, code: "04.04", name: "Lease Accounting"}
+      - {id: reconciliation_close, code: "04.05", name: "Reconciliation & Close"}
+      - {id: journal_management, code: "04.06", name: "Journal Management"}
+      - {id: intercompany, code: "04.07", name: "Intercompany Accounting"}
+      - {id: consolidation, code: "04.08", name: "Consolidation"}
+      - {id: reporting_disclosure_ifrs18, code: "04.09", name: "Reporting, Disclosure & IFRS 18"}
+  - id: order_to_cash
+    name: Order-to-Cash
+    domain: Order-to-Cash
+    features:
+      - {id: customer_contract_operations, code: "05.01", name: "Customer & Contract Operations"}
+      - {id: billing, code: "05.02", name: "Billing"}
+      - {id: accounts_receivable, code: "05.03", name: "Accounts Receivable"}
+      - {id: collections, code: "05.04", name: "Collections"}
+      - {id: cash_application, code: "05.05", name: "Cash Application"}
+      - {id: credit_losses_reconciliation, code: "05.06", name: "Credit Losses & Reconciliation"}
+  - id: procure_to_pay
+    name: Procure-to-Pay
+    domain: Procure-to-Pay
+    features:
+      - {id: purchase_requests_commitments, code: "06.01", name: "Purchase Requests & Commitments"}
+      - {id: supplier_management, code: "06.02", name: "Supplier Management"}
+      - {id: invoice_processing, code: "06.03", name: "Invoice Processing"}
+      - {id: matching_exceptions, code: "06.04", name: "Matching & Exceptions"}
+      - {id: accounts_payable, code: "06.05", name: "Accounts Payable"}
+      - {id: payment_preparation, code: "06.06", name: "Payment Preparation"}
+      - {id: reconciliation_performance, code: "06.07", name: "Reconciliation & Performance"}
+  - id: cash_treasury
+    name: Cash & Treasury
+    domain: Cash & Treasury
+    features:
+      - {id: cash_visibility, code: "07.01", name: "Cash Visibility"}
+      - {id: cash_forecasting, code: "07.02", name: "Cash Forecasting"}
+      - {id: working_capital, code: "07.03", name: "Working Capital"}
+      - {id: funding_debt, code: "07.04", name: "Funding & Debt"}
+      - {id: fx_treasury_risk, code: "07.05", name: "FX & Treasury Risk"}
+      - {id: treasury_operations, code: "07.06", name: "Treasury Operations"}
+  - id: risk_tax_compliance
+    name: Risk, Tax & Compliance
+    domain: Risk, Tax & Compliance
+    features:
+      - {id: financial_risk, code: "08.01", name: "Financial Risk"}
+      - {id: internal_controls, code: "08.02", name: "Internal Controls"}
+      - {id: fraud_anomaly, code: "08.03", name: "Fraud & Anomaly Investigation"}
+      - {id: tax_accounting_planning, code: "08.04", name: "Tax Accounting & Planning"}
+      - {id: country_regulatory_packs, code: "08.05", name: "Country & Regulatory Packs"}
+      - {id: audit_assurance, code: "08.06", name: "Audit & Assurance"}
+  - id: industry_extensions
+    name: Industry Extensions
+    domain: Industry Extensions
+    features:
+      - {id: supply_chain_finance_ibp, code: "09.01", name: "Supply Chain Finance & IBP"}
+      - {id: retail_finance, code: "09.02", name: "Retail Finance"}
+      - {id: public_finance_grants, code: "09.03", name: "Public Finance & Grants"}

@@ -1,0 +1,208 @@
+# The ECL narrator dashboard of the Credit risk module. Every query reads the module's data contract (loan_book,
+# through the shared CTEs d, book, now_b and base_b in module.yaml), never an organisation's own tables.
+id: credit-risk
+module: credit_risk
+title: ECL narrator
+question: Where is expected credit loss rising, and why?
+tiles:
+  - id: kpis
+    type: kpis
+    title: Headline figures
+    cards: [ECL, Stage 3 share, Cure rate]
+    metrics: [ecl, outstanding, stage2_share, stage3_share]
+    # {{metric:<id>}} / {{metric_prev:<id>}}: the metric registry's definition in force (spec 1.2), with the region and
+    # product filters; the other cards are this tile's own queries
+    sql: |
+      WITH k AS (
+        SELECT (SELECT count(*) FILTER (WHERE ifrs9_stage = 3) FROM now_b) n3,
+               (SELECT count(*) FROM now_b) n),
+      m AS (
+        SELECT count(*) FILTER (WHERE b.ifrs9_stage = 1 AND n.ifrs9_stage >= 2) to_s2,
+               count(*) FILTER (WHERE b.ifrs9_stage < 3 AND n.ifrs9_stage = 3) to_s3,
+               count(*) FILTER (WHERE b.ifrs9_stage = 2) base_s2,
+               count(*) FILTER (WHERE b.ifrs9_stage = 2 AND n.ifrs9_stage = 1) cured
+          FROM now_b n JOIN base_b b USING (account_id))
+      SELECT 'ECL' AS label, {{metric:ecl}} AS value, {{metric_prev:ecl}} AS prev, 'money' AS format, 'down' AS better,
+             'coverage ' || to_char(100 * {{metric:ecl}} / nullif({{metric:outstanding}}, 0), 'FM990.00') || '%' AS how, 'ecl' AS metric_id
+      UNION ALL SELECT 'Stage 2 share', {{metric:stage2_share}}, {{metric_prev:stage2_share}}, 'pct', 'down', 'of outstanding', 'stage2_share'
+      UNION ALL SELECT 'Stage 3 share', {{metric:stage3_share}}, {{metric_prev:stage3_share}}, 'pct', 'down',
+             n3 || ' of ' || n || ' accounts', 'stage3_share' FROM k
+      UNION ALL SELECT 'New stage 2/3', to_s2::numeric, NULL, 'number', 'down', to_s3 || ' into stage 3', 'migrations' FROM m
+      UNION ALL SELECT 'Cure rate', cured::numeric / nullif(base_s2, 0), NULL, 'pct', 'up', 'stage 2 → 1', 'cure_rate' FROM m
+      UNION ALL SELECT 'Outstanding', {{metric:outstanding}}, {{metric_prev:outstanding}}, 'money', 'flat', 'gross carrying amount', 'outstanding'
+    ask: What drove the change in ECL this period?
+    evidence:
+      - title: Why ECL moved
+        calc: The four parts add up to the net change in ECL
+        formats: {moved_to_worse_stage: money, moved_to_better_stage: money, remeasured_same_stage: money, new_accounts: money, accounts_that_left: money}
+        sql: |
+          SELECT coalesce(sum(n.ecl_amount - b.ecl_amount) FILTER (WHERE n.ifrs9_stage > b.ifrs9_stage), 0) moved_to_worse_stage,
+                 coalesce(sum(n.ecl_amount - b.ecl_amount) FILTER (WHERE n.ifrs9_stage < b.ifrs9_stage), 0) moved_to_better_stage,
+                 coalesce(sum(n.ecl_amount - b.ecl_amount) FILTER (WHERE n.ifrs9_stage = b.ifrs9_stage), 0) remeasured_same_stage,
+                 coalesce(sum(n.ecl_amount) FILTER (WHERE b.account_id IS NULL), 0) new_accounts,
+                 coalesce(-sum(b.ecl_amount) FILTER (WHERE n.account_id IS NULL), 0) accounts_that_left
+            FROM now_b n FULL JOIN base_b b USING (account_id)
+
+  - id: stages
+    type: donut
+    title: Exposure by stage
+    subtitle: Outstanding per IFRS 9 stage · change in the period
+    format: money
+    better: down
+    center_label: outstanding
+    sql: |
+      SELECT 'Stage ' || st AS label,
+             coalesce((SELECT sum(outstanding_balance) FROM now_b WHERE ifrs9_stage = st), 0) AS value,
+             coalesce((SELECT sum(outstanding_balance) FROM base_b WHERE ifrs9_stage = st), 0) AS prev
+        FROM generate_series(1, 3) st ORDER BY st
+    ask: Why did the stage mix change this period?
+    evidence:
+      - title: Why stage 2 and 3 balances moved
+        calc: In from another stage, out to one, new and departed accounts, and change on accounts that stayed
+        formats: {in_from_other_stage: money, out_to_other_stage: money, new_accounts: money, accounts_that_left: money, change_on_accounts_that_stayed: money}
+        sql: |
+          SELECT 'Stage ' || k AS stage,
+                 coalesce(sum(n.outstanding_balance) FILTER (WHERE n.ifrs9_stage = k AND b.ifrs9_stage <> k), 0) in_from_other_stage,
+                 coalesce(-sum(b.outstanding_balance) FILTER (WHERE b.ifrs9_stage = k AND n.ifrs9_stage <> k), 0) out_to_other_stage,
+                 coalesce(sum(n.outstanding_balance) FILTER (WHERE n.ifrs9_stage = k AND b.account_id IS NULL), 0) new_accounts,
+                 coalesce(-sum(b.outstanding_balance) FILTER (WHERE b.ifrs9_stage = k AND n.account_id IS NULL), 0) accounts_that_left,
+                 coalesce(sum(n.outstanding_balance - b.outstanding_balance) FILTER (WHERE n.ifrs9_stage = k AND b.ifrs9_stage = k), 0) change_on_accounts_that_stayed
+            FROM now_b n FULL JOIN base_b b USING (account_id) CROSS JOIN generate_series(2, 3) k
+           GROUP BY k ORDER BY k
+      - title: Stage 2 and 3 outstanding by product
+        calc: Per product, the stage 2 and 3 balances now and at the start of the period
+        formats: {stage2_now: money, stage2_at_start: money, stage3_now: money, stage3_at_start: money}
+        sql: |
+          SELECT p AS product,
+                 coalesce(sum(o) FILTER (WHERE src = 'n' AND st = 2), 0) AS stage2_now,
+                 coalesce(sum(o) FILTER (WHERE src = 'b' AND st = 2), 0) AS stage2_at_start,
+                 coalesce(sum(o) FILTER (WHERE src = 'n' AND st = 3), 0) AS stage3_now,
+                 coalesce(sum(o) FILTER (WHERE src = 'b' AND st = 3), 0) AS stage3_at_start
+            FROM (SELECT 'n' src, product_name p, ifrs9_stage st, outstanding_balance o FROM now_b
+                  UNION ALL SELECT 'b', product_name, ifrs9_stage, outstanding_balance FROM base_b) x
+           WHERE st >= 2
+           GROUP BY 1 ORDER BY 2 + 4 DESC
+
+  - id: products
+    type: pairbars
+    title: High risk products
+    subtitle: Accounts in stage 2 and 3 · change in the period
+    series: [Stage 2, Stage 3]
+    format: number
+    better: down
+    sql: |
+      SELECT product_name AS label,
+             count(*) FILTER (WHERE src = 'n' AND ifrs9_stage = 2) AS a,
+             count(*) FILTER (WHERE src = 'n' AND ifrs9_stage = 3) AS b,
+             count(*) FILTER (WHERE src = 'b' AND ifrs9_stage = 2) AS a_prev,
+             count(*) FILTER (WHERE src = 'b' AND ifrs9_stage = 3) AS b_prev
+        FROM (SELECT 'n' src, * FROM now_b UNION ALL SELECT 'b', * FROM base_b) x
+       GROUP BY 1
+       ORDER BY count(*) FILTER (WHERE src = 'n' AND ifrs9_stage >= 2) DESC, 1
+    ask: Which products drive the stage 2 and 3 accounts, and why?
+    evidence:
+      - title: ECL per product
+        formats: {ecl: money, ecl_at_start: money}
+        sql: |
+          SELECT p AS product, sum(e) FILTER (WHERE src = 'n') AS ecl, sum(e) FILTER (WHERE src = 'b') AS ecl_at_start
+            FROM (SELECT 'n' src, product_name p, ecl_amount e FROM now_b
+                  UNION ALL SELECT 'b', product_name, ecl_amount FROM base_b) x
+           GROUP BY 1 ORDER BY 2 DESC NULLS LAST
+
+  - id: countries
+    type: columns
+    title: ECL by country
+    subtitle: ECL allowance · change in the period
+    format: money
+    better: down
+    sort: desc
+    sql: |
+      SELECT country_name AS label, min(country_code) AS code, sum(ecl_amount) FILTER (WHERE src = 'n') AS value,
+             coalesce(sum(ecl_amount) FILTER (WHERE src = 'b'), 0) AS prev
+        FROM (SELECT 'n' src, * FROM now_b UNION ALL SELECT 'b', * FROM base_b) x
+       GROUP BY 1 ORDER BY 3 DESC NULLS LAST
+    ask: Why did ECL change in the largest countries?
+    evidence:
+      - title: Why ECL moved per country
+        calc: Per country, the parts add up to its net change in ECL
+        formats: {moved_to_worse_stage: money, remeasured_same_stage: money, moved_to_better_stage: money, new_accounts: money, accounts_that_left: money}
+        sql: |
+          SELECT coalesce(n.country_name, b.country_name) AS country,
+                 coalesce(sum(n.ecl_amount - b.ecl_amount) FILTER (WHERE n.ifrs9_stage > b.ifrs9_stage), 0) moved_to_worse_stage,
+                 coalesce(sum(n.ecl_amount - b.ecl_amount) FILTER (WHERE n.ifrs9_stage = b.ifrs9_stage), 0) remeasured_same_stage,
+                 coalesce(sum(n.ecl_amount - b.ecl_amount) FILTER (WHERE n.ifrs9_stage < b.ifrs9_stage), 0) moved_to_better_stage,
+                 coalesce(sum(n.ecl_amount) FILTER (WHERE b.account_id IS NULL), 0) new_accounts,
+                 coalesce(-sum(b.ecl_amount) FILTER (WHERE n.account_id IS NULL), 0) accounts_that_left
+            FROM now_b n FULL JOIN base_b b USING (account_id)
+           GROUP BY 1 ORDER BY abs(coalesce(sum(n.ecl_amount), 0) - coalesce(sum(b.ecl_amount), 0)) DESC LIMIT 6
+
+  - id: sectors
+    type: radar
+    title: Sector distribution
+    subtitle: Share of ECL · change in the period
+    format: money
+    better: down
+    sql: |
+      WITH s AS (
+        SELECT sector, sum(ecl_amount) FILTER (WHERE src = 'n') AS v, coalesce(sum(ecl_amount) FILTER (WHERE src = 'b'), 0) AS p
+          FROM (SELECT 'n' src, * FROM now_b UNION ALL SELECT 'b', * FROM base_b) x GROUP BY 1),
+      r AS (SELECT *, row_number() OVER (ORDER BY v DESC NULLS LAST) AS rk FROM s)
+      SELECT CASE WHEN rk <= 5 THEN sector ELSE 'Other' END AS label, sum(v) AS value, sum(p) AS prev
+        FROM r GROUP BY 1 ORDER BY (min(rk) > 5), 2 DESC
+    ask: Which sectors carry the most ECL and why did their share change?
+
+  - id: migrations
+    type: pairbars
+    title: Stage migrations
+    subtitle: Accounts that moved stage in the period
+    series: [Into stage 2+, Into stage 3]
+    format: number
+    better: down
+    sql: |
+      SELECT n.product_name AS label,
+             count(*) FILTER (WHERE b.ifrs9_stage = 1 AND n.ifrs9_stage >= 2) AS a,
+             count(*) FILTER (WHERE b.ifrs9_stage < 3 AND n.ifrs9_stage = 3) AS b
+        FROM now_b n JOIN base_b b USING (account_id)
+       GROUP BY 1
+      HAVING count(*) FILTER (WHERE b.ifrs9_stage = 1 AND n.ifrs9_stage >= 2) + count(*) FILTER (WHERE b.ifrs9_stage < 3 AND n.ifrs9_stage = 3) > 0
+       ORDER BY 2 DESC, 3 DESC, 1
+    ask: Which accounts moved into stage 2 or 3 this period, and why?
+
+  - id: exposures
+    type: exposures
+    format: money
+    title: Largest stage 2/3 exposures
+    subtitle: Exposure at default · ECL in bold · stage moves in the period
+    # the list draws customer, stage, stage_at_start, ead (bar) and ecl (lime); the columns are its table form
+    # (PowerPoint, hover and the table view)
+    columns:
+      - {key: customer, label: Customer}
+      - {key: stage, label: Stage, format: text}
+      - {key: stage_at_start, label: Was, format: text}
+      - {key: ead, label: EAD, format: money}
+      - {key: ecl, label: ECL, format: money}
+      - {key: ecl_change, label: Change, format: money}
+    sql: |
+      SELECT n.customer_name AS customer, 'S' || n.ifrs9_stage AS stage,
+             CASE WHEN b.ifrs9_stage IS NULL THEN 'new' WHEN b.ifrs9_stage <> n.ifrs9_stage THEN 'S' || b.ifrs9_stage ELSE '' END AS stage_at_start,
+             n.exposure_at_default AS ead, n.ecl_amount AS ecl, n.ecl_amount - coalesce(b.ecl_amount, 0) AS ecl_change
+        FROM now_b n LEFT JOIN base_b b USING (account_id)
+       WHERE n.ifrs9_stage >= 2
+       ORDER BY n.exposure_at_default DESC LIMIT 8
+    ask: What happened to the largest stage 2 and 3 exposures?
+
+  - id: trend
+    type: line
+    title: ECL trend
+    subtitle: Month-end ECL against a baseline at the first month's coverage
+    format: money
+    x_type: month
+    dashed: [Baseline]
+    sql: |
+      WITH m AS (SELECT snapshot_date AS x, sum(ecl_amount) AS ecl, sum(outstanding_balance) AS os
+                   FROM book WHERE snapshot_date <= (SELECT now_d FROM d) GROUP BY 1),
+           c0 AS (SELECT ecl / nullif(os, 0) AS cov FROM m ORDER BY x LIMIT 1)
+      SELECT x, 'ECL' AS series, ecl AS value FROM m
+      UNION ALL SELECT x, 'Baseline', os * (SELECT cov FROM c0) FROM m
+       ORDER BY 1, 2
+    ask: How has ECL developed against the baseline?

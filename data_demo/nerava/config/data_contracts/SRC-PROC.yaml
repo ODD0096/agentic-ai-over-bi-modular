@@ -1,0 +1,266 @@
+# Data contract for SRC-PROC (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-PROC
+schema_version: '1'
+owner_persona: PER-FIN-CTRL
+format: sqlite
+refresh: daily
+freshness_sla_hours: 30
+label: SYNTHETIC DEMO
+notes: Own supplier numbering (S-#####) and own cost-object codes (purch_org/fn).
+tables:
+  suppliers:
+    grain: one supplier
+    primary_key: &id001
+    - supplier_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      supplier_no:
+        type: TEXT
+      name:
+        type: TEXT
+      country:
+        type: TEXT
+      currency:
+        type: TEXT
+      category:
+        type: TEXT
+      status:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id001
+    mappings:
+      supplier_no: map_supplier
+  purch_orgs:
+    grain: one purchasing organisation
+    primary_key: &id002
+    - purch_org
+    dedup: latest changed_at per primary key wins
+    columns:
+      purch_org:
+        type: TEXT
+      name:
+        type: TEXT
+      country:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id002
+    mappings:
+      purch_org: map_entity
+  requisitions:
+    grain: one purchase requisition
+    primary_key: &id003
+    - pr_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      pr_no:
+        type: TEXT
+      purch_org:
+        type: TEXT
+      created_on:
+        type: TEXT
+      description:
+        type: TEXT
+      status:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id003
+  purchase_orders:
+    grain: one purchase order header
+    primary_key: &id004
+    - po_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      po_no:
+        type: TEXT
+      pr_no:
+        type: TEXT
+      purch_org:
+        type: TEXT
+      supplier_no:
+        type: TEXT
+      currency:
+        type: TEXT
+      created_on:
+        type: TEXT
+      doc_type:
+        type: TEXT
+      description:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id004
+    effective_date: created_on
+  po_lines:
+    grain: one PO line
+    primary_key:
+    - po_no
+    - line_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      po_no:
+        type: TEXT
+      line_no:
+        type: INTEGER
+      gl_account:
+        type: TEXT
+      cost_object_type:
+        type: TEXT
+      cost_object:
+        type: TEXT
+      net_value:
+        type: REAL
+      currency:
+        type: TEXT
+      final_delivery:
+        type: INTEGER
+      closed_on:
+        type: TEXT
+      description:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null:
+    - po_no
+    - line_no
+    - gl_account
+    - cost_object
+    - net_value
+    - currency
+    measures:
+      net_value:
+        currency_column: currency
+    allowed_values:
+      cost_object_type:
+      - CC
+      - WBS
+  goods_receipts:
+    grain: one goods/service receipt (GL actual recognised here)
+    primary_key: &id005
+    - gr_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      gr_no:
+        type: TEXT
+      po_no:
+        type: TEXT
+      line_no:
+        type: INTEGER
+      gr_date:
+        type: TEXT
+      amount:
+        type: REAL
+      currency:
+        type: TEXT
+      posted_at:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id005
+    measures:
+      amount:
+        currency_column: currency
+    effective_date: gr_date
+  vendor_invoices:
+    grain: one vendor invoice (PO-based or direct)
+    primary_key:
+    - invoice_doc
+    dedup: latest changed_at per primary key wins
+    columns:
+      invoice_doc:
+        type: TEXT
+      supplier_no:
+        type: TEXT
+      vendor_invoice_ref:
+        type: TEXT
+      purch_org:
+        type: TEXT
+      po_no:
+        type: TEXT
+      line_no:
+        type: INTEGER
+      gr_no:
+        type: TEXT
+      invoice_date:
+        type: TEXT
+      due_date:
+        type: TEXT
+      amount:
+        type: REAL
+      currency:
+        type: TEXT
+      gl_account:
+        type: TEXT
+      cost_object:
+        type: TEXT
+      status:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null:
+    - invoice_doc
+    - supplier_no
+    - vendor_invoice_ref
+    - invoice_date
+    - amount
+    - currency
+    measures:
+      amount:
+        currency_column: currency
+    effective_date: invoice_date
+  project_allocations:
+    grain: one PO line allocation to an AFE/WBS
+    primary_key: &id006
+    - po_no
+    - line_no
+    - afe_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      po_no:
+        type: TEXT
+      line_no:
+        type: INTEGER
+      afe_no:
+        type: TEXT
+      wbs:
+        type: TEXT
+      share:
+        type: REAL
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id006
+  commitment_snapshot:
+    grain: one open PO line commitment at a snapshot date
+    primary_key: &id007
+    - as_of
+    - po_no
+    - line_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      as_of:
+        type: TEXT
+      po_no:
+        type: TEXT
+      line_no:
+        type: INTEGER
+      open_value:
+        type: REAL
+      currency:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id007
+    measures:
+      open_value:
+        currency_column: currency

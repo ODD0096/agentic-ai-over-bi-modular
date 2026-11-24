@@ -1,0 +1,62 @@
+{
+  "fixture_id": "ff-v00-halvard",
+  "fixture_version": "1.7.0",
+  "created": "2026-11-22",
+  "source_commit": "3e7f30388dd8b9aacb22a97fece9ade519058352",
+  "fictional": "Halvard Energy Group and Tessaly Energy are invented; no real company, person or figure.",
+  "files": {
+    "fixture.json": "hand-written source rows (ledger, plan versions, production, FX, statements input, daily predictive series rules, people and scopes)",
+    "goldens.json": "independently derived expected values G01-G10 with their arithmetic, plus FF-B-01 authorization fixtures",
+    "cockpit_schema.sql": "structure of the 53 warehouse tables the budgeting_fpa cockpit binding reads, from pg_dump -s; regenerate when the binding reads a new column"
+  },
+  "seed": "uv run python -m dev_tools.fixtures.ff_v00_baseline seed [--keep] -> throw-away database ffv00_<hex> (dropped unless --keep)",
+  "check": "uv run python -m dev_tools.fixtures.ff_v00_baseline check -> hashes vs this manifest + every golden re-derived from fixture.json",
+  "schema": {
+    "erp_fin.gl_line": "one row per (cost centre, account, closed month); amount_usd_m natural sign, pl_amount_usd_m profit sign; months 2026-06, 2026-10 and 2026-11 (closed) and 2025-11 (prior year)",
+    "erp_fin.plan_line": "B26 budget (locked) for 2026-06, 2026-10, 2026-11 and 2026-12 (open); LE-09 'Last Approved Forecast (Sept)' (published) and LE-10 October forecast (working draft) for 2026-11; neither forecast has a row for CC-RT1 (missing comparator); LE-09 has a 0.0 row for CC-HQ 6000 (genuine zero)",
+    "ops.production_monthly": "2026-11 actual and plan per asset in the asset's volume_unit",
+    "mkt.fx_rate_monthly": "EURUSD 2026-09 and 2026-11: budget 1.10, actual average 1.08",
+    "ffv00.brent_daily / ardent_daily / tank_daily / simple_avg": "daily predictive sources (see fixture.predictive rules); brent_daily.published_at = obs_date + 2 days 06:00 (the availability column)"
+  },
+  "units": {
+    "USD m": "all ledger, plan and statement amounts",
+    "kboe/d": "field production: a daily RATE (F1, F2); kboe for a month = rate x days",
+    "kbbl/d": "spec 3 target: a flow per day",
+    "ML": "retail sales: a monthly QUANTITY (RT1); never multiplied by days, never added to rates",
+    "USD/bbl": "spec 1 target (Brent): a price, averaged, never summed",
+    "kbbl": "spec 2 target: a flow, summed; spec 4: a stock, end of month",
+    "EUR": "HDN functional currency (fx_case)"
+  },
+  "periods": {
+    "closed": [
+      "2026-06",
+      "2026-10",
+      "2026-11"
+    ],
+    "last_closed": "2026-11",
+    "prior_year": "2025-11",
+    "statements_cutoff": "2026-11",
+    "statements_forward": [
+      "2026-12"
+    ],
+    "predictive": "2026-01 .. 2026-03-10 (March partial), 2026-04 for the simple average case; PIT cutoff 2026-03-01 12:00"
+  },
+  "sha256": {
+    "fixture.json": "b2186ec3943fa7838bd6198eed168da9312d41d20d82c7d5be8642a2d892c802",
+    "goldens.json": "a9974fa5ea3cb7586592ebab3fc9dd178412ad5f2208de4dfbc5469e57560c40",
+    "cockpit_schema.sql": "f87a212edd460eb1550f88b29c1af2d80634c2896daf31153a65a2c742889b3c"
+  },
+  "changes": {
+    "1.0.0": "first version (2026-10 as the last closed month)",
+    "1.1.0": "two closed months 2026-10 and 2026-11 (2026-11 last); statements cutoff 2026-11, forward 2026-12; brent_daily.published_at for point-in-time availability; driver PIT and model-risk cases; AUTH-01b/03b",
+    "1.2.0": "independent review fixes: HDN holds the 25 intercompany payable (dpo 15.5); EUR translation as a closed-month actuals case with a rate policy; both forecast comparator readings (owner decision pending); business units on cost centres; spec 5 (10 and 20); new finding FF-V-00-N1",
+    "1.3.0": "open items: B26 budgets 2026-12 (after the last closed month, excluded from year to date); actuals closing after a release (TS-P0-04b); release audit event",
+    "1.3.1": "second independent review: December budget 150 (distinct from Oct/Nov) so the illegal year-to-date value -148 identifies December",
+    "1.4.0": "owner decision: 'Actual vs Forecast' compares with the last approved forecast, shown as 'Last Approved Forecast (Sept)' (LE-09); LE-09 holds the genuine zero, neither forecast has retail rows (missing is not zero whichever is read); LE-10 is the October working draft",
+    "1.5.0": "third independent review: a closed June 2026 in another quarter (year to date -4 differs from quarter to date +2); the FX translation case is its own month (2026-09); one-forecast-per-screen and user-facing-name goldens; clearer labels",
+    "1.5.1": "owner decisions recorded (D1/D2 direct; A1-A8 and Q1 by delegation, 22 Nov 2026); AUTH-02 executed as Q1",
+    "1.5.2": "cockpit_schema.sql regenerated after main's Corvane binding started reading budget_code.budget_owner (merge of main into the M0 branch); no fixture value changed",
+    "1.6.0": "M1 FF-V-01: goldens G11 (the share of the KPI the investigation explains; the volume driver under a region filter); no fixture row changed",
+    "1.7.0": "M1 FF-V-02: the October draft (LE-10) also expects the energy cost of CC-RF1 (5400 = -12), so the ranking test holds whichever forecast is read; goldens G12 (ranking and Other accounts)"
+  }
+}

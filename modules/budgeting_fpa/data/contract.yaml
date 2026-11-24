@@ -1,0 +1,233 @@
+# The data the Budgeting & FP&A module reads from an organisation's warehouse (docs/fpa/DESIGN.md section 3,
+# ADR-FPA-002). An organisation's binding provides each entity as a SQL CTE with exactly these column names (more are
+# allowed); the module's engine, API, agents and evals read nothing else from a warehouse.
+#
+# Conventions:
+# - amounts are in currency units (EUR, AED) with 2 decimals; screens show the company's amount_scale (ADR-FPA-013);
+# - P&L amounts carry their effect on profit: income positive, expense negative;
+# - balance-sheet balances are positive on the line's normal side (an asset's and a liability's balance are both
+#   positive); every entity balances every month: cash + ar + inventory + ppe + other_assets =
+#   ap + accrued_payroll + debt + facility + other_liabilities + equity;
+# - periods are 'YYYY-MM' text; every fact row carries its source identifiers.
+# Canonical `line` values (the engine's lines):
+#   P&L: revenue, cogs, personnel, other_opex, depreciation, interest, tax
+#   BS:  cash, ar, inventory, ppe, other_assets (assets); ap, accrued_payroll, debt, facility, other_liabilities
+#        (liabilities); equity
+# Column types: text, period (YYYY-MM text), date, timestamp, integer, number, money (currency units, 2 decimals).
+entities:
+  company:
+    description: The organisation as one company (one row).
+    grain: [company_id]
+    columns:
+      company_id: {type: text, meaning: The company's code in the source}
+      company_name: {type: text, meaning: The company's name}
+      reporting_currency: {type: text, meaning: ISO currency every amount is stored in}
+      amount_scale: {type: text, meaning: "How screens show amounts: thousands or millions"}
+      fiscal_year_start_month: {type: integer, meaning: Month (1-12) the fiscal year starts in}
+      sector: {type: text, meaning: The company's sector}
+      entity_type: {type: text, meaning: "What the company is, e.g. group"}
+  legal_entity:
+    description: One row per legal entity (company code) of the group.
+    grain: [entity_id]
+    columns:
+      entity_id: {type: text, meaning: The legal entity}
+      entity_code: {type: text, meaning: The entity's company code}
+      entity_name: {type: text, meaning: The entity's name}
+      functional_currency: {type: text, meaning: ISO currency of the entity's books}
+      parent_entity_id: {type: text, meaning: The legal parent (empty for the top entity)}
+      segment: {type: text, meaning: The reporting segment the entity belongs to}
+  business_unit:
+    description: One row per business unit, inside one legal entity, with its budget owner.
+    grain: [bu_id]
+    columns:
+      bu_id: {type: text, meaning: The business unit}
+      entity_id: {type: text, meaning: The legal entity the unit books in}
+      bu_code: {type: text, meaning: The unit's code}
+      bu_name: {type: text, meaning: The unit's name}
+      owner_email: {type: text, meaning: E-mail of the unit's budget owner}
+  cost_center:
+    description: One row per cost centre, inside one business unit.
+    grain: [cost_center_id]
+    columns:
+      cost_center_id: {type: text, meaning: The cost centre}
+      bu_id: {type: text, meaning: The business unit the cost centre belongs to}
+      cc_code: {type: text, meaning: The cost centre's code}
+      cc_name: {type: text, meaning: The cost centre's name}
+  gl_account:
+    description: One row per general-ledger account with the planning line it rolls into.
+    grain: [account_id]
+    columns:
+      account_id: {type: text, meaning: The account}
+      account_code: {type: text, meaning: The account number in the chart of accounts}
+      account_name: {type: text, meaning: The account's name}
+      statement: {type: text, meaning: "PL (profit and loss) or BS (balance sheet)"}
+      line: {type: text, meaning: The canonical planning line the account rolls into (see the header)}
+      normal_sign: {type: text, meaning: "The account's normal side: debit or credit"}
+  fiscal_period:
+    description: One row per fiscal month; closed periods are actuals and are never changed by planning.
+    grain: [period]
+    columns:
+      period: {type: period, meaning: The fiscal month}
+      period_start: {type: date, meaning: First day of the month}
+      period_end: {type: date, meaning: Last day of the month}
+      fiscal_year: {type: integer, meaning: The fiscal year the month belongs to}
+      status: {type: text, meaning: "closed, open or future"}
+      closed_at: {type: timestamp, meaning: When the period was closed (empty when not closed)}
+  pl_actual:
+    description: Posted P&L actuals per month, entity, business unit, cost centre and account.
+    grain: [period, entity_id, bu_id, cost_center_id, account_id]
+    columns:
+      period: {type: period, meaning: The closed fiscal month}
+      entity_id: {type: text, meaning: The legal entity}
+      bu_id: {type: text, meaning: The business unit}
+      cost_center_id: {type: text, meaning: The cost centre}
+      account_id: {type: text, meaning: The P&L account}
+      line: {type: text, meaning: "The account's planning line (revenue, cogs, personnel, other_opex, depreciation, interest, tax)"}
+      amount: {type: money, meaning: "Effect on profit: income positive, expense negative"}
+      source_system: {type: text, meaning: The system the posting comes from}
+      source_record_id: {type: text, meaning: The posting's identifier in that system (journal and line)}
+      period_start: {type: date, meaning: First day of the fiscal month (the date the metric registry filters on)}
+      currency: {type: text, meaning: ISO currency of the amount (the entity's functional currency)}
+  bs_balance:
+    description: Month-end balance-sheet balances per entity and account; retained earnings include the year's result.
+    grain: [period, entity_id, account_id]
+    columns:
+      period: {type: period, meaning: The closed fiscal month (balance at its end)}
+      entity_id: {type: text, meaning: The legal entity}
+      account_id: {type: text, meaning: The balance-sheet account}
+      line: {type: text, meaning: "The account's balance-sheet line (cash, ar, inventory, ppe, other_assets, ap, accrued_payroll, debt, facility, other_liabilities, equity)"}
+      balance: {type: money, meaning: "The balance, positive on the line's normal side"}
+      source_system: {type: text, meaning: The system the balance comes from}
+      source_record_id: {type: text, meaning: The balance's identifier in that system}
+      period_start: {type: date, meaning: First day of the fiscal month (the date the metric registry filters on)}
+      currency: {type: text, meaning: ISO currency of the balance (the entity's functional currency)}
+  driver_actual:
+    description: Actual values of operational and planning drivers per month and entity.
+    grain: [period, entity_id, driver_code]
+    columns:
+      period: {type: period, meaning: The closed fiscal month}
+      entity_id: {type: text, meaning: The legal entity}
+      driver_code: {type: text, meaning: "The driver, e.g. volume, price, dso_days, dio_days, dpo_days or an operational driver"}
+      value: {type: number, meaning: The driver's actual value in its unit}
+      unit: {type: text, meaning: The driver's unit}
+      source_system: {type: text, meaning: The system the value comes from}
+  budget_code:
+    description: Commitment-control budget codes, one per cost centre and account.
+    grain: [budget_code]
+    columns:
+      budget_code: {type: text, meaning: The budget code requisitions and orders are charged to}
+      cost_center_id: {type: text, meaning: The cost centre the code belongs to}
+      account_id: {type: text, meaning: The account the code books to}
+      description: {type: text, meaning: What the code is for}
+  pr_line:
+    description: Purchase requisition lines.
+    grain: [pr_id, pr_line_no]
+    columns:
+      pr_id: {type: text, meaning: The purchase requisition}
+      pr_line_no: {type: integer, meaning: The line within the requisition}
+      entity_id: {type: text, meaning: The legal entity}
+      cost_center_id: {type: text, meaning: The requesting cost centre}
+      budget_code: {type: text, meaning: The budget code charged}
+      amount: {type: money, meaning: The requested amount}
+      status: {type: text, meaning: "open, approved, converted (to a purchase order) or cancelled"}
+      created_on: {type: date, meaning: When the line was created}
+      requester_email: {type: text, meaning: E-mail of the requester}
+  po_line:
+    description: Purchase order lines, each linked to the requisition line it came from.
+    grain: [po_id, po_line_no]
+    columns:
+      po_id: {type: text, meaning: The purchase order}
+      po_line_no: {type: integer, meaning: The line within the order}
+      pr_id: {type: text, meaning: The requisition the line came from}
+      pr_line_no: {type: integer, meaning: The requisition line}
+      supplier_name: {type: text, meaning: The supplier}
+      budget_code: {type: text, meaning: The budget code charged}
+      amount: {type: money, meaning: The ordered amount}
+      status: {type: text, meaning: "open, partially_received, received, closed or cancelled"}
+      created_on: {type: date, meaning: When the order was created}
+  goods_receipt:
+    description: Goods receipts and service entries against order lines; a reversal is a negative receipt.
+    grain: [gr_id]
+    columns:
+      gr_id: {type: text, meaning: The receipt document}
+      po_id: {type: text, meaning: The purchase order}
+      po_line_no: {type: integer, meaning: The order line}
+      amount: {type: money, meaning: The received amount (negative for a reversal)}
+      received_on: {type: date, meaning: The posting date}
+      reversal_of_gr_id: {type: text, meaning: The receipt this one reverses (empty otherwise)}
+  ap_invoice:
+    description: Supplier invoice lines, matched to an order line where one exists.
+    grain: [invoice_id]
+    columns:
+      invoice_id: {type: text, meaning: The invoice document}
+      po_id: {type: text, meaning: The purchase order it is matched to (empty for an invoice without an order)}
+      po_line_no: {type: integer, meaning: The order line}
+      amount: {type: money, meaning: The invoiced amount}
+      invoice_date: {type: date, meaning: The invoice date}
+      gl_journal_id: {type: text, meaning: The journal the invoice posted in}
+      status: {type: text, meaning: "posted or reversed"}
+  headcount_monthly:
+    description: Aggregated headcount and personnel cost per month, entity, business unit and department (no individual pay).
+    grain: [period, entity_id, bu_id, department]
+    columns:
+      period: {type: period, meaning: The closed fiscal month}
+      entity_id: {type: text, meaning: The legal entity}
+      bu_id: {type: text, meaning: The business unit}
+      department: {type: text, meaning: The department}
+      opening_fte: {type: number, meaning: FTE at the start of the month}
+      hires: {type: number, meaning: FTE hired in the month}
+      exits: {type: number, meaning: FTE that left in the month}
+      transfers_in: {type: number, meaning: FTE transferred in from another department}
+      transfers_out: {type: number, meaning: FTE transferred out to another department}
+      closing_fte: {type: number, meaning: "FTE at the end of the month = opening + hires - exits + transfers in - transfers out"}
+      payroll_cost: {type: money, meaning: Gross pay and allowances of the month}
+      benefits_cost: {type: money, meaning: "Employer charges, pension and benefits of the month"}
+      bonus_accrual: {type: money, meaning: Bonus accrued in the month (into accrued payroll)}
+      bonus_paid: {type: money, meaning: Bonus paid out in the month (from accrued payroll)}
+      period_start: {type: date, meaning: First day of the fiscal month (the date the metric registry filters on)}
+  position:
+    description: The position register (HR-restricted; annual_cost is salary information).
+    grain: [position_id]
+    columns:
+      position_id: {type: text, meaning: The position}
+      entity_id: {type: text, meaning: The legal entity}
+      bu_id: {type: text, meaning: The business unit}
+      department: {type: text, meaning: The department}
+      job_title: {type: text, meaning: The job title}
+      grade: {type: text, meaning: The pay grade}
+      fte: {type: number, meaning: The position's FTE}
+      status: {type: text, meaning: "filled, open, approved_vacancy or frozen"}
+      annual_cost: {type: money, meaning: "Annual salary cost including benefits (HR-restricted)"}
+      start_date: {type: date, meaning: When the position started or is planned to start}
+  debt_facility:
+    description: Debt facilities at the latest closed period.
+    grain: [facility_id]
+    columns:
+      facility_id: {type: text, meaning: The facility}
+      entity_id: {type: text, meaning: The borrowing entity}
+      facility_kind: {type: text, meaning: "term_loan or revolver"}
+      limit_amount: {type: money, meaning: "The facility limit (the original principal for a term loan)"}
+      drawn_amount: {type: money, meaning: The amount drawn at the latest closed period}
+      rate_pct: {type: number, meaning: The interest rate in percent a year}
+      maturity_date: {type: date, meaning: The final maturity}
+      monthly_repayment: {type: money, meaning: The scheduled repayment a month}
+  fx_rate:
+    description: Exchange rates by date and currency pair (1 from_currency = rate to_currency).
+    grain: [rate_date, from_currency, to_currency]
+    columns:
+      rate_date: {type: date, meaning: The rate's date}
+      from_currency: {type: text, meaning: The currency converted from}
+      to_currency: {type: text, meaning: The currency converted to}
+      rate: {type: number, meaning: Units of to_currency per unit of from_currency}
+      source: {type: text, meaning: Where the rate comes from}
+  external_series:
+    description: External monthly series (prices, indices) with the date each value was published.
+    grain: [series_id, period]
+    columns:
+      series_id: {type: text, meaning: The series}
+      series_name: {type: text, meaning: The series' name}
+      unit: {type: text, meaning: The series' unit}
+      period: {type: period, meaning: The month the value is for}
+      value: {type: number, meaning: The value}
+      published_on: {type: date, meaning: When the value became known (never use it before this date)}
+      source: {type: text, meaning: Where the series comes from}

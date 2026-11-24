@@ -1,0 +1,18 @@
+{
+  "delivered_at": "2026-11-04T09:00:00Z",
+  "files": {
+    "cash_calls.csv": "d607e6999516b136467f75b41504958742513d10da5fa7cc893ae59c335cdb7a",
+    "disputes.csv": "3a195aba9afd24fc7744aa06d426e13550f222f7b4d8c87e7ed67eb6619ba68d",
+    "jib.xlsx": "7b795432a97d718ba5642bf6b33cd63c2cd7e259898f3471e0958b3cc14d3d50",
+    "jv_master.csv": "3f1a22cfa1eda7bc21f48867b224fdb560672b94d67f20084d6cf1bf8c7a972c",
+    "operator_budget.xlsx": "23565b22ec40bf22f6e50baffa8c24f0ef57d8cd7a55ad89b1c510a788b3abfd",
+    "partner_invoice.csv": "64030c9e5d8253449aa25b64d8f684b07d1c3bf132aff64962459127a567a0be",
+    "production_allocation.csv": "ddfd472f924fb342b3b725afc6277e2ef67fd83a7f7f465059a8cc6eed172be4",
+    "wi_schedule.csv": "7c113b7bc4ca98581b127b26c62657b4b94e8147a20b077efd42ac95d9b5dcb3"
+  },
+  "jv_code": "QJV-ALPHA",
+  "label": "SYNTHETIC DEMO",
+  "package_id": "OPR-Q-2026-10-v1",
+  "period": "2026-10",
+  "version": 1
+}

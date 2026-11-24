@@ -1,0 +1,634 @@
+{
+  "fixture_id": "ff-v00-halvard",
+  "fixture_version": "1.7.0",
+  "method": "Every expected value below was derived by hand from fixture.json with the arithmetic written next to it. dev_tools/fixtures/ff_v00_baseline.py::check_goldens re-derives the values the tests compare against (plain Python sums over fixture.json, no import of the code under test); the remaining values (derivation texts, some totals) were recomputed by hand by three independent reviewers. No value was produced by running the engine, SQL or API being tested.",
+  "tolerance_note": "Ledger and statement figures are exact sums of two-decimal inputs: tolerance 1e-6 (float representation only). Lifting cost per boe and the Brent January average are non-terminating decimals: compared to 1e-9 relative.",
+  "cases": {
+    "G01_actual_vs_comparators": {
+      "period": "2026-11",
+      "unit": "USD m",
+      "metric": "EBITDA (sum of every P&L line, profit-signed)",
+      "sources": [
+        "fixture.ledger",
+        "fixture.plan_versions"
+      ],
+      "by_cost_centre": {
+        "CC-F1": {
+          "actual": 73.0,
+          "B26": 62.0,
+          "LE-10": 64.0,
+          "LE-09": 66.0,
+          "prior_year": 55.0,
+          "derivation": "103-30; 90-28; Oct draft 92-28; Sep approved 95-29; 80-25"
+        },
+        "CC-F2": {
+          "actual": 30.0,
+          "B26": 42.0,
+          "LE-10": 40.0,
+          "LE-09": 36.0,
+          "prior_year": 38.0,
+          "derivation": "50-20; 60-18; Oct draft 58-18; Sep approved 55-19; 55-17"
+        },
+        "CC-RF1": {
+          "actual": 31.0,
+          "B26": 33.0,
+          "LE-10": 23.0,
+          "LE-09": 23.0,
+          "prior_year": 29.0,
+          "derivation": "200-150-10-3-4-2; 190-140-10-2-3-2; Oct draft 192-142-10-2-3-12; Sep approved 195-145-10-2-3-12; 180-135-9-2-3-2"
+        },
+        "CC-RT1": {
+          "actual": 10.0,
+          "B26": 10.0,
+          "LE-10": null,
+          "LE-09": null,
+          "prior_year": 8.0,
+          "derivation": "40-30; 40-30; NO ROW in either forecast (missing comparator); 35-27"
+        },
+        "CC-HQ": {
+          "actual": -5.0,
+          "B26": -5.0,
+          "LE-10": -5.0,
+          "LE-09": 0.0,
+          "prior_year": -4.0,
+          "derivation": "the September (approved) forecast has a genuine 0.0 row; the October draft -5"
+        }
+      },
+      "by_entity": {
+        "HUP": {
+          "actual": 98.0,
+          "B26": 99.0,
+          "vs_budget": -1.0,
+          "vs_forecast": -4.0,
+          "prior_year": 89.0,
+          "vs_prior": 9.0,
+          "derivation": "CC-F1+CC-F2+CC-HQ: 73+30-5; 62+42-5; September approved 66+36+0; PY 55+38-4",
+          "LE-09": 102.0
+        },
+        "HDN": {
+          "actual": 41.0,
+          "B26": 43.0,
+          "vs_budget": -2.0,
+          "vs_forecast": null,
+          "prior_year": 37.0,
+          "vs_prior": 4.0,
+          "derivation": "CC-RF1+CC-RT1: 31+10; 33+10; the September forecast has no retail row, so the entity's forecast is incomplete: unavailable, not 41-23 = 18; PY 29+8",
+          "LE-09": null
+        }
+      },
+      "group": {
+        "actual": 139.0,
+        "B26": 142.0,
+        "vs_budget": -3.0,
+        "derivation": "98+41; 99+43"
+      },
+      "by_region": {
+        "RN": {
+          "actual": 99.0,
+          "B26": 90.0,
+          "vs_budget": 9.0,
+          "derivation": "CC-F1+CC-RF1+CC-HQ: 73+31-5; 62+33-5"
+        },
+        "RS": {
+          "actual": 40.0,
+          "B26": 52.0,
+          "vs_budget": -12.0,
+          "derivation": "CC-F2+CC-RT1: 30+10; 42+10"
+        }
+      },
+      "revenue": {
+        "actual": 393.0,
+        "B26": 380.0,
+        "derivation": "103+50+200+40; 90+60+190+40"
+      },
+      "ytd_2026": {
+        "unit": "USD m",
+        "window": "2026-01-01 .. 2026-11-30 (closed months in the fixture: 2026-06, 2026-10 and 2026-11)",
+        "actual": 422.0,
+        "B26": 426.0,
+        "vs_budget": -4.0,
+        "region_RN_vs_budget": 14.0,
+        "region_RS_vs_budget": -18.0,
+        "derivation": "June: actual 142-6 = 136 vs 142 (CC-F2 revenue 54 vs 60, South); October 147 vs 142 (CC-F1 revenue 95 vs 90, North); November 139 vs 142. Year to date 136+147+139 = 422 vs 426 -> -4 (the 280 is Oct+Nov only, kept for reference: 286 vs 284 is +2 = quarter to date). RN: Oct +5, Nov +9 -> +14. RS: Jun -6, Nov -12 -> -18. Including the open December budget (150) would give -4-150 = -154.",
+        "illegal_if_open_month_included": -154.0,
+        "illegal_quarter_to_date": 2.0
+      },
+      "comparator_rule": {
+        "status": "OWNER DECISION 22 Nov 2026: compare with the last published (approved) forecast",
+        "decided": "LE-09, shown as 'Last Approved Forecast (Sept)'",
+        "current_engine_rule": "module.yaml ver.le = the newest estimate by status_date whatever its status: LE-10, the October working draft (VE-P1-01 OPEN)",
+        "vs_published_LE09": {
+          "HUP": -4.0,
+          "HDN": null,
+          "derivation": "98 - 102; HDN unavailable (no retail row)"
+        },
+        "vs_working_LE10": {
+          "HUP": -1.0,
+          "HDN": null,
+          "derivation": "what the cockpit shows today: HUP 98-(64+40-5) = -1; HDN 41-23 = 18 with retail missing read as 0; CC-HQ -5-(-5) = 0; CC-RT1 10-0 = 10",
+          "values_against_draft": {
+            "HUP": -1.0,
+            "HDN": 18.0,
+            "CC-HQ": 0.0,
+            "CC-RT1": 10.0
+          },
+          "note": "the arithmetic against the October draft is correct; it is the choice of version that is wrong (VE-P1-01)"
+        }
+      },
+      "comparator": "Last Approved Forecast (Sept) — LE-09, the last published forecast (owner decision 22 Nov 2026)",
+      "one_forecast_per_screen": {
+        "expected": "every tile of Performance & Variance compares with the same forecast version: the Last Approved Forecast (Sept)",
+        "upstream_fields_forecast": 102.0,
+        "derivation": "CC-F1 66 + CC-F2 36 in LE-09"
+      },
+      "user_facing_name": {
+        "expected": "Last Approved Forecast (Sept)",
+        "not": "LE-09 (published) / LE-10 (working)"
+      }
+    },
+    "G02_variance_bridge": {
+      "unit": "currency (price x volume); volumes in bbl",
+      "sources": [
+        "fixture.bridge_detail.same_unit"
+      ],
+      "actual": 6920.0,
+      "budget": 6550.0,
+      "total_variance": 370.0,
+      "components": {
+        "volume": 0.0,
+        "mix": 190.0,
+        "price": 180.0,
+        "residual": 0.0
+      },
+      "derivation": "actual 110*52 + 40*30 = 5720+1200; budget 100*50 + 50*31 = 5000+1550. Sum AV = Sum BV = 150, so volume at budget mix = (150-150)*BPbar = 0. mix = (110-150*100/150)*50 + (40-150*50/150)*31 = 500-310 = 190. price = (52-50)*110 + (30-31)*40 = 220-40 = 180. 0+190+180 = 370 = total, residual 0.",
+      "with_unexplained": {
+        "actual": 6930.0,
+        "budget": 6550.0,
+        "total_variance": 380.0,
+        "residual": 10.0,
+        "derivation": "the same detail against a stated actual of 6930: the 10 the detail does not explain stays in the residual"
+      },
+      "materiality": [
+        {
+          "variance": -3.0,
+          "budget": 142.0,
+          "pct": 5.0,
+          "abs": 2.0,
+          "material": false,
+          "derivation": "|3| >= 2 but 3 < 5% x 142 = 7.1: both tests must pass"
+        },
+        {
+          "variance": -12.0,
+          "budget": 52.0,
+          "pct": 5.0,
+          "abs": 2.0,
+          "material": true,
+          "derivation": "|12| >= 2 and 12 >= 5% x 52 = 2.6"
+        }
+      ]
+    },
+    "G03_units": {
+      "sources": [
+        "fixture.bridge_detail.mixed_units",
+        "fixture.production",
+        "fixture.assets"
+      ],
+      "mixed_unit_bridge": {
+        "mix": null,
+        "volume": 190.0,
+        "price": 180.0,
+        "residual": 0.0,
+        "derivation": "bbl and MMBtu cannot share a mix: volume = (110-100)*50 + (40-50)*31 = 500-310 = 190; price 180 as G02"
+      },
+      "upstream_production_kboe": {
+        "actual": 450.0,
+        "plan": 450.0,
+        "unit": "kboe",
+        "derivation": "Upstream FIELDS only (F1, F2), rate x 30 days of November: (10+5)*30 = 450; (9+6)*30 = 450. RF1 (kbbl/d, a refinery) and RT1 (ML, a monthly quantity) are excluded: different products and units."
+      },
+      "illegal_sum_if_all_assets_added": {
+        "actual": 4950.0,
+        "plan": 4890.0,
+        "derivation": "what a sum over every asset at x30 gives: (10+5+100+50)*30 = 4950; (9+6+100+48)*30 = 4890. A correct engine must NOT return these."
+      },
+      "lifting_cost_usd_per_boe": {
+        "actual": 111.11111111111111,
+        "plan": 102.22222222222223,
+        "derivation": "Upstream field operating cost / Upstream production: 50 USD m * 1000 / 450 kboe; 46 * 1000 / 450"
+      }
+    },
+    "G04_scope_and_gl_reconciliation": {
+      "sources": [
+        "fixture.ledger",
+        "fixture.cost_centres"
+      ],
+      "kpi_actual_vs_budget_last_month": {
+        "all": -3.0,
+        "region_RN": 9.0,
+        "region_RS": -12.0,
+        "entity_HUP": -1.0,
+        "entity_HDN": -2.0,
+        "derivation": "EBITDA of 2026-11 minus B26 of 2026-11 within the filter (G01): 139-142; 99-90; 40-52; 98-99; 41-43. The two regions and the two entities each sum to the group: 9-12 = -3; -1-2 = -3."
+      },
+      "upstream_investigation_region_RS": {
+        "fields": [
+          "F2"
+        ],
+        "production_kboe_actual": 150.0,
+        "production_kboe_plan": 180.0,
+        "derivation": "with region South only F2 is in scope: 5*30, 6*30"
+      },
+      "kpi_actual_vs_budget_period_ytd": {
+        "all": -4.0,
+        "region_RN": 14.0,
+        "region_RS": -18.0,
+        "derivation": "G01 ytd_2026"
+      }
+    },
+    "G05_missing_vs_zero": {
+      "sources": [
+        "fixture.ledger"
+      ],
+      "CC-RT1_vs_forecast": null,
+      "HDN_vs_forecast": null,
+      "CC-HQ_vs_forecast": -5.0,
+      "derivation": "CC-RT1 has no row in either forecast: its comparison is unavailable (NULL), never actual-0 = 10. CC-HQ has a genuine 0.0 row in the approved September forecast: -5-0 = -5. HDN is incomplete because CC-RT1 is missing, so its comparison is unavailable (a partial result would be wrong).",
+      "illegal_if_missing_read_as_zero": {
+        "CC-RT1_vs_forecast": 10.0,
+        "HDN_vs_forecast_with_draft": 18.0,
+        "HDN_vs_forecast_with_approved": 18.0
+      },
+      "engine_missing_input": "budget.variance_bridge(None, 100) must refuse with MISSING_INPUT"
+    },
+    "G06_price_volume_fx": {
+      "sources": [
+        "fixture.ledger",
+        "fixture.production",
+        "fixture.fx",
+        "fixture.fx_case"
+      ],
+      "upstream_bridge": {
+        "unit": "USD m",
+        "budget": 104.0,
+        "price": 3.0,
+        "volume": 0.0,
+        "lifting_cost": -4.0,
+        "other": 0.0,
+        "actual": 103.0,
+        "by_field": {
+          "F1": {
+            "volume": 10.0,
+            "price": 3.0,
+            "lifting": -2.0,
+            "other": 0.0,
+            "total": 11.0
+          },
+          "F2": {
+            "volume": -10.0,
+            "price": 0.0,
+            "lifting": -2.0,
+            "other": 0.0,
+            "total": -12.0
+          }
+        },
+        "method": "the method the investigation declares (fpa-performance.yaml): volume = (actual kboe - plan kboe) x budget revenue per plan kboe; price = revenue gap - volume; lifting = operating cost gap; other = EBITDA gap - price - volume - lifting",
+        "derivation": "F1: kboe 300 vs 270; volume = 30*90/270 = 10; price = (103-90)-10 = 3; lifting = -30+28 = -2; EBITDA gap 73-62 = 11; other = 11-3-10+2 = 0. F2: kboe 150 vs 180; volume = -30*60/180 = -10; price = (50-60)+10 = 0; lifting -2; gap 30-42 = -12; other = -12-0+10+2 = 0. Budget 62+42 = 104; actual 73+30 = 103.",
+        "metrics": {
+          "upstream_ebitda": {
+            "actual": 103.0,
+            "budget": 104.0,
+            "prior_year": 93.0,
+            "forecast_le_prev": 102.0
+          },
+          "upstream_revenue": {
+            "actual": 153.0,
+            "budget": 150.0
+          },
+          "derivation": "PY 55+38; forecast = the September approved forecast (LE-09, the cockpit's le_prev) 66+36; revenue 103+50, 90+60"
+        }
+      },
+      "fx_translation": {
+        "unit": "USD m",
+        "at_budget_rate": 110.0,
+        "at_actual_rate": 108.0,
+        "fx_effect": -2.0,
+        "illegal_untranslated": 400.0,
+        "derivation": "EUR 100 x 1.10 = 110; x 1.08 = 108; effect -2. The September 2026 FX case (its own month, not the cockpit ledger): group revenue under the rate policy (P&L at the actual average rate) is HUP 300 + HDN 100 x 1.08 = 408; adding the EUR amount as USD gives 400 (TS-P1-01).",
+        "fx_case_group_revenue_2026_09": 408.0
+      }
+    },
+    "G07_monthly_aggregation": {
+      "sources": [
+        "fixture.predictive"
+      ],
+      "spec_1_brent_avg_USD_per_bbl": {
+        "2026-01": 15.161290322580646,
+        "2026-02": 30.0,
+        "2026-03": "dropped: partial month (last day 2026-03-10)",
+        "derivation": "day-weighted monthly average of daily averages. Jan: 2026-01-01 has two rows 8 and 12 (daily average 10); days 1-15 at 10 = 150, days 16-31 at 20 = 320; (150+320)/31 = 470/31. Feb: 30. Mar stops on day 10 of 31: partial, not a month."
+      },
+      "illegal_if_summed": {
+        "2026-01": 470.0,
+        "2026-02": 840.0,
+        "note": "sum of the DAILY AVERAGES of the month (2026-01-01 averages its two rows to 10); a sum of raw rows would give 480"
+      },
+      "spec_2_production_sum_kbbl": {
+        "2026-01": 3100.0,
+        "2026-02": 2520.0,
+        "derivation": "flow, sum: 31*100; 28*90"
+      },
+      "spec_3_production_per_day_kbbl_d": {
+        "2026-01": 100.0,
+        "2026-02": 90.0,
+        "derivation": "per_day: 3100/31; 2520/28"
+      },
+      "spec_4_inventory_stock_kbbl": {
+        "2026-01": 531.0,
+        "2026-02": 628.0,
+        "derivation": "stock = last day of the month: 500+31; 600+28"
+      },
+      "simple_avg_case": {
+        "2026-04": 15.0,
+        "illegal_sum": 30.0,
+        "derivation": "review PF-P0-02: (10+20)/2"
+      },
+      "cross_spec": {
+        "spec_id": 1,
+        "model_version_id": 22,
+        "expected": "refused before any model artifact is loaded or any row is written (version 22 belongs to spec 2, kbbl, not spec 1, USD/bbl)"
+      },
+      "pit_availability": {
+        "spec_id": 1,
+        "available_at": {
+          "2026-01": "2026-02-02T06:00:00",
+          "2026-02": "2026-03-02T06:00:00"
+        },
+        "known_at": "2026-03-01T12:00:00",
+        "months_known": [
+          "2026-01"
+        ],
+        "derivation": "a month is available when its last row is published: Jan's last row 2026-01-31 + 2 days 06:00; Feb's 2026-02-28 + 2 days. At 2026-03-01 12:00 only January is known.",
+        "scope": "availability metadata of the target series (dataset.series); applying the cutoff to training happens only inside the backtest origins (engines, PF-P1-05) and is NOT RUN in FF-V-00",
+        "note": "times are UTC, stored without a time zone"
+      },
+      "driver_pit": {
+        "known_at": "2026-03-10",
+        "drivers": [
+          1.0,
+          2.0,
+          2.0
+        ],
+        "y": [
+          10.0,
+          11.0,
+          12.0
+        ],
+        "masked": 1,
+        "derivation": "d1 for March is known only on 2026-04-05, after the cutoff: it is replaced by the last value known then (February's 2.0), never by March's 3.0"
+      },
+      "model_risk": {
+        "expected": "with no backtest and no in-sample fit every measured risk check is not_measured; an acceptance criterion whose measurement is missing must not count as passed",
+        "derivation": "review PF-P1-03: missing evidence is not evidence of acceptable risk"
+      },
+      "spec_5_simple_avg": {
+        "2026-04": 15.0,
+        "illegal_sum": 30.0,
+        "derivation": "(10+20)/2; one row per day, so day- and row-weighting agree"
+      }
+    },
+    "G08_statements": {
+      "sources": [
+        "fixture.statements"
+      ],
+      "period": "2026-12",
+      "unit": "USD m",
+      "days": 31,
+      "entities": {
+        "HUP": {
+          "revenue": 300.0,
+          "cogs": -180.0,
+          "personnel": -20.0,
+          "other_opex": -30.0,
+          "ebitda": 70.0,
+          "net_profit": 70.0,
+          "ar": 300.0,
+          "inventory": 0.0,
+          "ap": 180.0,
+          "purchases": 180.0,
+          "collections": 200.0,
+          "supplier_payments": 150.0,
+          "payroll_paid": 20.0,
+          "cfo": 0.0,
+          "closing_cash": 100.0,
+          "equity": 220.0,
+          "total_assets": 400.0,
+          "liabilities_and_equity": 400.0,
+          "derivation": "cogs 60% x 300; personnel 10 FTE x 2.0; EBITDA 300-180-20-30 = 70; AR 300*31/31; purchases = inventory 0 - opening 0 + cogs 180; AP 180*31/31; collections 200+300-300; supplier 150+180-180; cfo 200-150-20-30 = 0; cash 100+0; equity 150+70; assets 100+300; L+E 180+220"
+        },
+        "HDN": {
+          "revenue": 100.0,
+          "cogs": -50.0,
+          "personnel": -10.0,
+          "other_opex": -10.0,
+          "ebitda": 30.0,
+          "net_profit": 30.0,
+          "ar": 0.0,
+          "inventory": 0.0,
+          "ap": 25.0,
+          "purchases": 50.0,
+          "collections": 140.0,
+          "supplier_payments": 65.0,
+          "payroll_paid": 10.0,
+          "cfo": 55.0,
+          "closing_cash": 105.0,
+          "equity": 80.0,
+          "total_assets": 105.0,
+          "liabilities_and_equity": 105.0,
+          "derivation": "cogs 50%; personnel 5 x 2.0; EBITDA 100-50-10-10 = 30; dso 0 so AR 0; purchases 0-0+50 = 50; AP 50*15.5/31 = 25 (the intercompany payable to HUP); collections 40+100-0 = 140; supplier 40+50-25 = 65; cfo 140-65-10-10 = 55; cash 50+55 = 105; equity 50+30 = 80; assets 105 = AP 25 + equity 80"
+        }
+      },
+      "group_gross": {
+        "revenue": 400.0,
+        "cogs": -230.0,
+        "ebitda": 100.0,
+        "closing_cash": 205.0,
+        "cfo": 55.0,
+        "ar": 300.0,
+        "ap": 205.0,
+        "collections": 340.0,
+        "supplier_payments": 215.0,
+        "derivation": "sum of the two entities, no elimination: cash 100+105, cfo 0+55, AP 180+25, supplier payments 150+65"
+      }
+    },
+    "G09_opening_bs_and_intercompany": {
+      "sources": [
+        "fixture.statements.intercompany",
+        "fixture.statements.opening_source_rows_missing"
+      ],
+      "group_net_of_ic": {
+        "revenue": 375.0,
+        "cogs": -205.0,
+        "ebitda": 100.0,
+        "ar": 275.0,
+        "ap": 180.0,
+        "closing_cash": 205.0,
+        "derivation": "IC-SALE removes 25 from revenue and cost of sales (EBITDA unchanged 100); IC-BAL removes HUP's 25 receivable from HDN and HDN's 25 payable to HUP: AR 300-25 = 275, AP 205-25 = 180. Cash is not intercompany: 205."
+      },
+      "opening_when_rows_missing": {
+        "entity_id": "HDN",
+        "ar": "missing",
+        "ap": "missing",
+        "expected": "the adapter must name the missing opening lines (refuse or mark missing), never load them as 0.0: economically they are 40 each, and 0/0 still balances, so the engine's balance check cannot catch it"
+      },
+      "adapter_eliminations": {
+        "expected": "with intercompany activity in the source, the plan adapter must pass the governed elimination rules (IC-SALE, IC-BAL) or refuse; an empty list overstates group revenue by 25"
+      },
+      "elimination_beyond_balance": {
+        "expected": "an elimination larger than the counterparty's balance (e.g. 30 of AP when HDN owes 25) is refused or flagged",
+        "status": "NEW finding FF-V-00-N1 (not in the 20 Nov reviews): validate_elimination checks balance across lines only"
+      }
+    },
+    "G10_release_immutability": {
+      "sources": [
+        "fixture.statements"
+      ],
+      "expected": "the same input gives the same input hash and result hash; a PUBLISHED plan read again after a later policy change (tax rate 0% -> 10%) must give the input and output it was released with",
+      "illegal_if_recomputed": "HUP net profit after the change would be 70 - 10% x 70 = 63 under the same plan id",
+      "actuals_after_release": {
+        "expected": "closing 2026-12 after the release does not change the released plan's input; a new working outlook gets a new identity",
+        "status": "TS-P0-04 (second path)"
+      },
+      "release_event": {
+        "expected": "the W02 G4 release records an fpa_outlook_released event naming the decider and the plan"
+      }
+    },
+    "G11_scope_of_the_investigation": {
+      "added": "M1 FF-V-01 (VE-P0-06, VE-P0-05), 22 Nov 2026",
+      "period": "2026-11",
+      "unit": "USD m",
+      "all": {
+        "all_segments": {
+          "actual": 139.0,
+          "budget": 142.0
+        },
+        "upstream_fields": {
+          "actual": 103.0,
+          "budget": 104.0
+        },
+        "other_segments_gap": -2.0,
+        "derivation": "everything in the filter: G01 group 139 vs 142 (-3); the Upstream fields F1+F2: 73+30 vs 62+42 (-1); the rest -3-(-1) = -2"
+      },
+      "region_RS": {
+        "all_segments": {
+          "actual": 40.0,
+          "budget": 52.0
+        },
+        "upstream_fields": {
+          "actual": 30.0,
+          "budget": 42.0
+        },
+        "other_segments_gap": 0.0,
+        "derivation": "South: CC-F2 + CC-RT1 = 30+10 vs 42+10 (-12); the field F2 30 vs 42 (-12); retail 0"
+      },
+      "driver_volume": {
+        "all": 0.0,
+        "region_RS": -10.0,
+        "derivation": "volume = each segment's budget revenue × (its own assets' volume ÷ plan − 1). All regions: Upstream fields (10+5)/(9+6) = 1 → 0; the refinery 100/100 → 0. South only: the field F2 5/6, Upstream's South budget revenue 60 × (5/6 − 1) = −10; no refinery in the South → 0. Total −10."
+      },
+      "region_note": "under a region filter the commentary, anomaly and AI-acceptance KPIs end their sub-line with '· all regions' (the source has no region)"
+    },
+    "G12_ranking_and_other_accounts": {
+      "added": "M1 FF-V-02 (VE-P0-04), 22 Nov 2026",
+      "cost_centre": "CC-RF1",
+      "period": "2026-11",
+      "vs_budget": {
+        "shown": [
+          "4000",
+          "5100",
+          "5300",
+          "6000"
+        ],
+        "hidden": [
+          "5000",
+          "5400"
+        ],
+        "other_accounts": 0.0,
+        "cost_centre": -2.0,
+        "derivation": "|act-bud|: 4000 10, 5100 10, 6000 1, 5300 1, 5000 0, 5400 0; the four largest ≥0.5 are shown; 5000 and 5400 (0 each) are Other = 0; total 31-33 = -2"
+      },
+      "vs_forecast_either_version": {
+        "shown_includes": "5400",
+        "account_5400": 10.0,
+        "derivation": "5400: actual -2 against -12 in both forecasts = +10, the largest forecast variance of CC-RF1: shown under vs Forecast although it has no budget variance"
+      },
+      "tie_out": "for every cost centre and comparison: cost centre value = sum of the accounts shown under that comparison + Other accounts"
+    }
+  },
+  "authorization_fixtures_for_FF_B_01": {
+    "note": "Negative authorization fixtures handed to the parallel FF-B-01 workstream (not implemented in FF-V-00). Only the BU-only overview case (TS-P0-01) is executed here.",
+    "cases": [
+      {
+        "id": "AUTH-01",
+        "user": "u-ana",
+        "request": "FP&A overview planning tile",
+        "expected": "no group revenue, EBITDA or cash figure (BU-RETAIL only); a BU figure only where computed for the BU, else not_available",
+        "executed_in_ff_v00": true
+      },
+      {
+        "id": "AUTH-01b",
+        "user": "u-ana",
+        "request": "rows of HUP or of BU-REFINING through fpa Scope.allows",
+        "expected": "denied (BU-RETAIL only); HDN BU-RETAIL cost centre allowed",
+        "executed_in_ff_v00": true
+      },
+      {
+        "id": "AUTH-03b",
+        "user": "u-rev",
+        "request": "any row through fpa Scope.allows with an empty scope",
+        "expected": "denied",
+        "executed_in_ff_v00": true
+      },
+      {
+        "id": "AUTH-02",
+        "user": "u-tre",
+        "request": "any budgeting_fpa read",
+        "expected": "denied without a module grant (owner decision Q1, 22 Nov 2026: closed by default); the module, its objects and counts not discoverable",
+        "executed_in_ff_v00": true,
+        "test": "test_ff_v00_goldens.py::test_q1_a_module_is_closed_by_default (strict xfail until FF-B-01)"
+      },
+      {
+        "id": "AUTH-03",
+        "user": "u-rev",
+        "request": "any read",
+        "expected": "denied after revocation, including cached insights",
+        "executed_in_ff_v00": false
+      },
+      {
+        "id": "AUTH-04",
+        "user": "u-tes",
+        "request": "Halvard plan, variance or forecast",
+        "expected": "denied: other tenant; no existence leak",
+        "executed_in_ff_v00": false
+      },
+      {
+        "id": "AUTH-05",
+        "user": "u-cfo",
+        "request": "approve a W02 release",
+        "expected": "only through the gate as the named approver; module access does not bypass separation of duties",
+        "executed_in_ff_v00": false
+      },
+      {
+        "id": "AUTH-06",
+        "user": "u-adm",
+        "request": "read HDN statements",
+        "expected": "configuration access does not bypass data scope or classification",
+        "executed_in_ff_v00": false
+      }
+    ]
+  },
+  "owner_decisions": {
+    "D1": "Actual vs Forecast = last approved forecast",
+    "D2": "shown as 'Last Approved Forecast (Sept)'",
+    "A1-A8, Q1": "decided by delegation 22 Nov 2026 ('follow the best practices and the spec'); see docs/verification/2026-11-22-ff-v00-baseline/OWNER_DECISIONS.md"
+  }
+}

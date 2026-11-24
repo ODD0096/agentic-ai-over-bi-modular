@@ -1,0 +1,399 @@
+/* The Workspaces section of the AI Cockpit's fourth column (Workspaces.tsx): separate glass blocks, one per project or
+   loose process, each a coloured stage bar; the legend floats in on hover without moving anything. Uses the Home
+   tokens (--h-*) of components/home/home.module.css, which wraps it. */
+
+.section {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(10px, 1.2vh, 14px);
+}
+
+/* the legend: over the column head while the pointer is in the section */
+.legend {
+	position: absolute;
+	z-index: 6;
+	right: 0;
+	bottom: calc(100% + 8px);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 4px 12px;
+	max-width: 100%;
+	margin: 0;
+	padding: 7px 12px;
+	list-style: none;
+	font-size: 0.7rem;
+	color: var(--h-text);
+	border-radius: 999px;
+	background: linear-gradient(180deg, var(--h-glass-top), var(--h-glass-bottom));
+	backdrop-filter: blur(18px) saturate(1.5);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5);
+	border: 1px solid var(--h-edge);
+	box-shadow: var(--h-shadow-sm);
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(6px) scale(0.96);
+	filter: blur(4px);
+	transition:
+		opacity 0.3s var(--ios-ease),
+		transform 0.5s var(--ios-spring),
+		filter 0.35s var(--ios-ease);
+}
+.section:hover .legend,
+.section:focus-within .legend {
+	opacity: 1;
+	transform: none;
+	filter: none;
+}
+.legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	white-space: nowrap;
+}
+.legend i {
+	width: 14px;
+	height: 6px;
+	border-radius: 999px;
+}
+.legend .gate {
+	width: 16px;
+	height: 16px;
+	font-size: 0.55rem;
+}
+
+/* one block per project */
+.block {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	padding: clamp(12px, 1.1vw, 18px) clamp(14px, 1.2vw, 20px);
+	border-radius: 26px;
+	color: var(--h-ink);
+	text-decoration: none;
+	background: linear-gradient(180deg, var(--h-glass-top), var(--h-glass-bottom));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid var(--h-edge);
+	box-shadow:
+		inset 0 1px 0 var(--h-edge),
+		var(--h-shadow-sm);
+	transition:
+		transform 0.45s var(--ios-spring),
+		box-shadow 0.45s var(--ios-spring);
+}
+@supports (corner-shape: squircle) {
+	.block {
+		border-radius: 40px;
+		corner-shape: squircle;
+	}
+}
+.block:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		inset 0 1px 0 var(--h-edge),
+		var(--h-shadow);
+}
+.head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	min-width: 0;
+}
+.head b {
+	min-width: 0;
+	font-size: 0.92rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.status {
+	flex: none;
+	font-size: 0.7rem;
+	font-weight: 600;
+	padding: 2px 10px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+}
+.stActive {
+	color: #6b5a00;
+	background: color-mix(in srgb, #f2dc3b 26%, transparent);
+	border-color: color-mix(in srgb, #f2dc3b 70%, transparent);
+}
+.stBlocked {
+	color: #b42318;
+	background: rgba(220, 60, 50, 0.12);
+	border-color: rgba(220, 60, 50, 0.4);
+}
+.stDone {
+	color: #1f7a45;
+	background: rgba(40, 170, 90, 0.12);
+	border-color: rgba(40, 170, 90, 0.35);
+}
+.stWaiting {
+	color: var(--h-muted);
+	border-color: var(--h-faint);
+}
+
+/* the stage bar: one thick rounded segment per stage, a round gate mark after a stage that ends in a gate */
+.bar {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.step {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.seg {
+	flex: 1;
+	min-width: 6px;
+	height: 7px;
+	border-radius: 999px;
+}
+.seg_done {
+	background: #34c26b;
+}
+.seg_current {
+	background: #f2dc3b;
+}
+.seg_blocked {
+	background: #e5484d;
+}
+.seg_todo {
+	background: var(--h-faint);
+}
+.gate {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	font-size: 0.58rem;
+	font-weight: 700;
+	font-style: normal;
+	color: var(--h-ink);
+	background: var(--h-well);
+	border: 1.5px solid var(--h-faint);
+}
+.gateBlocked {
+	color: #fff;
+	background: #e5484d;
+	border-color: #e5484d;
+}
+.line,
+.lineBlocked {
+	font-size: 0.76rem;
+	line-height: 1.35;
+	color: var(--h-muted);
+}
+.lineBlocked {
+	color: #c4322c;
+}
+
+.empty {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 14px 18px;
+	border-radius: 24px;
+	font-size: 0.8rem;
+	color: var(--h-muted);
+	background: var(--h-well);
+	border: 1px dashed var(--h-faint);
+}
+.empty b {
+	color: var(--h-ink);
+	font-weight: 600;
+}
+
+/* Start a workflow: the column's top box, the black + on the right (owner, 18 Nov 2026) */
+.start {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: clamp(14px, 1.2vw, 20px) clamp(16px, 1.3vw, 22px);
+	border-radius: 26px;
+	color: var(--h-ink);
+	text-decoration: none;
+	background: linear-gradient(180deg, var(--h-glass-top), var(--h-glass-bottom));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid var(--h-edge);
+	box-shadow:
+		inset 0 1px 0 var(--h-edge),
+		var(--h-shadow-sm);
+	transition:
+		transform 0.45s var(--ios-spring),
+		box-shadow 0.45s var(--ios-spring);
+}
+.start:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		inset 0 1px 0 var(--h-edge),
+		var(--h-shadow);
+}
+.start > span:first-child {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 0.92rem;
+}
+.start > span:first-child b {
+	font-weight: 600;
+}
+.start > span:first-child > span {
+	color: var(--h-muted);
+	font-size: 0.76rem;
+}
+.plus {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: var(--h-ink);
+	color: var(--h-ground-hi);
+	font-size: 1.2rem;
+	transition: background 0.25s var(--ios-ease);
+}
+.start:hover .plus {
+	background: #f2dc3b;
+	color: #1c1c1f;
+}
+
+:global([data-theme='dark']) .stActive {
+	color: #f2dc3b;
+}
+:global([data-theme='dark']) .stBlocked,
+:global([data-theme='dark']) .lineBlocked {
+	color: #f97066;
+}
+:global([data-theme='dark']) .stDone {
+	color: #5fd38d;
+}
+
+@media (hover: none) {
+	.legend {
+		position: static;
+		opacity: 1;
+		transform: none;
+		filter: none;
+		justify-content: flex-start;
+		border-radius: 18px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.legend,
+	.block,
+	.start {
+		transition: opacity 0.2s linear;
+	}
+}
+
+/* a blocked project or process: its whole bar in red (owner, 20 Nov 2026) */
+.blockBlocked .seg {
+	background: rgba(229, 72, 77, 0.32);
+}
+.blockBlocked .seg_done,
+.blockBlocked .seg_current,
+.blockBlocked .seg_blocked {
+	background: #e5484d;
+}
+
+/* the brief under the block, opened by the pointer or the keyboard on the liquid reveal of the design system */
+.reveal {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.5s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.reveal > span {
+	min-height: 0;
+	overflow: hidden;
+	opacity: 0;
+	transform: translateY(-4px);
+	filter: blur(3px);
+	transition:
+		opacity 0.3s ease,
+		transform 0.5s cubic-bezier(0.34, 1.45, 0.5, 1),
+		filter 0.35s ease;
+}
+.block:hover .reveal,
+.block:focus-visible .reveal {
+	grid-template-rows: 1fr;
+}
+.block:hover .reveal > span,
+.block:focus-visible .reveal > span {
+	opacity: 1;
+	transform: none;
+	filter: none;
+}
+.about {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 9px;
+	margin-top: 2px;
+	border-top: 1px solid var(--h-faint);
+	font-size: 0.78rem;
+	line-height: 1.4;
+	color: var(--h-ink);
+}
+.facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+}
+.facts i {
+	font-style: normal;
+	color: var(--h-muted);
+}
+.facts b {
+	font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.reveal > span {
+		transition: none;
+	}
+}
+
+/* the liquid on hover (owner, 20 Nov 2026): the block swells a little and glows while its brief unfolds */
+.block {
+	transition:
+		transform 0.5s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1)),
+		box-shadow 0.5s var(--ios-spring, cubic-bezier(0.32, 0.72, 0, 1)),
+		background-color 0.4s ease;
+}
+.block:hover,
+.block:focus-visible {
+	transform: translateY(-3px) scale(1.015);
+	box-shadow:
+		inset 0 1px 0 var(--h-edge),
+		0 22px 44px -20px rgba(20, 20, 40, 0.35),
+		0 0 0 1px rgba(242, 200, 29, 0.35);
+}
+.blockBlocked:hover,
+.blockBlocked:focus-visible {
+	box-shadow:
+		inset 0 1px 0 var(--h-edge),
+		0 22px 44px -20px rgba(20, 20, 40, 0.35),
+		0 0 0 1px rgba(229, 72, 77, 0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+	.block,
+	.block:hover {
+		transition: none;
+		transform: none;
+	}
+}

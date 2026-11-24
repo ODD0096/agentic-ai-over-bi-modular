@@ -1,0 +1,50 @@
+erDiagram
+  division ||--o{ facility : "division_id"
+  pipeline_segment ||--o{ pipeline_transfer : "segment_id"
+  facility ||--o{ storage_inventory_daily : "facility_id"
+  facility ||--o{ cargo : "terminal_id"
+  supplier ||--o{ procurement_order : "supplier_id"
+  facility {
+    text facility_id PK
+    text facility_name
+    text division_id
+  }
+  procurement_order {
+    text po_id PK
+    text supplier_id
+    date order_date
+    date promised_date
+    date delivered_date
+  }
+  supplier {
+    text supplier_id PK
+    text supplier_name
+  }
+  cargo {
+    text cargo_id PK
+    text terminal_id
+    date loaded_date
+    integer delay_days
+  }
+  pipeline_segment {
+    text segment_id PK
+    text from_facility_id
+    text to_facility_id
+  }
+  pipeline_transfer {
+    text transfer_id PK
+    text segment_id
+    date transfer_date
+    number shipped_bbl
+    number received_bbl
+    number measured_loss_bbl
+  }
+  storage_inventory_daily {
+    text facility_id
+    date inventory_date
+    number closing_bbl
+  }
+  division {
+    text division_id PK
+    text division_name
+  }

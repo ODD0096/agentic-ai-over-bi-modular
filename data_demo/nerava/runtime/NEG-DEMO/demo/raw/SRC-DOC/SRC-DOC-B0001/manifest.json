@@ -1,0 +1,1119 @@
+{
+  "batch_id": "SRC-DOC-B0001",
+  "checksum": "44e3b98f141b53ac0e8bde98de589aaea3c4a355c831e725933952a50523e836",
+  "effective_period": null,
+  "extracted_at": "2026-11-12T06:00:00Z",
+  "files": [
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0005_v1.md",
+      "sha256": "1bf72a83c673cce878e2fd6274bace89707178979820056aa31703f55ea17021"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0006_v1.md",
+      "sha256": "d9a60701fa5c6d0e437053d5f1762f7039c5dc46a424f4ec1db3abdaf9de6969"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0010_v1.md",
+      "sha256": "f1cc0c971729b4435e1b93a6a7ac5cd1fde17071db259e1a63f0881893856828"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0011_v1.md",
+      "sha256": "958b9df70c58a7b93d9de53e728f5927198ac8cf2e8a0c8018c9c90f3b4b07fb"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0012_v1.md",
+      "sha256": "4ab8bb4e2fe38e2b5753be6f70b9360e4e03739ae192517d7762544c6c437432"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0013_v1.md",
+      "sha256": "912aae684f6f97e590db5c30831f3d4b181343f367d7161817ff3183aa4d3dd6"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0019_v1.md",
+      "sha256": "136330f2783b86eb2366214ed666e92327ddccddca114cc207723664989d9144"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0024_v1.md",
+      "sha256": "3ca26f7e29f78e7223dfdecb4c4b25ba84370c873d206afcfe52a0c74b2c8997"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0048_v1.md",
+      "sha256": "362c5428c06eaaa2a57eb415e684410c4b37523c6bc6c4c308c3c9861c8895b6"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0054_v1.md",
+      "sha256": "7f230400f69dd4901a33e08e423409f42b12ffd15921efd1bc99d91ca57e05b5"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0056_v1.md",
+      "sha256": "9b4ff3f8b416f8264433efc21eadd8ef132d254b1ba319defd0b4f38dad933dc"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0061_v1.md",
+      "sha256": "0f955f413eb48956c18b18dd4e0fd7382df29ff7d449581e2d544cfc031ba1fb"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0062_v1.md",
+      "sha256": "02d95cee60cad6ccbd934968f16a31d9f1642c54b7e62bcf84608d0378960435"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0063_v1.md",
+      "sha256": "b1e6ada5c293e73c6f4d33d1f48200480acfa1a0a7524026a18cff2e3018e574"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0064_v1.md",
+      "sha256": "0b8d3f0568547246318299f72b5edd3d06cabbea7757ecd6634bc38bf44bf61c"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0065_v1.md",
+      "sha256": "c9e88bae31abac22efaa960fb8f1becd787ad4519196c17c3cbc2c386e9805f2"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0066_v1.md",
+      "sha256": "46acec9350ae6e01d2f7e37f7de4dbb34121f6bdda707153127f59ee5270b189"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0068_v1.md",
+      "sha256": "263c5606fce1cb1ad842632420445bf19ec53e4a6525245d778a69c3472b9b70"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0072_v1.md",
+      "sha256": "86d01bda1c958adb7949a2554970cf1458ca427269cb872031707a5a9aa6df6a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0075_v1.md",
+      "sha256": "62fb86bd7bc5f457ac87719528acc0f3f026cc7df77c9c6035c4a4211137a5a6"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0078_v1.md",
+      "sha256": "70598176ffe6f2e2df704a6e8f3c99fd6365a965ee79c97796bec86b4c1db835"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0086_v1.md",
+      "sha256": "0cf139596b316d9a41bb68a9d1ac6aea82393477ba912b648a06cd547b711879"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0091_v1.md",
+      "sha256": "6d5f32b801b6cbc41870a7eacd89b1e57c50240eb9528373063ec67b9a2c8ef7"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0092_v1.md",
+      "sha256": "a4813eb56daf334c1010a4ad69a25023db7a6a4c8eefa1001b1953968a909a98"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0093_v1.md",
+      "sha256": "29c9dd30ea31620e52e5f78f1593d48e8bcda076ecb7446feed8faa13d72b927"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0094_v1.md",
+      "sha256": "22f78a8348ab4783baac5efe8539343c086a20361ccfa751c429917bc6f320b4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0097_v1.md",
+      "sha256": "fb88deed2d94606a7de89af0546c2b920c79ce2e61ee8d5fc3514142763ee825"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0098_v1.md",
+      "sha256": "380bf2bcd84a8ea92d41106215c36a9e643b63103820e42b875480ff42de9a80"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0102_v1.md",
+      "sha256": "cebb2e86c068368cac755dfa437efa6a6b8851c1e51a69473f4087a4ea66b472"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0107_v1.md",
+      "sha256": "b66df25c4d9cde070e1c5cc322534c2d270a39696702f7423d2a0037fa46c488"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0111_v1.md",
+      "sha256": "e2db3036d3a6a11f67e74c5504accdc4f2606646f44db0c5de37a1e60cd6d334"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0113_v1.md",
+      "sha256": "42998cf7daba77f1065d99391a67849e62bc6e0e3385c4a30e9a3392d11f0574"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0121_v1.md",
+      "sha256": "93775b2de9eac8654815b3383457ae71c36dd5f21acef09a2b130bd9ab6ee942"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0125_v1.md",
+      "sha256": "062ce9fdb103dd64f53792d52ba67c4844bf783d5614c4e6c67274c5d1be051b"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0126_v1.md",
+      "sha256": "02941621856b78dd0f82ecb3d3808d909b53d311ca98b1cecfc72d2de747200f"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0129_v1.md",
+      "sha256": "823c4a72cbc950c452f38b613ade26a186910bf162153ed321e816268a1a0527"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0133_v1.md",
+      "sha256": "c30985a0aaf61b813fcae5e0c7f2ef2f644c68655dd11461b7a48fad88250854"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-24-0144_v1.md",
+      "sha256": "2cbeeddb58c6a3b856f88b82ef9779daf88557cfa1d5fffc8c642b72f51ea2ac"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0020_v1.md",
+      "sha256": "b8dfd2231c09e7488ed89832f82b79dd7a7574ad513ec7701a2068dffae8d5a1"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0022_v1.md",
+      "sha256": "bfb8f40a05387c6d6bd0c605df35937cc4fb2e3b1d89339e9e953d9d35278a7d"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0025_v1.md",
+      "sha256": "c8843d09e670620d9f70af2325b9ec62f6b977a51079396f051be221ff1f964b"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0030_v1.md",
+      "sha256": "57fc769d57c32c302361d393005f8a380236f109a38c9e277ea26a13f69949c9"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0034_v1.md",
+      "sha256": "8c416adb912eca27e5332536ccaf116f86f7f482327b76eff3cc5a0d843ed522"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0035_v1.md",
+      "sha256": "95a47c7aba42f31d09367bb954c13ed6da03fa15931803747a8d0b7b1cee7f61"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0036_v1.md",
+      "sha256": "b1270c6a37b90a59dcd0d4506f0f03c60d739269333888ca6ae8ac684701c30d"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0037_v1.md",
+      "sha256": "469d11bf0514751189de4fcafd4e8cbabc46141f4aa4f3994eebcaac93bcd15a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0038_v1.md",
+      "sha256": "d8fb2dc2dcfedc25742765da7f1ce51203205598484026e2e28a074ee91368f3"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0039_v1.md",
+      "sha256": "46d151964e80da5a44690b1fe5cb64e804d7afdaf6227a82e526ea9cfcbc442d"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0040_v1.md",
+      "sha256": "def500a70bb9227d7a9a63d7e7f12f59f355f7fe32438e48a8707c005626479b"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0041_v1.md",
+      "sha256": "c74ddb8ed3ef5b59855baf95f6c5a26de0e192e936309749640f1bd56b6f5461"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0042_v1.md",
+      "sha256": "cf08902cd0fceab38e0d06688f6fd25f71599e5e857922dd6d0fdfb64b5f5dd4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0049_v1.md",
+      "sha256": "5b8aa0607227b1dc9d472744f90a18c8a16fc0e77353b4602897a86aba8f198e"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0050_v1.md",
+      "sha256": "35aca591be2b3e0c4d08fed1679e9f10f50166b68b8b8b92705009fdec18987a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0051_v1.md",
+      "sha256": "05f6786b392bc63cfe5cf3a8e45ce31f19f61e3b36b1bfc3b43e3a67cbfcf40a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0057_v1.md",
+      "sha256": "5d9f7edebf07fc3123ca279b4e9c07d3758b7e2f088730e96078f5a5015623a4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0058_v1.md",
+      "sha256": "20be2d6b92fbed9e5113d949d401840f4c81cba03d574782889b7ef1ca06f611"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0060_v1.md",
+      "sha256": "bba44e0bf6a01e3a39be4486f5956db4715a3ced58e7cee15ec4417686fa9c6c"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0069_v1.md",
+      "sha256": "df6e1ef795bcf9073db711e54a4dee708fffefd250dd269c4fe2906ba886e6e7"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0071_v1.md",
+      "sha256": "aa1ad626448f227b05cf9344cf5851b6e1a3fadfb87dd9832bf92d75dc99c6fa"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0073_v1.md",
+      "sha256": "58a67835c6ea1cedf09c24881a157ec43bdda90bf2b708f6fcaecf5b67888234"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0076_v1.md",
+      "sha256": "434a04232f518c0164f6aa7061358f6761054e79d4fd32afc86b3e3df7205699"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0077_v1.md",
+      "sha256": "6297bc6b169d2dcd38e8640420188cacd08dffb5e9c8d81601cc2a164f5c2062"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0079_v1.md",
+      "sha256": "ceb54030c399313c62064da4a1ae573b95baeaa441819117d92005690363704c"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0080_v1.md",
+      "sha256": "9a38c6b1853f7999809f4beec42c6063c97e2aca352a81d01dbc0845791f1bb4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0082_v1.md",
+      "sha256": "97986f5e8aff13e9acac187cade6d98cb88b7d02771db9932eccca15b3786311"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0083_v1.md",
+      "sha256": "99f5a4e233b72606227ff1b1f93e8a7b08530d1f6414c3e4e0242e6be30e541d"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0085_v1.md",
+      "sha256": "8d2c7e73fdec18afae4b1dec6d475ca643e58775bb47728186f5d6e491d36bff"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0088_v1.md",
+      "sha256": "47b284fa528755212af4cd7a5d0b28e5e88143b4554c10991d382fce9804c243"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0090_v1.md",
+      "sha256": "04901bb89676609b161721fc79700ef9c72c7f4e6d9f737469d54595e6c159c9"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0103_v1.md",
+      "sha256": "3f7c0a2edf372889bf6c8f6e708a95ebc42de8531c906cd1084c8760e147386f"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0104_v1.md",
+      "sha256": "0efacc40b1dcd0b8eec2161eab6a89fce84cf412a4ee20768c19f7c238eeb381"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0105_v1.md",
+      "sha256": "b7fff2484117a30d66f48e7b7625b2a116b9d7dd2c242bd379bfaa5fb60831eb"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0106_v1.md",
+      "sha256": "9f2f37e0fea510d966ae023e80f18bb8eb0f9511ca2dfe8bc7662da650470cec"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0109_v1.md",
+      "sha256": "c9d67dd40346751925cd640e82c87850b64d5f3161125868e33f6e1559075a24"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0110_v1.md",
+      "sha256": "5bbbc9afad1e76fa244e9bd0821ea5f17a81d92dbc2ebf66c00ced0014f19bf2"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0115_v1.md",
+      "sha256": "2530ee30048ab28c3e8eebd30fd97b3ac0a4552042a9f6407268af9de47f534e"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0117_v1.md",
+      "sha256": "f468ea41d5e8e936b4b51ef238cdc9596e4aa6c89005bc472806352e33008386"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0120_v1.md",
+      "sha256": "9e0e950ef6443ee379d582b47e91314b5329dffa0a6ca54f985ecb3a65fed2e6"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0122_v1.md",
+      "sha256": "809a817e97383f8fb2b2731795d30cdeaf48e61858454ffaeae43bf32d0ac805"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0127_v1.md",
+      "sha256": "001b9535eea2ac239288329475c2ff81089f43524174b2ecbe83b9f5999cda2b"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0131_v1.md",
+      "sha256": "18e2dada7aac91e4c803cf2b34afa72471b6ce3a7ee343f7e7a98f527a35c5cc"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0134_v1.md",
+      "sha256": "1ffa32ff5787ea8d67a3aa9cda6ec20c23ca030ab5f3118629d47481382faf1b"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0145_v1.md",
+      "sha256": "b25aafd62848912666acb2b43ac69890ab30ff573b39786e9a9b72ed8e1dfbd8"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-25-0147_v1.md",
+      "sha256": "b1385454ba46eae69f07687cfe8170e7a4ea6390f991ecdcef7d2a4fa474b812"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0001_v1.md",
+      "sha256": "736efa45f1f139c491863140c70a4c5019cc2387555d76e739787fcea66da969"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0002_v1.md",
+      "sha256": "df0d5b983793442bdc48fb0a4a5969114c58cca32b2056b6c74147f51dc42f1a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0003_v1.md",
+      "sha256": "3ee23180c4e170a4e038772884021fecbd22bc7a45133ca7d812915bf1065494"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0004_v1.md",
+      "sha256": "62318e74f50ecdeb27a67e2bf22292cfe97bd406a6f241004c84d375c8a9db1f"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0007_v1.md",
+      "sha256": "51d2f8b3d19ee9d380d197f3b0dfb995d1e92138712c47d079f686b0e8c547e9"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0008_v1.md",
+      "sha256": "ca5a181856f56b543c19c7c9d99f060b01131708297af69eb102193c47956519"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0009_v1.md",
+      "sha256": "64d14131f47ae49100f62f89a9e04cafedc6eca0a29f977e287e5cfeac37ac9f"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0014_v1.md",
+      "sha256": "144856c39079eddf757e1ee51e6ea75372074f7ff919965d427a810e4eeb7ee2"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0015_v1.md",
+      "sha256": "42d44efb4ffaa8612ee13133d4ae9748fd7449fa4deacc3f7367273221c4e624"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0016_v1.md",
+      "sha256": "5fbbb467094de5f500cd522d41227837316b19659706aeaf726f076a700e1214"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0017_v1.md",
+      "sha256": "6863500003d8b1fe61f6bec2e8f4ae752d0594d60b3edda62878193f58176125"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0018_v1.md",
+      "sha256": "3dfe2340c164665718d494c289025e1c8a8b0dd7b0514c92eb9d0bfc918ebe06"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0021_v1.md",
+      "sha256": "adb33bd182f87d7348c151d2b365ee6bbbf75e69237a310759d5ba63a5dae11e"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0023_v1.md",
+      "sha256": "66ffe1785464b3b7b4f3f6d19d01ef24251cb3013f98365ea93374ede51466ea"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0026_v1.md",
+      "sha256": "da53de927242b737bb490a4b9ff344b3ebc8feaa18a8492c0c9a8fcd62384c4d"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0027_v1.md",
+      "sha256": "b6772186e1a57ff68be945da076621a547aa79d61f5c4e265e7569e43cf35373"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0028_v1.md",
+      "sha256": "bcb3e0a1f1b70c66816bcfd0ed9bcb19dade8915c9fb25dc55d3d6b422012ded"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0029_v1.md",
+      "sha256": "5db6d2e9a6d259e4b750d62439a769745f265aa3091004f7205110f49fa9ce25"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0031_v1.md",
+      "sha256": "275a3faf83966c5a5d0d6f60c3fbdc56776d2a76244885d6885488f67f502d59"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0032_v1.md",
+      "sha256": "a699fed9859dd11ec6f312c1cb9e1e67903923038d8cc5c36a65c82fafc44250"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0033_v1.md",
+      "sha256": "4e143e399eec50acf221bb5002ef8ab39d9f3c8da272b1f8672918f35c02fce5"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0043_v1.md",
+      "sha256": "a302cda33ecc8aaf00000a7bb95fbae655910ce79e794de990ab930965389d27"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0044_v1.md",
+      "sha256": "7a2d15ca2a74ee2b7e7a20f64e447e5e35659e2a9748f9cc0d9ca8efe6daf002"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0045_v1.md",
+      "sha256": "4bdec28b49cbd78dd85ac18c6285e0b40233d87b52209dceb64e7905ecd5002c"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0046_v1.md",
+      "sha256": "966780267499457a1151409eb9b7d628b4a637b17a4c007c7fda7d1d89657e4a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0047_v1.md",
+      "sha256": "3351b48f59bfb39057c946a4c819530da52a6aa839fe890dfeea8131a059cd03"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0052_v1.md",
+      "sha256": "f07acf6d16b96512b7372ce2960c5d4687a9cbd6040d6bf055cc8729bfef591a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0053_v1.md",
+      "sha256": "8ee86e3bb0e9366900ba973696cf93d9b351c97443433df967390754629e3173"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0055_v1.md",
+      "sha256": "e41b8c9e9f082e7720a20d1e8161a8e978dcd9284d640c40a7027153b032e1fb"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0059_v1.md",
+      "sha256": "8c6cc2c6ffbb4e6569b26c4dff3d23649c3b6c1f2367f510c00164a9acd37aaa"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0067_v1.md",
+      "sha256": "f87e725ee2ff5013e1470f6eaeaa89e873ff839e9bd28132840333c2f554dc11"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0070_v1.md",
+      "sha256": "9b56f7c3e90c7ca1c323d1d9d0ff03da85382f8565caec0f70cf3b06a0c792f4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0074_v1.md",
+      "sha256": "b9bb03fdcfd3ab7d75895de38f8d8bd16a4bbcbc80552a3a51faae9a105886f4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0081_v1.md",
+      "sha256": "40c580da0b5e28b700950aaa89ba40114c4c4d29f2d0007b164bfc2618ff0fd4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0084_v1.md",
+      "sha256": "e1237b8492bb0e17d93eae6970844066ff0acd047737ad0a156a73f63d67ebd6"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0087_v1.md",
+      "sha256": "d941e251023418b6606b077ab9d89786479eacb7f3455aac19eaede68dea2c21"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0089_v1.md",
+      "sha256": "92f95ef10dfa497bfb68e7ae1181e676946687ac86a1a9251a94bb208a8d0241"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0095_v1.md",
+      "sha256": "98b49228b677a970f223ffde97a9b0738c403d6e811115ea00d9edbb8d195f8d"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0096_v1.md",
+      "sha256": "efbe78f5ad902c8ea1640b909ff5b4679ea446c1fcbcfc4b588883c09d78d30e"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0099_v1.md",
+      "sha256": "ef5cb7c7f8ed4ee87791674e1e5e0505fdb53a3b485953d42acbb3f69a138985"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0100_v1.md",
+      "sha256": "825422d10a4e55fff342eb27077d19da23de8538d0464fb750ec50aa98426fbf"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0101_v1.md",
+      "sha256": "42fa1a44ebf1706abb42869c3282826efe84950ec08899847e9fe4c5d01cbbf0"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0108_v1.md",
+      "sha256": "5083fcd0382d65fb3245256bf26a09051365a955a5afa7c748c7c954421b17c2"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0112_v1.md",
+      "sha256": "2c175798f47e08580601bc831c150ae22a39f47a475cd3199fdfcdada6b1f249"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0114_v1.md",
+      "sha256": "1cb904197dd37282abd8f07e789112d3c238721963d7d6b8909f303054b1b022"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0116_v1.md",
+      "sha256": "447be7bd6590af334b83002b0e78e8886ef0c1947fd36243f029d4d9e406b746"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0118_v1.md",
+      "sha256": "ac8d41eb0e569477d9d18aad0b1661b0937cddab6f29dea0ceb7fdbd29fe2eda"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0119_v1.md",
+      "sha256": "bb83b74cc33a0f7759ad339b8c82eac8961fe5bd0153e8ab1cb909663d825676"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0123_v1.md",
+      "sha256": "693998349b14db7003fa43c180147db46eb2a0d8ccc77df46a1f900488bb2fa3"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0124_v1.md",
+      "sha256": "88b7493e168854687c290f7ae0bbc3f45d284c13707d210412da992aef0ff63f"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0128_v1.md",
+      "sha256": "f231515aa78625725ada5a7b81e2cc6f854b96b59a59ef5f79e2fd874dfb583e"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0132_v1.md",
+      "sha256": "0d2427a551e8ebee1182d22e55a5eaa17e7bf2adbbe48b5bf15400d08796356d"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0135_v1.md",
+      "sha256": "cfbe8e1b7c84582e04500043469a6038ffe0f979af3a5a89899917d3348900c7"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0137_v1.md",
+      "sha256": "bd9134f963bada61f51858d77b947ff66089dc701a1c59472392d64a5ce569e4"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0138_v1.md",
+      "sha256": "195ca21c615445835179e7cc37ed15fdae043e71e912e3b4aa9388b05a29f897"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0139_v1.md",
+      "sha256": "4d2e1d9255b590cdf0ab1b6dc3c9c8e99134b5caee2c1517c17d5ca836f1d95b"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0140_v1.md",
+      "sha256": "1fdc926dbc05c640a1db7e8d9df4980e15eadff4a98bf658631ebb68ac2e1fde"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0141_v1.md",
+      "sha256": "a0bffa71721d36a6a65c2f38515ddf4cfdb465eaee5d0541c910d6967e21fa60"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0142_v1.md",
+      "sha256": "a998ca399f516cb6491bc2995464b10314337801e378ae63cc327fab93ca4b14"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0143_v1.md",
+      "sha256": "330b06eda05ddd563c29c15b2939c7f8bbaedadf4d97837a692fe0fe0a6f25de"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0146_v1.md",
+      "sha256": "13d0e873c78636252a2279b5460552d23d48c803ce27637f493dd1312219667f"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0148_v1.md",
+      "sha256": "ae92c0c495ba8e111718087f5eb2e9345c88ad8cd9d2e7e8087b58c9ae66d75a"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0149_v1.md",
+      "sha256": "2d8f3b49f2d7c67dffdb498a09f3e8a28b146392fd4dc6f7ec2b159ebdb6f3c9"
+    },
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0150_v1.md",
+      "sha256": "2438161badfb1a82f760fce73e7c4bfd713ab89a0688a734ce0254f7900e432b"
+    },
+    {
+      "path": "store/budget_assumptions/DOC-BAR-2026_v1.md",
+      "sha256": "c32f513a54b5a60f059166d1ebed99daf6ede8bb4daa25cdf4d17a2369629a99"
+    },
+    {
+      "path": "store/budget_assumptions/DOC-BAR-2027_v1.md",
+      "sha256": "08693c628f99a840854df51f02beaa9ef08f6ff3252d60862d123798dc591a1f"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-01_v1.md",
+      "sha256": "ac74dd605ccdb02652c5d4116bc74946eb27e4e67ecdd0bbe5e2374bf6d204b6"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-02_v1.md",
+      "sha256": "f522fdf6c64d825f344432c9a98d0255fe8420b65710e4a94dacb0f7c68df4d5"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-03_v1.md",
+      "sha256": "70d0fb34bf685bd94db7782a7458e7b183033247f3f4546b38400176f59f658b"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-04_v1.md",
+      "sha256": "a74ecd50ad31202ba831034eeb39fb29d8b4626ad25c221f5f2e9b70a0e31729"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-05_v1.md",
+      "sha256": "182b8f9b1538970d4c88ebeea66057ea1936827bd0b0a936c3ac58080fed60dc"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-06_v1.md",
+      "sha256": "1d7eccc0124d76ae7f46224b7f377bd4b72405d0423316d60503c30d4220fb91"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-07_v1.md",
+      "sha256": "e5f13d445f6d5ae44cc3978b037fad1552b10cd1da82c41cf05cd53e27b93dce"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-08_v1.md",
+      "sha256": "b18aca918cd4ded2b8ddc953a8d52ee3a71c4b5b535a625f2e786ef7d047b70e"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-09_v1.md",
+      "sha256": "1bbf0d062655559c7948e32899ce84b36606ed90c43081df6405f05b4065056c"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-10_v1.md",
+      "sha256": "1f14b1edb103b14ed898979b79d2904d514b72cda48138091a5a6a8b9d165f8e"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-11_v1.md",
+      "sha256": "108fb1ceeca83b4b4cc1e379660e4cbd6e0b135021b33b315a1d871396f210b9"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2024-12_v1.md",
+      "sha256": "39a331b040255c7192e689ab0f089f3c1c249a51300b53bda7f1b277911df631"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-01_v1.md",
+      "sha256": "62a862fdb8aa94752c8ea526e976e4eadc551f9737ca7cc4981e227673a0fd48"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-02_v1.md",
+      "sha256": "f70c8418f8ce092b7b117c00f46860e050557db77df49e02ebc2773b891feb7c"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-03_v1.md",
+      "sha256": "164a485b9486d1cd82fdf97fabe7bcd574c16fea00bfd53aac10de363e971ec6"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-04_v1.md",
+      "sha256": "f13c483c34b3cb9cfb5f188a7666200395320ddfa51a56cf1e4fba47b399ea32"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-05_v1.md",
+      "sha256": "4577c2a50d056618d8fdb91d75d00cb18c06a1641ea37ed3441a2b07ab27ed61"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-06_v1.md",
+      "sha256": "578ad6c83754986f2cc83096c549ce4187de0d09c8fef4afc711c86f84a49f1d"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-07_v1.md",
+      "sha256": "2bf31ad6d59fff6c11634403887a1f5b6b316a03584680054cb4176ab860a93d"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-08_v1.md",
+      "sha256": "65fac160a34303b07d5763422afb2a3af80a56ae77638d2f7b65ab569736de85"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-09_v1.md",
+      "sha256": "b387b5c8a71cad21c3a6afe00f0a89e47054a5c1a2ac33646e0f8dea1d353afa"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-10_v1.md",
+      "sha256": "d069e4423f8d4d8c9e4d939d62e7447b0610b7fb3b37c099d3c8734232d3624a"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-11_v1.md",
+      "sha256": "7df24e391d879d66763ff254ad5cc1427a4a40319ba8685b91ed44b2b41901e8"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2025-12_v1.md",
+      "sha256": "7265b989e814e2eabc5b48d6dd94b60acf0b04b378e8dcf3a471c18125b2205d"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-01_v1.md",
+      "sha256": "ce7a6efe531a04667526342f9eace8c60ede8625447519a2e84e953fd54ddcdd"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-02_v1.md",
+      "sha256": "71b26776f0b6341e4c464da831d9c8a315b08b69f6e4cf376c58dc38469a8f3c"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-03_v1.md",
+      "sha256": "72570f35278ed3adf0c79807eb3ba633235de50a8073f8670f89f909258d52ce"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-04_v1.md",
+      "sha256": "6170b03e86692e23a05c5cd334c121ceb4602a4843f07413921f78611b1d4bb4"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-05_v1.md",
+      "sha256": "1a43e5e728bd5b4c94863e5d5c782f6b639bd9a3c551bac0fedd7d3a2457b955"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-06_v1.md",
+      "sha256": "4f2e3d4ce08ce2fd488a8801ee80f3ecdf1599c88492673c28bc8c6352185c65"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-07_v1.md",
+      "sha256": "c4fc15a664d00bf833bf46de496147d1531066bc1f83fd2ead8f7d37e642d47e"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-08_v1.md",
+      "sha256": "0bf143ae97ddc346446d6b159d427656effeffcd41edb12daae7e0d73669535e"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-09_v1.md",
+      "sha256": "231c0ba50a8b66f7d83f6744dfc753de142c426bdfdb07c042c6bbba56b25ad1"
+    },
+    {
+      "path": "store/close_memo/DOC-CLOSE-2026-10_v1.md",
+      "sha256": "60fba32a15846fb1b45b3fb00d766755ab227ed7a3ab10e8d393285307e28a76"
+    },
+    {
+      "path": "store/data_contract/DOC-CONTRACTS_v1.md",
+      "sha256": "dbc823d06556dd59db09fb77b0f9db17b4d486d15a2f031fbf9704c05d191dd7"
+    },
+    {
+      "path": "store/shutdown_log/DOC-INC-EV-0001_v1.md",
+      "sha256": "3f77b1b507af308ef6150dd2fb3164d3fe489a3fb5ceb77fbd02ef8f21b33d73"
+    },
+    {
+      "path": "store/shutdown_log/DOC-INC-EV-0002_v1.md",
+      "sha256": "61be2b2bb4aa8045fbcecbe6425ae3b3b735664d39e0448fa165b018765f2284"
+    },
+    {
+      "path": "store/shutdown_log/DOC-INC-EV-0003_v1.md",
+      "sha256": "26805c7fbf0b003a4c41fc4cdcea173ecc9c09d626254870d524d7c8557a673e"
+    },
+    {
+      "path": "store/shutdown_log/DOC-INC-EV-0004_v1.md",
+      "sha256": "e2a236625399130a8d8d6beeb381c923296a8b308afab0e59381deace1af2a7d"
+    },
+    {
+      "path": "store/shutdown_log/DOC-INC-EV-0005_v1.md",
+      "sha256": "b8cb4ebd16d8b31d032bd1886a75267217922dcbcac8b3a58aadc244fc93fe48"
+    },
+    {
+      "path": "store/shutdown_log/DOC-INC-EV-0006_v1.md",
+      "sha256": "0b667f5943caa2fbcefe100c1e3f3ac1ccd92c559491b2934b02ef4e617ddd93"
+    },
+    {
+      "path": "store/shutdown_log/DOC-INC-INC-2026-UAEB-01_v1.md",
+      "sha256": "e2603c871419b73eca4dbced0c17e0d675aaf6e510ddadd477e044a89685d44b"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-01_v1.md",
+      "sha256": "87178a455217b30d4ccf670ea063bb15a0983de296f4807b6d5f88abf571bb6a"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-02_v1.md",
+      "sha256": "a6b5c2986378ef36c64136c06e76a9bccbe0c2685ba1f6420518231decafd5e8"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-03_v1.md",
+      "sha256": "877d89116da8af40b65de9c48bc3d14256b2f782c03ed2ee03fead5255ccbcc8"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-04_v1.md",
+      "sha256": "c3bb911afbddde26d836fe2048378655ee7dc3721d3c4a227005f3953191e118"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-05_v1.md",
+      "sha256": "a354eb73a2490e15cb623c089819410c42cd005f1243eb2800e8461b02011233"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-06_v1.md",
+      "sha256": "6020f606139c7d0fef4ce6fe0ac2a5c27599bfeed998136c257bd5e4b5f95a35"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-07_v1.md",
+      "sha256": "f7c7f8ddcaaecd5d9c03c655035f2b98382614b013ae9ffce9cb7ea099c90ea1"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-08_v1.md",
+      "sha256": "acefa000e0dba6c0700fe39d9f732d2fd550c59d7f9f68ce792c59a5a0a7908c"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-09_v1.md",
+      "sha256": "dd413797c01cb38a0e19a99a42f6e3fa3707cce7d42366373cd573828f68aef1"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-10_v1.md",
+      "sha256": "d0ec7b84143e1241d5db404770b29d2ef337c4501029dd33eba36d9df1e2c563"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-11_v1.md",
+      "sha256": "996bcd9aab93a04a3f18dd586469d6a9eb128cddd1f2521fbdf07a96d384ba95"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2024-12_v1.md",
+      "sha256": "7f674558eaabd8965a8ca6fb93d0aa4cc3ade440cb7d6784b4f9e2b838874d20"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-01_v1.md",
+      "sha256": "6059e9336aa6eb9f071dde7c403e327ff92c689058f1d93e0f993881076c510d"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-02_v1.md",
+      "sha256": "ab820610c8f08c084e1243897e81b362bb816f2627f1f68f3bfdbd1b86ad995b"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-03_v1.md",
+      "sha256": "9ac7c0afcfa5e5188a04efab45dfe11b4295b70a0552577fe71218a98e6fd865"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-04_v1.md",
+      "sha256": "5673248b8937cc4a7b06b067371f94a59f0cc612fa3f9b5cbf0c7c71e4e73600"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-05_v1.md",
+      "sha256": "982acd47c4ebe915ba7873d2d7b536d9e5862159fb324b3d1278cc115cb7843a"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-06_v1.md",
+      "sha256": "ed7b5073fcb999956b6e621a0fa7f4be55130a8883b6731002b4ee13ef856b0f"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-07_v1.md",
+      "sha256": "8a7bb2d2eb59eb38a2d27f82a13233f7f84187d4351d937342416b469a47dea5"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-08_v1.md",
+      "sha256": "6abbee8043b4d4a867988a68c79b8a9ff0983ead553e55d42631f8ae66e06d6e"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-09_v1.md",
+      "sha256": "2459ee844ca171d6ebcb322e1c6fecc1b866400247aa8f57bb3351b4255b7faf"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-10_v1.md",
+      "sha256": "59768f4ea53d46f8d8953e69ee726a1b9d337508a15bcbdab55dcf9a2805ddbd"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-11_v1.md",
+      "sha256": "e1d72849a1cc01e11b8c0fe556f4659259ca94e430538bae4165c85cbb345ae3"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2025-12_v1.md",
+      "sha256": "d64d358e86081183ea963cfd24c17781a635458fcfca2513a7e79b1a31e0faf6"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-01_v1.md",
+      "sha256": "0201829bc8b1f0840a858209d4182dc0c7e27f58b377e7c02ff222acc805771c"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-02_v1.md",
+      "sha256": "ce585a51398af254b05c0054e73543284ad365a9e1e59b172834cf3bcbf3f240"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-03_v1.md",
+      "sha256": "da5414eb960fe645b698b3de77a9264f67e4d872ca8a3f72402a7e36f8aa775c"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-04_v1.md",
+      "sha256": "54393eedc4e103fbbc9e9c865c073f7fe6343ddf0beffcd9b4c06a0cbd0b43a0"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-05_v1.md",
+      "sha256": "29967a614641100f77cee5931a0582d3b1baef372c3c67e3b75655e95e86f9ff"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-06_v1.md",
+      "sha256": "64e4519cf1e21a05e676fb44bcb529399ee946761737e886493834759f7f124c"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-07_v1.md",
+      "sha256": "2b1d5ca845bc0354b210820c5a3d301569885b8ca179307acd890202b276c778"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-08_v1.md",
+      "sha256": "4af0732b413b52d0ee28b3e0cd984fb97e89f489659c8946f98232484f921a62"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-09_v1.md",
+      "sha256": "7c87e560627a3b91a51d57d3893cfe82b423741a349befd88bdcb56835965a5d"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-QJV-ALPHA-2026-10_v1.md",
+      "sha256": "bacc953b8547c8074b3b9446e1e901ae79d421aa321e8d6ac8cc84b8ffad0b61"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-01_v1.md",
+      "sha256": "179a2c204a63b4b8117b7b1bb60b8fc354d377e22da141573c93869bdc285875"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-02_v1.md",
+      "sha256": "b9fcf6c0e354c491c2d0f9ba3efeca09ab47dcb82e92f32201b2b635b1969980"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-03_v1.md",
+      "sha256": "fa7c923018cd46255741426ac133fa746b2b2fba8bb8ab8a0a3ff8416f47df79"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-04_v1.md",
+      "sha256": "2c009ad0dd7dd107d830d4184fd9a2185fa98750fdc3a95daa3fdc0c5678763b"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-05_v1.md",
+      "sha256": "077c158e89c3d09405f95e8797bb517b63475b417f1e28f794c9837379e7de4a"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-06_v1.md",
+      "sha256": "ff25abf90a25b7f7070915280d112e519a67252dc315a75c8f38800277c5d181"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-07_v1.md",
+      "sha256": "b62aa43ba2896d499e076fc4b680cc452477df917dd6f30992e4d43c6ad78bdf"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-08_v1.md",
+      "sha256": "24c7c58e6abd8669199f0e4f4344657c19cb0c5174663f2e9dcc54f729c718bc"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-09_v1.md",
+      "sha256": "e2227154faf8b68dd0714281b2430ee88f9de2ab3575d8eaea09eb4af12bf490"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-10_v1.md",
+      "sha256": "ea59c3890a759ecb0d36c4c395466444ec9feac618315fb1eeee635385345fdf"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-11_v1.md",
+      "sha256": "35273a8ffc38b1def7fe33afcd666ba16c15062bbcd07c7d4c40d7262bb4597d"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2024-12_v1.md",
+      "sha256": "b1cd2dee87c558dd40d8f737b0b1fd531c2dd692d58e57565a04456cfaee0a2f"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-01_v1.md",
+      "sha256": "8c6ce27c7c07d12ca281681346c9159c8f4b6be4ceed39478a711514765e0cf9"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-02_v1.md",
+      "sha256": "9b5b0dc3969dbad6952d1ff2c036ff0cb0bce6fe88ef5a85874535b090edece2"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-03_v1.md",
+      "sha256": "d33d1b93f987f0d2cb0e48d286e21efbe4929d3334da016724d5756d0df5fd3c"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-04_v1.md",
+      "sha256": "526eb452e9d198e1b91ff0687b0e6c10f87bd5f73faf01793495a91b523e59b5"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-05_v1.md",
+      "sha256": "02493fbd91e0e816f1a7b3cfab7cb455de69f7b9df4bb2bde1f3d55d3faeb808"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-06_v1.md",
+      "sha256": "86c6c29a28f708e490e5d33a93b541ed981038daf9d825006ff8fe47b1025609"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-07_v1.md",
+      "sha256": "444ec86185a746ea6cd0451396e72268ce2ce5176ef1f083a0c6b1c77a33980a"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-08_v1.md",
+      "sha256": "d56bc23b40b24ed634ac5c069010eb7624902fe90cbf197e3ebff3cf02231466"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-09_v1.md",
+      "sha256": "2f63d0c76287ac03a13588558ba0017dad935b10f35291211e9acaefc44a9f41"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-10_v1.md",
+      "sha256": "91a9a17acac3ecd9e4f4dfbb732209d58fdd6dc6eded3546ef5f4c8f774d8a6e"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-11_v1.md",
+      "sha256": "252932ae806306e711dbf3f451de6309f5e0247643576e308aedc350cf7f5be4"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2025-12_v1.md",
+      "sha256": "7da14a606d248bd45a0c6cd5378154ce8c8993df6e1f476a274c6dd4effff977"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-01_v1.md",
+      "sha256": "4ba1f4f30cbaff8b32bbc9283ce35368855c552f8e2f26f68faad587e38085db"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-02_v1.md",
+      "sha256": "a7a609da09aa5526228d381201e3bdabd2ba4fce50bc85f2a3fe5b5b7e5445bf"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-03_v1.md",
+      "sha256": "9241ff139dc0f9df94f77c91d6e1572c6267fa4bdfd97c36669ac47a724855c6"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-04_v1.md",
+      "sha256": "12735c1369c34c62ef2de2d48344e12a5bc6ae4e27fe013d7c3b374ec3401c64"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-05_v1.md",
+      "sha256": "d708fb9a633b46ff83dc7c4ccc0175012dbe29a6b91dbc7d1dee7126bae94b9f"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-06_v1.md",
+      "sha256": "93e0f949b1b1107e51e3f1fc3abd775683420ff1573110ffb365553f62f13a9c"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-07_v1.md",
+      "sha256": "68c3bed10414c13ef8e8a880b04f2e8a5002e38adb8b50683229b68a593fe2f3"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-08_v1.md",
+      "sha256": "831e71832e99ebf72e7f085c104595a044c22c01018efdee3c18e77c2096898b"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-09_v1.md",
+      "sha256": "5d651af2fb901e35f0f96ec46189f77e7ae5b88199e2c71db507f033431ea44f"
+    },
+    {
+      "path": "store/jv_statement/DOC-JVS-UJV-BRAVO-2026-10_v1.md",
+      "sha256": "983f759ffc2147b2d8409cce6de89f8cafc0bdc05fc9ea0a4434784887d3c84c"
+    },
+    {
+      "path": "store/mgmt_adjustment/DOC-MADJ-2026-10_v1.md",
+      "sha256": "ce9e9e9371c2f684dc6c10d27c6e05f4ba625529b9fb12c748b8cca9966c2961"
+    },
+    {
+      "path": "store/variance_note/DOC-MVN-2026-10_v1.md",
+      "sha256": "89b335a13fe40b0f801ac1e20e7e7383133bcce9de01957e106618519d0c4d32"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-BUD24-v1_v1.md",
+      "sha256": "7f054daa1a261552ea38afb96b83ee6e2119404410df8d22e7d57610fbf4c39d"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-BUD25-v1_v1.md",
+      "sha256": "6922c9c557fe28d192b7bbc4ef784e6ad4d2a6bfde127e86c26921f3ad4ca6bc"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-BUD26-v1_v1.md",
+      "sha256": "285d77dca5750da2f7957c8f623760c88087e43b98673675b3d0f288498d8c75"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-LE26Q2-v1_v1.md",
+      "sha256": "e403a804d911eb65660970386f500c1a64d4c3a5e8a9e41e0ffa7df9bd6f72a6"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-LE26Q3-v1_v1.md",
+      "sha256": "1f0d7511830867d3dcd67830b9d23a96665c0eb795f2adf8ddba2913e2502bc7"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-PD27-BASE-v1_v1.md",
+      "sha256": "0e1c0add4df48db749e296221bf40e35bd6e0ee520f9a3cf31fa7f74cb0682d0"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-PD27-BASE-v2_v1.md",
+      "sha256": "2a22531ea56719fe2fb2a1ba0d9f0d9ee66a172962a180b6c47662d25a4dae02"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-PD27-HIGH-v1_v1.md",
+      "sha256": "5f90bfba530bc2ec98e0504c0634db284b6001a43289d90950566062c7a23dbe"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-PD27-HIGH-v2_v1.md",
+      "sha256": "d6e34fdc3e65f628b3944a2a8ea7cd3fda75ec3f87feb9a0e81412a6ab8de2a5"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-PD27-LOW-v1_v1.md",
+      "sha256": "5ef89b5a65dcd67350e0553f8f9b13e13f2d28e6a772f60ccd163e2a61f4bbb8"
+    },
+    {
+      "path": "store/pricing_approval/DOC-PRC-PD27-LOW-v2_v1.md",
+      "sha256": "e118d16d93ec3c00927180645a4e0553a5ea2bc6f96899f6807bbe513d79577e"
+    }
+  ],
+  "high_water_mark": "2026-11-09T12:00:00Z",
+  "ingested_at": "2026-11-13T18:14:53Z",
+  "mode": "full",
+  "row_counts": {
+    "document_links": 547,
+    "documents": 273
+  },
+  "schema_version": "1",
+  "seq": 1,
+  "source_id": "SRC-DOC",
+  "status": "committed",
+  "table_hwm": {
+    "document_links": "2026-11-09T12:00:00Z",
+    "documents": "2026-11-09T12:00:00Z"
+  },
+  "tables": {
+    "document_links": "80a64fcfed959e81abda985e6b34fd0e5d415d6d8437760b2c125e01700cef68",
+    "documents": "d2b9736601bb78f20b1a8b342f394eb0ae9d5ce3d8984f77ad796532fe6c90a0"
+  }
+}

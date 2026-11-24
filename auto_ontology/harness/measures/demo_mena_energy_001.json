@@ -1,0 +1,103 @@
+{
+  "tenant_id": "demo_mena_energy_001",
+  "measures": [
+    {
+      "measure": "allocated_revenue",
+      "database": "demo_mena_energy_001",
+      "table": "erp_finance.revenue_allocation_monthly",
+      "value_column": "allocated_revenue_usd",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Azirra Basin Energy",
+      "period_columns": [
+        "revenue_month"
+      ],
+      "source": "Metric registry: Allocated revenue, version 1 (seed, module executive). The management and flash reports' 'Allocated revenue' (total and per product) is this sum per revenue month.",
+      "currency": "USD",
+      "period_dates": {
+        "revenue_month": "month_start"
+      }
+    },
+    {
+      "measure": "invoice_count",
+      "database": "demo_mena_energy_001",
+      "table": "erp_finance.commercial_invoice",
+      "value_column": "*",
+      "aggregation": "COUNT",
+      "unit": "count",
+      "entity": "Azirra Basin Energy",
+      "period_columns": [
+        "revenue_month"
+      ],
+      "source": "Metric registry: Invoices, version 1 (seed, module commercial). One row per commercial invoice.",
+      "period_dates": {
+        "revenue_month": "month_start"
+      }
+    },
+    {
+      "measure": "invoiced_amount",
+      "database": "demo_mena_energy_001",
+      "table": "erp_finance.commercial_invoice",
+      "value_column": "amount_usd",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Azirra Basin Energy",
+      "period_columns": [
+        "revenue_month"
+      ],
+      "source": "Metric registry: Invoiced amount, version 1 (seed, module commercial). The invoices' USD amount; the invoice's currency column is its local currency, not the currency of amount_usd.",
+      "currency": "USD",
+      "period_dates": {
+        "revenue_month": "month_start"
+      }
+    },
+    {
+      "measure": "operating_cost",
+      "database": "demo_mena_energy_001",
+      "table": "erp_finance.operating_cost_monthly",
+      "value_column": "amount_usd",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Azirra Basin Energy",
+      "period_columns": [
+        "cost_month"
+      ],
+      "source": "Metric registry: Operating costs, version 1 (seed, module executive). The management report's 'Operating cost' (total and by cost category) is this sum per cost month.",
+      "currency": "USD",
+      "period_dates": {
+        "cost_month": "month_start"
+      }
+    },
+    {
+      "measure": "procurement_spend",
+      "database": "demo_mena_energy_001",
+      "table": "erp_finance.procurement_order",
+      "value_column": "amount_usd",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Azirra Basin Energy",
+      "period_columns": [
+        "order_date"
+      ],
+      "source": "Metric registry: Procurement spend, version 1 (seed, module supply_chain). The purchase orders' USD amount by order date.",
+      "currency": "USD"
+    },
+    {
+      "measure": "revenue",
+      "database": "demo_mena_energy_001",
+      "table": "erp_finance.revenue_allocation_monthly",
+      "value_column": "allocated_revenue_usd",
+      "aggregation": "SUM",
+      "unit": "currency",
+      "entity": "Azirra Basin Energy",
+      "period_columns": [
+        "revenue_month"
+      ],
+      "source": "Metric registry: Revenue, version 1 (seed, module executive). The monthly revenue allocation is the table the management and flash reports use for allocated revenue. Product owner decision, 9 Nov 2026: revenue is the monthly revenue allocation, not the sum of commercial invoices (those are registered separately as invoiced amount).",
+      "currency": "USD",
+      "period_dates": {
+        "revenue_month": "month_start"
+      }
+    }
+  ]
+}

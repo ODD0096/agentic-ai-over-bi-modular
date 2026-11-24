@@ -1,0 +1,136 @@
+# Set financial targets — Planning & Performance (Step 06; owner decision 13 Nov 2026: the target-setting process has
+# THREE steps, built from the specs, not the legacy six-stage W01 copy, which is removed from the module).
+#
+#   1. Analyze performance & baseline  — the Step 05 Financial Baseline Package: prepared and submitted by the analyst,
+#      certified by a Financial Controller, accepted for targets by the Head of FP&A (the baseline service's own Work
+#      tasks; no duplicate step here). The analyst's form is refused until the baseline is accepted.
+#   2. Define financial targets        — the target package (auto_ontology/server/targets): group targets, allocation
+#      to business units, assumptions, scenario/optimization references, calculation and controls, an exact frozen
+#      revision submitted to G1. The form is refused until a revision is submitted; the system re-checks it.
+#   3. Review & approve targets        — G1: the Head of FP&A approves or sends back the EXACT submitted revision (its
+#      content hash is the gate candidate, bound in the decision), then the post-gate final review; hard controls are
+#      never overridable, the preparer never approves.
+#
+# Module id budgeting_fpa stays for the data binding; template_key W01 is the annual budget cycle this process opens
+# (the canonical project wizard offers it as "Annual budget — Set financial targets"). Budget submissions,
+# consolidation, approval and publication (Steps 07+) get their own process later: nothing here approves a budget.
+id: pp_targets_fy
+title: Annual budget — Set financial targets
+family: planning_performance
+module_id: budgeting_fpa
+template_key: W01
+description: Analyze performance against an accepted financial baseline, define the fiscal year's financial targets and
+  have the Head of FP&A approve the exact target package at G1.
+output: An approved target set (G1, Head of FP&A) for budget submissions — targets, not an approved budget.
+startable_by:
+- head_fpa
+- fpa_analyst
+data_needs:
+- legal_entity
+- business_unit
+- cost_center
+- gl_account
+- pl_actual
+- fiscal_period
+artifact_kind: target_package
+steps:
+- key: start
+  type: START
+  next: baseline
+- key: baseline
+  type: HUMAN_FORM
+  stage: Analyze performance & baseline
+  title: Analyze performance and confirm the accepted baseline
+  description: Prepare the financial baseline in the project, have it certified by a Financial Controller and accepted
+    for targets by the Head of FP&A, then confirm it here.
+  assignee:
+    role: fpa_analyst
+  form: forms/targets-baseline.schema.json
+  gates:
+  - tp_baseline_accepted
+  due_in_days: 5
+  next: baseline_check
+- key: baseline_check
+  type: SYSTEM_VALIDATE
+  stage: Analyze performance & baseline
+  title: Baseline accepted for targets
+  checks:
+  - fpa_cutoff_closed
+  - tp_baseline_accepted
+  on_success: define
+  on_failure: baseline
+- key: define
+  type: HUMAN_FORM
+  stage: Define financial targets
+  title: Define the financial targets and submit the exact revision
+  description: Set the group targets, allocate them to the business units, record the assumptions, calculate and
+    check, then submit the exact revision to G1 from the target package.
+  assignee:
+    role: fpa_analyst
+  form: forms/targets-define.schema.json
+  gates:
+  - tp_package_submitted
+  due_in_days: 5
+  next: targets_check
+- key: targets_check
+  type: SYSTEM_VALIDATE
+  stage: Define financial targets
+  title: Target package controls
+  checks:
+  - tp_package_submitted
+  - tp_calendar_complete
+  - tp_metrics_complete
+  - tp_allocation_ties
+  - tp_no_missing_as_zero
+  on_success: approve
+  on_failure: define
+- key: approve
+  type: HUMAN_APPROVAL
+  stage: Review & approve targets
+  title: G1 · Approve the financial targets
+  description: Approve the exact submitted target revision for budget submissions, or send it back. Not a budget
+    approval.
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gates:
+  - tp_candidate_exact
+  gate:
+    id: G1
+    name: Financial targets approved
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_cutoff_closed
+    - tp_baseline_accepted
+    - tp_candidate_exact
+    - tp_calendar_complete
+    - tp_metrics_complete
+    - tp_allocation_ties
+    - tp_no_missing_as_zero
+    - tp_approver_independent
+    - tp_financial_validation_policy
+    hard_controls:
+    - fpa_cutoff_closed
+    - tp_baseline_accepted
+    - tp_candidate_exact
+    - tp_calendar_complete
+    - tp_metrics_complete
+    - tp_allocation_ties
+    - tp_no_missing_as_zero
+    - tp_approver_independent
+    - tp_financial_validation_policy
+    rework: define
+  due_in_days: 3
+  priority: 1
+  routes:
+  - key: approve
+    title: Approve the target set
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: define
+    rework: true
+- key: done
+  type: END

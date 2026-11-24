@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "title": "Management pack",
+  "required": [
+    "summary",
+    "language"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Executive summary",
+      "format": "textarea",
+      "minLength": 20,
+      "maxLength": 4000
+    },
+    "language": {
+      "type": "string",
+      "title": "Pack language",
+      "enum": [
+        "English",
+        "Arabic (customer template)"
+      ]
+    }
+  },
+  "x-order": [
+    "summary",
+    "language"
+  ]
+}

@@ -1,0 +1,27 @@
+[project]
+name = "frontier-automl-worker"
+version = "0.1.0"
+description = "AutoGluon TimeSeries behind a small internal HTTP API (ADR-0002): series in, quantile forecast out."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "autogluon.timeseries>=1.6.3,<1.7",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.28"]
+
+# CPU torch on Linux (the image); a GPU deployment points this at a CUDA index.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.uv]
+package = false
+[tool.pytest.ini_options]
+pythonpath = ["."]

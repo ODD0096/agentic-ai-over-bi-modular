@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "Outcomes and drift",
+  "required": [
+    "accuracy_note"
+  ],
+  "properties": {
+    "accuracy_note": {
+      "type": "string",
+      "title": "Accuracy against later actuals and drift",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 3000
+    }
+  },
+  "x-order": [
+    "accuracy_note"
+  ]
+}

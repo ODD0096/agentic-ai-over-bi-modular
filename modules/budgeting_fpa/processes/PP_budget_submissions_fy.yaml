@@ -1,0 +1,215 @@
+# Budget submissions — Planning & Performance (Step 07; owner decision 13 Nov 2026: Planning & Performance is rebuilt
+# from the specs one process at a time; this process has its own template, built from the Step 07 spec §3.1, not a
+# legacy W01–W07 copy).
+#
+#   1. Open the budget cycle          — BD-01…BD-04: the cycle is bound to the organisation's APPROVED target set for the
+#      fiscal year (Step 06 G1 passed: APPROVED_FOR_BUDGET_SUBMISSIONS, pinned by revision and content hash); one Work
+#      task per business unit goes to the unit's accountable budget owner. Without an approved target set nothing
+#      opens (the wizard refuses to start the project, the API answers 423 NO_APPROVED_TARGET).
+#   2. Collect & review submissions   — BD-05…BD-13: the owners prepare and submit exact revisions in their own tasks
+#      (parallel per-unit Work items, not a parallel process step); an independent FP&A reviewer accepts, returns or
+#      requests evidence; the Head of FP&A decides per-unit exceptions; the analyst freezes the completion manifest.
+#   3. G2 · Accept submissions        — BD-14/15: the Head of FP&A decides on exactly the frozen manifest's hash.
+#   4. Calculate & reconcile          — BD-16…BD-18: the deterministic calculation on exactly the G2-accepted candidate
+#      (P&L, target reconciliation, tie-outs account → unit → entity → group, full FY calendar). Balance sheet and
+#      cash flow from the exact budget are not computed (no budget-to-driver mapping): never a forecast in their place.
+#   5. G3 · Financial consistency     — BD-19/20: the financial controller confirms exactly the run's candidate hash.
+#      The outcome is a RECONCILED DRAFT for the G4 challenge round (a later process): never an approved or published
+#      budget.
+#
+# Only Work's supported step types are used (work/templates.py SUPPORTED); hard controls are never overridable; the
+# preparer never approves (exclude: submitters, plus the module's decision guard). The approving routes of G2/G3 are
+# guarded by the module (exact candidate hash, still current, independence, acknowledgements); sending back is always
+# possible, so the approval steps carry no step-level gate that would block a send-back.
+id: pp_budget_submissions_fy
+title: Annual budget — Budget submissions
+family: planning_performance
+module_id: budgeting_fpa
+template_key: W01S
+description: Collect the business units' monthly budgets against the approved targets, review them independently,
+  accept the complete set at G2 and confirm the reconciled draft's financial consistency at G3.
+output: A reconciled budget draft (G3, financial controller) for the challenge round — not an approved or published
+  budget.
+startable_by:
+- head_fpa
+- fpa_analyst
+data_needs:
+- legal_entity
+- business_unit
+- cost_center
+- gl_account
+- pl_actual
+- fiscal_period
+artifact_kind: budget_cycle
+steps:
+- key: start
+  type: START
+  next: open
+- key: open
+  type: HUMAN_FORM
+  stage: Open the budget cycle
+  title: Open the budget cycle on the approved target set
+  description: Bind the cycle to the approved target set and send each business unit's budget task to its owner.
+  assignee:
+    role: fpa_analyst
+  form: forms/budget-open.schema.json
+  gates:
+  - bs_cycle_open
+  due_in_days: 2
+  next: open_check
+- key: open_check
+  type: SYSTEM_VALIDATE
+  stage: Open the budget cycle
+  title: Target set, calendar and owners
+  checks:
+  - bs_cycle_open
+  - bs_targetset_approved
+  - bs_calendar_complete
+  - bs_owner_coverage
+  on_success: collect
+  on_failure: open
+- key: collect
+  type: HUMAN_FORM
+  stage: Collect & review submissions
+  title: Collect and review the business unit budgets
+  description: Review each unit's submitted revision (accept, return, request evidence), have the Head of FP&A decide
+    any per-unit exception, then freeze the completion manifest for G2.
+  assignee:
+    role: fpa_analyst
+  form: forms/budget-collect.schema.json
+  gates:
+  - bs_g2_manifest_frozen
+  due_in_days: 10
+  next: collect_check
+- key: collect_check
+  type: SYSTEM_VALIDATE
+  stage: Collect & review submissions
+  title: Completion manifest controls
+  checks:
+  - bs_g2_manifest_frozen
+  - bs_submission_coverage
+  - bs_submission_hashes
+  - bs_review_independence
+  - bs_exception_policy
+  on_success: g2
+  on_failure: collect
+- key: g2
+  type: HUMAN_APPROVAL
+  stage: G2 · Accept submissions
+  title: G2 · Accept the business unit submissions
+  description: Accept exactly the frozen completion manifest (every unit accepted or individually waived), or send it
+    back. Not a budget approval.
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G2
+    name: Budget submissions accepted
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - bs_targetset_approved
+    - bs_owner_coverage
+    - bs_submission_coverage
+    - bs_submission_hashes
+    - bs_review_independence
+    - bs_exception_policy
+    - bs_g2_candidate_exact
+    - bs_g2_decider_independent
+    hard_controls:
+    - bs_targetset_approved
+    - bs_owner_coverage
+    - bs_submission_coverage
+    - bs_submission_hashes
+    - bs_review_independence
+    - bs_exception_policy
+    - bs_g2_candidate_exact
+    - bs_g2_decider_independent
+    rework: collect
+  due_in_days: 3
+  priority: 1
+  routes:
+  - key: approve_submissions
+    title: Accept the submissions
+    next: calculate
+  - key: send_back
+    title: Send back to collection
+    next: collect
+    rework: true
+- key: calculate
+  type: HUMAN_FORM
+  stage: Calculate & reconcile
+  title: Calculate and reconcile the accepted budget
+  description: Run the deterministic calculation on exactly the G2-accepted submissions; it is submitted as the G3
+    candidate when every hard control passes.
+  assignee:
+    role: fpa_analyst
+  form: forms/budget-calculate.schema.json
+  gates:
+  - bs_g3_run_current
+  due_in_days: 3
+  next: calculate_check
+- key: calculate_check
+  type: SYSTEM_VALIDATE
+  stage: Calculate & reconcile
+  title: Calculation controls
+  checks:
+  - bs_g3_run_current
+  - bs_g3_full_calendar
+  - bs_g3_account_hierarchy
+  - bs_g3_line_arithmetic_tie
+  - bs_g3_consolidation
+  on_success: g3
+  on_failure: calculate
+- key: g3
+  type: HUMAN_APPROVAL
+  stage: G3 · Financial consistency
+  title: G3 · Confirm the reconciled budget draft
+  description: Confirm the financial consistency of exactly the calculated candidate, or send it back. The result is
+    a reconciled draft for the challenge round — not an approved or published budget.
+  assignee:
+    role: financial_controller
+    exclude:
+    - submitters
+  gate:
+    id: G3
+    name: Reconciled budget draft
+    postgate_review: required
+    agent: workflow_review
+    independent_signoff: true
+    controls:
+    - bs_g3_run_current
+    - bs_g3_target_version_current
+    - bs_g3_full_calendar
+    - bs_g3_account_hierarchy
+    - bs_g3_line_arithmetic_tie
+    - bs_g3_consolidation
+    - bs_g3_finance_input_binding
+    - bs_g3_no_unauthorized_waiver
+    - bs_g3_scope_coverage
+    - bs_g3_controller_independent
+    hard_controls:
+    - bs_g3_run_current
+    - bs_g3_target_version_current
+    - bs_g3_full_calendar
+    - bs_g3_account_hierarchy
+    - bs_g3_line_arithmetic_tie
+    - bs_g3_consolidation
+    - bs_g3_finance_input_binding
+    - bs_g3_no_unauthorized_waiver
+    - bs_g3_scope_coverage
+    - bs_g3_controller_independent
+    rework: calculate
+  due_in_days: 3
+  priority: 1
+  routes:
+  - key: confirm
+    title: Confirm the reconciled draft
+    next: done
+  - key: send_back
+    title: Send back for recalculation
+    next: calculate
+    rework: true
+- key: done
+  type: END

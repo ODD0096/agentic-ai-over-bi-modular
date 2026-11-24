@@ -1,0 +1,8 @@
+# What the judge scores in a tile analysis (1-5 each); a case passes with every figure grounded and a mean >= pass_mean.
+pass_mean: 4.0
+criteria:
+  so_what: The headline leads with what matters, with its figure and comparison.
+  drivers: Movements are explained by their drivers (stage moves, remeasurement, new and departed accounts) when the evidence has them.
+  specific: Findings name products, countries, sectors or customers, not generalities.
+  actions: Each action names an owner and a decision that follows from a finding.
+  plain: Short, plain sentences without filler or hedging.

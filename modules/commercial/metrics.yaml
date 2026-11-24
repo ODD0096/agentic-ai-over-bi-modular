@@ -1,0 +1,57 @@
+# The Commercial module's registered metrics (spec 1.2); the keys are explained in modules/executive/metrics.yaml.
+metrics:
+  invoiced_amount:
+    name: Invoiced amount
+    synonyms: [invoiced revenue, invoice value, billed amount, gefactureerd, montant facturé, قيمة الفواتير,
+               المبالغ المفوترة]
+    description: The USD value of the commercial invoices (local currencies converted at the effective FX rate).
+    entity: commercial_invoice
+    expression: sum(amount_usd)
+    time_column: revenue_month
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    grain: month
+    higher_is_better: true
+    dimensions:
+      product: {column: product}
+      counterparty: {column: counterparty_name, via: {entity: counterparty, key: counterparty_id}}
+      division: {column: division_id, via: {entity: facility, key: facility_id}}
+    source: The invoices' USD amount; the invoice's currency column is its local currency, not the currency of amount_usd.
+  invoice_count:
+    name: Invoices
+    synonyms: [number of invoices, invoice count, aantal facturen, nombre de factures, عدد الفواتير]
+    description: The number of commercial invoices.
+    entity: commercial_invoice
+    expression: count(*)
+    time_column: revenue_month
+    time_basis: flow
+    period_dates: month_start
+    unit: count
+    grain: month
+    higher_is_better: true
+    dimensions:
+      product: {column: product}
+      counterparty: {column: counterparty_name, via: {entity: counterparty, key: counterparty_id}}
+      division: {column: division_id, via: {entity: facility, key: facility_id}}
+    source: One row per commercial invoice.
+  realized_price:
+    name: Realized oil price
+    synonyms: [realized price, realised price, crude price, gerealiseerde prijs, prix réalisé, السعر المحقق]
+    description: Crude invoice revenue in USD divided by the barrels invoiced.
+    entity: commercial_invoice
+    expression: sum(amount_usd) / nullif(sum(quantity), 0)
+    where: product = 'crude_oil'
+    time_column: revenue_month
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    unit_label: USD/bbl
+    currency: USD
+    grain: month
+    higher_is_better: true
+    dimensions:
+      counterparty: {column: counterparty_name, via: {entity: counterparty, key: counterparty_id}}
+      division: {column: division_id, via: {entity: facility, key: facility_id}}
+    source: The benchmark plus the contract differential, as invoiced; crude invoices only.

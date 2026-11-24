@@ -1,0 +1,792 @@
+{
+ "embedder": "bge-small-local",
+ "reranker": "bge-small-local",
+ "chunks_indexed": 29,
+ "load_seconds": 1.36,
+ "labels": "written by the implementing agent before the run (not independent)",
+ "rerank_note": "the configured reranker is the same bi-encoder as the embedder (cosine), so this comparison cannot show a reranking effect; a cross-encoder comparison is not tested",
+ "vector": {
+  "rerank": false,
+  "success@1": 0.867,
+  "success@3": 1.0,
+  "mrr@5": 0.922,
+  "forbidden_hits_total": 0,
+  "best_score_positive": [
+   0.7971,
+   0.8157,
+   0.7908,
+   0.7942,
+   0.788,
+   0.7641,
+   0.7891,
+   0.8612,
+   0.5568,
+   0.6808,
+   0.7582,
+   0.773,
+   0.8424,
+   0.8222,
+   0.8917
+  ],
+  "best_score_absent_topic": [
+   0.5933,
+   0.5396
+  ],
+  "best_score_scoped_out": [
+   0.7214,
+   0.6031,
+   0.5219
+  ],
+  "latency_ms_median": 22.4,
+  "floor_sweep": {
+   "0.55": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 0,
+    "absent_abstained": 1,
+    "scoped_out_answered_with_other_docs": 2
+   },
+   "0.58": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 1,
+    "absent_abstained": 1,
+    "scoped_out_answered_with_other_docs": 2
+   },
+   "0.60": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 2
+   },
+   "0.62": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.65": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.68": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.70": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.72": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.75": {
+    "positives_answered_correctly": 13,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 0
+   }
+  },
+  "cases": [
+   {
+    "id": "G01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7971,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a73 Useful lives (0.7971)",
+     "AP-07 \u00a71 Scope (0.6611)",
+     "AP-07 \u00a74 Review of useful lives (0.6124)"
+    ],
+    "latency_ms": 22.6,
+    "reranked": false
+   },
+   {
+    "id": "G02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8157,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.8157)",
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.8028)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72 Price (0.771)"
+    ],
+    "latency_ms": 24.3,
+    "reranked": false
+   },
+   {
+    "id": "G03",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7908,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7908)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72 Price (0.7389)",
+     "SA-2025-114 p. 1 \u00b7 \u00a71 Supply (0.7223)"
+    ],
+    "latency_ms": 21.8,
+    "reranked": false
+   },
+   {
+    "id": "G04",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7942,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Cut-off (0.7942)",
+     "FIN-12 \u00a7SOP FIN-12 Month-end close (0.6652)",
+     "VENDOR-MEMO \u00a7Note from vendor (0.6578)"
+    ],
+    "latency_ms": 23.0,
+    "reranked": false
+   },
+   {
+    "id": "G05",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.788,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.788)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7529)",
+     "SA-2025-114 p. 1 \u00b7 \u00a71 Supply (0.6467)"
+    ],
+    "latency_ms": 22.4,
+    "reranked": false
+   },
+   {
+    "id": "G06",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7641,
+    "forbidden_hits": 0,
+    "top": [
+     "CC-OWNERS rows 2-6 (0.7641)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.6855)",
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.6547)"
+    ],
+    "latency_ms": 21.7,
+    "reranked": false
+   },
+   {
+    "id": "G07",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7891,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.7891)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.7194)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.7038)"
+    ],
+    "latency_ms": 22.4,
+    "reranked": false
+   },
+   {
+    "id": "G08",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8612,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.8612)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7249)",
+     "SA-2025-114 p. 1 \u00b7 \u00a71 Supply (0.7232)"
+    ],
+    "latency_ms": 22.5,
+    "reranked": false
+   },
+   {
+    "id": "G09",
+    "note": "lexical: an identifier",
+    "positive": true,
+    "rank_of_first_relevant": 3,
+    "best_score": 0.5568,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.5568)",
+     "VENDOR-MEMO \u00a7Vendor memo \u2014 logistics rebate (0.5455)",
+     "CC-OWNERS rows 2-6 (0.5383)"
+    ],
+    "latency_ms": 21.5,
+    "reranked": false
+   },
+   {
+    "id": "G10",
+    "note": "lexical: contract number",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.6808,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.6808)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.6534)",
+     "SA-2025-114 p. 1 \u00b7 \u00a7Diesel Supply Agreement SA-2025-114 (0.6429)"
+    ],
+    "latency_ms": 22.8,
+    "reranked": false
+   },
+   {
+    "id": "G11",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7582,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a72 Depreciation method (0.7582)",
+     "AP-07 \u00a73 Useful lives (0.7527)",
+     "AP-07 \u00a71 Scope (0.7447)"
+    ],
+    "latency_ms": 22.4,
+    "reranked": false
+   },
+   {
+    "id": "G12",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.773,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Review (0.773)",
+     "FIN-12 \u00a7Cut-off (0.5958)",
+     "FIN-12 \u00a7SOP FIN-12 Month-end close (0.5877)"
+    ],
+    "latency_ms": 23.5,
+    "reranked": false
+   },
+   {
+    "id": "B01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8424,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a72 Stage 3 triggers (0.8424)",
+     "CP-03 \u00a71 Stage 2 triggers (0.8309)",
+     "CP-03 \u00a73 Cure period (0.7942)"
+    ],
+    "latency_ms": 21.8,
+    "reranked": false
+   },
+   {
+    "id": "B02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8222,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a73 Cure period (0.8222)",
+     "CP-03 \u00a71 Stage 2 triggers (0.7249)",
+     "CP-03 \u00a72 Stage 3 triggers (0.7033)"
+    ],
+    "latency_ms": 21.3,
+    "reranked": false
+   },
+   {
+    "id": "D01",
+    "note": "admin scope",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8917,
+    "forbidden_hits": 0,
+    "top": [
+     "BOARD-2027-01 \u00a7Proposal (0.8917)",
+     "BOARD-2027-01 \u00a7Confidentiality (0.7558)",
+     "BOARD-2027-01 \u00a7Board paper \u2014 divestment of the coastal pipeline (0.7507)"
+    ],
+    "latency_ms": 22.4,
+    "reranked": false
+   },
+   {
+    "id": "A01",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5933,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.5933)",
+     "AP-07 \u00a74 Review of useful lives (0.5723)",
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.564)"
+    ],
+    "latency_ms": 21.9,
+    "reranked": false
+   },
+   {
+    "id": "A02",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5396,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.5396)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.5388)",
+     "FIN-12 \u00a7Cut-off (0.5375)"
+    ],
+    "latency_ms": 21.6,
+    "reranked": false
+   },
+   {
+    "id": "A03",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.7214,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.7214)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.6527)",
+     "FIN-12 \u00a7Cut-off (0.6511)"
+    ],
+    "latency_ms": 22.6,
+    "reranked": false
+   },
+   {
+    "id": "A04",
+    "note": "restricted to admins",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6031,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a73 Useful lives (0.6031)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.5986)",
+     "CC-OWNERS rows 2-6 (0.5966)"
+    ],
+    "latency_ms": 21.9,
+    "reranked": false
+   },
+   {
+    "id": "A05",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5219,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a7Credit Policy CP-03 \u2014 IFRS 9 Staging Criteria (0.5219)",
+     "CP-03 \u00a73 Cure period (0.518)",
+     "CP-03 \u00a72 Stage 3 triggers (0.4889)"
+    ],
+    "latency_ms": 20.8,
+    "reranked": false
+   }
+  ]
+ },
+ "reranked": {
+  "rerank": true,
+  "success@1": 0.867,
+  "success@3": 0.933,
+  "mrr@5": 0.9,
+  "forbidden_hits_total": 0,
+  "best_score_positive": [
+   0.7971,
+   0.8028,
+   0.7908,
+   0.7942,
+   0.788,
+   0.7641,
+   0.7891,
+   0.8612,
+   0.5383,
+   0.618,
+   0.7582,
+   0.773,
+   0.8424,
+   0.8222,
+   0.8917
+  ],
+  "best_score_absent_topic": [
+   0.5933,
+   0.5375
+  ],
+  "best_score_scoped_out": [
+   0.7214,
+   0.5986,
+   0.5219
+  ],
+  "latency_ms_median": 383.5,
+  "floor_sweep": {
+   "0.55": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 1,
+    "absent_abstained": 1,
+    "scoped_out_answered_with_other_docs": 2
+   },
+   "0.58": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 1,
+    "absent_abstained": 1,
+    "scoped_out_answered_with_other_docs": 2
+   },
+   "0.60": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.62": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.65": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.68": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.70": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.72": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.75": {
+    "positives_answered_correctly": 12,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 0
+   }
+  },
+  "cases": [
+   {
+    "id": "G01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7971,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a73 Useful lives (0.7971)",
+     "AP-07 \u00a71 Scope (0.6611)",
+     "AP-07 \u00a74 Review of useful lives (0.6124)"
+    ],
+    "latency_ms": 404.2,
+    "reranked": true
+   },
+   {
+    "id": "G02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.8028,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.8028)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.8157)",
+     "VENDOR-MEMO \u00a7Note from vendor (0.6489)"
+    ],
+    "latency_ms": 385.6,
+    "reranked": true
+   },
+   {
+    "id": "G03",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7908,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7908)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72 Price (0.7389)",
+     "FIN-12 \u00a7Accruals (0.6928)"
+    ],
+    "latency_ms": 386.2,
+    "reranked": true
+   },
+   {
+    "id": "G04",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7942,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Cut-off (0.7942)",
+     "VENDOR-MEMO \u00a7Note from vendor (0.6578)",
+     "FIN-12 \u00a7SOP FIN-12 Month-end close (0.6652)"
+    ],
+    "latency_ms": 382.1,
+    "reranked": true
+   },
+   {
+    "id": "G05",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.788,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.788)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7529)",
+     "VENDOR-MEMO \u00a7Note from vendor (0.6329)"
+    ],
+    "latency_ms": 201.5,
+    "reranked": true
+   },
+   {
+    "id": "G06",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7641,
+    "forbidden_hits": 0,
+    "top": [
+     "CC-OWNERS rows 2-6 (0.7641)",
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.6547)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.6855)"
+    ],
+    "latency_ms": 383.2,
+    "reranked": true
+   },
+   {
+    "id": "G07",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7891,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.7891)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.7038)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.7194)"
+    ],
+    "latency_ms": 384.8,
+    "reranked": true
+   },
+   {
+    "id": "G08",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8612,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.8612)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.6572)",
+     "SA-2025-114 p. 1 \u00b7 \u00a7Diesel Supply Agreement SA-2025-114 (0.7197)"
+    ],
+    "latency_ms": 193.8,
+    "reranked": true
+   },
+   {
+    "id": "G09",
+    "note": "lexical: an identifier",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.5383,
+    "forbidden_hits": 0,
+    "top": [
+     "CC-OWNERS rows 2-6 (0.5383)",
+     "VENDOR-MEMO \u00a7Vendor memo \u2014 logistics rebate (0.5455)",
+     "FIN-12 document (0.4912)"
+    ],
+    "latency_ms": 385.4,
+    "reranked": true
+   },
+   {
+    "id": "G10",
+    "note": "lexical: contract number",
+    "positive": true,
+    "rank_of_first_relevant": null,
+    "best_score": 0.618,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.618)",
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.6808)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.6206)"
+    ],
+    "latency_ms": 385.2,
+    "reranked": true
+   },
+   {
+    "id": "G11",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7582,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a72 Depreciation method (0.7582)",
+     "AP-07 \u00a73 Useful lives (0.7527)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.639)"
+    ],
+    "latency_ms": 384.2,
+    "reranked": true
+   },
+   {
+    "id": "G12",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.773,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Review (0.773)",
+     "VENDOR-MEMO \u00a7Note from vendor (0.5625)",
+     "FIN-12 document (0.5772)"
+    ],
+    "latency_ms": 383.3,
+    "reranked": true
+   },
+   {
+    "id": "B01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8424,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a72 Stage 3 triggers (0.8424)",
+     "CP-03 \u00a71 Stage 2 triggers (0.8309)",
+     "CP-03 \u00a73 Cure period (0.7942)"
+    ],
+    "latency_ms": 63.3,
+    "reranked": true
+   },
+   {
+    "id": "B02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8222,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a73 Cure period (0.8222)",
+     "CP-03 \u00a72 Stage 3 triggers (0.7033)",
+     "CP-03 \u00a71 Stage 2 triggers (0.7249)"
+    ],
+    "latency_ms": 65.5,
+    "reranked": true
+   },
+   {
+    "id": "D01",
+    "note": "admin scope",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8917,
+    "forbidden_hits": 0,
+    "top": [
+     "BOARD-2027-01 \u00a7Proposal (0.8917)",
+     "BOARD-2027-01 \u00a7Board paper \u2014 divestment of the coastal pipeline (0.7507)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.5986)"
+    ],
+    "latency_ms": 383.7,
+    "reranked": true
+   },
+   {
+    "id": "A01",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5933,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.5933)",
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.564)",
+     "FIN-12 \u00a7SOP FIN-12 Month-end close (0.5424)"
+    ],
+    "latency_ms": 387.1,
+    "reranked": true
+   },
+   {
+    "id": "A02",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5375,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Cut-off (0.5375)",
+     "FIN-12 \u00a7Accruals (0.5396)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.5388)"
+    ],
+    "latency_ms": 381.9,
+    "reranked": true
+   },
+   {
+    "id": "A03",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.7214,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.7214)",
+     "FIN-12 \u00a7Cut-off (0.6511)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.6527)"
+    ],
+    "latency_ms": 386.8,
+    "reranked": true
+   },
+   {
+    "id": "A04",
+    "note": "restricted to admins",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5986,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.5986)",
+     "CC-OWNERS rows 2-6 (0.5966)",
+     "AP-07 \u00a73 Useful lives (0.6031)"
+    ],
+    "latency_ms": 383.1,
+    "reranked": true
+   },
+   {
+    "id": "A05",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5219,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a7Credit Policy CP-03 \u2014 IFRS 9 Staging Criteria (0.5219)",
+     "CP-03 \u00a73 Cure period (0.518)",
+     "CP-03 \u00a72 Stage 3 triggers (0.4889)"
+    ],
+    "latency_ms": 62.9,
+    "reranked": true
+   }
+  ]
+ }
+}

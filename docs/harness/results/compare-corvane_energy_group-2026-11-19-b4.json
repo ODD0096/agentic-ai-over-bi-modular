@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "tenant": "corvane_energy_group",
+    "date": "2026-11-19",
+    "questions": "corvane.yaml",
+    "totals": {
+      "chat": {
+        "passed": 7,
+        "graded": 10,
+        "median_s": 22.5,
+        "p95_s": 29.6
+      },
+      "cos": {
+        "passed": 8,
+        "graded": 10,
+        "median_s": 20.0,
+        "p95_s": 39.4
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "D18",
+      "group": "data",
+      "question": "What was group revenue in October 2025?",
+      "expected": [
+        2588.928
+      ],
+      "chat": {
+        "answer": "Group revenue in October 2025 was $2.59K.\n \n How: Group revenue for October 2025 is taken from the monthly group revenue series, where each month is stored as its first day.\n\nTools used: Data",
+        "sql": "SELECT revenue_usd_m FROM corvane_energy_group.fpa_series.group_revenue_monthly WHERE period_month = DATE '2025-10-01'",
+        "error": null,
+        "ms": 22651,
+        "grade": "fail",
+        "why": "expected 2,588.93"
+      },
+      "cos": {
+        "answer": "Executive summary: Group revenue for October 2025 was 2,588.928 million US dollars (about $2.59 billion), from the table fpa_series.group_revenue_monthly (column revenue_usd_m, period_month 2025-10-01).\n\n## Full explanation\n\n| Period | Group revenue (USD millions) | Source |\n|---|---|---|\n| October 2025 | 2,588.928 | corvane_energy_group, fpa_series.group_revenue_monthly |\n\n- The figure is the single row for the month of October 2025, as returned by the query. I did not adjust or aggregate it.\n- The table is catalogued as \"Group Monthly Revenue\": monthly revenue for the group, in millions of US dollars.\n- No registered metric definition for group revenue was found (read_metrics returned none), so I used the table value directly.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "steps": 11,
+        "error": null,
+        "ms": 39417,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D19",
+      "group": "budget",
+      "question": "How many flagged postings are still open?",
+      "expected": [
+        7
+      ],
+      "chat": {
+        "answer": "7 flagged postings are still open.\n \n How: This counts the flagged postings whose flag status is Open.\n\nTools used: Data",
+        "sql": "SELECT COUNT(f.flag_id) AS open_flag_count\nFROM corvane_energy_group.fpa_store.flagged_posting AS f\nWHERE f.flag_status = 'Open'",
+        "error": null,
+        "ms": 19122,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: 7 of the 8 flagged postings are still open. The other 1 is resolved. Source: fpa_store.flagged_posting, column flag_status.\n\n## Full explanation\n\n| Flag status | Number of flags | Source |\n|---|---|---|\n| Open | 7 | fpa_store.flagged_posting (flag_status) |\n| Resolved | 1 | fpa_store.flagged_posting (flag_status) |\n\n- Each row in the table is one flag, identified by flag_id. The table holds 8 rows in total, which matches the 7 + 1 above.\n- The table comes from the FP&A team's working store. It holds postings flagged as possible misclassifications, duplicates or anomalies.\n- I only counted the flags. I have not looked at their risk scores or suggested fixes. I can list the 7 open flags with their risk score and suggested action if you want to prioritise them.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 7,
+        "error": null,
+        "ms": 23127,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D20",
+      "group": "budget",
+      "question": "What is the total amount of the open flagged postings?",
+      "expected": [
+        15.3
+      ],
+      "chat": {
+        "answer": "The total amount of the open flagged postings is $15.30.\n \n How: This adds up the amount, in millions of US dollars, across all flagged postings whose flag status is Open.\n\nTools used: Data",
+        "sql": "SELECT SUM(fp.amount_usd_m) AS total_open_flagged_amount_usd_m\nFROM corvane_energy_group.fpa_store.flagged_posting AS fp\nWHERE fp.flag_status = 'Open'",
+        "error": null,
+        "ms": 27896,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: The open flagged postings total USD 15.3m across 7 flags. One further flag is Resolved (USD 0.9m) and is not included in that total.\n\n## Full explanation\n\nThe amounts are the positive values recorded per flag, in millions of US dollars.\n\n| Flag status | Number of flags | Total amount (USD m) |\n|---|---|---|\n| Open | 7 | 15.3 |\n| Resolved | 1 | 0.9 |\n\nSource: `fpa_store.flagged_posting` (the Flagged Posting table from the FP&A team's working store), columns `flag_status` and `amount_usd_m`, grouped by status.\n\n**What it means:** Seven postings are still flagged as possible misclassifications, duplicates or anomalies and are awaiting review. I only read the data. Deciding which flags to act on, and how, is up to the reviewers. I can list the open flags with their risk scores and suggested actions if that would help.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 6,
+        "error": null,
+        "ms": 23250,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D21",
+      "group": "budget",
+      "question": "How much contingency has Upstream used?",
+      "expected": [
+        60.0
+      ],
+      "chat": {
+        "answer": "Upstream has used $60.00 of contingency.\n \n How: Upstream has used 60 million USD of contingency.\n\nTools used: Data",
+        "sql": "SELECT cp.used_usd_m\nFROM corvane_energy_group.fpa_store.contingency_pool AS cp\nWHERE cp.entity_id = 'up'",
+        "error": null,
+        "ms": 26948,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: Upstream (entity `up`) has used USD 60m of its USD 120m approved contingency for the year, which is 50%. A further USD 18m is pending approval, and USD 30m must stay in reserve.\n\n## Full explanation\n\n**Upstream contingency pool**\n\n| Measure | USD m | Source |\n|---|---|---|\n| Approved for the year | 120 | fpa_store.contingency_pool (approved_usd_m) |\n| Used | 60 | fpa_store.contingency_pool (used_usd_m) |\n| Pending requests (not yet approved) | 18 | fpa_store.contingency_pool (pending_usd_m) |\n| Minimum reserve | 30 | fpa_store.contingency_pool (minimum_reserve_usd_m) |\n\n**What it means**\n- The remaining approved balance is USD 60m (120 less 60), which is double the USD 30m minimum reserve.\n- If the USD 18m pending were approved and then used, usage would reach USD 78m. That would leave USD 42m of approved contingency, still above the reserve.\n- This is the pool total. The table does not show which projects or budget lines drew on it.\n\n**Comparison with other entities**\n\n```chart\n{\"type\": \"bar\", \"title\": \"Contingency used by entity (USD m)\", \"x\": {\"key\": \"entity\"}, \"series\": [{\"key\": \"used\", \"label\": \"Used, USD m\", \"color\": \"blue\"}], \"data\": [{\"entity\": \"up\", \"used\": 60}, {\"entity\": \"dn\", \"used\": 16}, {\"entity\": \"mc\", \"used\": 8}]}\n```\n\nSource: fpa_store.contingency_pool (used_usd_m). Entity codes are up, dn and mc as stored in the table.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 5,
+        "error": null,
+        "ms": 20986,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D22",
+      "group": "budget",
+      "question": "What is the total of pending contingency requests across the entities?",
+      "expected": [
+        24.0
+      ],
+      "chat": {
+        "answer": "Total pending contingency requests across the entities come to $24.00.\n \n How: This adds up the pending contingency (requested but not yet approved, in millions of US dollars) across all legal entities.\n\nTools used: Data",
+        "sql": "SELECT SUM(cp.pending_usd_m) AS total_pending_contingency_usd_m\nFROM corvane_energy_group.fpa_store.contingency_pool AS cp;",
+        "error": null,
+        "ms": 22471,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "<invoke name:look_up_definitions\">\n</invoke>\n\n\n\n<invoke name:look_up_definitions\n<parameter name=\"query\">Contingency Pool table schema entity_id pending_usd_m</parameter>\n</invoke>",
+        "pending": null,
+        "tools_used": [
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "ontology.search"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 4323,
+        "grade": "fail",
+        "why": "expected 24.00"
+      }
+    },
+    {
+      "id": "D23",
+      "group": "budget",
+      "question": "How many budget change requests are there in total?",
+      "expected": [
+        6
+      ],
+      "chat": {
+        "answer": "There are 6 budget change requests in total.\n \n How: There are 6 budget change requests in total, if the table matches its description.\n\nTools used: Data",
+        "sql": "SELECT COUNT(request_id) AS total_budget_change_requests FROM corvane_energy_group.fpa_store.budget_change_request",
+        "error": null,
+        "ms": 20045,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: There are **6 budget change requests** in total, counted from the table `fpa_store.budget_change_request` (one row per request, identified by request_id). This matches the data catalogue, which describes the table as holding 6 rows.\n\n## Full explanation\n\n| Measure | Value | Source |\n|---|---|---|\n| Total budget change requests | 6 | `fpa_store.budget_change_request` (COUNT of rows) |\n\n- The table holds in-year budget transfers, contingency releases and revisions, and comes from the FP&A team's working store.\n- The count includes every status (Pending, Returned, Approved), because I applied no filter.\n\nI can break this down by type, status or approver if that would help.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 6,
+        "error": null,
+        "ms": 22192,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D24",
+      "group": "budget",
+      "question": "What is the total open value of open procurement commitments?",
+      "expected": [
+        787.059
+      ],
+      "chat": {
+        "answer": "This sums the open value, in millions of US dollars, across procurement commitment documents that are still open. It uses the Open Value and Document Status columns of the commitment documents table. Documents flagged as duplicates are excluded, since they are kept for audit only. The result is a single total. I recommend a breakdown by budget code or vendor to see where the open exposure is concentrated.\n\nTools used: Data",
+        "sql": "SELECT COALESCE(SUM(cd.open_value_usd_m), 0) AS total_open_value_usd_m\nFROM corvane_energy_group.proc.commitment_document AS cd\nWHERE cd.document_status = 'open'\n  AND (cd.is_duplicate = FALSE OR cd.is_duplicate IS NULL)",
+        "error": null,
+        "ms": 29600,
+        "grade": "fail",
+        "why": "expected 787.06"
+      },
+      "cos": {
+        "answer": "Executive summary: Open procurement commitments total **USD 787.059 m** across 167 open documents, based on `proc.commitment_document` (column `open_value_usd_m`, status = open). Purchase orders are the largest part at USD 390.8 m, followed by purchase requisitions at USD 287.317 m.\n\n## Full explanation\n\n**Open value by document type** (source: `proc.commitment_document`, `document_status` = open)\n\n| Document type | Open documents | Open value (USD m) |\n|---|---|---|\n| Purchase order | 66 | 390.8 |\n| Purchase requisition | 56 | 287.317 |\n| Release order | 24 | 65.742 |\n| Contract | 21 | 43.2 |\n| **Total** | **167** | **787.059** |\n\n```chart\n{\"type\": \"bar\", \"title\": \"Open commitment value by document type (USD m)\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"value\", \"label\": \"Open value, USD m\", \"color\": \"blue\"}],\n \"data\": [{\"period\": \"Purchase order\", \"value\": 390.8}, {\"period\": \"Purchase requisition\", \"value\": 287.317}, {\"period\": \"Release order\", \"value\": 65.742}, {\"period\": \"Contract\", \"value\": 43.2}]}\n```\n\n**What it means**\n- Closed documents carry an open value of 0 (source: `proc.commitment_document`), so the total comes only from the 167 open documents.\n- The catalogue defines commitment documents as requisitions, purchase orders, release orders and contracts, so I included all four types. Requisitions are the least firm of these, so tell me if you want them excluded.\n- The figure is the whole table. I did not filter by entity, budget code or period.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 4,
+        "error": null,
+        "ms": 19026,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D25",
+      "group": "data",
+      "question": "How many vendors do we buy from?",
+      "expected": [
+        24
+      ],
+      "chat": {
+        "answer": "You buy from 24 vendors.\n \n How: This counts the distinct vendors that have at least one procurement commitment document (requisition, purchase order, release order or contract).\n\nTools used: Data",
+        "sql": "SELECT COUNT(DISTINCT v.vendor_id) AS vendor_count\nFROM corvane_energy_group.proc.vendor AS v\nINNER JOIN corvane_energy_group.proc.commitment_document AS cd ON cd.vendor_id = v.vendor_id\nWHERE cd.is_duplicate = FALSE;",
+        "error": null,
+        "ms": 22458,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: Corvane buys from 24 vendors. This is a distinct count of vendor_id in the procurement vendor table (proc.vendor, database corvane_procurement), and it matches the 24 rows described for the Vendor table in the data catalogue.\n\n## Full explanation\n\n| Measure | Value | Source |\n|---|---|---|\n| Distinct vendors (vendor_id) | 24 | corvane_procurement, proc.vendor |\n\n**What it means**\n- This counts every vendor registered in the procurement system. It does not tell you how many of them currently have active commitments or postings. If you want only vendors with open purchase orders or spend in a given period, I can narrow it using the commitment documents table (proc.commitment_document).\n- The catalogue notes that this is synthetic demo data.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 9327,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D26",
+      "group": "budget",
+      "question": "How many procurement documents are flagged as duplicates?",
+      "expected": [
+        3
+      ],
+      "chat": {
+        "answer": "I can't give you that number here, since I have no access to Corvane Energy Group's data in this answer, and I won't guess at a figure.\n\nTo get it read from the data, ask something like: \"How many procurement documents are flagged as duplicates?\" You can also ask for it broken down, for example \"number of procurement documents flagged as duplicates per month in 2026\" or \"per supplier\".\n\nIf you're unsure which column marks a duplicate, the Data section lists the tables and columns with their business definitions.\n\nTools used: Documents \u2014 nothing found",
+        "sql": null,
+        "error": null,
+        "ms": 2898,
+        "grade": "fail",
+        "why": "expected 3.00"
+      },
+      "cos": {
+        "answer": "Executive summary: I can't give you the number of flagged duplicates yet. The query that would count them was denied by the data service with \"data.sql_read denied: the user's message is not a question about the data\". I have not estimated or worked around the count.\n\n## Full explanation\n\n**What I found**\n- The duplicate flag is the column `is_duplicate` (\"Is Duplicate\") on the Commitment Document table, `corvane_procurement.proc.commitment_document`. The catalogue describes it as \"Whether the document is a flagged duplicate, kept for audit and left out of committed totals. It is stored as a yes/no flag; an empty value means it is not known, not zero.\"\n- The catalogue says the table holds 1,478 procurement documents in this demo. That is the total number of documents, not the number of duplicates.\n- The catalogue's only sample value for the flag is False, which tells me nothing about how many documents are True.\n\n**What is missing**\n- The count of documents where `is_duplicate` is true, and how many have an unknown (empty) flag. I only know how to get these from the denied query.\n\n**Next steps**\n- You can re-send the question as a direct data request, for example \"Count the documents in the commitment document table where the duplicate flag is true\", and I will run the query again.\n- If the denial repeats, the data access permission (`data.sql_read`) for your account may need to be checked by an administrator.\n- Separately, the Flagged Posting table is a different set: it holds postings flagged as possible misclassifications, duplicates or anomalies. I would not use it to answer this question.",
+        "pending": null,
+        "tools_used": [
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 11898,
+        "grade": "fail",
+        "why": "expected 3.00"
+      }
+    },
+    {
+      "id": "D27",
+      "group": "data",
+      "question": "How many operating events had a bad effect?",
+      "expected": [
+        6
+      ],
+      "chat": {
+        "answer": "6 operating events had a bad effect.\n \n How: This counts the operating events that were reported with a bad tone.\n\nTools used: Data",
+        "sql": "SELECT COUNT(*) AS bad_event_count\nFROM corvane_energy_group.ops.operating_event AS oe\nWHERE oe.event_tone = 'bad'",
+        "error": null,
+        "ms": 19930,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: 6 of the 22 operating events are tagged as having a bad effect (event_tone = \"bad\"). The other 16 are 12 neutral and 4 good.\n\n## Full explanation\n\nSource: `ops.operating_event` (corvane_ops_historian), column `event_tone`, counted by tone.\n\n| Event tone | Number of events |\n|---|---|\n| neutral | 12 |\n| bad | 6 |\n| good | 4 |\n\nThe total of 22 matches the row count in the table's definition.\n\n\"Bad effect\" here means the tone recorded by operations, not a figure I derived. I did not look at the lost volume of these events. I can list the 6 bad events with their dates, assets and lost volumes if that would help.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 7093,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    }
+  ]
+}

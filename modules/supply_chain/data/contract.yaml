@@ -1,0 +1,122 @@
+# The data the Supply chain module reads. An organisation's binding provides each entity as a SQL CTE with at least
+# these columns; the module's dashboards read nothing else. Column meanings are read from the column names
+# (Azirra's warehouse carries no column comments); refine them when the module is reworked.
+entities:
+  facility:
+    description: Facility.
+    key: facility_id
+    columns:
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      facility_name:
+        type: text
+        meaning: Facility name
+      division_id:
+        type: text
+        meaning: Division (identifier)
+  procurement_order:
+    description: Procurement order.
+    key: po_id
+    columns:
+      po_id:
+        type: text
+        meaning: Po (identifier)
+      supplier_id:
+        type: text
+        meaning: Supplier (identifier)
+      order_date:
+        type: date
+        meaning: Order date
+      promised_date:
+        type: date
+        meaning: Promised date
+      delivered_date:
+        type: date
+        meaning: Delivered date
+      amount_usd:
+        type: money
+        meaning: Order amount in USD
+  supplier:
+    description: Supplier.
+    key: supplier_id
+    columns:
+      supplier_id:
+        type: text
+        meaning: Supplier (identifier)
+      supplier_name:
+        type: text
+        meaning: Supplier name
+  cargo:
+    description: Cargo.
+    key: cargo_id
+    columns:
+      cargo_id:
+        type: text
+        meaning: Cargo (identifier)
+      terminal_id:
+        type: text
+        meaning: Terminal (identifier)
+      loaded_date:
+        type: date
+        meaning: Loaded date
+      delay_days:
+        type: integer
+        meaning: Delay days
+  pipeline_segment:
+    description: Pipeline segment.
+    key: segment_id
+    columns:
+      segment_id:
+        type: text
+        meaning: Segment (identifier)
+      from_facility_id:
+        type: text
+        meaning: From facility (identifier)
+      to_facility_id:
+        type: text
+        meaning: To facility (identifier)
+  pipeline_transfer:
+    description: Pipeline transfer.
+    key: transfer_id
+    columns:
+      transfer_id:
+        type: text
+        meaning: Transfer (identifier)
+      segment_id:
+        type: text
+        meaning: Segment (identifier)
+      transfer_date:
+        type: date
+        meaning: Transfer date
+      shipped_bbl:
+        type: number
+        meaning: Shipped, barrels
+      received_bbl:
+        type: number
+        meaning: Received, barrels
+      measured_loss_bbl:
+        type: number
+        meaning: Measured loss, barrels
+  storage_inventory_daily:
+    description: Storage inventory daily.
+    columns:
+      facility_id:
+        type: text
+        meaning: Facility (identifier)
+      inventory_date:
+        type: date
+        meaning: Inventory date
+      closing_bbl:
+        type: number
+        meaning: Closing, barrels
+  division:
+    description: Division.
+    key: division_id
+    columns:
+      division_id:
+        type: text
+        meaning: Division (identifier)
+      division_name:
+        type: text
+        meaning: Division name

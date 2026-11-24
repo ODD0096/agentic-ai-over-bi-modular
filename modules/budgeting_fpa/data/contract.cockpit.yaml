@@ -1,0 +1,1041 @@
+# The data the FP&A cockpit reads (the 31 entities of the Corvane technical documentation, 17 Nov 2026, plus the
+# DoA matrix and the forecast engine's published model results). An organisation binds its own tables onto these
+# entities in data/bindings/<tenant>.yaml; the dashboards read nothing else.
+entities:
+  legal_entity:
+    description: A legal entity (business unit) of the group.
+    term: Legal Entity
+    key: entity_id
+    columns:
+      entity_id:
+        type: text
+        meaning: Entity (identifier)
+      entity_name:
+        type: text
+        meaning: Legal entity name
+      entity_short_name:
+        type: text
+        meaning: Short name shown on dashboards
+      segment:
+        type: text
+        meaning: Reporting segment
+  region:
+    description: A geographic operating region.
+    term: Operating Region
+    key: region_id
+    columns:
+      region_id:
+        type: text
+        meaning: Region (identifier)
+      region_name:
+        type: text
+        meaning: Region name
+  cost_centre:
+    description: 'A cost centre: an operation, plant, retail cluster or corporate function.'
+    term: Cost Centre
+    key: cost_centre_id
+    columns:
+      cost_centre_id:
+        type: text
+        meaning: Cost centre (identifier)
+      cost_centre_name:
+        type: text
+        meaning: Cost centre name
+      entity_id:
+        type: text
+        meaning: Legal entity
+      region_id:
+        type: text
+        meaning: Region
+      budget_code:
+        type: text
+        meaning: Budget code of its controllable spend
+      asset_id:
+        type: text
+        meaning: Producing asset it runs, if any
+  gl_account:
+    description: A general ledger account of the chart of accounts.
+    term: GL Account
+    key: account_id
+    columns:
+      account_id:
+        type: text
+        meaning: Account number
+      account_name:
+        type: text
+        meaning: Account name
+      account_class:
+        type: text
+        meaning: P&L line the account rolls up to
+      pl_sign:
+        type: number
+        meaning: +1 revenue, -1 cost
+      is_controllable:
+        type: boolean
+        meaning: Spend a budget owner controls
+  peer_company:
+    description: A peer company Corvane compares itself with (fictional), and the prefix of its documents.
+    term: Peer Company
+    key: company_id
+    columns:
+      company_id:
+        type: text
+        meaning: Peer (identifier)
+      company_name:
+        type: text
+        meaning: Peer name
+      profile:
+        type: text
+        meaning: Where it works and what kind of company it is
+      document_prefix:
+        type: text
+        meaning: Prefix of its documents in the peer-filings repository
+  peer_statement_line:
+    description: A line of a peer's interim financial statement, read from its PDF in the peer-filings repository.
+    term: Peer Financial Statement Line
+    key: company_id
+    columns:
+      company_id:
+        type: text
+        meaning: Peer
+      fiscal_quarter:
+        type: text
+        meaning: Quarter (YYYY-Qn)
+      statement:
+        type: text
+        meaning: Income statement, Balance sheet, Cash flow statement or Notes
+      line:
+        type: text
+        meaning: Statement line as the document names it
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m (a cost is negative)
+      document_id:
+        type: text
+        meaning: The PDF it was read from
+      page:
+        type: text
+        meaning: Page of the PDF
+      line_text:
+        type: text
+        meaning: The line exactly as printed (label, note, the quarter and a year earlier)
+  industry_benchmark:
+    description: An industry quartile per quarter, read from the analyst benchmark report in the peer-filings repository.
+    term: Industry Benchmark
+    key: metric
+    columns:
+      fiscal_quarter:
+        type: text
+        meaning: Quarter (YYYY-Qn)
+      metric:
+        type: text
+        meaning: Benchmark metric
+      unit:
+        type: text
+        meaning: Unit
+      p10:
+        type: number
+        meaning: Tenth percentile (the unfavourable end)
+      p25:
+        type: number
+        meaning: First quartile
+      median:
+        type: number
+        meaning: Median
+      p75:
+        type: number
+        meaning: Third quartile
+      p90:
+        type: number
+        meaning: Ninetieth percentile (the favourable end)
+      document_id:
+        type: text
+        meaning: The PDF it was read from
+      page:
+        type: text
+        meaning: Page of the PDF
+      line_text:
+        type: text
+        meaning: The line exactly as printed
+  below_ebitda:
+    description: The income statement below EBITDA, per legal entity and month (actuals).
+    term: Below EBITDA Line
+    key: entity_id
+    columns:
+      entity_id:
+        type: text
+        meaning: Legal entity
+      fiscal_period:
+        type: date
+        meaning: Fiscal month
+      pl_line:
+        type: text
+        meaning: Depreciation and amortisation, Finance costs or Income tax
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m (a cost is negative)
+  gl_line:
+    description: A posted general ledger line (actuals).
+    term: General Ledger Line
+    key: document_id
+    columns:
+      document_id:
+        type: text
+        meaning: Document number
+      posting_date:
+        type: date
+        meaning: Posting date
+      fiscal_period:
+        type: date
+        meaning: Fiscal period (month start)
+      account_id:
+        type: text
+        meaning: GL account
+      cost_centre_id:
+        type: text
+        meaning: Cost centre
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m, positive
+      pl_line:
+        type: text
+        meaning: P&L line
+      pl_amount_usd_m:
+        type: money
+        meaning: Amount with its P&L sign, USD m
+  plan_version:
+    description: 'A plan version: an approved budget or a latest estimate.'
+    term: Plan Version
+    key: version_id
+    columns:
+      version_id:
+        type: text
+        meaning: Version (identifier)
+      version_name:
+        type: text
+        meaning: Version name
+      version_type:
+        type: text
+        meaning: budget or latest_estimate
+      fiscal_year:
+        type: number
+        meaning: Fiscal year
+      status:
+        type: text
+        meaning: locked, published or working
+      status_date:
+        type: date
+        meaning: Date of the status
+  plan_line:
+    description: A planned amount of a version by month, account and cost centre.
+    term: Plan Line
+    key: version_id
+    columns:
+      version_id:
+        type: text
+        meaning: Plan version
+      fiscal_period:
+        type: date
+        meaning: Fiscal period (month start)
+      account_id:
+        type: text
+        meaning: GL account
+      cost_centre_id:
+        type: text
+        meaning: Cost centre
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m, positive
+      pl_line:
+        type: text
+        meaning: P&L line
+      pl_amount_usd_m:
+        type: money
+        meaning: Amount with its P&L sign, USD m
+      version_type:
+        type: text
+        meaning: budget or latest_estimate
+      version_status:
+        type: text
+        meaning: locked, published or working
+  budget_code:
+    description: 'A budget code: a controllable opex budget or a capex AFE.'
+    term: Budget Code
+    key: budget_code
+    columns:
+      budget_code:
+        type: text
+        meaning: Budget code
+      budget_code_name:
+        type: text
+        meaning: Budget code name
+      entity_id:
+        type: text
+        meaning: Legal entity
+      region_id:
+        type: text
+        meaning: Region
+      spend_type:
+        type: text
+        meaning: Opex or Capex
+      approved_budget_usd_m:
+        type: money
+        meaning: Approved FY budget, USD m
+      budget_owner:
+        type: text
+        meaning: The role that answers for the code's spend (budget owner)
+  commitment_document:
+    description: A procurement document that commits budget.
+    term: Commitment Document
+    key: document_no
+    columns:
+      document_no:
+        type: text
+        meaning: Document number
+      document_prefix:
+        type: text
+        meaning: PR, PO, RO or CO
+      document_type:
+        type: text
+        meaning: Document type
+      budget_code:
+        type: text
+        meaning: Budget code charged
+      vendor_id:
+        type: text
+        meaning: Vendor
+      document_date:
+        type: date
+        meaning: Document date
+      document_value_usd_m:
+        type: money
+        meaning: Document value, USD m
+      open_value_usd_m:
+        type: money
+        meaning: Open value, USD m
+      document_status:
+        type: text
+        meaning: open or closed
+      is_duplicate:
+        type: boolean
+        meaning: Flagged as a duplicate
+  vendor:
+    description: A supplier.
+    term: Vendor
+    key: vendor_id
+    columns:
+      vendor_id:
+        type: text
+        meaning: Vendor (identifier)
+      vendor_name:
+        type: text
+        meaning: Vendor name
+  afe:
+    description: An authorisation for expenditure (capital project).
+    term: Capital Project AFE
+    key: afe_id
+    columns:
+      afe_id:
+        type: text
+        meaning: AFE number
+      afe_name:
+        type: text
+        meaning: Project name
+      entity_id:
+        type: text
+        meaning: Legal entity
+      region_id:
+        type: text
+        meaning: Region
+      project_phase:
+        type: text
+        meaning: Design or Execution
+      approved_budget_usd_m:
+        type: money
+        meaning: Approved budget, USD m
+      physical_progress_pct:
+        type: number
+        meaning: Physical progress, %
+      planned_start:
+        type: date
+        meaning: The project's first month (a project runs over its own window, not the calendar year)
+      planned_end:
+        type: date
+        meaning: The project's last month
+  afe_cost_monthly:
+    description: AFE cost by month.
+    term: AFE Monthly Cost
+    key: afe_id
+    columns:
+      afe_id:
+        type: text
+        meaning: AFE
+      fiscal_period:
+        type: date
+        meaning: Fiscal period
+      actual_usd_m:
+        type: money
+        meaning: Actual cost in the month, USD m
+      actual_to_date_usd_m:
+        type: money
+        meaning: Actual cost to date, USD m
+      committed_usd_m:
+        type: money
+        meaning: Open commitments, USD m
+      planned_to_date_usd_m:
+        type: money
+        meaning: Planned cost to date, USD m
+  capex_monthly:
+    description: Capital expenditure by entity and month.
+    term: Capital Expenditure Plan
+    key: entity_id
+    columns:
+      entity_id:
+        type: text
+        meaning: Legal entity
+      fiscal_period:
+        type: date
+        meaning: Fiscal period
+      budget_usd_m:
+        type: money
+        meaning: Budget, USD m
+      actual_usd_m:
+        type: money
+        meaning: Actual, USD m
+      latest_estimate_usd_m:
+        type: money
+        meaning: Latest estimate, USD m
+  cost_move:
+    description: A cost moved between capital projects.
+    term: Project Cost Move
+    key: release_order_no
+    columns:
+      release_order_no:
+        type: text
+        meaning: Release order
+      from_afe_id:
+        type: text
+        meaning: From AFE
+      to_afe_id:
+        type: text
+        meaning: To AFE
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m
+      match_basis:
+        type: text
+        meaning: How the move was matched
+      match_confidence:
+        type: number
+        meaning: Match confidence 0-1
+      entity_id:
+        type: text
+        meaning: Legal entity
+      moved_on:
+        type: date
+        meaning: Date of the move
+  asset:
+    description: A field, plant, retail cluster or pipeline.
+    term: Producing Asset
+    key: asset_id
+    columns:
+      asset_id:
+        type: text
+        meaning: Asset (identifier)
+      asset_name:
+        type: text
+        meaning: Asset name
+      entity_id:
+        type: text
+        meaning: Legal entity
+      region_id:
+        type: text
+        meaning: Region
+      volume_unit:
+        type: text
+        meaning: Unit of its volume
+      asset_type:
+        type: text
+        meaning: field, refinery, retail, gas_plant or pipeline
+  production_monthly:
+    description: Monthly average production or throughput against plan.
+    term: Production Volume
+    key: asset_id
+    columns:
+      asset_id:
+        type: text
+        meaning: Asset
+      fiscal_period:
+        type: date
+        meaning: Fiscal period
+      plan_volume:
+        type: number
+        meaning: Planned volume
+      actual_volume:
+        type: number
+        meaning: Actual volume
+  operating_event:
+    description: A shutdown, slowdown or other operating event.
+    term: Operating Event
+    key: event_id
+    columns:
+      event_id:
+        type: text
+        meaning: Event (identifier)
+      asset_id:
+        type: text
+        meaning: Asset
+      started_at:
+        type: timestamp
+        meaning: Start
+      ended_at:
+        type: timestamp
+        meaning: End
+      event_description:
+        type: text
+        meaning: What happened
+      lost_volume:
+        type: number
+        meaning: Volume lost
+      event_tone:
+        type: text
+        meaning: bad, good or neutral
+  market_price:
+    description: Monthly benchmark prices against the price deck.
+    term: Market Price
+    key: price_month
+    columns:
+      price_month:
+        type: date
+        meaning: Month
+      brent_usd_bbl:
+        type: number
+        meaning: Brent average, USD/bbl
+      price_deck_brent_usd_bbl:
+        type: number
+        meaning: Price deck Brent, USD/bbl
+      crack_321_usd_bbl:
+        type: number
+        meaning: 3-2-1 crack spread, USD/bbl
+      plan_crack_321_usd_bbl:
+        type: number
+        meaning: Planned crack spread, USD/bbl
+      gas_price_usd_mmbtu:
+        type: number
+        meaning: Gas price, USD/MMBtu
+      plan_gas_price_usd_mmbtu:
+        type: number
+        meaning: Planned gas price, USD/MMBtu
+  fx_rate:
+    description: Monthly FX rates against the budget rate.
+    term: FX Rate
+    key: rate_month
+    columns:
+      rate_month:
+        type: date
+        meaning: Month
+      currency_pair:
+        type: text
+        meaning: Currency pair
+      budget_rate:
+        type: number
+        meaning: Budget rate
+      actual_average_rate:
+        type: number
+        meaning: Actual average rate
+  headcount:
+    description: Headcount and payroll by cost centre and month.
+    term: Headcount
+    key: cost_centre_id
+    columns:
+      cost_centre_id:
+        type: text
+        meaning: Cost centre
+      headcount_month:
+        type: date
+        meaning: Month
+      fte:
+        type: number
+        meaning: Full-time equivalents
+      payroll_usd_m:
+        type: money
+        meaning: Payroll, USD m
+  change_request:
+    description: An in-year budget transfer, contingency release or revision.
+    term: Budget Change Request
+    key: request_id
+    columns:
+      request_id:
+        type: text
+        meaning: Request (identifier)
+      request_type:
+        type: text
+        meaning: Transfer, Contingency or Revision
+      entity_id:
+        type: text
+        meaning: Legal entity
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m
+      from_line:
+        type: text
+        meaning: From
+      to_line:
+        type: text
+        meaning: To
+      approval_route:
+        type: text
+        meaning: Approver per the DoA
+      request_status:
+        type: text
+        meaning: Status
+      submitted_on:
+        type: date
+        meaning: Submitted
+  contingency_pool:
+    description: A contingency pool per entity.
+    term: Contingency Pool
+    key: entity_id
+    columns:
+      entity_id:
+        type: text
+        meaning: Legal entity
+      approved_usd_m:
+        type: money
+        meaning: Approved, USD m
+      used_usd_m:
+        type: money
+        meaning: Used, USD m
+      pending_usd_m:
+        type: money
+        meaning: Pending requests, USD m
+      minimum_reserve_usd_m:
+        type: money
+        meaning: Minimum reserve, USD m
+  flagged_posting:
+    description: A posting flagged as a possible misclassification, duplicate or anomaly.
+    term: Flagged Posting
+    key: flag_id
+    columns:
+      flag_id:
+        type: text
+        meaning: Flag (identifier)
+      entity_id:
+        type: text
+        meaning: Legal entity
+      flag_description:
+        type: text
+        meaning: What was flagged
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m
+      risk_score:
+        type: number
+        meaning: Risk score 0-1
+      suggested_action:
+        type: text
+        meaning: Suggested action
+      flag_status:
+        type: text
+        meaning: Open or Resolved
+      resolution:
+        type: text
+        meaning: How a person settled the suggested fix (Suggestion accepted or Overridden)
+      resolved_by:
+        type: text
+        meaning: Who settled it
+      resolution_reason:
+        type: text
+        meaning: The reason given for an override
+      resolved_on:
+        type: date
+        meaning: When it was settled
+  variance_commentary:
+    description: A material variance and its commentary.
+    term: Variance Commentary
+    key: variance_no
+    columns:
+      variance_no:
+        type: number
+        meaning: Variance number
+      entity_id:
+        type: text
+        meaning: Legal entity
+      variance_line:
+        type: text
+        meaning: Variance
+      pl_line:
+        type: text
+        meaning: The P&L line it explains (the drivers of a line add up to its variance)
+      amount_usd_m:
+        type: money
+        meaning: Amount, USD m
+      risk_score:
+        type: number
+        meaning: Risk score 0-1
+      owner_name:
+        type: text
+        meaning: Owner
+      commentary_status:
+        type: text
+        meaning: Status
+      commentary_text:
+        type: text
+        meaning: Commentary
+      fiscal_period:
+        type: date
+        meaning: Fiscal period
+  process_task:
+    description: A step of an FP&A process.
+    term: Process Task
+    key: project_id
+    columns:
+      project_id:
+        type: text
+        meaning: Process instance
+      workflow_id:
+        type: text
+        meaning: Workflow
+      project_name:
+        type: text
+        meaning: Process name
+      step_id:
+        type: text
+        meaning: Step
+      owner_role:
+        type: text
+        meaning: Owner role
+      task_status:
+        type: text
+        meaning: Status
+      started_on:
+        type: date
+        meaning: Started
+      completed_on:
+        type: date
+        meaning: Completed
+      due_on:
+        type: date
+        meaning: Due
+      blocker:
+        type: text
+        meaning: What blocks it
+  data_load:
+    description: A load from a source system.
+    term: Data Load
+    key: load_id
+    columns:
+      load_id:
+        type: text
+        meaning: Load (identifier)
+      source_system:
+        type: text
+        meaning: Source system
+      started_at:
+        type: timestamp
+        meaning: Started
+      load_status:
+        type: text
+        meaning: Succeeded or Failed
+      records_loaded:
+        type: number
+        meaning: Records loaded
+      error_message:
+        type: text
+        meaning: Error
+  mapping_rule:
+    description: A rule mapping source records onto the planning model.
+    term: Mapping Rule
+    key: rule_id
+    columns:
+      rule_id:
+        type: text
+        meaning: Rule (identifier)
+      source_system:
+        type: text
+        meaning: Source system
+      rule_name:
+        type: text
+        meaning: Rule
+      mapped_records:
+        type: number
+        meaning: Mapped records
+      unmapped_records:
+        type: number
+        meaning: Unmapped records
+      rule_status:
+        type: text
+        meaning: Status
+  forecast_series:
+    description: A figure the FP&A tool asks the forecast engine to forecast.
+    term: Forecast Series
+    key: prediction
+    columns:
+      prediction:
+        type: text
+        meaning: Prediction name
+      entity_id:
+        type: text
+        meaning: Legal entity, empty for the group
+      measure:
+        type: text
+        meaning: ebitda, revenue or production
+      series_table:
+        type: text
+        meaning: Monthly series the engine trains on
+      value_column:
+        type: text
+        meaning: Its value column
+      unit:
+        type: text
+        meaning: Unit
+  forecast_driver:
+    description: A driver a prediction's model may use.
+    term: Forecast Driver
+    key: prediction
+    columns:
+      prediction:
+        type: text
+        meaning: Prediction name
+      driver_label:
+        type: text
+        meaning: Driver name
+      driver_table:
+        type: text
+        meaning: Monthly series table
+      date_column:
+        type: text
+        meaning: Its month column
+      value_column:
+        type: text
+        meaning: Its value column
+      aggregation:
+        type: text
+        meaning: avg or sum per month
+  cost_index:
+    description: Monthly cost indices against plan.
+    term: Cost Index
+    key: index_month
+    columns:
+      index_month:
+        type: date
+        meaning: Month
+      cost_inflation_index:
+        type: number
+        meaning: Cost inflation index
+      plan_cost_inflation_index:
+        type: number
+        meaning: Planned cost inflation index
+      rig_services_index:
+        type: number
+        meaning: Rig services index
+      steel_index:
+        type: number
+        meaning: Steel index
+  approved_forecast:
+    description: A published forecast value for one target month.
+    term: Approved Forecast
+    key: forecast_run_id
+    columns:
+      forecast_run_id:
+        type: number
+        meaning: Forecast run
+      prediction:
+        type: text
+        meaning: Prediction
+      model_version:
+        type: text
+        meaning: Model version
+      prediction_as_of:
+        type: date
+        meaning: Information cut-off
+      target_date:
+        type: date
+        meaning: Target month end
+      scenario:
+        type: text
+        meaning: Scenario
+      predicted_value:
+        type: number
+        meaning: Forecast value
+      lower_80:
+        type: number
+        meaning: Lower 80% bound
+      upper_80:
+        type: number
+        meaning: Upper 80% bound
+      unit:
+        type: text
+        meaning: Unit
+      authorized_by:
+        type: text
+        meaning: Approver
+      published_at:
+        type: timestamp
+        meaning: Published
+  doa_rule:
+    description: Approver by change type and amount band.
+    term: DoA Rule
+    key: change_type
+    columns:
+      change_type:
+        type: text
+        meaning: Change type
+      band:
+        type: text
+        meaning: Amount band
+      approver_role:
+        type: text
+        meaning: Approver role
+  model_candidate:
+    description: One engine's back-test result for one prediction; one candidate is promoted.
+    term: Forecast Model Candidate
+    key: prediction
+    columns:
+      prediction:
+        type: text
+        meaning: Prediction
+      engine:
+        type: text
+        meaning: Engine
+      model_version:
+        type: text
+        meaning: Model version
+      promoted:
+        type: boolean
+        meaning: The promoted model
+      accuracy_pct:
+        type: number
+        meaning: "Accuracy, % (100 \u2212 WAPE)"
+      rmse_pct:
+        type: number
+        meaning: RMSE as % of the mean
+      wape_pct:
+        type: number
+        meaning: WAPE, %
+      n_origins:
+        type: number
+        meaning: Back-test origins
+      run_at:
+        type: timestamp
+        meaning: Run
+  backtest_origin:
+    description: The error of one candidate at one rolling back-test origin.
+    term: Back-test Origin
+    key: prediction
+    columns:
+      prediction:
+        type: text
+        meaning: Prediction
+      engine:
+        type: text
+        meaning: Engine
+      promoted:
+        type: boolean
+        meaning: The promoted model
+      origin_month:
+        type: date
+        meaning: Origin month
+      wape_pct:
+        type: number
+        meaning: WAPE at this origin, %
+  driver_sensitivity:
+    description: "The approved driver model's response to \xB11 standard deviation of one driver over the open months."
+    term: Driver Sensitivity
+    key: prediction
+    columns:
+      prediction:
+        type: text
+        meaning: Prediction
+      driver_label:
+        type: text
+        meaning: Driver
+      unit:
+        type: text
+        meaning: Driver unit
+      sd:
+        type: number
+        meaning: One standard deviation
+      latest:
+        type: number
+        meaning: Latest value
+      effect_plus_1sd:
+        type: number
+        meaning: Effect of +1 sd, USD m
+      effect_minus_1sd:
+        type: number
+        meaning: "Effect of \u22121 sd, USD m"
+  price_case:
+    description: Full-year EBITDA at one Brent price, from the approved driver model.
+    term: Price Case
+    key: case_label
+    columns:
+      case_label:
+        type: text
+        meaning: Case
+      brent_usd_bbl:
+        type: number
+        meaning: Brent, USD/bbl
+      ebitda_fy_usd_m:
+        type: number
+        meaning: FY EBITDA, USD m
+      vs_base_usd_m:
+        type: number
+        meaning: vs base, USD m
+  scenario_preset:
+    description: A named what-if scenario of the FP&A team, one row per driver it moves (a planning assumption, not a forecast).
+    term: Scenario Preset
+    key: preset_id
+    columns:
+      preset_id:
+        type: text
+        meaning: Scenario (identifier)
+      driver_label:
+        type: text
+        meaning: Driver it moves
+      preset_name:
+        type: text
+        meaning: Scenario name
+      description:
+        type: text
+        meaning: What the scenario assumes
+      change_pct:
+        type: number
+        meaning: Change of the driver, % of its latest month
+      sort_order:
+        type: number
+        meaning: Order shown
+      owner_name:
+        type: text
+        meaning: Who keeps the scenario
+  metric_series:
+    description: The monthly history of each forecast metric, as the forecast engine reads it (one row per metric and month).
+    term: Metric Series
+    key: prediction
+    columns:
+      prediction:
+        type: text
+        meaning: Forecast metric
+      period_month:
+        type: date
+        meaning: Month
+      value:
+        type: number
+        meaning: Value in the metric's unit
+      unit:
+        type: text
+        meaning: Unit
+  driver_series:
+    description: The monthly history of each forecast driver (market prices, cost indices, volumes, FX), one row per driver and month.
+    term: Driver Series
+    key: driver_label
+    columns:
+      driver_label:
+        type: text
+        meaning: Driver
+      period_month:
+        type: date
+        meaning: Month
+      value:
+        type: number
+        meaning: Value in the driver's unit

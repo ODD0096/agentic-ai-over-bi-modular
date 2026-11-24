@@ -1,0 +1,158 @@
+/* The Chief of Staff's question and its steps (owner, 19 Nov 2026, from two reference cards): a question card with
+   numbered choices, "Something else…" and keyboard hints, in the accent; and a "Working" card with one row per step,
+   its state as an icon and its time on the right. Both in the glass of the design system. */
+
+.card {
+	position: relative;
+	overflow: hidden;
+	border-radius: 20px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.6));
+	border: 1px solid rgba(20, 20, 30, 0.08);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 18px 40px -28px rgba(20, 20, 40, 0.35);
+	backdrop-filter: blur(20px) saturate(1.5);
+	-webkit-backdrop-filter: blur(20px) saturate(1.5);
+}
+:global([data-theme='dark']) .card {
+	background: linear-gradient(180deg, rgba(30, 31, 36, 0.86), rgba(20, 21, 25, 0.8));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.05),
+		0 18px 40px -28px rgba(0, 0, 0, 0.7);
+}
+.rows > * + * {
+	border-top: 1px solid rgba(20, 20, 30, 0.07);
+}
+:global([data-theme='dark']) .rows > * + * {
+	border-top-color: rgba(255, 255, 255, 0.07);
+}
+.head {
+	border-bottom: 1px solid rgba(20, 20, 30, 0.07);
+}
+:global([data-theme='dark']) .head {
+	border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+/* the question: the accent border and a warm glow behind its header */
+.question {
+	border-color: rgba(242, 200, 29, 0.7);
+}
+:global([data-theme='dark']) .question {
+	border-color: rgba(242, 200, 29, 0.55);
+}
+.question .head {
+	background: linear-gradient(180deg, rgba(242, 200, 29, 0.16), rgba(242, 200, 29, 0.04));
+}
+.choice {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 20px;
+	text-align: left;
+	transition: background-color 0.18s ease;
+}
+.choice:hover,
+.active {
+	background: rgba(242, 200, 29, 0.1);
+}
+.key {
+	display: inline-flex;
+	height: 30px;
+	width: 30px;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	border-radius: 9px;
+	font-size: 13px;
+	background: rgba(20, 20, 30, 0.06);
+	color: var(--ff-fg-muted);
+}
+:global([data-theme='dark']) .key {
+	background: rgba(255, 255, 255, 0.07);
+}
+.active .key {
+	background: #f2c81d;
+	color: #1a1a1a;
+}
+.arrow {
+	margin-left: auto;
+	color: var(--ff-fg-muted);
+	opacity: 0.5;
+	transition:
+		transform 0.2s ease,
+		opacity 0.2s ease;
+}
+.choice:hover .arrow,
+.active .arrow {
+	opacity: 1;
+	transform: translateX(3px);
+}
+.kbd {
+	display: inline-flex;
+	min-width: 26px;
+	height: 26px;
+	align-items: center;
+	justify-content: center;
+	padding: 0 7px;
+	border-radius: 7px;
+	border: 1px solid rgba(20, 20, 30, 0.14);
+	font-size: 12px;
+	color: var(--ff-fg);
+}
+:global([data-theme='dark']) .kbd {
+	border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* the steps: one row each, its state as an icon, its time on the right */
+.step {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 20px;
+	text-align: left;
+	font-size: 14px;
+}
+.done {
+	color: #17b08a;
+}
+.running {
+	color: #f2c81d;
+	animation: spin 1s linear infinite;
+}
+.waiting {
+	color: var(--ff-fg-muted);
+}
+.skipped {
+	color: var(--ff-fg-muted);
+	opacity: 0.6;
+}
+.failed {
+	color: #e5484d;
+}
+.pill {
+	border-radius: 999px;
+	padding: 4px 12px;
+	font-size: 12px;
+	background: rgba(20, 20, 30, 0.06);
+	color: var(--ff-fg-muted);
+}
+:global([data-theme='dark']) .pill {
+	background: rgba(255, 255, 255, 0.07);
+}
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.running {
+		animation: none;
+	}
+	.choice,
+	.arrow {
+		transition: none;
+	}
+}

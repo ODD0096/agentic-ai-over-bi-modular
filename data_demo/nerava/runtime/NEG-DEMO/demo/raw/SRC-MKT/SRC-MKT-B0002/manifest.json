@@ -1,0 +1,38 @@
+{
+  "batch_id": "SRC-MKT-B0002",
+  "checksum": "9ff62c7a6fa706b0e5fc2a569a3ad62598baa58e876fc3acf24169837570eb05",
+  "effective_period": null,
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [
+    {
+      "path": "daily/2026-10/mkt_2026-10_v2.json",
+      "sha256": "3f5a72e3a8d48bda790649c11933841e42265251b77695cf4b76c419657d1b30"
+    },
+    {
+      "path": "daily/2026-11/mkt_2026-11_v2.json",
+      "sha256": "55f539591af4d53d4824ff0e0f32441636e79a4d21b4eedbfd90120d2498a3e4"
+    }
+  ],
+  "high_water_mark": "2026-11-13T05:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "cpi": 5,
+    "fx_rate": 155,
+    "market_price": 217,
+    "osp_adjustment": 5,
+    "rate_curve": 7
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-MKT",
+  "status": "committed",
+  "table_hwm": {},
+  "tables": {
+    "cpi": "f36a2bdcc177ca41f54e373024b84c570d53d109ab54bc16799bf14852d31d3d",
+    "fx_rate": "478118b86cf96b58ae08b05ecd0b0fb06c9337631811384815bb21c9ba4e5f8b",
+    "market_price": "86c2eabd7d210109efcc7b1a2f651d5c5d6c6aefececbd586be97f3cc25ec152",
+    "osp_adjustment": "e99ee3b84720098456efd40ed890e2e574ba086e51d8d22a1f36f625c2c73273",
+    "rate_curve": "8e21dddd42348e8ba9c3d492ca2af831aad0dccdacef7cf4eb03db6e6694ec57"
+  }
+}

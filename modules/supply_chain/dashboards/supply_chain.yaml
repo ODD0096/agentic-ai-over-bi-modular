@@ -1,0 +1,99 @@
+# Supply chain: tiles on the Supply chain module's contract (moved from Azirra's pack, 8 Nov 2026).
+id: supply-chain
+title: Supply chain
+tiles:
+- id: kpis
+  type: kpis
+  cards:
+  - Supplier on time
+  - Average cargo delay
+  metrics:
+  - inventory
+  - pipeline_loss
+  sql: |
+    WITH cg AS (SELECT g.* FROM cargo g JOIN facility fa ON fa.facility_id = g.terminal_id
+                WHERE (:division = 'all' OR fa.division_id = :division) AND g.loaded_date BETWEEN :prev_start AND :cur_end),
+    pt AS (SELECT t.* FROM pipeline_transfer t JOIN pipeline_segment s USING (segment_id) JOIN facility fa ON fa.facility_id = s.to_facility_id
+           WHERE (:division = 'all' OR fa.division_id = :division) AND t.transfer_date BETWEEN :prev_start AND :cur_end),
+    po AS (SELECT * FROM procurement_order WHERE order_date BETWEEN :prev_start AND :cur_end AND delivered_date IS NOT NULL)
+    SELECT 'Cargoes lifted' AS label, count(*) FILTER (WHERE loaded_date >= :cur_start) AS value, count(*) FILTER (WHERE loaded_date <= :prev_end) AS prev, 'cargoes' AS unit, 'number' AS format, 'up' AS better, NULL AS metric_id, 'loaded at the terminals' AS how FROM cg
+    UNION ALL SELECT 'Average cargo delay', avg(delay_days) FILTER (WHERE loaded_date >= :cur_start), avg(delay_days) FILTER (WHERE loaded_date <= :prev_end), 'days', 'number1', 'down', NULL, 'loaded − scheduled date' FROM cg
+    UNION ALL SELECT 'Crude in tanks', {{metric:inventory}}, {{metric_prev:inventory}}, 'bbl', 'number', 'flat', 'inventory', 'closing stock, last day'
+    UNION ALL SELECT 'Pipeline loss', sum(measured_loss_bbl) FILTER (WHERE transfer_date >= :cur_start) / nullif(sum(shipped_bbl) FILTER (WHERE transfer_date >= :cur_start), 0),
+           sum(measured_loss_bbl) FILTER (WHERE transfer_date <= :prev_end) / nullif(sum(shipped_bbl) FILTER (WHERE transfer_date <= :prev_end), 0), '%', 'pct2', 'down', 'pipeline_loss', 'measured loss ÷ shipped' FROM pt
+    UNION ALL SELECT 'Supplier on time', avg(CASE WHEN delivered_date <= promised_date THEN 1.0 ELSE 0 END) FILTER (WHERE order_date >= :cur_start),
+           avg(CASE WHEN delivered_date <= promised_date THEN 1.0 ELSE 0 END) FILTER (WHERE order_date <= :prev_end), '%', 'pct', 'up', NULL, 'delivered by the promised date (group-wide)' FROM po
+- id: tanks
+  type: line
+  span: 2
+  x_type: day
+  title: Crude in terminal tanks
+  subtitle: Daily closing stock, bbl, last 120 days
+  format: number
+  metrics:
+  - inventory
+  sql: |
+    SELECT x.inventory_date AS x, fa.facility_name AS series, x.closing_bbl AS value
+    FROM storage_inventory_daily x JOIN facility fa USING (facility_id)
+    WHERE (:division = 'all' OR fa.division_id = :division) AND x.inventory_date > :cur_end - 120 AND x.inventory_date <= :cur_end
+    ORDER BY 1
+- id: delays
+  type: bars
+  title: Cargo delays
+  subtitle: Cargoes by days late, this period
+  format: number
+  sort: none
+  sql: |
+    SELECT CASE WHEN delay_days = 0 THEN 'On time' WHEN delay_days = 1 THEN '1 day' WHEN delay_days <= 3 THEN '2–3 days' WHEN delay_days <= 6 THEN '4–6 days' ELSE '7+ days' END AS label,
+           count(*) AS value, min(delay_days) AS ord
+    FROM cargo g JOIN facility fa ON fa.facility_id = g.terminal_id
+    WHERE (:division = 'all' OR fa.division_id = :division) AND g.loaded_date BETWEEN :cur_start AND :cur_end
+    GROUP BY 1 ORDER BY ord
+- id: pipelines
+  type: table
+  span: 2
+  title: Pipeline balance
+  subtitle: This period · shipped − measured loss = received
+  metrics:
+  - pipeline_loss
+  columns:
+  - key: route
+    label: Route
+  - key: shipped
+    label: Shipped
+    format: number
+    unit: bbl
+  - key: received
+    label: Received
+    format: number
+    unit: bbl
+  - key: loss
+    label: Loss
+    format: number
+    unit: bbl
+  - key: loss_rate
+    label: Loss rate
+    format: pct2
+  sql: |
+    SELECT s.segment_id, ff.facility_name || ' → ' || tf.facility_name AS route,
+           sum(t.shipped_bbl) AS shipped, sum(t.received_bbl) AS received, sum(t.measured_loss_bbl) AS loss,
+           sum(t.measured_loss_bbl) / nullif(sum(t.shipped_bbl), 0) AS loss_rate
+    FROM pipeline_transfer t JOIN pipeline_segment s USING (segment_id) JOIN facility fa ON fa.facility_id = s.to_facility_id
+      JOIN facility ff ON ff.facility_id = s.from_facility_id JOIN facility tf ON tf.facility_id = s.to_facility_id
+    WHERE (:division = 'all' OR fa.division_id = :division) AND t.transfer_date BETWEEN :cur_start AND :cur_end
+    GROUP BY 1, 2 ORDER BY 1
+- id: suppliers
+  type: bars
+  title: Least reliable suppliers
+  subtitle: On-time delivery share, this period against the previous, group-wide
+  format: pct
+  better: up
+  sort: asc
+  sql: |
+    SELECT s.supplier_name AS label,
+           avg(CASE WHEN o.delivered_date <= o.promised_date THEN 1.0 ELSE 0 END) FILTER (WHERE o.order_date BETWEEN :cur_start AND :cur_end) AS value,
+           avg(CASE WHEN o.delivered_date <= o.promised_date THEN 1.0 ELSE 0 END) FILTER (WHERE o.order_date BETWEEN :prev_start AND :prev_end) AS prev
+    FROM procurement_order o JOIN supplier s USING (supplier_id)
+    WHERE o.delivered_date IS NOT NULL AND o.order_date BETWEEN :prev_start AND :cur_end
+    GROUP BY 1 HAVING count(*) FILTER (WHERE o.order_date BETWEEN :cur_start AND :cur_end) > 0
+    ORDER BY value LIMIT 8

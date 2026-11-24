@@ -1,0 +1,917 @@
+{
+ "checker_version": "step01-check-1",
+ "generated_at": "2026-11-12T18:47:15+00:00",
+ "git_commit": "8b510b7230dd8f17d3f4827cc6f52c7aceb33b8b",
+ "tenant_id": "qarnet_energy_group",
+ "contract_entities": {
+  "company": {
+   "rows": 1,
+   "missing_columns": []
+  },
+  "legal_entity": {
+   "rows": 5,
+   "missing_columns": []
+  },
+  "business_unit": {
+   "rows": 5,
+   "missing_columns": []
+  },
+  "cost_center": {
+   "rows": 21,
+   "missing_columns": []
+  },
+  "gl_account": {
+   "rows": 21,
+   "missing_columns": []
+  },
+  "fiscal_period": {
+   "rows": 36,
+   "missing_columns": []
+  },
+  "pl_actual": {
+   "rows": 1298,
+   "missing_columns": []
+  },
+  "bs_balance": {
+   "rows": 1540,
+   "missing_columns": []
+  },
+  "driver_actual": {
+   "rows": 792,
+   "missing_columns": []
+  },
+  "budget_code": {
+   "rows": 21,
+   "missing_columns": []
+  },
+  "pr_line": {
+   "rows": 100,
+   "missing_columns": []
+  },
+  "po_line": {
+   "rows": 98,
+   "missing_columns": []
+  },
+  "goods_receipt": {
+   "rows": 89,
+   "missing_columns": []
+  },
+  "ap_invoice": {
+   "rows": 89,
+   "missing_columns": []
+  },
+  "headcount_monthly": {
+   "rows": 462,
+   "missing_columns": []
+  },
+  "position": {
+   "rows": null,
+   "missing_columns": []
+  },
+  "debt_facility": {
+   "rows": 2,
+   "missing_columns": []
+  },
+  "fx_rate": {
+   "rows": 22,
+   "missing_columns": []
+  },
+  "external_series": {
+   "rows": 44,
+   "missing_columns": []
+  }
+ },
+ "cutoff": "2026-10",
+ "checks": [
+  {
+   "id": "DQ-01",
+   "title": "contract shape",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "entities": 19,
+    "missing_columns": {},
+    "empty_entities": []
+   }
+  },
+  {
+   "id": "DQ-02",
+   "title": "unique grain and source record id",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "duplicate_grain_keys": {},
+    "duplicate_source_record_ids": 0
+   }
+  },
+  {
+   "id": "DQ-03",
+   "title": "referential integrity",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "orphans": {
+     "pl_actual.entity": 0,
+     "pl_actual.bu": 0,
+     "pl_actual.cost_center": 0,
+     "pl_actual.account": 0,
+     "bs_balance.entity": 0,
+     "bs_balance.account": 0,
+     "business_unit.entity": 0,
+     "cost_center.bu": 0,
+     "driver_actual.entity": 0
+    }
+   }
+  },
+  {
+   "id": "DQ-04",
+   "title": "actuals only in closed periods",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "cutoff": "2026-10",
+    "closed_periods": 22,
+    "open": [
+     "2026-11"
+    ],
+    "facts_outside_closed": {
+     "pl_actual": 0,
+     "bs_balance": 0,
+     "driver_actual": 0,
+     "headcount_monthly": 0
+    }
+   }
+  },
+  {
+   "id": "DQ-05",
+   "title": "P&L sign convention (income +, expense -)",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "line_totals": {
+     "cogs": "-115856960233.92",
+     "depreciation": "-15070000000.00",
+     "interest": "-1270406250.00",
+     "other_opex": "-9280500000.00",
+     "personnel": "-2982600000.00",
+     "revenue": "192401950899.80",
+     "tax": "-4782653044.04"
+    },
+    "wrong_sign": {}
+   },
+   "reason": "interest may be net income or net expense, so its sign is not asserted"
+  },
+  {
+   "id": "DQ-06",
+   "title": "source journal \u2194 pl_actual (count, amount)",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "source_rows_pl": 1298,
+    "source_rows_all": 1298,
+    "excluded_non_pl": 0,
+    "target_rows": 1298,
+    "source_amount": "43158831371.84",
+    "target_amount": "43158831371.84",
+    "difference": "0.00"
+   }
+  },
+  {
+   "id": "DQ-07",
+   "title": "P&L accounts map to canonical lines",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "pl_accounts": 7,
+    "unmapped": [],
+    "lines_without_rows": []
+   }
+  },
+  {
+   "id": "DQ-08",
+   "title": "assets = liabilities + equity",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "entity_months": 110,
+    "unbalanced": []
+   }
+  },
+  {
+   "id": "DQ-10",
+   "title": "FTE roll-forward",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "rows": 462,
+    "rollforward_breaks": 0,
+    "chain_breaks": 0
+   }
+  },
+  {
+   "id": "DQ-11",
+   "title": "commitment chain PR \u2192 PO \u2192 GR \u2192 invoice \u2192 GL",
+   "severity": "soft",
+   "outcome": "WARN",
+   "evidence": {
+    "po_without_pr": 0,
+    "invoice_with_unknown_po": 0,
+    "invoice_without_po": 1,
+    "possible_duplicate_invoices": 1,
+    "invoice_journal_not_in_gl": 0,
+    "gr_reversals": 1,
+    "reversed_invoices": 1
+   },
+   "reason": "exceptions are disclosed for the Data Steward; none is removed or corrected"
+  },
+  {
+   "id": "DQ-12",
+   "title": "FX and external-series vintage",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "entity_currencies": [
+     "AED"
+    ],
+    "reporting_currency": "AED",
+    "closed_months_without_fx": [],
+    "external_without_published_on": 0,
+    "external_published_in_future": 0,
+    "external_published_before_its_period": 0,
+    "external_max_published_on": "2026-11-10"
+   }
+  },
+  {
+   "id": "DQ-09",
+   "title": "cash roll-forward (indirect: BS movements + P&L)",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "what": "group cash change = operating + investing + financing flows; cash pool nets out",
+    "failures": 0,
+    "months": 21,
+    "cfo": "55608990310",
+    "cfi": "-9543400000",
+    "cff": "-46550000000",
+    "cash_change": "-484409690"
+   },
+   "reason": "derived by the indirect method from balances and P&L; there are no independent cash-flow facts in the contract"
+  },
+  {
+   "id": "DQ-13",
+   "title": "intercompany nets to zero (cash pool)",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "what": "cash-pool receivables = payables every month (the elimination rule)",
+    "failures": 0,
+    "months": 22
+   }
+  },
+  {
+   "id": "DQ-10b",
+   "title": "personnel GL = HR payroll + benefits + bonus accrual",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "what": "personnel in the ledger = payroll + benefits + bonus accrual in HR, per unit and month",
+    "failures": 0,
+    "unit_months": 110
+   }
+  },
+  {
+   "id": "DQ-15",
+   "title": "HR position detail restricted",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "code": "auto_ontology/server/fpa/data.py RESTRICTED",
+    "rows_read_by_checker": 0
+   },
+   "reason": "unit test tests/test_step01.py::test_position_is_restricted proves the read is refused"
+  },
+  {
+   "id": "DQ-16",
+   "title": "approved FP&A metric versions in the registry",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "metrics": 13,
+    "approved": [
+     "cash",
+     "cost_of_sales",
+     "depreciation",
+     "ebit",
+     "ebitda",
+     "ebitda_margin",
+     "gross_profit",
+     "headcount",
+     "net_debt",
+     "net_profit",
+     "opex",
+     "personnel_cost",
+     "revenue"
+    ],
+    "stored_versions": 0,
+    "conflicts": [],
+    "source": "modules/budgeting_fpa/metrics.yaml (version 1) + metric_version"
+   },
+   "reason": "version 1 is the shipped definition (approved by the module release); no CAPEX or operating cash-flow metric is registered (not facts in the contract)"
+  },
+  {
+   "id": "DQ-17",
+   "title": "plan/forecast separation",
+   "severity": "hard",
+   "outcome": "PASS",
+   "evidence": {
+    "outlook_plans": [],
+    "released_forecasts": [],
+    "draft_forecasts": [
+     "plan-00004",
+     "plan-00005",
+     "plan-00006",
+     "plan-forecast-working"
+    ]
+   },
+   "reason": "the store keeps kind and status apart; no draft forecast is labelled an outlook"
+  },
+  {
+   "id": "DQ-18",
+   "title": "snapshot carries source, run, code and check refs",
+   "severity": "hard",
+   "outcome": "FAILED",
+   "evidence": {
+    "source_ref": "binding SQL over the warehouse",
+    "run_ref": null,
+    "code_ref": "8b510b7230dd8f17d3f4827cc6f52c7aceb33b8b"
+   },
+   "reason": "no pipeline run produced these rows: provenance is warehouse-seeded"
+  },
+  {
+   "id": "DQ-14",
+   "title": "freshness against an approved SLA",
+   "severity": "soft",
+   "outcome": "NOT_RUN",
+   "evidence": {
+    "cutoff": "2026-10",
+    "last_closed_at": "2026-11-05 17:00:00+00:00"
+   },
+   "reason": "no approved freshness SLA exists (v1.1 \u00a713.10 policies); none is invented"
+  }
+ ],
+ "generator_checks": {
+  "bs_balanced": {
+   "what": "debits = credits for every entity and month",
+   "failures": 0,
+   "entity_months": 110
+  },
+  "bs_assets_eq_liabilities_equity": {
+   "what": "assets = liabilities + equity (contract lines) for every entity and month",
+   "failures": 0,
+   "entity_months": 110
+  },
+  "equity_moves_by_profit_and_dividends": {
+   "what": "group equity changes by net profit less dividends only",
+   "failures": 0,
+   "dividend_months": 8,
+   "dividends_paid": "44000000000.00"
+  },
+  "cash_explained_by_cfo_cfi_cff": {
+   "what": "group cash change = operating + investing + financing flows; cash pool nets out",
+   "failures": 0,
+   "months": 21,
+   "cfo": "55608990310",
+   "cfi": "-9543400000",
+   "cff": "-46550000000",
+   "cash_change": "-484409690"
+  },
+  "working_capital_days": {
+   "what": "AR, inventory and AP equal revenue x DSO, cost of sales x DIO, purchases x DPO over the month's days (driver_actual)",
+   "failures": 0,
+   "entity_months": 110
+  },
+  "revenue_eq_volume_x_price": {
+   "what": "revenue = volume x price to the cent for every entity and month",
+   "failures": 0,
+   "entity_months": 88
+  },
+  "headcount_rollforward": {
+   "what": "opening + hires - exits + transfers in - out = closing; next opening = closing; group transfers in = out",
+   "failures": 0,
+   "dept_months": 462
+  },
+  "personnel_gl_eq_hr": {
+   "what": "personnel in the ledger = payroll + benefits + bonus accrual in HR, per unit and month",
+   "failures": 0,
+   "unit_months": 110
+  },
+  "intercompany_nets_to_zero": {
+   "what": "cash-pool receivables = payables every month (the elimination rule)",
+   "failures": 0,
+   "months": 22
+  },
+  "commitment_edge_cases": {
+   "what": "each M6 edge case is present at least once",
+   "failures": 0,
+   "duplicate_invoice": 1,
+   "partial_receipt": 1,
+   "gr_reversal": 1,
+   "reversed_invoice": 1,
+   "cancelled_pr": 1,
+   "invoice_without_po": 1,
+   "over_invoiced_po": 2
+  },
+  "invoices_within_ledger": {
+   "what": "posted order invoices never exceed the ledger cost of their cost centre, account and month",
+   "failures": 0,
+   "cells": 67
+  },
+  "periods_and_cutoff": {
+   "what": "22 closed periods to 2026-10, 2026-11 open, no actual rows after the cutoff",
+   "failures": 0,
+   "closed": 22,
+   "last_closed": "2026-10",
+   "open_periods": 1
+  },
+  "positions_vs_headcount": {
+   "what": "exactly one deliberate inconsistency: filled positions differ from headcount in one department",
+   "failures": 0,
+   "mismatch": "ob-dwn/Maintenance: positions 298.00 vs headcount 286.00"
+  },
+  "commitments_by_budget_code": {
+   "what": "information: 2026 actual, open orders and approved requisitions per budget code (availability = FY2026 budget from the plan fixture - these)",
+   "failures": 0,
+   "actual_open_reserved": "BC-COR-GNA-620000 332310256.53 / 9500000.00 / 0; BC-COR-HSE-620000 33263209.58 / 0 / 0; BC-COR-IT-620000 246026533.89 / 12000000.00 / 0; BC-DWN-GNA-620000 89987434.25 / 350000.00 / 0; BC-DWN-HSE-620000 69707125.58 / 0 / 0; BC-DWN-IT-620000 34753844.39 / 0 / 0; BC-DWN-MNT-620000 477300920.44 / 38000000.00 / 0; BC-DWN-OPS-620000 511150675.34 / 31200000.00 / 0; BC-MID-GNA-620000 67335240.92 / 0 / 0; BC-MID-HSE-620000 47421030.09 / 0 / 0; BC-MID-IT-620000 23777215.09 / 0 / 0; BC-MID-MNT-620000 160807090.70 / 0 / 0; BC-MID-OPS-620000 313659423.20 / 14000000.00 / 0; BC-MKT-GNA-620000 77567563.91 / 0 / 0; BC-MKT-IT-620000 32489131.21 / 0 / 0; BC-MKT-OPS-620000 105543304.88 / 6000000.00 / 0; BC-UPS-GNA-620000 150184299.41 / 500000.00 / 0; BC-UPS-HSE-620000 100219952.51 / 0 / 0; BC-UPS-IT-620000 54959968.83 / 0 / 0; BC-UPS-MNT-620000 477610726.82 / 45500000.00 / 0; BC-UPS-OPS-620000 906825052.43 / 96000000.00 / 0"
+  }
+ },
+ "period_classes": {
+  "FY2025_actuals": {
+   "status": "READY_WITH_DISCLOSED_LIMITATIONS",
+   "coverage": {
+    "months": 12,
+    "closed": 12,
+    "first": "2025-01",
+    "last": "2025-12",
+    "entity_month_gaps": []
+   },
+   "balance_coverage": {
+    "months": 12,
+    "closed": 12,
+    "first": "2025-01",
+    "last": "2025-12",
+    "entity_month_gaps": []
+   },
+   "limitations": [
+    "provenance warehouse-seeded: no source\u2192ETL run (DQ-18); a claim that the figures were extracted from a source system is BLOCKED"
+   ]
+  },
+  "FY2026_YTD": {
+   "status": "READY_WITH_DISCLOSED_LIMITATIONS",
+   "cutoff": "2026-10",
+   "coverage": {
+    "months": 12,
+    "closed": 10,
+    "first": "2026-01",
+    "last": "2026-10",
+    "entity_month_gaps": []
+   },
+   "closed_months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+   ],
+   "open_or_future_months": [
+    "2026-11",
+    "2026-12"
+   ],
+   "actual_rows_after_cutoff": 0,
+   "budget_reference": {
+    "id": "plan-fy2026-approved",
+    "status": "approved",
+    "frozen": true
+   }
+  },
+  "FY2025_comparable_YTD": {
+   "status": "READY_WITH_DISCLOSED_LIMITATIONS",
+   "months": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10"
+   ],
+   "missing": [],
+   "basis": "same entities, same contract binding, same sign convention"
+  },
+  "FY2026_full_year_outlook": {
+   "status": "BLOCKED",
+   "reason": "no outlook plan and no approved/published forecast: Nov\u2013Dec 2026 have no released estimate (draft forecasts are not an outlook)",
+   "draft_forecasts": [
+    {
+     "id": "plan-00004",
+     "fiscal_year": 2026,
+     "status": "draft",
+     "driver_values": {
+      "plan_id": "plan-00004",
+      "n": 660,
+      "lo": "2026-11",
+      "hi": "2027-10"
+     }
+    },
+    {
+     "id": "plan-00005",
+     "fiscal_year": 2027,
+     "status": "draft",
+     "driver_values": {
+      "plan_id": "plan-00005",
+      "n": 660,
+      "lo": "2026-11",
+      "hi": "2027-10"
+     }
+    },
+    {
+     "id": "plan-00006",
+     "fiscal_year": 2027,
+     "status": "draft",
+     "driver_values": {
+      "plan_id": "plan-00006",
+      "n": 660,
+      "lo": "2026-11",
+      "hi": "2027-10"
+     }
+    },
+    {
+     "id": "plan-forecast-working",
+     "fiscal_year": 2026,
+     "status": "draft",
+     "driver_values": {
+      "plan_id": "plan-forecast-working",
+      "n": 660,
+      "lo": "2026-11",
+      "hi": "2027-10"
+     }
+    }
+   ]
+  },
+  "FY2027_assumptions_targets": {
+   "status": "READY_WITH_DISCLOSED_LIMITATIONS",
+   "plan": {
+    "id": "plan-fy2027-draft",
+    "status": "draft",
+    "frozen": false
+   },
+   "budget_lines": null,
+   "targets": [
+    {
+     "plan_id": "plan-fy2027-draft",
+     "bu_id": "ob-cor",
+     "line": "ebitda",
+     "amount": "-1000000000.00"
+    },
+    {
+     "plan_id": "plan-fy2027-draft",
+     "bu_id": "ob-dwn",
+     "line": "ebitda",
+     "amount": "1500000000.00"
+    },
+    {
+     "plan_id": "plan-fy2027-draft",
+     "bu_id": "ob-mid",
+     "line": "ebitda",
+     "amount": "2050000000.00"
+    },
+    {
+     "plan_id": "plan-fy2027-draft",
+     "bu_id": "ob-mkt",
+     "line": "ebitda",
+     "amount": "520000000.00"
+    },
+    {
+     "plan_id": "plan-fy2027-draft",
+     "bu_id": "ob-ups",
+     "line": "ebitda",
+     "amount": "26800000000.00"
+    }
+   ],
+   "submissions": [
+    {
+     "plan_id": "plan-fy2027-draft",
+     "state": "in_progress",
+     "n": 1
+    },
+    {
+     "plan_id": "plan-fy2027-draft",
+     "state": "returned",
+     "n": 1
+    },
+    {
+     "plan_id": "plan-fy2027-draft",
+     "state": "submitted",
+     "n": 3
+    }
+   ],
+   "limitations": [
+    "planning facts in draft: proposed, not approved targets"
+   ]
+  }
+ },
+ "data_products": [
+  {
+   "product_id": "finance.actuals",
+   "tenant_id": "qarnet_energy_group",
+   "contract_entities": [
+    "pl_actual"
+   ],
+   "rows": 1298,
+   "period_range": [
+    "2025-01",
+    "2026-10"
+   ],
+   "cutoff_period": "2026-10",
+   "provenance_tier": "warehouse-seeded",
+   "content_hash": {
+    "pl_actual": "sha256:2465a3a4b030075352079baeecd7e1209e6246dac9555864c4ec49cfa792a7a4"
+   },
+   "quality": {
+    "DQ-01": "PASS",
+    "DQ-02": "PASS",
+    "DQ-03": "PASS",
+    "DQ-04": "PASS",
+    "DQ-05": "PASS",
+    "DQ-06": "PASS",
+    "DQ-07": "PASS",
+    "DQ-18": "FAILED"
+   },
+   "lifecycle": "BLOCKED",
+   "certification": {
+    "state": "candidate",
+    "approvals": []
+   }
+  },
+  {
+   "product_id": "finance.balance_snapshot",
+   "tenant_id": "qarnet_energy_group",
+   "contract_entities": [
+    "bs_balance"
+   ],
+   "rows": 1540,
+   "period_range": [
+    "2025-01",
+    "2026-10"
+   ],
+   "cutoff_period": "2026-10",
+   "provenance_tier": "warehouse-seeded",
+   "content_hash": {
+    "bs_balance": "sha256:ef2282d9d13f3e21adc6d34109c0d99b43ded15c5a9a28d5f99170d7930ef27f"
+   },
+   "quality": {
+    "DQ-01": "PASS",
+    "DQ-02": "PASS",
+    "DQ-03": "PASS",
+    "DQ-04": "PASS",
+    "DQ-08": "PASS",
+    "DQ-09": "PASS",
+    "DQ-13": "PASS",
+    "DQ-18": "FAILED"
+   },
+   "lifecycle": "BLOCKED",
+   "certification": {
+    "state": "candidate",
+    "approvals": []
+   }
+  },
+  {
+   "product_id": "finance.production_drivers",
+   "tenant_id": "qarnet_energy_group",
+   "contract_entities": [
+    "driver_actual"
+   ],
+   "rows": 792,
+   "period_range": [
+    "2025-01",
+    "2026-10"
+   ],
+   "cutoff_period": "2026-10",
+   "provenance_tier": "warehouse-seeded",
+   "content_hash": {
+    "driver_actual": "sha256:f1063025f76e13375237b3e5ab54b1ebcf0aadfae257d1bfa06a1f909f4ea42d"
+   },
+   "quality": {
+    "DQ-01": "PASS",
+    "DQ-02": "PASS",
+    "DQ-03": "PASS",
+    "DQ-04": "PASS",
+    "DQ-18": "FAILED"
+   },
+   "lifecycle": "BLOCKED",
+   "certification": {
+    "state": "candidate",
+    "approvals": []
+   }
+  },
+  {
+   "product_id": "finance.headcount_costs",
+   "tenant_id": "qarnet_energy_group",
+   "contract_entities": [
+    "headcount_monthly"
+   ],
+   "rows": 462,
+   "period_range": [
+    "2025-01",
+    "2026-10"
+   ],
+   "cutoff_period": "2026-10",
+   "provenance_tier": "warehouse-seeded",
+   "content_hash": {
+    "headcount_monthly": "sha256:7a60120100ad17d5556dbeb76c886b97f7e45b0aa1272bf8aff92d572f540958"
+   },
+   "quality": {
+    "DQ-01": "PASS",
+    "DQ-02": "PASS",
+    "DQ-04": "PASS",
+    "DQ-10": "PASS",
+    "DQ-10b": "PASS",
+    "DQ-15": "PASS",
+    "DQ-18": "FAILED"
+   },
+   "lifecycle": "BLOCKED",
+   "certification": {
+    "state": "candidate",
+    "approvals": []
+   }
+  },
+  {
+   "product_id": "finance.budget_commitments",
+   "tenant_id": "qarnet_energy_group",
+   "contract_entities": [
+    "pr_line",
+    "po_line",
+    "goods_receipt",
+    "ap_invoice"
+   ],
+   "rows": 376,
+   "period_range": null,
+   "cutoff_period": "2026-10",
+   "provenance_tier": "warehouse-seeded",
+   "content_hash": {
+    "pr_line": "sha256:8262942d4c874e5dec581b9b38fc96c6a697e03cd5db3407080e65bbfb8003ef",
+    "po_line": "sha256:c7f6a3275c73af875089db06fc8bd6072024f68c3f74c530107c185674ee5f62",
+    "goods_receipt": "sha256:eacfe1fe35f20707acb49eafac6b2bd63957521838d22a00dd78fb27db2d39fa",
+    "ap_invoice": "sha256:2627256167409a64e69087671b9fecf9c40eae9e6012383d7822e3a276b3701d"
+   },
+   "quality": {
+    "DQ-01": "PASS",
+    "DQ-02": "PASS",
+    "DQ-11": "WARN",
+    "DQ-18": "FAILED"
+   },
+   "lifecycle": "BLOCKED",
+   "certification": {
+    "state": "candidate",
+    "approvals": []
+   }
+  },
+  {
+   "product_id": "finance.market_assumptions",
+   "tenant_id": "qarnet_energy_group",
+   "contract_entities": [
+    "external_series",
+    "fx_rate"
+   ],
+   "rows": 66,
+   "period_range": [
+    "2025-01",
+    "2026-10"
+   ],
+   "cutoff_period": "2026-10",
+   "provenance_tier": "warehouse-seeded",
+   "content_hash": {
+    "external_series": "sha256:1bf56ef9e84794ff2ad7a279f5bd3cab9886a98c25bdc54e5d6e73c39423deb4",
+    "fx_rate": "sha256:2f23a5cbd9652b48be12fd873ef83ffbc92619e7fc9af6dc36ab006db743a0e7"
+   },
+   "quality": {
+    "DQ-01": "PASS",
+    "DQ-02": "PASS",
+    "DQ-12": "PASS",
+    "DQ-18": "FAILED"
+   },
+   "lifecycle": "BLOCKED",
+   "certification": {
+    "state": "candidate",
+    "approvals": []
+   }
+  }
+ ],
+ "plans": [
+  {
+   "id": "plan-00004",
+   "kind": "forecast",
+   "fiscal_year": 2026,
+   "status": "draft",
+   "cutoff": "2026-10",
+   "frozen": false,
+   "approved_at": null,
+   "published_at": null,
+   "budget_lines": null,
+   "driver_values": {
+    "plan_id": "plan-00004",
+    "n": 660,
+    "lo": "2026-11",
+    "hi": "2027-10"
+   }
+  },
+  {
+   "id": "plan-00005",
+   "kind": "forecast",
+   "fiscal_year": 2027,
+   "status": "draft",
+   "cutoff": "2026-10",
+   "frozen": false,
+   "approved_at": null,
+   "published_at": null,
+   "budget_lines": null,
+   "driver_values": {
+    "plan_id": "plan-00005",
+    "n": 660,
+    "lo": "2026-11",
+    "hi": "2027-10"
+   }
+  },
+  {
+   "id": "plan-00006",
+   "kind": "forecast",
+   "fiscal_year": 2027,
+   "status": "draft",
+   "cutoff": "2026-10",
+   "frozen": false,
+   "approved_at": null,
+   "published_at": null,
+   "budget_lines": null,
+   "driver_values": {
+    "plan_id": "plan-00006",
+    "n": 660,
+    "lo": "2026-11",
+    "hi": "2027-10"
+   }
+  },
+  {
+   "id": "plan-forecast-working",
+   "kind": "forecast",
+   "fiscal_year": 2026,
+   "status": "draft",
+   "cutoff": "2026-10",
+   "frozen": false,
+   "approved_at": null,
+   "published_at": null,
+   "budget_lines": null,
+   "driver_values": {
+    "plan_id": "plan-forecast-working",
+    "n": 660,
+    "lo": "2026-11",
+    "hi": "2027-10"
+   }
+  },
+  {
+   "id": "plan-fy2026-approved",
+   "kind": "budget",
+   "fiscal_year": 2026,
+   "status": "approved",
+   "cutoff": "2026-10",
+   "frozen": true,
+   "approved_at": "2026-11-11 22:05:53.785215+00",
+   "published_at": null,
+   "budget_lines": {
+    "plan_id": "plan-fy2026-approved",
+    "n": 708,
+    "lo": "2026-01",
+    "hi": "2026-12"
+   },
+   "driver_values": null
+  },
+  {
+   "id": "plan-fy2027-draft",
+   "kind": "budget",
+   "fiscal_year": 2027,
+   "status": "draft",
+   "cutoff": "2026-10",
+   "frozen": false,
+   "approved_at": null,
+   "published_at": null,
+   "budget_lines": null,
+   "driver_values": null
+  }
+ ],
+ "artifact_snapshots": 0
+}

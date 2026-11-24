@@ -1,0 +1,87 @@
+{
+  "approved_at": "2023-10-20",
+  "approved_by_persona": "PER-CFO",
+  "as_of": "2023-10-10",
+  "deck_id": "BUD24",
+  "effective_from": "2024-01-01",
+  "label": "SYNTHETIC DEMO",
+  "points": [
+    {
+      "period": "2024",
+      "series": "BRT_DTD",
+      "unit": "USD/BBL",
+      "value": 80.0
+    },
+    {
+      "period": "2024",
+      "series": "FX_EURUSD",
+      "unit": "USD/EUR",
+      "value": 1.08
+    },
+    {
+      "period": "2024",
+      "series": "FX_GBPUSD",
+      "unit": "USD/GBP",
+      "value": 1.25
+    },
+    {
+      "period": "2024",
+      "series": "FX_AEDUSD",
+      "unit": "USD/AED",
+      "value": 0.27229408
+    },
+    {
+      "period": "2024",
+      "series": "FX_OMRUSD",
+      "unit": "USD/OMR",
+      "value": 2.60078023
+    },
+    {
+      "period": "2024",
+      "series": "FX_QARUSD",
+      "unit": "USD/QAR",
+      "value": 0.27472527
+    },
+    {
+      "period": "2024",
+      "series": "OSP_ALPHA-BLEND",
+      "unit": "USD/BBL",
+      "value": 0.8
+    },
+    {
+      "period": "2024",
+      "series": "OSP_BRAVO-OFFSHORE",
+      "unit": "USD/BBL",
+      "value": 0.4
+    },
+    {
+      "period": "2024",
+      "series": "OSP_OMAN-C",
+      "unit": "USD/BBL",
+      "value": -0.7
+    },
+    {
+      "period": "2024",
+      "series": "OSP_QJV-CONDENSATE",
+      "unit": "USD/BBL",
+      "value": -1.4
+    },
+    {
+      "period": "2024",
+      "series": "OSP_UJV-LIGHT",
+      "unit": "USD/BBL",
+      "value": 1.1
+    },
+    {
+      "period": "2024",
+      "series": "GAS_CONTRACT_ADJ",
+      "unit": "USD/MMBTU",
+      "value": 0.0
+    }
+  ],
+  "published_at": "2023-10-20T08:00:00Z",
+  "purpose": "budget 2024",
+  "scenario": "BASE",
+  "status": "approved",
+  "version": 1
+}

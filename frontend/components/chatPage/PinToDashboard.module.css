@@ -1,0 +1,176 @@
+/* "Pin to dashboard" under a chat answer, and its dialog: the classic Frontier look of the dashboard dialogs. */
+
+.pinBtn {
+	font: inherit;
+	font-size: 0.74rem;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-accent-text);
+	cursor: pointer;
+	white-space: nowrap;
+}
+.pinBtn:hover {
+	border-color: var(--ff-accent);
+}
+
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 60;
+	background: rgba(11, 11, 15, 0.38);
+	display: grid;
+	place-items: center;
+	padding: 12px;
+	overflow-y: auto;
+}
+.dialog {
+	width: min(440px, 100%);
+	max-height: calc(var(--ff-dvh) - 24px);
+	overflow: auto;
+	background: var(--ff-surface);
+	border-radius: 22px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+	padding: 20px 22px;
+	color: var(--ff-fg);
+	font-family: var(--ff-font);
+	box-sizing: border-box;
+}
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+.eyebrow {
+	margin: 0;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--ff-accent-text);
+}
+.title {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+.text {
+	margin: 0;
+	font-size: 0.82rem;
+	color: var(--ff-fg-muted);
+	line-height: 1.45;
+}
+.label {
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+	padding: 0;
+}
+.input {
+	font: inherit;
+	font-size: 0.9rem;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 9px 12px;
+	border-radius: 12px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+}
+.choices {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+.choice {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	border-radius: 14px;
+	background: var(--ff-card);
+	border: 1px solid transparent;
+	cursor: pointer;
+	font-size: 0.86rem;
+	min-width: 0;
+}
+.choice span {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.choice small {
+	color: var(--ff-fg-muted);
+	font-size: 0.74rem;
+	white-space: nowrap;
+}
+.choiceOn {
+	border-color: var(--ff-violet);
+}
+.choice input {
+	accent-color: var(--ff-violet);
+	margin: 0;
+}
+.skeleton {
+	height: 84px;
+	border-radius: 14px;
+	background: var(--ff-surface-3);
+}
+.error {
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 14px;
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+	font-size: 0.86rem;
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+.btn,
+.btnDark {
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 600;
+	padding: 8px 15px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	cursor: pointer;
+	white-space: nowrap;
+	text-decoration: none;
+}
+.btnDark {
+	background: var(--ff-solid);
+	border-color: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.btn:disabled,
+.btnDark:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.pinBtn:focus-visible,
+.btn:focus-visible,
+.btnDark:focus-visible,
+.input:focus-visible,
+.choice:focus-within {
+	outline: 2px solid var(--ff-violet);
+	outline-offset: 2px;
+}

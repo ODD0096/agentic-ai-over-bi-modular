@@ -1,0 +1,19 @@
+# The reserved catalog of Step 02 §5.2: manifest entries for later FP&A processes. Not definitions: nothing resolves
+# them to a result, they are not discoverable as widgets, and no screen is built for them in Step 02. Legacy tiles
+# whose destination is one of these are mapped with state RESERVED in docs/widgets/LEGACY_FP_AND_A_WIDGET_MAPPING.md.
+reserved:
+  - {logical_id: CTRL-01, display_name: Budget Utilization Donut, first_process: Budget Control}
+  - {logical_id: CTRL-02, display_name: Commitments & Availability, first_process: Budget Control}
+  - {logical_id: CTRL-03, display_name: PR–PO–GR–Invoice–GL Reconciliation, first_process: Budget Control}
+  - {logical_id: PLAN-06, display_name: Workforce Cost & FTE, first_process: Workforce planning,
+     note: "HR position detail stays HR-restricted (fpa:hr:detail); aggregates only in a general widget."}
+  - {logical_id: PLAN-07, display_name: CAPEX Portfolio & Cash Schedule, first_process: Investment planning}
+  - {logical_id: FCST-01, display_name: Approved Forecast + Intervals, first_process: Forecast cycle,
+     reuse: [frontend/components/predict/ForecastWidget.tsx, auto_ontology/server/predict],
+     note: "Until it is built, FIN-02 view official_forecast serves an official, released forecast through the same
+            ForecastWidget; no forecast is ever seeded to fill it."}
+  - {logical_id: FCST-02, display_name: Forecast Model Passport, first_process: Model governance,
+     reuse: [frontend/components/predict/WidgetStudio.tsx, auto_ontology/server/predict/governance.py]}
+  - {logical_id: RISK-02, display_name: Cash Floor & Constraints, first_process: Target setting + scenarios}
+  - {logical_id: PEER-01, display_name: Peer Benchmark Comparison, first_process: Peer review}
+  - {logical_id: AI-03, display_name: Management Decision Opportunities, first_process: Management Review}

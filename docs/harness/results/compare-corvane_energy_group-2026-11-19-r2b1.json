@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "tenant": "corvane_energy_group",
+    "date": "2026-11-19",
+    "questions": "corvane.yaml",
+    "totals": {
+      "chat": {
+        "passed": 5,
+        "graded": 10,
+        "median_s": 30.8,
+        "p95_s": 61.6
+      },
+      "cos": {
+        "passed": 10,
+        "graded": 10,
+        "median_s": 18.5,
+        "p95_s": 288.4
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "group": "data",
+      "question": "What was group revenue in October 2026?",
+      "expected": [
+        2775.758
+      ],
+      "chat": {
+        "answer": "Group revenue in October 2026 was $2.78K.\n \n How: This looks up group revenue for October 2026 in the monthly group revenue series.\n\nTools used: Data",
+        "sql": "SELECT r.revenue_usd_m\nFROM corvane_energy_group.fpa_series.group_revenue_monthly AS r\nWHERE r.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 21110,
+        "grade": "fail",
+        "why": "expected 2,775.76"
+      },
+      "cos": {
+        "answer": "Executive summary: Group revenue for October 2026 was USD 2,775.8 million (2,775.758), from `fpa_series.group_revenue_monthly`, column `revenue_usd_m`. This is a single actual monthly figure for the group; no budget or prior-period comparison was requested.\n\n## Full explanation\n\n| Period | Group revenue (USD m) | Source |\n|---|---|---|\n| October 2026 | 2,775.758 | `fpa_series.group_revenue_monthly` |\n\n**Checks:** The query returned exactly one row for period_month 2026-10-01, so the period is the one asked. The unit is USD millions, per the column definition. I did not split by segment, as this table holds only the group total.\n\n**Next step:** If you want to know whether this is good or bad, I can compare it with September 2026, October 2025, or the budget, and explain the variance by segment. Tell me which comparison you need.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 15502,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D02",
+      "group": "data",
+      "question": "What was group EBITDA in October 2026?",
+      "expected": [
+        1482.0
+      ],
+      "chat": {
+        "answer": "Group EBITDA in October 2026 was $1.48K.\n \n How: This looks up group EBITDA, in millions of US dollars, for October 2026 in the monthly group EBITDA series.\n\nTools used: Data",
+        "sql": "SELECT g.ebitda_usd_m\nFROM corvane_energy_group.fpa_series.group_ebitda_monthly AS g\nWHERE g.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 19852,
+        "grade": "fail",
+        "why": "expected 1,482.00"
+      },
+      "cos": {
+        "answer": "Executive summary: Group EBITDA for October 2026 was USD 1,482.0 m (source: fpa_series.group_ebitda_monthly, period_month 2026-10-01, column ebitda_usd_m). The table holds one row for the month, so the figure is a single reported value and not a sum I built.\n\n## Full explanation\n\n| Item | Value | Source |\n|---|---|---|\n| Group EBITDA, October 2026 | USD 1,482.0 m | fpa_series.group_ebitda_monthly |\n\n**Checks:** The query returned exactly one row for 2026-10-01, which is the period asked. The unit is USD millions, per the column definition. I did not reconcile the figure to the segment tables (Upstream, Midstream/Commercial, Downstream), so I can't confirm here that the segments add up to the group total.\n\n**Version:** This is the reported monthly series, which I take to be actuals. The table does not label a version, so I can't tell you whether it is a preliminary or a final close. October ended 19 days ago, so a late adjustment is possible.\n\n**Next step:** I can compare October with the budget or with the prior month, or split it by segment and check that the segments sum to the group figure. Tell me which comparison you need.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 60190,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D03",
+      "group": "data",
+      "question": "What was total group opex in Q3 2026?",
+      "expected": [
+        2166.9739
+      ],
+      "chat": {
+        "answer": "Total group operating cost in Q3 2026 was $1.96K.\n \n How: Total group operating cost for Q3 2026 (July to September) is calculated from the general ledger lines.\n\nTools used: Data",
+        "sql": "SELECT -SUM((g.pl_amount_usd_m)) AS total_group_operating_cost_usd_m FROM corvane_energy_group.erp_fin.gl_line AS g WHERE (g.pl_line) = 'Operating cost' AND g.fiscal_period >= DATE '2026-07-01' AND g.fiscal_period < DATE '2026-10-01'",
+        "error": null,
+        "ms": 61561,
+        "grade": "fail",
+        "why": "expected 2,166.97"
+      },
+      "cos": {
+        "answer": "Executive summary: Total group opex in Q3 2026 was USD 2,166.97 m, the sum of July, August and September in fpa_series.group_opex_monthly (column opex_usd_m). September was the highest month at USD 745.77 m, USD 37.61 m above August.\n\n## Full explanation\n\n| Month | Group opex (USD m) | Source |\n|---|---|---|\n| Jul 2026 | 713.0455 | fpa_series.group_opex_monthly |\n| Aug 2026 | 708.1603 | fpa_series.group_opex_monthly |\n| Sep 2026 | 745.7681 | fpa_series.group_opex_monthly |\n| **Q3 2026** | **2,166.9739** | Sum of the three months (arithmetic) |\n\n```chart\n{\"type\": \"bar\", \"title\": \"Group opex by month, Q3 2026 (USD m)\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"value\", \"label\": \"Opex (USD m)\", \"color\": \"blue\"}],\n \"data\": [{\"period\": \"Jul 2026\", \"value\": 713.0455}, {\"period\": \"Aug 2026\", \"value\": 708.1603}, {\"period\": \"Sep 2026\", \"value\": 745.7681}]}\n```\n\n**Checks:** The query returned exactly three months (Jul\u2013Sep 2026). The unit is USD m, as defined for this table. I did not split by segment, because this table holds only the group total.\n\n**Limits:** The table is the monthly reported group series. It does not state whether the figures are actuals or a different version, and I did not compare them with budget or forecast.\n\n**Next step:** If you want to know why September rose, I can compare it with budget and split the variance by segment. That would go to the variance commentary and budget control agents.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 20823,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D04",
+      "group": "data",
+      "question": "What is group revenue year to date for 2026, January to October?",
+      "expected": [
+        28050.0
+      ],
+      "chat": {
+        "answer": "*Year to date of the data (2026): 1 Jan \u2013 31 Oct 2026* (the data runs to 31 Oct 2026).\n\nGroup revenue year to date for 2026 is $28.1K.\n \n How: This query adds up monthly group revenue, in millions of US dollars, from the group monthly revenue table.\n\nTools used: Data",
+        "sql": "SELECT SUM(g.revenue_usd_m) AS group_revenue_ytd_usd_m\nFROM corvane_energy_group.fpa_series.group_revenue_monthly AS g\nWHERE g.period_month >= DATE '2026-01-01' AND g.period_month <= DATE '2026-10-31';",
+        "error": null,
+        "ms": 45001,
+        "grade": "fail",
+        "why": "expected 28,050.00"
+      },
+      "cos": {
+        "answer": "Executive summary: Group revenue for January to October 2026 is **USD 28,050.0 m** (source: fpa_series.group_revenue_monthly, sum of 10 monthly rows). That is an average of USD 2,805.0 m a month, in a narrow range of USD 2,775.8 m (October) to USD 2,834.8 m (February).\n\n## Full explanation\n\n| Month (2026) | Revenue (USD m) |\n|---|---|\n| Jan | 2,812.569 |\n| Feb | 2,834.8096 |\n| Mar | 2,792.7465 |\n| Apr | 2,813.7245 |\n| May | 2,812.9585 |\n| Jun | 2,816.6448 |\n| Jul | 2,776.4345 |\n| Aug | 2,794.6384 |\n| Sep | 2,819.7162 |\n| Oct | 2,775.758 |\n| **YTD** | **28,050.0** |\n\nSource for every row: fpa_series.group_revenue_monthly (revenue_usd_m).\n\n```chart\n{\"type\": \"line\", \"title\": \"Group revenue by month, 2026 (USD m)\", \"x\": {\"key\": \"period\"}, \"series\": [{\"key\": \"value\", \"label\": \"Revenue (USD m)\", \"color\": \"blue\"}],\n \"data\": [{\"period\": \"Jan\", \"value\": 2812.569}, {\"period\": \"Feb\", \"value\": 2834.8096}, {\"period\": \"Mar\", \"value\": 2792.7465}, {\"period\": \"Apr\", \"value\": 2813.7245}, {\"period\": \"May\", \"value\": 2812.9585}, {\"period\": \"Jun\", \"value\": 2816.6448}, {\"period\": \"Jul\", \"value\": 2776.4345}, {\"period\": \"Aug\", \"value\": 2794.6384}, {\"period\": \"Sep\", \"value\": 2819.7162}, {\"period\": \"Oct\", \"value\": 2775.758}]}\n```\n\n## Checks\n- The query returned all 10 months, January to October 2026, with no gaps or duplicates.\n- The unit is USD m, as stated in the table definition.\n- The YTD total is my own addition of the 10 monthly figures.\n- I did not break the total down by segment, because this table holds only the group total.\n- The table definition does not label the figures as actuals, so I have not confirmed they are actuals rather than a forecast or budget series.\n\n## Possible next steps\nI can compare this with budget or the approved forecast, or split it by Upstream and Downstream, if you want a variance view.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 16271,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D05",
+      "group": "data",
+      "question": "What was the group EBITDA margin in October 2026, as a percentage of revenue?",
+      "expected": [
+        53.390821534153915
+      ],
+      "chat": {
+        "answer": "The group EBITDA margin in October 2026 was 53.4% of revenue.\n \n How: This calculates the group EBITDA margin for October 2026.\n\nTools used: Data",
+        "sql": "SELECT CAST(e.ebitda_usd_m * 100 / NULLIF(r.revenue_usd_m, 0) AS NUMERIC) AS ebitda_margin_pct\nFROM corvane_energy_group.fpa_series.group_ebitda_monthly AS e\nINNER JOIN corvane_energy_group.fpa_series.group_revenue_monthly AS r ON e.period_month = r.period_month\nWHERE e.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 30565,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: The group EBITDA margin in October 2026 was **53.39%** of revenue. EBITDA was USD 1,482.0 m (`fpa_series.group_ebitda_monthly`) on revenue of USD 2,775.758 m (`fpa_series.group_revenue_monthly`).\n\n## Full explanation\n\n| Item | Value | Source |\n|---|---|---|\n| EBITDA, Oct 2026 | USD 1,482.0 m | `fpa_series.group_ebitda_monthly` |\n| Revenue, Oct 2026 | USD 2,775.758 m | `fpa_series.group_revenue_monthly` |\n| EBITDA margin | 1,482.0 / 2,775.758 = 53.39% | calculated |\n\n**Checks:**\n- The query returned one row, for the period 2026-10-01 only.\n- Both figures are in USD m, and the margin is EBITDA divided by revenue.\n- I did not reconcile the group EBITDA to the sum of the segment tables (Upstream, Downstream, Marketing & Commercial), so segment additivity is unchecked.\n- The group tables carry no version label, so I have treated them as the reported monthly series, not a budget or forecast.\n\n**Next step:** If you want a view of the trend or a comparison with a prior month or the budget, tell me which one and I can pull it.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 72266,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D06",
+      "group": "data",
+      "question": "What was the Brent price in October 2026?",
+      "expected": [
+        83.8
+      ],
+      "chat": {
+        "answer": "The Brent price in October 2026 was 83.80.\n \n How: This returns the Brent price for October 2026, in US dollars per barrel.\n\nTools used: Data",
+        "sql": "SELECT CAST(AVG(m.brent_usd_bbl) AS NUMERIC) AS brent_price\nFROM mkt.market_price_monthly AS m\nWHERE m.price_month >= DATE '2026-10-01' AND m.price_month < DATE '2026-11-01'",
+        "error": null,
+        "ms": 36971,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: The Brent price for October 2026 was **83.80 USD per barrel**, from `fpa_series.brent_monthly` (column `brent_usd_bbl`, period_month 2026-10-01). It is the monthly Brent observation in the organisation's data, not a forecast.\n\n## Full explanation\n\n| Period | Brent (USD/bbl) | Source |\n|---|---|---|\n| October 2026 | 83.80 | fpa_series.brent_monthly |\n\n**Checks:** one row returned for the month of 2026-10-01, and the unit is USD per barrel as defined for the Brent Monthly Price term.\n\n**Not compared:** I did not compare this with the budget price deck or with September, since you asked only for the October figure. If you want to know how it sits against the planned Brent assumption (`mkt.market_price_monthly`, price_deck_brent_usd_bbl) or the prior month, I can pull that next.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 15056,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D07",
+      "group": "data",
+      "question": "What is the total capex budget for 2026 across all legal entities?",
+      "expected": [
+        869.0
+      ],
+      "chat": {
+        "answer": "The total capex budget for 2026 across all legal entities is $540.60 (USD m).\n \n How: This sums the registered Capex metric, the actual amount in millions of US dollars, from the monthly capex table.\n\nTools used: Data",
+        "sql": "SELECT SUM(\"capex\".\"capex_monthly\".\"actual_usd_m\") AS total_capex_usd_m\nFROM \"capex\".\"capex_monthly\"\nWHERE \"capex\".\"capex_monthly\".\"fiscal_period\" >= DATE '2026-01-01'\n  AND \"capex\".\"capex_monthly\".\"fiscal_period\" < DATE '2027-01-01'",
+        "error": null,
+        "ms": 59929,
+        "grade": "fail",
+        "why": "expected 869.00"
+      },
+      "cos": {
+        "answer": "Executive summary: The total 2026 capex budget across all three legal entities is **USD 869 m** (Upstream 626 + Midstream/Commercial 164 + Downstream 79). Two independent sources agree: the monthly capex plan (capex.capex_monthly) and the approved ERP budget codes (erp_fin.budget_code, spend_type = Capex). Treat the figure as the approved budget, not a forecast.\n\n## Full explanation\n\n| Entity (entity_id) | capex.capex_monthly budget, 12 months (USD m) | erp_fin.budget_code approved Capex, FY2026 (USD m) | Capex codes |\n|---|---|---|---|\n| up | 626.0 | 626.0 | 3 |\n| mc | 164.0 | 164.0 | 2 |\n| dn | 79.0 | 79.0 | 2 |\n| **Total** | **869.0** | **869.0** | 7 |\n\n**Checks**\n- Both sources give the same figure for every entity, and the entities add up to the total (626 + 164 + 79 = 869).\n- Each entity has all 12 months, January to December 2026, in the monthly plan.\n- The unit is USD m. I filtered the ERP table to spend_type = Capex and left out Opex (960, 700 and 1,655 for dn, mc and up).\n\n**Caveats**\n- The entity ids are shown as stored (up, mc, dn). I did not find a definition that spells out their names, so please read my \"Upstream / Midstream / Downstream\" labels as an assumption. The table above uses only the ids.\n- The metric \"Capex\" in the metric registry covers actual spend only, not budget. The budget figures come from the two tables named above.\n- The ERP table holds the approved budget including approved changes. The latest estimate for 2026 sits in capex.capex_monthly (latest_estimate_usd_m). I did not read it, so this answer does not say whether the year is on track against the 869.\n\n**Next step:** If you want, I can compare actual and latest estimate with this budget for January to October 2026 and split the variance by entity. That would show whether a reforecast of capex is needed.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "metric.read",
+          "ontology.search"
+        ],
+        "steps": 6,
+        "error": null,
+        "ms": 288386,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D08",
+      "group": "data",
+      "question": "How many capital projects (AFEs) are in the Execution phase?",
+      "expected": [
+        5
+      ],
+      "chat": {
+        "answer": "5 capital projects (AFEs) are currently in the Execution phase.\n \n How: This counts the capital projects (AFEs) whose project phase is Execution.\n\nTools used: Data",
+        "sql": "SELECT COUNT(*) AS execution_afe_count\nFROM corvane_energy_group.capex.afe AS a\nWHERE a.project_phase = 'Execution'",
+        "error": null,
+        "ms": 23382,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: 5 capital projects (AFEs) are in the Execution phase, out of 7 in total. The other 2 are in Design (source: capex.afe, column project_phase, current status with no period filter).\n\n## Full explanation\n\n| Project phase | Number of AFEs |\n|---|---|\n| Execution | 5 |\n| Design | 2 |\n| **Total** | **7** |\n\nSource: capex.afe, count of rows grouped by project_phase.\n\n**Checks:** The two phases add up to 7, which matches the 7 rows the table definition describes. No rows have an empty phase, so no project has an unknown status. The count covers all entities and regions, since you did not name one.\n\n**Next step:** If useful, I can list the five Execution projects with their approved budget and physical progress. Spend can then be compared against progress, which is the table's intended use.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 14715,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D09",
+      "group": "data",
+      "question": "What was total headcount in FTE in the latest month?",
+      "expected": [
+        3594.132
+      ],
+      "chat": {
+        "answer": "Total headcount in the latest month was 3,594.1 FTE.\n \n How: This sums full-time equivalents (FTE) across all cost centres in the Headcount table for the latest month in the data.\n\nTools used: Data",
+        "sql": "SELECT SUM((\"hr\".\"headcount_monthly\".\"fte\")) AS headcount_fte\nFROM hr.headcount_monthly\nWHERE hr.headcount_monthly.headcount_month = (SELECT MAX(h.headcount_month) FROM hr.headcount_monthly AS h)",
+        "error": null,
+        "ms": 27944,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: Total headcount in the latest month (October 2026, `headcount_month` = 2026-10-01) was **3,594.1 FTE**, summed across 14 cost centres. Source: `hr.headcount_monthly`, column `fte`.\n\n## Full explanation\n\n| Item | Value | Source |\n|---|---|---|\n| Latest month | 2026-10-01 | `hr.headcount_monthly.headcount_month` (maximum) |\n| Total FTE | 3,594.132 | `hr.headcount_monthly.fte`, sum |\n| Cost centres reported | 14 | count of rows in that month |\n\n**Checks:**\n- All 14 cost centres have a non-empty FTE value (14 of 14), so no unknown values were left out of the sum. An empty value would mean \"not known\", not zero.\n- The unit is full-time equivalents, not a count of people. Part-time staff count in proportion to their hours.\n- The figure covers the cost centres in the HR table. I did not compare it with a group total from another source, so I cannot say whether every entity is included.\n\n**Next step:** If you want, I can show the month-on-month change or the split by cost centre or entity.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 12066,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D10",
+      "group": "data",
+      "question": "Which variance in October 2026 is the largest in amount, and how large is it?",
+      "expected": [
+        -110.0
+      ],
+      "chat": {
+        "answer": "The largest variance in October 2026 is Field B volume (shutdown), at \u2212$110.00.\n \n How: This finds the October 2026 variance with the largest size, measured as the absolute value of the amount in USD millions, since some amounts are negative.\n\nTools used: Data",
+        "sql": "SELECT variance_line, amount_usd_m\nFROM corvane_energy_group.fpa_store.variance_commentary\nWHERE fiscal_period = DATE '2026-10-01'\nORDER BY ABS(amount_usd_m) DESC NULLS LAST, variance_no ASC\nLIMIT 1;",
+        "error": null,
+        "ms": 30944,
+        "grade": "pass",
+        "why": "figure found"
+      },
+      "cos": {
+        "answer": "Executive summary: The largest October 2026 variance is **Field B volume (shutdown)** in Upstream, at **-110 USD m** (source: fpa_store.variance_commentary, variance no. 1). The next largest is Upstream realised price above deck at +85 USD m, so the shutdown outweighs the price gain by 25 USD m. Its commentary is still at \"Owner input\" and its risk score is the highest of the month, so it needs attention before the close.\n\n## Full explanation\n\n**October 2026 variances, ranked by absolute amount** (source: fpa_store.variance_commentary, USD m)\n\n| No. | Entity | Variance line | Amount | Commentary status | Owner | Risk score |\n|---|---|---|---|---|---|---|\n| 1 | Upstream | Field B volume (shutdown) | -110 | Owner input | Dalia Ferreira | 0.91 |\n| 2 | Upstream | Upstream realised price above deck | +85 | Accepted | Tarik Lemaire | 0.35 |\n| 8 | Downstream | Retail margin | -34 | In review | Rui Castellan | 0.57 |\n| 3 | Downstream | Refining & Marketing crack spread below plan | -26 | Accepted | Rui Castellan | 0.62 |\n| 4 | Upstream | Lifting cost (well intervention) | -25 | Accepted | Dalia Ferreira | 0.55 |\n| 6 | Downstream | FCC-1 slowdown | -18 | Draft | Rui Castellan | 0.66 |\n| 7 | Midstream & Corporate | Corporate IT spend | -12 | Draft | Sanne Okafor | 0.48 |\n| 5 | Midstream & Corporate | Pipeline tariff income | +5 | Accepted | Sanne Okafor | 0.20 |\n\n**What stands out**\n- The 110 USD m shutdown is about 1.3 times the largest offsetting gain (85 USD m of price) and more than three times the next-largest negative (Retail margin, -34).\n- The ten largest lines sum to a net -135 USD m. Upstream nets to -50 (-110 + 85 - 25), Downstream to -78 (-34 - 26 - 18), and Midstream & Corporate to -7 (-12 + 5).\n- The Field B volume line is also the least advanced in the commentary process and has the highest risk score (0.91).\n\n**Checks**\n- The query returned all 8 October 2026 lines, so nothing was truncated.\n- Ranking is by absolute amount in USD m, for the period 2026-10-01.\n- The column definition says the amount is \"always positive\", but the data holds signed values. I read a negative sign as unfavourable and a positive sign as favourable, which fits the line names (a shutdown and a cost overrun negative, a price gain positive). The table does not state this convention or the comparison basis (budget or forecast), so please confirm both before quoting the figure externally.\n- The entity codes (up, dn, mc) are read as Upstream, Downstream and Midstream & Corporate. This is my reading of the codes, not a definition from the data.\n\n**Next step:** Dalia Ferreira should complete the commentary on the Field B shutdown, since it is the largest line and still at \"Owner input\". I can draft that follow-up task for you to keep if you want it.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 22313,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    }
+  ]
+}

@@ -1,0 +1,720 @@
+/* outside the studio the wrappers add nothing */
+.flat {
+	display: contents;
+}
+/* Predictive Admin V3 studio frame: lifecycle rail · content · Quick Help, in the house glass tokens. */
+.frame {
+	display: grid;
+	grid-template-columns: clamp(180px, 14vw, 220px) minmax(0, 1fr) clamp(240px, 19vw, 300px);
+	gap: clamp(16px, 1.8vw, 32px);
+	align-items: start;
+}
+.main {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(14px, 1.4vw, 22px);
+	min-width: 0;
+}
+.rail {
+	position: sticky;
+	top: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-height: min(calc(var(--ff-dvh, 100dvh) - 200px), 640px);
+}
+.railTitle {
+	margin: 0 12px 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ff-title, var(--ff-fg));
+}
+.railIcon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	color: var(--ff-fg-muted);
+}
+.railLabel {
+	flex: 1;
+	min-width: 0;
+}
+.railLab {
+	margin-top: auto;
+	padding-top: 14px;
+	border-top: 1px solid var(--ff-border);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.railFoot {
+	margin: 10px 12px 0;
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+}
+.railHead {
+	margin: 14px 10px 6px;
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.railHead:first-child {
+	margin-top: 0;
+}
+.railItem,
+.railOn {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font: inherit;
+	font-size: 14px;
+	text-align: left;
+	border: 0;
+	border-radius: 14px;
+	padding: 9px 12px;
+	background: transparent;
+	color: var(--ff-fg);
+	cursor: pointer;
+	transition:
+		background 0.2s,
+		transform 0.2s;
+}
+.railItem:hover {
+	background: var(--ff-glass, rgba(0, 0, 0, 0.04));
+	transform: translateX(2px);
+}
+/* the current screen: a light tint and a thin accent bar (the ribbon carries the one dark pill) */
+.railOn {
+	background: var(--ff-card);
+	box-shadow: inset 3px 0 0 #f2dc3b;
+	font-weight: 600;
+}
+.railOn .railIcon {
+	color: var(--ff-fg);
+}
+.railNum {
+	font-size: 11px;
+	opacity: 0.6;
+	font-variant-numeric: tabular-nums;
+}
+.help,
+.helpOpen {
+	position: sticky;
+	top: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	border-radius: 28px;
+	padding: 20px;
+	max-height: calc(var(--ff-dvh, 100dvh) - 40px);
+	overflow-y: auto;
+}
+.helpToggle {
+	display: none;
+}
+/* Quick Help closed on a desktop: the content takes its column; a round ? reopens it */
+.helpShut {
+	display: none;
+}
+.frame:has(.helpShut) {
+	grid-template-columns: clamp(180px, 14vw, 220px) minmax(0, 1fr);
+}
+.helpHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.helpClose,
+.helpReopen {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	font: inherit;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		transform 0.2s,
+		box-shadow 0.2s;
+}
+.helpClose:hover,
+.helpReopen:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+.helpReopen {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 30;
+	width: 44px;
+	height: 44px;
+	font-weight: 600;
+	background: var(--ff-fg);
+	color: var(--ff-surface);
+	border-color: var(--ff-fg);
+}
+.helpTitle {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--ff-title, var(--ff-fg));
+}
+.stages {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+.stage,
+.stageOn {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	width: 100%;
+	font: inherit;
+	text-align: left;
+	border: 0;
+	background: transparent;
+	padding: 6px 6px;
+	border-radius: 14px;
+	cursor: pointer;
+	color: var(--ff-fg);
+}
+.stage:hover {
+	background: var(--ff-glass, rgba(0, 0, 0, 0.04));
+}
+.stageOn {
+	background: var(--ff-glass, rgba(0, 0, 0, 0.05));
+}
+.stageDot {
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	display: grid;
+	place-items: center;
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	background: var(--ff-surface);
+}
+.stageOn .stageDot {
+	background: #f2dc3b;
+	border-color: #f2dc3b;
+	color: #1c1c1f;
+}
+.stageText {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+}
+.stageLabel {
+	font-size: 13px;
+	font-weight: 600;
+}
+.stageHint {
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+}
+.helpFoot {
+	margin: 0;
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+}
+.guide {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	border-top: 1px solid var(--ff-border);
+	padding-top: 14px;
+}
+.eyebrow {
+	margin: 0;
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.guideTitle {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--ff-title, var(--ff-fg));
+}
+.guideIntro {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--ff-fg-muted);
+}
+.guideSteps {
+	margin: 0;
+	padding-left: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+.guideSteps li {
+	display: flex;
+	flex-direction: column;
+}
+.guideSteps span {
+	color: var(--ff-fg-muted);
+}
+.tip {
+	margin: 4px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+	border-radius: 16px;
+	padding: 10px 12px;
+	background: var(--ff-glass, rgba(0, 0, 0, 0.04));
+}
+.tip strong {
+	display: block;
+	margin-bottom: 2px;
+}
+/* overview: three decision tiles under the policy */
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 10px;
+}
+.tile {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	text-align: left;
+	font: inherit;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	border-radius: 22px;
+	padding: 16px 18px;
+	cursor: pointer;
+	color: var(--ff-fg);
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s;
+}
+.tile:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+.tileLabel {
+	font-size: 13px;
+	color: var(--ff-fg-muted);
+}
+.tileValue {
+	font-size: clamp(28px, 2.6vw, 40px);
+	letter-spacing: -0.02em;
+	line-height: 1;
+}
+.tileSub {
+	font-size: 12px;
+	color: var(--ff-fg-muted);
+}
+/* the five steps as a ribbon above the step screens */
+.ribbon {
+	display: flex;
+	gap: 4px;
+	padding: 5px;
+	border: 1px solid var(--ff-border);
+	border-radius: 999px;
+	background: var(--ff-surface);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.ribbonItem,
+.ribbonOn {
+	flex: 1 0 auto;
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 8px;
+	font: inherit;
+	font-size: 13px;
+	border: 0;
+	border-radius: 999px;
+	padding: 8px 14px;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		background 0.2s,
+		color 0.2s;
+}
+.ribbonItem:hover {
+	background: var(--ff-card);
+	color: var(--ff-fg);
+}
+.ribbonOn {
+	background: var(--ff-fg);
+	color: var(--ff-surface);
+}
+.ribbonNum {
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.7;
+}
+.ribbonOn .ribbonNum {
+	color: #f2dc3b;
+	opacity: 1;
+}
+.ribbonDone {
+	font-size: 11px;
+	color: var(--ff-ok-text);
+}
+.ribbonOn .ribbonDone {
+	color: #f2dc3b;
+}
+.chev {
+	margin-left: auto;
+	padding-left: 10px;
+	color: var(--ff-fg-muted);
+	opacity: 0.6;
+}
+.ribbonOn .chev {
+	color: var(--ff-surface);
+}
+/* the page header in the studio: the reference's eyebrow, and the prediction picker beside the page's action */
+.pageEyebrow {
+	margin: 0 0 6px;
+	font-size: 11px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.headActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+}
+/* the ribbon follows one prediction: its picker, where it stands, each step's state */
+.ribbonWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.ribbonHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+.pick {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	color: var(--ff-fg-muted);
+	min-width: 0;
+	max-width: 100%;
+}
+.pick select {
+	font: inherit;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--ff-fg);
+	border: 1px solid var(--ff-border);
+	border-radius: 999px;
+	padding: 7px 30px 7px 14px;
+	background: var(--ff-surface);
+	min-width: 0;
+	width: min(100%, 380px);
+	text-overflow: ellipsis;
+}
+.where {
+	margin: 0;
+	font-size: 12.5px;
+	color: var(--ff-fg-muted);
+}
+.r_current:not(.ribbonOn) {
+	box-shadow: inset 0 0 0 1.5px #f2dc3b;
+	color: var(--ff-fg);
+}
+.r_todo:not(.ribbonOn) {
+	opacity: 0.6;
+}
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+/* Test & drivers in the studio: the latest run, its log and Run experiment in one quiet line under the summary */
+.runLine {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid var(--ff-border);
+}
+.runLine > ol {
+	flex: 1 1 320px;
+	margin: 0;
+}
+.runLine > button {
+	margin-top: 0 !important;
+}
+/* Ontology scan: four counts as in the reference, the first one leading */
+.countTiles {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+.countLead,
+.count {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	border-radius: 24px;
+	padding: 16px 18px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	min-width: 0;
+}
+.countLead {
+	background: var(--ff-card);
+}
+.countLabel {
+	font-size: 12.5px;
+	color: var(--ff-fg-muted);
+}
+.countValue {
+	font-size: clamp(30px, 2.8vw, 44px);
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+.countSub {
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+}
+.sectionHead {
+	margin-top: 6px;
+}
+.sectionTitle {
+	margin: 0;
+	font-size: clamp(22px, 2vw, 28px);
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	color: var(--ff-title, var(--ff-fg));
+}
+@media (max-width: 767px) {
+	.countTiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.countLead {
+		grid-column: 1 / -1;
+	}
+}
+/* Quick Help: who decides, what happens next, definitions */
+.duty,
+.terms {
+	margin: 2px 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+.duty dt,
+.terms dt {
+	font-weight: 600;
+}
+.duty dd,
+.terms dd {
+	margin: 0;
+	color: var(--ff-fg-muted);
+}
+.terms {
+	border-top: 1px solid var(--ff-border);
+	padding-top: 10px;
+}
+.term,
+.termOn {
+	border-radius: 12px;
+	padding: 4px 8px;
+	margin: 0 -8px;
+	transition: background 0.3s;
+}
+.termOn {
+	background: var(--ff-warn-soft);
+}
+@media (max-width: 1100px) {
+	.frame {
+		grid-template-columns: clamp(170px, 18vw, 210px) minmax(0, 1fr);
+	}
+	.helpToggle {
+		display: inline-flex;
+		position: fixed;
+		right: 20px;
+		bottom: 20px;
+		z-index: 30;
+		font: inherit;
+		font-size: 13px;
+		border-radius: 999px;
+		padding: 10px 18px;
+		border: 1px solid var(--ff-border);
+		background: var(--ff-fg);
+		color: var(--ff-surface);
+		cursor: pointer;
+	}
+	.help,
+	.helpReopen,
+	.helpClose {
+		display: none;
+	}
+	.helpOpen {
+		position: fixed;
+		right: 16px;
+		bottom: 70px;
+		width: min(340px, calc(100vw - 32px));
+		max-height: calc(var(--ff-dvh, 100dvh) - 110px);
+		z-index: 30;
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+	}
+}
+@media (max-width: 767px) {
+	.frame,
+	.frame:has(.helpShut) {
+		grid-template-columns: 48px minmax(0, 1fr);
+		gap: 10px;
+	}
+	/* a narrow icon rail on the left: icons only (the names stay for screen readers and as a tooltip) */
+	.rail {
+		min-height: 0;
+		gap: 4px;
+		align-items: center;
+	}
+	.railHead,
+	.railTitle,
+	.railFoot,
+	.railNum {
+		display: none;
+	}
+	.railLab {
+		margin-top: 8px;
+		padding-top: 8px;
+	}
+	.railLabel {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.railItem,
+	.railOn {
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		justify-content: center;
+		border-radius: 14px;
+	}
+	.railOn {
+		box-shadow: inset 0 0 0 1px #f2dc3b;
+	}
+	.ribbon {
+		display: none;
+	}
+}
+/* 03 Test & drivers: the driver analysis as sub-tabs (StudioTestTabs) */
+.subtabs {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	border: 1px solid var(--ff-border);
+	border-radius: 24px;
+	padding: clamp(16px, 1.5vw, 22px);
+	background: var(--ff-surface);
+}
+.subHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 10px 16px;
+	min-width: 0;
+}
+.subBar {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--ff-card);
+	overflow-x: auto;
+	scrollbar-width: none;
+	max-width: 100%;
+	/* more tabs to the right: fade the edge */
+	mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+	padding-right: 32px;
+}
+.subBar::-webkit-scrollbar {
+	display: none;
+}
+.subItem,
+.subOn {
+	font: inherit;
+	font-size: 12.5px;
+	white-space: nowrap;
+	border: 0;
+	border-radius: 999px;
+	padding: 7px 13px;
+	cursor: pointer;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	transition: background 0.2s;
+}
+.subItem:hover {
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+}
+.subOn {
+	background: var(--ff-fg);
+	color: var(--ff-surface);
+}
+.subPicker {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12.5px;
+}
+.subNote {
+	margin: 0;
+	font-size: 13px;
+	color: var(--ff-fg-muted);
+}
+/* the selected prediction's progress on the rail's numbered steps (the ribbon above the content is gone) */
+.railDone {
+	font-size: 12px;
+	color: var(--ff-ok-text);
+}
+.rail_todo:not(.railOn) .railLabel {
+	opacity: 0.65;
+}

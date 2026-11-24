@@ -1,0 +1,654 @@
+# Pinned from uv.lock for a local (non-Docker) Python 3.12 run. Docker Compose is the supported way;
+# see README.md. Regenerate: uv export --frozen --no-hashes --format requirements-txt --no-dev --no-emit-project -o requirements.txt
+# Install from the repo root:  pip install -r requirements.txt && pip install --no-deps -e .
+--find-links vendor/wheels
+adagio==0.2.6
+    # via fugue
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.3
+    # via langchain-nvidia-ai-endpoints
+aiosignal==1.4.0
+    # via aiohttp
+alembic==1.19.1
+    # via auto-ontology-server
+annotated-doc==0.0.5
+    # via fastapi
+annotated-types==0.8.0
+    # via pydantic
+anthropic==2.6.0
+    # via
+    #   auto-ontology-server
+    #   langchain-anthropic
+anyio==4.14.2
+    # via
+    #   anthropic
+    #   google-genai
+    #   httpx
+    #   httpx2
+    #   langsmith
+    #   mlflow-skinny
+    #   openai
+    #   starlette
+    #   watchfiles
+apache-ossie-nvidia-auto-ontology @ git+https://github.com/apache/ossie-converters.git@cb4b46b97bcdb9f2685ef2f7023b9134a4426da2#subdirectory=nvidia
+    # via auto-ontology-server
+asn1crypto==1.5.1
+    # via snowflake-connector-python
+asyncpg==0.31.0
+    # via langchain-postgres
+attrs==26.1.0
+    # via aiohttp
+boto3==1.43.56
+    # via snowflake-connector-python
+botocore==1.43.56
+    # via
+    #   boto3
+    #   s3transfer
+    #   snowflake-connector-python
+bracex==3.2.3
+    # via wcmatch
+cachetools==7.3.0
+    # via mlflow-skinny
+certifi==2026.10.23
+    # via
+    #   databricks-sdk
+    #   httpcore
+    #   httpx
+    #   langchain-core
+    #   requests
+    #   snowflake-connector-python
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+    # via cryptography
+charset-normalizer==3.5.1
+    # via
+    #   requests
+    #   snowflake-connector-python
+click==8.5.0
+    # via
+    #   mlflow-skinny
+    #   uvicorn
+cloudpickle==3.1.2
+    # via
+    #   joblib
+    #   mlflow-skinny
+    #   shap
+    #   statsforecast
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via tqdm
+coreforecast==0.0.20
+    # via statsforecast
+cryptography==50.0.1
+    # via
+    #   auto-ontology-server
+    #   google-auth
+    #   pyopenssl
+    #   snowflake-connector-python
+databricks-sdk==0.162.0
+    # via mlflow-skinny
+databricks-sql-connector==4.4.0
+    # via auto-ontology-server
+deepagents==0.7.40
+    # via auto-ontology-server
+distro==1.9.0
+    # via
+    #   google-genai
+    #   langsmith
+    #   openai
+docstring-parser==0.18.0
+    # via anthropic
+duckdb==1.5.5
+    # via auto-ontology-server
+et-xmlfile==2.0.0
+    # via openpyxl
+fastapi==0.141.1
+    # via
+    #   auto-ontology-server
+    #   mlflow-skinny
+filelock==3.32.4
+    # via snowflake-connector-python
+filetype==1.2.0
+    # via langchain-google-genai
+formulaic==1.2.2
+    # via statsmodels
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.9.0
+    # via triad
+fugue==0.9.8
+    # via statsforecast
+future==1.0.0
+    # via pyhive
+gitdb==4.0.12
+    # via gitpython
+gitpython==3.2.1
+    # via mlflow-skinny
+google-auth==2.62.1
+    # via
+    #   databricks-sdk
+    #   google-genai
+google-genai==3.5.0
+    # via langchain-google-genai
+greenlet==3.5.5
+    # via sqlalchemy
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.16.0 ; sys_platform != 'emscripten'
+    # via httpx2
+httptools==0.8.0
+    # via uvicorn
+httpx==0.28.1
+    # via
+    #   auto-ontology-server
+    #   langchain-core
+    #   langgraph-sdk
+    #   openai
+httpx2==2.16.0
+    # via
+    #   anthropic
+    #   google-genai
+    #   langsmith
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via httpx2
+hvac==2.4.0
+    # via auto-ontology-server
+idna==3.19
+    # via
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+    #   snowflake-connector-python
+    #   yarl
+importlib-metadata==9.0.1
+    # via
+    #   auto-ontology-server
+    #   mlflow-skinny
+interface-meta==2.0.1
+    # via formulaic
+javaobj-py3==0.6.1
+    # via pyjks
+jiter==0.16.0
+    # via
+    #   anthropic
+    #   openai
+jmespath==1.1.0
+    # via
+    #   boto3
+    #   botocore
+joblib==1.6.0
+    # via scikit-learn
+jsonpatch==1.33
+    # via langchain-core
+jsonpointer==3.1.1
+    # via jsonpatch
+langchain==1.5.1
+    # via deepagents
+langchain-anthropic==1.7.11
+    # via deepagents
+langchain-core==1.8.3
+    # via
+    #   auto-ontology-server
+    #   deepagents
+    #   langchain
+    #   langchain-anthropic
+    #   langchain-google-genai
+    #   langchain-nvidia-ai-endpoints
+    #   langchain-openai
+    #   langchain-postgres
+    #   langgraph
+    #   langgraph-checkpoint
+    #   langgraph-prebuilt
+    #   langgraph-sdk
+langchain-google-genai==4.5.0
+    # via deepagents
+langchain-nvidia-ai-endpoints==1.4.3
+    # via auto-ontology-server
+langchain-openai==1.3.4
+    # via auto-ontology-server
+langchain-postgres==0.0.17
+    # via auto-ontology-server
+langchain-protocol==0.0.21
+    # via
+    #   langchain-core
+    #   langgraph-sdk
+langgraph==1.2.22
+    # via
+    #   auto-ontology-server
+    #   langchain
+langgraph-checkpoint==4.3.2
+    # via
+    #   langgraph
+    #   langgraph-checkpoint-postgres
+    #   langgraph-prebuilt
+langgraph-checkpoint-postgres==3.2.1
+    # via auto-ontology-server
+langgraph-prebuilt==1.1.0
+    # via langgraph
+langgraph-sdk==0.4.14
+    # via langgraph
+langsmith==0.15.0
+    # via
+    #   deepagents
+    #   langchain-core
+lxml==6.1.3
+    # via python-pptx
+lz4==4.4.5
+    # via
+    #   databricks-sql-connector
+    #   trino
+mako==1.4.1
+    # via alembic
+markupsafe==3.0.3
+    # via mako
+mlflow-skinny==3.18.0
+    # via auto-ontology-server
+multidict==6.7.1
+    # via
+    #   aiohttp
+    #   yarl
+mypy-extensions==1.2.0
+    # via typing-inspect
+mysql-connector-python==26.7.0
+    # via auto-ontology-server
+narwhals==2.28.0
+    # via
+    #   formulaic
+    #   scikit-learn
+    #   utilsforecast
+numpy==2.5.2
+    # via
+    #   auto-ontology-server
+    #   coreforecast
+    #   formulaic
+    #   langchain-postgres
+    #   pandas
+    #   patsy
+    #   pgvector
+    #   pyheavydb
+    #   scikit-learn
+    #   scipy
+    #   shap
+    #   statsforecast
+    #   statsmodels
+    #   triad
+    #   utilsforecast
+oauthlib==3.3.1
+    # via databricks-sql-connector
+openai==2.44.0
+    # via
+    #   auto-ontology-server
+    #   langchain-openai
+openpyxl==3.1.5
+    # via databricks-sql-connector
+opentelemetry-api==1.45.2
+    # via
+    #   anthropic
+    #   mlflow-skinny
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+opentelemetry-proto==1.45.2
+    # via mlflow-skinny
+opentelemetry-sdk==1.45.2
+    # via mlflow-skinny
+opentelemetry-semantic-conventions==0.66b2
+    # via opentelemetry-sdk
+orjson==3.12.0
+    # via
+    #   langgraph-checkpoint-postgres
+    #   langgraph-sdk
+    #   langsmith
+    #   trino
+ormsgpack==1.12.2
+    # via langgraph-checkpoint
+packaging==26.3
+    # via
+    #   deepagents
+    #   langchain-core
+    #   langsmith
+    #   mlflow-skinny
+    #   pandera
+    #   patsy
+    #   pyheavydb
+    #   shap
+    #   snowflake-connector-python
+    #   statsmodels
+    #   triad
+    #   utilsforecast
+pandas==2.3.3
+    # via
+    #   auto-ontology-server
+    #   databricks-sql-connector
+    #   formulaic
+    #   fugue
+    #   shap
+    #   statsforecast
+    #   statsmodels
+    #   triad
+    #   utilsforecast
+pandera==0.35.0
+    # via auto-ontology-server
+patsy==1.0.3
+    # via statsmodels
+pgvector==0.3.6
+    # via langchain-postgres
+pillow==13.0.0
+    # via python-pptx
+platformdirs==4.11.5
+    # via snowflake-connector-python
+propcache==0.5.2
+    # via
+    #   aiohttp
+    #   yarl
+protobuf==7.36.2
+    # via
+    #   databricks-sdk
+    #   mlflow-skinny
+    #   opentelemetry-proto
+psycopg==3.3.4
+    # via
+    #   auto-ontology-server
+    #   langchain-postgres
+    #   langgraph-checkpoint-postgres
+psycopg-binary==3.3.4 ; implementation_name != 'pypy'
+    # via psycopg
+psycopg-pool==3.3.1
+    # via
+    #   auto-ontology-server
+    #   langchain-postgres
+    #   langgraph-checkpoint-postgres
+pure-sasl==0.6.2
+    # via
+    #   auto-ontology-server
+    #   pyhive
+    #   thrift-sasl
+pyarrow==25.0.1
+    # via
+    #   databricks-sql-connector
+    #   triad
+pyasn1==0.6.4
+    # via
+    #   pyasn1-modules
+    #   pyjks
+pyasn1-modules==0.4.2
+    # via
+    #   google-auth
+    #   pyjks
+pybreaker==1.4.1
+    # via databricks-sql-connector
+pycparser==3.0 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+    # via cffi
+pycryptodomex==3.23.0
+    # via pyjks
+pydantic==2.13.5
+    # via
+    #   anthropic
+    #   auto-ontology-server
+    #   fastapi
+    #   google-genai
+    #   langchain
+    #   langchain-anthropic
+    #   langchain-core
+    #   langchain-google-genai
+    #   langgraph
+    #   langsmith
+    #   mlflow-skinny
+    #   openai
+    #   pandera
+pydantic-core==2.46.5
+    # via pydantic
+pyheavydb==8.0.1.post1
+    # via auto-ontology-server
+pyhive==0.7.0
+    # via auto-ontology-server
+pyjks==20.0.0
+    # via auto-ontology-server
+pyjwt==2.15.1
+    # via
+    #   databricks-sql-connector
+    #   snowflake-connector-python
+pyopenssl==26.4.0
+    # via snowflake-connector-python
+python-dateutil==2.9.0.post0
+    # via
+    #   botocore
+    #   databricks-sql-connector
+    #   pandas
+    #   pyhive
+    #   trino
+python-dotenv==1.2.3
+    # via
+    #   auto-ontology-server
+    #   mlflow-skinny
+    #   uvicorn
+python-multipart==0.0.32
+    # via
+    #   auto-ontology-server
+    #   mlflow-skinny
+python-pptx==1.0.2
+    # via auto-ontology-server
+pytz==2026.3.post1
+    # via
+    #   pandas
+    #   snowflake-connector-python
+    #   trino
+pyyaml==6.0.3
+    # via
+    #   apache-ossie-nvidia-auto-ontology
+    #   auto-ontology-server
+    #   langchain-core
+    #   mlflow-skinny
+    #   uvicorn
+regex==2026.7.19
+    # via tiktoken
+requests==2.34.2
+    # via
+    #   auto-ontology-server
+    #   databricks-sdk
+    #   databricks-sql-connector
+    #   google-auth
+    #   google-genai
+    #   hvac
+    #   langchain-nvidia-ai-endpoints
+    #   langsmith
+    #   mlflow-skinny
+    #   pyheavydb
+    #   requests-toolbelt
+    #   snowflake-connector-python
+    #   tiktoken
+    #   trino
+requests-toolbelt==1.0.0
+    # via langsmith
+s3transfer==0.19.2
+    # via boto3
+scikit-learn==1.9.1
+    # via
+    #   auto-ontology-server
+    #   shap
+scipy==1.18.1
+    # via
+    #   formulaic
+    #   scikit-learn
+    #   shap
+    #   statsforecast
+    #   statsmodels
+shap==0.54.1
+    # via auto-ontology-server
+six==1.17.0
+    # via
+    #   python-dateutil
+    #   thrift-sasl
+    #   triad
+slicer==0.0.8
+    # via shap
+smmap==5.0.3
+    # via gitdb
+sniffio==1.3.1
+    # via
+    #   anthropic
+    #   google-genai
+    #   langsmith
+    #   openai
+snowflake-connector-python==4.7.2
+    # via auto-ontology-server
+sortedcontainers==2.4.0
+    # via snowflake-connector-python
+sqlalchemy==2.0.52
+    # via
+    #   alembic
+    #   auto-ontology-server
+    #   langchain-postgres
+    #   pyheavydb
+sqlglot==30.17.0
+    # via
+    #   apache-ossie-nvidia-auto-ontology
+    #   auto-ontology-server
+sqlparse==0.6.1
+    # via mlflow-skinny
+starlette==1.6.0
+    # via
+    #   fastapi
+    #   mlflow-skinny
+statsforecast==2.1.1
+    # via auto-ontology-server
+statsmodels==0.15.0
+    # via statsforecast
+tenacity==9.1.4
+    # via
+    #   google-genai
+    #   langchain-core
+threadpoolctl==3.8.0
+    # via
+    #   scikit-learn
+    #   statsforecast
+thrift==0.24.0
+    # via
+    #   auto-ontology-server
+    #   databricks-sql-connector
+    #   pyheavydb
+    #   pyhive
+    #   thrift-sasl
+thrift-sasl==0.4.3
+    # via
+    #   auto-ontology-server
+    #   pyhive
+tiktoken==0.14.0
+    # via langchain-openai
+tomlkit==0.15.1
+    # via snowflake-connector-python
+tqdm==4.70.0
+    # via
+    #   auto-ontology-server
+    #   openai
+    #   shap
+    #   statsforecast
+triad==1.0.4
+    # via
+    #   adagio
+    #   fugue
+trino==0.339.0
+    # via auto-ontology-server
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   httpcore2
+    #   httpx2
+twofish==0.3.0
+    # via pyjks
+typeguard==4.6.0
+    # via pandera
+typing-extensions==4.16.0
+    # via
+    #   aiohttp
+    #   aiosignal
+    #   alembic
+    #   anthropic
+    #   anyio
+    #   fastapi
+    #   formulaic
+    #   google-genai
+    #   httpx2
+    #   langchain-core
+    #   langchain-protocol
+    #   langsmith
+    #   mlflow-skinny
+    #   openai
+    #   opentelemetry-api
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+    #   pandera
+    #   psycopg
+    #   psycopg-pool
+    #   pydantic
+    #   pydantic-core
+    #   pyopenssl
+    #   python-pptx
+    #   snowflake-connector-python
+    #   sqlalchemy
+    #   starlette
+    #   typeguard
+    #   typing-inspect
+    #   typing-inspection
+typing-inspect==0.9.0
+    # via pandera
+typing-inspection==0.4.4
+    # via
+    #   fastapi
+    #   pydantic
+tzdata==2026.3
+    # via
+    #   pandas
+    #   psycopg
+    #   tzlocal
+tzlocal==5.4.4
+    # via trino
+urllib3==2.8.0
+    # via
+    #   botocore
+    #   databricks-sdk
+    #   databricks-sql-connector
+    #   requests
+utilsforecast==0.2.17
+    # via statsforecast
+uuid-utils==0.17.0
+    # via
+    #   langchain-core
+    #   langsmith
+uvicorn==0.52.4
+    # via
+    #   auto-ontology-server
+    #   mlflow-skinny
+uvloop==0.22.1 ; platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'
+    # via uvicorn
+watchfiles==1.2.0
+    # via uvicorn
+wcmatch==12.0.3
+    # via deepagents
+websockets==15.0.1
+    # via
+    #   google-genai
+    #   langgraph-sdk
+    #   langsmith
+    #   uvicorn
+wrapt==2.5.2
+    # via formulaic
+xlsxwriter==3.3.1
+    # via python-pptx
+xxhash==4.0.1
+    # via
+    #   langgraph
+    #   langsmith
+yarl==1.24.5
+    # via aiohttp
+zipp==4.1.0
+    # via importlib-metadata
+zstandard==0.25.0
+    # via
+    #   langsmith
+    #   trino

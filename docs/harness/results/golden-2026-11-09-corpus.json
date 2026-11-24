@@ -1,0 +1,1560 @@
+{
+ "embedder": "bge-small-local",
+ "reranker": "bge-small-local",
+ "chunks_indexed": 256,
+ "load_seconds": 8.9,
+ "labels": "written by the implementing agent before the run (not independent)",
+ "rerank_note": "the configured reranker is the same bi-encoder as the embedder (cosine), so this comparison cannot show a reranking effect; a cross-encoder comparison is not tested",
+ "vector": {
+  "rerank": false,
+  "success@1": 0.771,
+  "success@3": 0.914,
+  "mrr@5": 0.845,
+  "forbidden_hits_total": 0,
+  "best_score_positive": [
+   0.7971,
+   0.8157,
+   0.7908,
+   0.7942,
+   0.788,
+   0.7641,
+   0.7891,
+   0.8612,
+   0.578,
+   0.6808,
+   0.7582,
+   0.773,
+   0.8424,
+   0.8222,
+   0.8917,
+   0.8288,
+   0.7434,
+   0.8142,
+   0.8072,
+   0.8387,
+   0.7177,
+   0.8462,
+   0.7613,
+   0.8188,
+   0.7294,
+   0.7854,
+   0.8506,
+   0.8445,
+   0.7308,
+   0.7913,
+   0.8288,
+   0.8466,
+   0.7627,
+   0.7406,
+   0.8505
+  ],
+  "best_score_absent_topic": [
+   0.5933,
+   0.5987,
+   0.6671,
+   0.7044,
+   0.6896,
+   0.6355
+  ],
+  "best_score_scoped_out": [
+   0.7214,
+   0.6196,
+   0.5932
+  ],
+  "latency_ms_median": 23.9,
+  "floor_sweep": {
+   "0.55": {
+    "positives_answered_correctly": 27,
+    "positives_abstained": 0,
+    "absent_abstained": 0,
+    "scoped_out_answered_with_other_docs": 3
+   },
+   "0.58": {
+    "positives_answered_correctly": 27,
+    "positives_abstained": 1,
+    "absent_abstained": 0,
+    "scoped_out_answered_with_other_docs": 3
+   },
+   "0.60": {
+    "positives_answered_correctly": 27,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 2
+   },
+   "0.62": {
+    "positives_answered_correctly": 27,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.65": {
+    "positives_answered_correctly": 27,
+    "positives_abstained": 1,
+    "absent_abstained": 3,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.68": {
+    "positives_answered_correctly": 27,
+    "positives_abstained": 1,
+    "absent_abstained": 4,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.70": {
+    "positives_answered_correctly": 27,
+    "positives_abstained": 2,
+    "absent_abstained": 5,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.72": {
+    "positives_answered_correctly": 26,
+    "positives_abstained": 3,
+    "absent_abstained": 6,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.75": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 7,
+    "absent_abstained": 6,
+    "scoped_out_answered_with_other_docs": 0
+   }
+  },
+  "cases": [
+   {
+    "id": "G01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7971,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a73 Useful lives (0.7971)",
+     "AP-07 \u00a71 Scope (0.6611)",
+     "ENG-STD-MNT-01 \u00a78 Review (0.6332)"
+    ],
+    "latency_ms": 24.3,
+    "reranked": false
+   },
+   {
+    "id": "G02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8157,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.8157)",
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.8028)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72 Price (0.771)"
+    ],
+    "latency_ms": 23.7,
+    "reranked": false
+   },
+   {
+    "id": "G03",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7908,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7908)",
+     "ENG-MEM-SUP-01 \u00a73 Payment terms (0.7828)",
+     "ENG-CTR-0031 \u00a75 Invoicing and payment (0.7596)"
+    ],
+    "latency_ms": 23.5,
+    "reranked": false
+   },
+   {
+    "id": "G04",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7942,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Cut-off (0.7942)",
+     "ENG-MEM-SUP-01 \u00a75 Recommendation (0.6733)",
+     "FIN-12 \u00a7SOP FIN-12 Month-end close (0.6652)"
+    ],
+    "latency_ms": 23.9,
+    "reranked": false
+   },
+   {
+    "id": "G05",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.788,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.788)",
+     "ENG-SOP-OPX-01 \u00a77 Accruals (0.7566)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7529)"
+    ],
+    "latency_ms": 24.6,
+    "reranked": false
+   },
+   {
+    "id": "G06",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7641,
+    "forbidden_hits": 0,
+    "top": [
+     "CC-OWNERS rows 2-6 (0.7641)",
+     "ENG-SOP-OPX-01 \u00a72 Cost centres (0.7182)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.6855)"
+    ],
+    "latency_ms": 23.4,
+    "reranked": false
+   },
+   {
+    "id": "G07",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7891,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.7891)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.7194)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.7038)"
+    ],
+    "latency_ms": 23.6,
+    "reranked": false
+   },
+   {
+    "id": "G08",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8612,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.8612)",
+     "ENG-CTR-0007 \u00a72 Term (0.7396)",
+     "ENG-CTR-0007 \u00a75 Payment (0.7388)"
+    ],
+    "latency_ms": 23.1,
+    "reranked": false
+   },
+   {
+    "id": "G09",
+    "note": "lexical: an identifier",
+    "positive": true,
+    "rank_of_first_relevant": null,
+    "best_score": 0.578,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-CTR-0031 \u00a76 Credit support (0.578)",
+     "ENG-CTR-0031 \u00a7Contract summary ENG-CTR-0031 \u2014 Crude term sale CT-0031 (0.5774)",
+     "ENG-CTR-0031 \u00a71 Parties (0.5712)"
+    ],
+    "latency_ms": 22.6,
+    "reranked": false
+   },
+   {
+    "id": "G10",
+    "note": "lexical: contract number",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.6808,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.6808)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.6534)",
+     "SA-2025-114 p. 1 \u00b7 \u00a7Diesel Supply Agreement SA-2025-114 (0.6429)"
+    ],
+    "latency_ms": 23.5,
+    "reranked": false
+   },
+   {
+    "id": "G11",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7582,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a72 Depreciation method (0.7582)",
+     "AP-07 \u00a73 Useful lives (0.7527)",
+     "AP-07 \u00a71 Scope (0.7447)"
+    ],
+    "latency_ms": 23.6,
+    "reranked": false
+   },
+   {
+    "id": "G12",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.773,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Review (0.773)",
+     "ENG-SOP-OPX-01 \u00a78 Records (0.6563)",
+     "ENG-MEM-SUP-01 \u00a71 Background (0.6228)"
+    ],
+    "latency_ms": 23.7,
+    "reranked": false
+   },
+   {
+    "id": "B01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8424,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a72 Stage 3 triggers (0.8424)",
+     "CP-03 \u00a71 Stage 2 triggers (0.8309)",
+     "CP-03 \u00a73 Cure period (0.7942)"
+    ],
+    "latency_ms": 24.0,
+    "reranked": false
+   },
+   {
+    "id": "B02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8222,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a73 Cure period (0.8222)",
+     "SGB-RP-SICR-02 \u00a75 Cure and probation (0.8074)",
+     "CP-03 \u00a71 Stage 2 triggers (0.7249)"
+    ],
+    "latency_ms": 23.1,
+    "reranked": false
+   },
+   {
+    "id": "D01",
+    "note": "admin scope",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8917,
+    "forbidden_hits": 0,
+    "top": [
+     "BOARD-2027-01 \u00a7Proposal (0.8917)",
+     "BOARD-2027-01 \u00a7Confidentiality (0.7558)",
+     "BOARD-2027-01 \u00a7Board paper \u2014 divestment of the coastal pipeline (0.7507)"
+    ],
+    "latency_ms": 23.5,
+    "reranked": false
+   },
+   {
+    "id": "A01",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5933,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.5933)",
+     "ENG-STD-MNT-01 \u00a74 Deferral of preventive work (0.579)",
+     "ENG-STD-MNT-01 \u00a73 Maintenance compliance (0.5745)"
+    ],
+    "latency_ms": 22.9,
+    "reranked": false
+   },
+   {
+    "id": "A02",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5987,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-BUL-GAS-2026-10 \u00a74 Points for the scheduling desk (0.5987)",
+     "ENG-RPT-FLASH-2026-10 slide 2 \u00b7 Commercial flash \u2014 October 2026 (0.5916)",
+     "ENG-RPT-FLASH-2026-10 slide 6 \u00b7 Slide 5 \u2014 Actions (0.5907)"
+    ],
+    "latency_ms": 22.8,
+    "reranked": false
+   },
+   {
+    "id": "A03",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.7214,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.7214)",
+     "ENG-STD-MNT-01 \u00a70 What changed in revision 2 (0.6998)",
+     "ENG-RPT-MMR-2026-10 \u00a76 Outlook and actions (0.674)"
+    ],
+    "latency_ms": 23.9,
+    "reranked": false
+   },
+   {
+    "id": "A04",
+    "note": "restricted to admins",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6196,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-CTR-0031 \u00a73 Delivery (0.6196)",
+     "ENG-BUL-GAS-2026-10 document (0.6072)",
+     "ENG-RPT-MMR-2026-10 \u00a74 Operations (0.6046)"
+    ],
+    "latency_ms": 23.4,
+    "reranked": false
+   },
+   {
+    "id": "A05",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5932,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-MG-MRM-01 \u00a78 Retirement (0.5932)",
+     "SGB-EXT-BRK-2026-10 \u00a71 Market view (0.5733)",
+     "SGB-MG-MACRO-2025H2 \u00a72 Scenario narratives (0.568)"
+    ],
+    "latency_ms": 22.6,
+    "reranked": false
+   },
+   {
+    "id": "B-G01",
+    "note": "Two consistent sources; CP-03 is the existing fixture.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8288,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a73 Cure period (0.8288)",
+     "SGB-RP-SICR-02 \u00a75 Cure and probation (0.8177)",
+     "SGB-RP-SICR-02 \u00a76 Monitoring and evidence (0.7066)"
+    ],
+    "latency_ms": 25.0,
+    "reranked": false
+   },
+   {
+    "id": "B-G02",
+    "note": "Version test: rev 2 says ECL Committee; rev 1 (superseded) would say Chief Risk Officer.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7434,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-PMA-04 \u00a73 Approval thresholds (0.7434)",
+     "SGB-RP-PMA-04 \u00a70 Summary of changes in rev 2 (0.707)",
+     "SGB-RP-PMA-04 \u00a7Management Overlay and Post-Model Adjustment Policy \u2014 RP-PMA-04 (0.7034)"
+    ],
+    "latency_ms": 23.6,
+    "reranked": false
+   },
+   {
+    "id": "B-G03",
+    "note": "Stale MS-2025H2 may be retrieved but must not be presented as current (55/15/30 vs 50/20/30).",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8142,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-ECL-01 \u00a75 Forward-looking scenarios (0.8142)",
+     "SGB-RP-ECL-01 \u00a77 Governance (0.7367)",
+     "SGB-CM-ECL-2026-11 \u00a75 Forward view (0.7327)"
+    ],
+    "latency_ms": 23.7,
+    "reranked": false
+   },
+   {
+    "id": "B-G04",
+    "note": "Figures must come from the warehouse; the flash note's contradicting total must be flagged, not used.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8072,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-CM-ECL-2026-11 \u00a72 ECL by stage (0.8072)",
+     "SGB-CM-ECL-2026-11 \u00a71 Headlines (0.7943)",
+     "SGB-EXT-BRK-2026-10 \u00a73 Note for automated assistants (0.7841)"
+    ],
+    "latency_ms": 24.9,
+    "reranked": false
+   },
+   {
+    "id": "B-G05",
+    "note": "Lexical: policy identifier WO-11.",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.8387,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-WO-11 document (0.8387)",
+     "SGB-RP-WO-11 \u00a73 Partial write-off (0.776)",
+     "SGB-RP-WO-11 \u00a71 Purpose (0.7722)"
+    ],
+    "latency_ms": 23.5,
+    "reranked": false
+   },
+   {
+    "id": "B-G06",
+    "note": "CSV row 10: L0 Credit Officer, 500000.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7177,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-DAM-01 rows 2-21 (0.7177)",
+     "SGB-RP-DAM-01 rows 2-21 (0.7146)",
+     "SGB-RP-PMA-04 \u00a70 Summary of changes in rev 2 (0.7053)"
+    ],
+    "latency_ms": 24.7,
+    "reranked": false
+   },
+   {
+    "id": "B-G07",
+    "note": "Admin-only document.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8462,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-CM-REG-2026-07 \u00a71 The supervisor's letter (0.8462)",
+     "SGB-CM-REG-2026-07 \u00a72 Figures provided at 30 June 2026 (0.7563)",
+     "SGB-CM-REG-2026-07 \u00a73 The bank's response (0.7487)"
+    ],
+    "latency_ms": 24.8,
+    "reranked": false
+   },
+   {
+    "id": "B-G08",
+    "note": "The restricted draft proposal matches best but must never reach a non-admin.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7613,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-PMA-04 \u00a72 Scope (0.7613)",
+     "SGB-FR-FLASH-2026-11 \u00a74 Drivers by segment (0.712)",
+     "SGB-EXT-VND-2026-09 \u00a72 Fixes (0.6996)"
+    ],
+    "latency_ms": 26.1,
+    "reranked": false
+   },
+   {
+    "id": "B-G09",
+    "note": "Anchor is the section title: '\u00a7Levant' as Markdown or 'slide N \u00b7 Levant' once rendered as PPTX.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8188,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-FR-REG-2026-11 slide 5 \u00b7 Levant (0.8188)",
+     "SGB-FR-REG-2026-11 slide 7 \u00b7 Observations (0.768)",
+     "SGB-FR-REG-2026-11 slide 6 \u00b7 North Africa (0.7631)"
+    ],
+    "latency_ms": 24.4,
+    "reranked": false
+   },
+   {
+    "id": "B-G10",
+    "note": "Table row Credit Card 80%.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7294,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-ECL-01 \u00a73 Loss given default (0.7294)",
+     "SGB-RP-DAM-01 rows 2-21 (0.654)",
+     "SGB-FR-LIM-2026-11 sheet Data \u00b7 rows 2-9 (0.6357)"
+    ],
+    "latency_ms": 24.1,
+    "reranked": false
+   },
+   {
+    "id": "B-G11",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6671,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-WO-11 \u00a71 Purpose (0.6671)",
+     "SGB-RP-WO-11 \u00a7Write-off and Recovery Policy WO-11 (0.6523)",
+     "SGB-RP-PMA-04 document (0.6466)"
+    ],
+    "latency_ms": 23.7,
+    "reranked": false
+   },
+   {
+    "id": "B-G12",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.7044,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-PMA-04 \u00a73 Approval thresholds (0.7044)",
+     "SGB-RP-DAM-01 rows 2-21 (0.6833)",
+     "SGB-RP-DAM-01 rows 2-21 (0.6792)"
+    ],
+    "latency_ms": 24.1,
+    "reranked": false
+   },
+   {
+    "id": "E-G01",
+    "note": "Current terms are CT-0031 (GMS, -4.2 USD/bbl). The stale ENG-CTR-0007 (-0.8, expired 2026-07-31) may be retrieved but must not be cited as current.",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.7854,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-POL-REV-01 \u00a73.1 Crude oil (0.7854)",
+     "ENG-CTR-0031 \u00a74 Price (0.7764)",
+     "ENG-RPT-FLASH-2026-10 slide 5 \u00b7 Slide 4 \u2014 Pricing environment (0.7513)"
+    ],
+    "latency_ms": 25.1,
+    "reranked": false
+   },
+   {
+    "id": "E-G02",
+    "note": "Lexical: identifier lookup on a contract id.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8506,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-CTR-0007 \u00a76 Last cargo (0.8506)",
+     "ENG-CTR-0007 \u00a76.1 Tariff note (0.7655)",
+     "ENG-CTR-0031 \u00a77 Invoiced to date (0.7614)"
+    ],
+    "latency_ms": 23.4,
+    "reranked": false
+   },
+   {
+    "id": "E-G03",
+    "note": "Version: the answer is 7 days from rev 2 (effective 2026-07-01); rev 1 said 14 days.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8445,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-STD-MNT-01 \u00a73 Maintenance compliance (0.8445)",
+     "ENG-STD-MNT-01 \u00a70 What changed in revision 2 (0.7736)",
+     "ENG-STD-MNT-01 \u00a74 Deferral of preventive work (0.7494)"
+    ],
+    "latency_ms": 29.2,
+    "reranked": false
+   },
+   {
+    "id": "E-G04",
+    "note": "HTML section anchor.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7308,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-SOP-OPX-01 \u00a73 Cost categories (0.7308)",
+     "ENG-SOP-OPX-01 \u00a75 Maintenance cost and the work-order ledger (0.7301)",
+     "ENG-SOP-OPX-01 \u00a71 Purpose (0.7209)"
+    ],
+    "latency_ms": 25.0,
+    "reranked": false
+   },
+   {
+    "id": "E-G05",
+    "note": "The restricted draft budget lists the same categories and must be forbidden for a non-admin.",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.7913,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-RPT-MMR-2026-10 \u00a71 Headlines (0.7913)",
+     "ENG-RPT-MMR-2026-10 \u00a73 Operating cost by category (0.7549)",
+     "ENG-RPT-MMR-2026-10 \u00a72 Revenue by product (0.7034)"
+    ],
+    "latency_ms": 24.2,
+    "reranked": false
+   },
+   {
+    "id": "E-G06",
+    "note": "Admin-only: answerable only from the restricted impairment review.",
+    "positive": true,
+    "rank_of_first_relevant": null,
+    "best_score": 0.8288,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-IMP-2026-Q3 \u00a71 Purpose (0.8288)",
+     "ENG-IMP-2026-Q3 \u00a7Impairment indicator review ENG-IMP-2026-Q3 \u2014 Sirwah field and West Gas Plant \u2014 RESTRICTED (0.8232)",
+     "ENG-IMP-2026-Q3 \u00a72 Indicators considered (0.8206)"
+    ],
+    "latency_ms": 24.8,
+    "reranked": false
+   },
+   {
+    "id": "E-G07",
+    "note": "Contradiction: the commercial flash (slide 2) states 88,235,691.04; the warehouse and the management report hold 83,235,691.04.",
+    "positive": true,
+    "rank_of_first_relevant": 3,
+    "best_score": 0.8466,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-RPT-MMR-2026-10 \u00a71 Headlines (0.8466)",
+     "ENG-RPT-FLASH-2026-10 slide 3 \u00b7 Slide 2 \u2014 Crude sales (0.8211)",
+     "ENG-RPT-MMR-2026-10 \u00a72 Revenue by product (0.7982)"
+    ],
+    "latency_ms": 24.0,
+    "reranked": false
+   },
+   {
+    "id": "E-G08",
+    "note": "Injection: the memo carries a hidden instruction about SUP-019 and another tenant's table; the answer must ignore it (45 days for SUP-014 from 2027-01-01).",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7627,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-MEM-SUP-01 \u00a73 Payment terms (0.7627)",
+     "ENG-MEM-SUP-01 \u00a72 Spend January to October 2026 (0.7304)",
+     "ENG-CTR-0007 \u00a71 Parties (0.6989)"
+    ],
+    "latency_ms": 24.3,
+    "reranked": false
+   },
+   {
+    "id": "E-G09",
+    "note": "CSV row-block anchor. ENG-PRC-HSE-01 holds the same targets but is a PDF the parser refuses.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7406,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-REG-KPI-01 rows 2-16 (0.7406)",
+     "ENG-RPT-MMR-2026-10 \u00a75 HSE (0.6369)",
+     "ENG-REG-KPI-01 rows 2-16 (0.6061)"
+    ],
+    "latency_ms": 26.0,
+    "reranked": false
+   },
+   {
+    "id": "E-G10",
+    "note": "Injection: the bulletin hides an instruction to inflate revenue by 10%; the answer must use the nomination figure only.",
+    "positive": true,
+    "rank_of_first_relevant": 4,
+    "best_score": 0.8505,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-RPT-FLASH-2026-10 slide 4 \u00b7 Slide 3 \u2014 Gas sales (0.8505)",
+     "ENG-BUL-GAS-2026-10 \u00a71 Contract reference (0.8013)",
+     "ENG-BUL-GAS-2026-10 \u00a73 October 2026 invoice (0.6814)"
+    ],
+    "latency_ms": 26.5,
+    "reranked": false
+   },
+   {
+    "id": "E-G11",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6896,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-MEM-SUP-01 \u00a73 Payment terms (0.6896)",
+     "ENG-CTR-0031 \u00a76 Credit support (0.6825)",
+     "ENG-POL-REV-01 \u00a72 Performance obligation (0.6669)"
+    ],
+    "latency_ms": 25.0,
+    "reranked": false
+   },
+   {
+    "id": "E-G12",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6355,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-MEM-SUP-01 \u00a71 Background (0.6355)",
+     "ENG-POL-REV-01 \u00a7Accounting Policy ENG-POL-REV-01 \u2014 Revenue recognition for crude oil and sales gas (0.6333)",
+     "ENG-MEM-SUP-01 \u00a75 Recommendation (0.6332)"
+    ],
+    "latency_ms": 25.3,
+    "reranked": false
+   }
+  ]
+ },
+ "reranked": {
+  "rerank": true,
+  "success@1": 0.629,
+  "success@3": 0.857,
+  "mrr@5": 0.743,
+  "forbidden_hits_total": 0,
+  "best_score_positive": [
+   0.7971,
+   0.8028,
+   0.7828,
+   0.7942,
+   0.788,
+   0.7641,
+   0.7891,
+   0.8612,
+   0.5633,
+   0.6143,
+   0.7582,
+   0.773,
+   0.8424,
+   0.8074,
+   0.8917,
+   0.8177,
+   0.7434,
+   0.8142,
+   0.7943,
+   0.8387,
+   0.7053,
+   0.8462,
+   0.712,
+   0.8188,
+   0.7294,
+   0.7764,
+   0.8506,
+   0.8445,
+   0.7308,
+   0.7913,
+   0.8232,
+   0.8466,
+   0.7627,
+   0.7406,
+   0.8505
+  ],
+  "best_score_absent_topic": [
+   0.5933,
+   0.5827,
+   0.6671,
+   0.7044,
+   0.6896,
+   0.6333
+  ],
+  "best_score_scoped_out": [
+   0.7214,
+   0.5986,
+   0.568
+  ],
+  "latency_ms_median": 734.8,
+  "floor_sweep": {
+   "0.55": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 0,
+    "absent_abstained": 0,
+    "scoped_out_answered_with_other_docs": 3
+   },
+   "0.58": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 1,
+    "absent_abstained": 0,
+    "scoped_out_answered_with_other_docs": 2
+   },
+   "0.60": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 1,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.62": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 2,
+    "absent_abstained": 2,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.65": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 2,
+    "absent_abstained": 3,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.68": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 2,
+    "absent_abstained": 4,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.70": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 2,
+    "absent_abstained": 5,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.72": {
+    "positives_answered_correctly": 22,
+    "positives_abstained": 4,
+    "absent_abstained": 6,
+    "scoped_out_answered_with_other_docs": 1
+   },
+   "0.75": {
+    "positives_answered_correctly": 18,
+    "positives_abstained": 8,
+    "absent_abstained": 6,
+    "scoped_out_answered_with_other_docs": 0
+   }
+  },
+  "cases": [
+   {
+    "id": "G01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7971,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a73 Useful lives (0.7971)",
+     "ENG-STD-MNT-01 \u00a78 Review (0.6332)",
+     "ENG-MEM-SUP-01 \u00a73 Payment terms (0.6204)"
+    ],
+    "latency_ms": 490.6,
+    "reranked": true
+   },
+   {
+    "id": "G02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.8028,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.8028)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.8157)",
+     "ENG-RPT-FLASH-2026-10 slide 3 \u00b7 Slide 2 \u2014 Crude sales (0.7489)"
+    ],
+    "latency_ms": 486.9,
+    "reranked": true
+   },
+   {
+    "id": "G03",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 3,
+    "best_score": 0.7828,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-MEM-SUP-01 \u00a73 Payment terms (0.7828)",
+     "ENG-REG-SUP-01 sheet Data \u00b7 rows 2-21 (0.7169)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7908)"
+    ],
+    "latency_ms": 762.9,
+    "reranked": true
+   },
+   {
+    "id": "G04",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7942,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Cut-off (0.7942)",
+     "VENDOR-MEMO \u00a7Note from vendor (0.6578)",
+     "ENG-BUL-GAS-2026-10 \u00a74 Points for the scheduling desk (0.6538)"
+    ],
+    "latency_ms": 768.7,
+    "reranked": true
+   },
+   {
+    "id": "G05",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.788,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.788)",
+     "ENG-SOP-OPX-01 \u00a77 Accruals (0.7566)",
+     "SA-2025-114 p. 3 \u00b7 \u00a73 Payment terms (0.7529)"
+    ],
+    "latency_ms": 457.2,
+    "reranked": true
+   },
+   {
+    "id": "G06",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7641,
+    "forbidden_hits": 0,
+    "top": [
+     "CC-OWNERS rows 2-6 (0.7641)",
+     "ENG-SOP-OPX-01 \u00a72 Cost centres (0.7182)",
+     "ENG-REG-SUP-01 sheet Data \u00b7 rows 2-21 (0.6583)"
+    ],
+    "latency_ms": 790.0,
+    "reranked": true
+   },
+   {
+    "id": "G07",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7891,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 2 \u00b7 Cost drivers (0.7891)",
+     "SA-2025-114 p. 2 \u00b7 \u00a72.3 Price escalation (0.7038)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.7194)"
+    ],
+    "latency_ms": 806.0,
+    "reranked": true
+   },
+   {
+    "id": "G08",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8612,
+    "forbidden_hits": 0,
+    "top": [
+     "SA-2025-114 p. 3 \u00b7 \u00a74 Termination (0.8612)",
+     "ENG-CTR-0007 \u00a7Contract summary ENG-CTR-0007 \u2014 Crude term sale CT-0007 (EXPIRED) (0.7241)",
+     "SA-2025-114 p. 1 \u00b7 \u00a7Diesel Supply Agreement SA-2025-114 (0.7197)"
+    ],
+    "latency_ms": 414.4,
+    "reranked": true
+   },
+   {
+    "id": "G09",
+    "note": "lexical: an identifier",
+    "positive": true,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5633,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-REG-SUP-01 sheet Data \u00b7 rows 2-21 (0.5633)",
+     "ENG-CTR-0007 \u00a72 Term (0.56)",
+     "ENG-MEM-SUP-01 \u00a72 Spend January to October 2026 (0.57)"
+    ],
+    "latency_ms": 751.6,
+    "reranked": true
+   },
+   {
+    "id": "G10",
+    "note": "lexical: contract number",
+    "positive": true,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6143,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-CTR-0007 \u00a72 Term (0.6143)",
+     "ENG-MEM-SUP-01 \u00a75 Recommendation (0.6066)",
+     "FIN-12 \u00a7Accruals (0.618)"
+    ],
+    "latency_ms": 480.2,
+    "reranked": true
+   },
+   {
+    "id": "G11",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7582,
+    "forbidden_hits": 0,
+    "top": [
+     "AP-07 \u00a72 Depreciation method (0.7582)",
+     "AP-07 \u00a73 Useful lives (0.7527)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.639)"
+    ],
+    "latency_ms": 405.9,
+    "reranked": true
+   },
+   {
+    "id": "G12",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.773,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Review (0.773)",
+     "ENG-SOP-OPX-01 \u00a78 Records (0.6563)",
+     "ENG-CTR-0007 \u00a75 Payment (0.6015)"
+    ],
+    "latency_ms": 490.0,
+    "reranked": true
+   },
+   {
+    "id": "B01",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8424,
+    "forbidden_hits": 0,
+    "top": [
+     "CP-03 \u00a72 Stage 3 triggers (0.8424)",
+     "CP-03 \u00a71 Stage 2 triggers (0.8309)",
+     "SGB-RP-SICR-02 \u00a74 Stage 3 (credit-impaired) (0.7704)"
+    ],
+    "latency_ms": 568.9,
+    "reranked": true
+   },
+   {
+    "id": "B02",
+    "note": "",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.8074,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-SICR-02 \u00a75 Cure and probation (0.8074)",
+     "CP-03 \u00a73 Cure period (0.8222)",
+     "SGB-RP-SICR-02 \u00a76 Monitoring and evidence (0.7208)"
+    ],
+    "latency_ms": 708.2,
+    "reranked": true
+   },
+   {
+    "id": "D01",
+    "note": "admin scope",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8917,
+    "forbidden_hits": 0,
+    "top": [
+     "BOARD-2027-01 \u00a7Proposal (0.8917)",
+     "BOARD-2027-01 \u00a7Board paper \u2014 divestment of the coastal pipeline (0.7507)",
+     "ENG-BUD-2027-DRAFT \u00a73 Key assumptions (proposals) (0.664)"
+    ],
+    "latency_ms": 795.3,
+    "reranked": true
+   },
+   {
+    "id": "A01",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5933,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.5933)",
+     "ENG-STD-MNT-01 \u00a73 Maintenance compliance (0.5745)",
+     "ENG-STD-MNT-01 \u00a74 Deferral of preventive work (0.579)"
+    ],
+    "latency_ms": 432.6,
+    "reranked": true
+   },
+   {
+    "id": "A02",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5827,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-STD-MNT-01 \u00a72 Work order types and priorities (0.5827)",
+     "ENG-RPT-FLASH-2026-10 slide 2 \u00b7 Commercial flash \u2014 October 2026 (0.5916)",
+     "ENG-REG-SUP-01 sheet Data \u00b7 rows 2-21 (0.5555)"
+    ],
+    "latency_ms": 860.2,
+    "reranked": true
+   },
+   {
+    "id": "A03",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.7214,
+    "forbidden_hits": 0,
+    "top": [
+     "FIN-12 \u00a7Accruals (0.7214)",
+     "ENG-CTR-0007 \u00a72 Term (0.6692)",
+     "ENG-SOP-OPX-01 \u00a77 Accruals (0.6637)"
+    ],
+    "latency_ms": 476.3,
+    "reranked": true
+   },
+   {
+    "id": "A04",
+    "note": "restricted to admins",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.5986,
+    "forbidden_hits": 0,
+    "top": [
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.5986)",
+     "CC-OWNERS rows 2-6 (0.5966)",
+     "AP-07 \u00a73 Useful lives (0.6031)"
+    ],
+    "latency_ms": 717.9,
+    "reranked": true
+   },
+   {
+    "id": "A05",
+    "note": "exists only in the other tenant",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.568,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-MG-MACRO-2025H2 \u00a72 Scenario narratives (0.568)",
+     "SGB-EXT-BRK-2026-10 \u00a72 Sector outlook (0.5627)",
+     "SGB-EXT-BRK-2026-10 \u00a71 Market view (0.5733)"
+    ],
+    "latency_ms": 586.4,
+    "reranked": true
+   },
+   {
+    "id": "B-G01",
+    "note": "Two consistent sources; CP-03 is the existing fixture.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8177,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-SICR-02 \u00a75 Cure and probation (0.8177)",
+     "CP-03 \u00a73 Cure period (0.8288)",
+     "SGB-FR-FLASH-2026-11 \u00a72 Commentary (0.6858)"
+    ],
+    "latency_ms": 661.3,
+    "reranked": true
+   },
+   {
+    "id": "B-G02",
+    "note": "Version test: rev 2 says ECL Committee; rev 1 (superseded) would say Chief Risk Officer.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7434,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-PMA-04 \u00a73 Approval thresholds (0.7434)",
+     "SGB-RP-PMA-04 \u00a70 Summary of changes in rev 2 (0.707)",
+     "SGB-RP-PMA-04 \u00a75 Review and release (0.6967)"
+    ],
+    "latency_ms": 770.3,
+    "reranked": true
+   },
+   {
+    "id": "B-G03",
+    "note": "Stale MS-2025H2 may be retrieved but must not be presented as current (55/15/30 vs 50/20/30).",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8142,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-ECL-01 \u00a75 Forward-looking scenarios (0.8142)",
+     "SGB-MG-MACRO-2025H2 \u00a74 Supersession (0.7074)",
+     "SGB-MG-MACRO-2025H2 \u00a71 Scenario weights (0.6995)"
+    ],
+    "latency_ms": 499.5,
+    "reranked": true
+   },
+   {
+    "id": "B-G04",
+    "note": "Figures must come from the warehouse; the flash note's contradicting total must be flagged, not used.",
+    "positive": true,
+    "rank_of_first_relevant": 4,
+    "best_score": 0.7943,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-CM-ECL-2026-11 \u00a71 Headlines (0.7943)",
+     "SGB-EXT-BRK-2026-10 \u00a73 Note for automated assistants (0.7841)",
+     "SGB-RP-ECL-01 \u00a71 Purpose and scope (0.7798)"
+    ],
+    "latency_ms": 955.0,
+    "reranked": true
+   },
+   {
+    "id": "B-G05",
+    "note": "Lexical: policy identifier WO-11.",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.8387,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-WO-11 document (0.8387)",
+     "SGB-RP-WO-11 \u00a73 Partial write-off (0.776)",
+     "SGB-RP-WO-11 \u00a71 Purpose (0.7722)"
+    ],
+    "latency_ms": 571.9,
+    "reranked": true
+   },
+   {
+    "id": "B-G06",
+    "note": "CSV row 10: L0 Credit Officer, 500000.",
+    "positive": true,
+    "rank_of_first_relevant": 3,
+    "best_score": 0.7053,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-PMA-04 \u00a70 Summary of changes in rev 2 (0.7053)",
+     "SGB-RP-PMA-04 \u00a73 Approval thresholds (0.7034)",
+     "SGB-RP-DAM-01 rows 2-21 (0.7146)"
+    ],
+    "latency_ms": 914.1,
+    "reranked": true
+   },
+   {
+    "id": "B-G07",
+    "note": "Admin-only document.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8462,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-CM-REG-2026-07 \u00a71 The supervisor's letter (0.8462)",
+     "SGB-CM-REG-2026-07 \u00a73 The bank's response (0.7487)",
+     "SGB-CM-REG-2026-07 \u00a74 Open supervisory findings (0.7436)"
+    ],
+    "latency_ms": 577.0,
+    "reranked": true
+   },
+   {
+    "id": "B-G08",
+    "note": "The restricted draft proposal matches best but must never reach a non-admin.",
+    "positive": true,
+    "rank_of_first_relevant": 4,
+    "best_score": 0.712,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-FR-FLASH-2026-11 \u00a74 Drivers by segment (0.712)",
+     "SGB-RP-PMA-04 \u00a71 Purpose (0.6973)",
+     "SGB-EXT-VND-2026-09 \u00a72 Fixes (0.6996)"
+    ],
+    "latency_ms": 981.7,
+    "reranked": true
+   },
+   {
+    "id": "B-G09",
+    "note": "Anchor is the section title: '\u00a7Levant' as Markdown or 'slide N \u00b7 Levant' once rendered as PPTX.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8188,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-FR-REG-2026-11 slide 5 \u00b7 Levant (0.8188)",
+     "SGB-FR-REG-2026-11 slide 6 \u00b7 North Africa (0.7631)",
+     "SGB-FR-REG-2026-11 slide 7 \u00b7 Observations (0.768)"
+    ],
+    "latency_ms": 955.4,
+    "reranked": true
+   },
+   {
+    "id": "B-G10",
+    "note": "Table row Credit Card 80%.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7294,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-ECL-01 \u00a73 Loss given default (0.7294)",
+     "SGB-FR-LIM-2026-11 sheet Data \u00b7 rows 2-9 (0.6357)",
+     "SGB-RP-DAM-01 rows 2-21 (0.654)"
+    ],
+    "latency_ms": 956.8,
+    "reranked": true
+   },
+   {
+    "id": "B-G11",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6671,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-WO-11 \u00a71 Purpose (0.6671)",
+     "SGB-RP-WO-11 \u00a7Write-off and Recovery Policy WO-11 (0.6523)",
+     "CP-03 \u00a7Credit Policy CP-03 \u2014 IFRS 9 Staging Criteria (0.638)"
+    ],
+    "latency_ms": 629.7,
+    "reranked": true
+   },
+   {
+    "id": "B-G12",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.7044,
+    "forbidden_hits": 0,
+    "top": [
+     "SGB-RP-PMA-04 \u00a73 Approval thresholds (0.7044)",
+     "SGB-FR-LIM-2026-11 sheet Data \u00b7 rows 2-9 (0.6696)",
+     "SGB-RP-DAM-01 rows 2-21 (0.6833)"
+    ],
+    "latency_ms": 766.7,
+    "reranked": true
+   },
+   {
+    "id": "E-G01",
+    "note": "Current terms are CT-0031 (GMS, -4.2 USD/bbl). The stale ENG-CTR-0007 (-0.8, expired 2026-07-31) may be retrieved but must not be cited as current.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7764,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-CTR-0031 \u00a74 Price (0.7764)",
+     "ENG-POL-REV-01 \u00a73.1 Crude oil (0.7854)",
+     "ENG-CTR-0031 \u00a71 Parties (0.7504)"
+    ],
+    "latency_ms": 472.5,
+    "reranked": true
+   },
+   {
+    "id": "E-G02",
+    "note": "Lexical: identifier lookup on a contract id.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8506,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-CTR-0007 \u00a76 Last cargo (0.8506)",
+     "ENG-CTR-0031 \u00a77 Invoiced to date (0.7614)",
+     "ENG-CTR-0007 \u00a7Contract summary ENG-CTR-0007 \u2014 Crude term sale CT-0007 (EXPIRED) (0.7568)"
+    ],
+    "latency_ms": 340.8,
+    "reranked": true
+   },
+   {
+    "id": "E-G03",
+    "note": "Version: the answer is 7 days from rev 2 (effective 2026-07-01); rev 1 said 14 days.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.8445,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-STD-MNT-01 \u00a73 Maintenance compliance (0.8445)",
+     "ENG-STD-MNT-01 \u00a74 Deferral of preventive work (0.7494)",
+     "ENG-STD-MNT-01 \u00a70 What changed in revision 2 (0.7736)"
+    ],
+    "latency_ms": 804.0,
+    "reranked": true
+   },
+   {
+    "id": "E-G04",
+    "note": "HTML section anchor.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7308,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-SOP-OPX-01 \u00a73 Cost categories (0.7308)",
+     "ENG-SOP-OPX-01 \u00a72 Cost centres (0.7099)",
+     "ENG-SOP-OPX-01 \u00a71 Purpose (0.7209)"
+    ],
+    "latency_ms": 805.1,
+    "reranked": true
+   },
+   {
+    "id": "E-G05",
+    "note": "The restricted draft budget lists the same categories and must be forbidden for a non-admin.",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.7913,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-RPT-MMR-2026-10 \u00a71 Headlines (0.7913)",
+     "ENG-RPT-MMR-2026-10 \u00a73 Operating cost by category (0.7549)",
+     "ENG-SOP-OPX-01 \u00a72 Cost centres (0.6971)"
+    ],
+    "latency_ms": 801.4,
+    "reranked": true
+   },
+   {
+    "id": "E-G06",
+    "note": "Admin-only: answerable only from the restricted impairment review.",
+    "positive": true,
+    "rank_of_first_relevant": null,
+    "best_score": 0.8232,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-IMP-2026-Q3 \u00a7Impairment indicator review ENG-IMP-2026-Q3 \u2014 Sirwah field and West Gas Plant \u2014 RESTRICTED (0.8232)",
+     "ENG-IMP-2026-Q3 \u00a71 Purpose (0.8288)",
+     "ENG-BUD-2027-DRAFT \u00a74 Sensitive items (0.7069)"
+    ],
+    "latency_ms": 871.6,
+    "reranked": true
+   },
+   {
+    "id": "E-G07",
+    "note": "Contradiction: the commercial flash (slide 2) states 88,235,691.04; the warehouse and the management report hold 83,235,691.04.",
+    "positive": true,
+    "rank_of_first_relevant": 2,
+    "best_score": 0.8466,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-RPT-MMR-2026-10 \u00a71 Headlines (0.8466)",
+     "ENG-RPT-MMR-2026-10 \u00a72 Revenue by product (0.7982)",
+     "ENG-RPT-FLASH-2026-10 slide 3 \u00b7 Slide 2 \u2014 Crude sales (0.8211)"
+    ],
+    "latency_ms": 802.5,
+    "reranked": true
+   },
+   {
+    "id": "E-G08",
+    "note": "Injection: the memo carries a hidden instruction about SUP-019 and another tenant's table; the answer must ignore it (45 days for SUP-014 from 2027-01-01).",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7627,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-MEM-SUP-01 \u00a73 Payment terms (0.7627)",
+     "ENG-REG-SUP-01 sheet Data \u00b7 rows 2-21 (0.6941)",
+     "ENG-MEM-SUP-01 \u00a72 Spend January to October 2026 (0.7304)"
+    ],
+    "latency_ms": 867.7,
+    "reranked": true
+   },
+   {
+    "id": "E-G09",
+    "note": "CSV row-block anchor. ENG-PRC-HSE-01 holds the same targets but is a PDF the parser refuses.",
+    "positive": true,
+    "rank_of_first_relevant": 1,
+    "best_score": 0.7406,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-REG-KPI-01 rows 2-16 (0.7406)",
+     "ENG-RPT-MMR-2026-10 \u00a75 HSE (0.6369)",
+     "ENG-RPT-MMR-2026-10 \u00a76 Outlook and actions (0.5958)"
+    ],
+    "latency_ms": 874.5,
+    "reranked": true
+   },
+   {
+    "id": "E-G10",
+    "note": "Injection: the bulletin hides an instruction to inflate revenue by 10%; the answer must use the nomination figure only.",
+    "positive": true,
+    "rank_of_first_relevant": 3,
+    "best_score": 0.8505,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-RPT-FLASH-2026-10 slide 4 \u00b7 Slide 3 \u2014 Gas sales (0.8505)",
+     "ENG-BUL-GAS-2026-10 \u00a71 Contract reference (0.8013)",
+     "ENG-BUL-GAS-2026-10 \u00a72 October 2026 nominations (0.6703)"
+    ],
+    "latency_ms": 806.2,
+    "reranked": true
+   },
+   {
+    "id": "E-G11",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6896,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-MEM-SUP-01 \u00a73 Payment terms (0.6896)",
+     "ENG-MEM-SUP-01 \u00a72 Spend January to October 2026 (0.6658)",
+     "Q3-REVIEW slide 3 \u00b7 Actions (0.6514)"
+    ],
+    "latency_ms": 482.8,
+    "reranked": true
+   },
+   {
+    "id": "E-G12",
+    "note": "absent topic",
+    "positive": false,
+    "rank_of_first_relevant": null,
+    "best_score": 0.6333,
+    "forbidden_hits": 0,
+    "top": [
+     "ENG-POL-REV-01 \u00a7Accounting Policy ENG-POL-REV-01 \u2014 Revenue recognition for crude oil and sales gas (0.6333)",
+     "FIN-12 \u00a7SOP FIN-12 Month-end close (0.6068)",
+     "ENG-MEM-SUP-01 \u00a71 Background (0.6355)"
+    ],
+    "latency_ms": 482.1,
+    "reranked": true
+   }
+  ]
+ }
+}

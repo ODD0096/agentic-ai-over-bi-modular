@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "title": "Accepted financial baseline",
+  "required": [
+    "baseline_reviewed",
+    "observations"
+  ],
+  "properties": {
+    "baseline_reviewed": {
+      "type": "boolean",
+      "title": "I reviewed the accepted baseline, its controls and its limitations (YTD only, open months missing)"
+    },
+    "observations": {
+      "type": "string",
+      "title": "What the performance analysis shows (for the target discussion)",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 3000
+    }
+  },
+  "x-order": [
+    "baseline_reviewed",
+    "observations"
+  ]
+}

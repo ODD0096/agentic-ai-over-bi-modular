@@ -1,0 +1,435 @@
+{
+ "input": "fixtures/q01.pcm",
+ "events": [
+  {
+   "t": 0.03242845898785163,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.0329,
+   "type": "session.created"
+  },
+  {
+   "t": 0.0337,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.443,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f"
+  },
+  {
+   "t": 2.3055,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "transcript": "What was group E B?"
+  },
+  {
+   "t": 2.3692,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "transcript": "What was group EBITDA for"
+  },
+  {
+   "t": 2.3694,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "delta": 8
+  },
+  {
+   "t": 2.567,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "transcript": "What was group EBITDA for October?"
+  },
+  {
+   "t": 2.5671,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "delta": 13
+  },
+  {
+   "t": 3.2085,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "transcript": "What was Group EBITDA for October twenty?"
+  },
+  {
+   "t": 3.2086,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "delta": 4
+  },
+  {
+   "t": 3.5777,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "transcript": "What was Group EBITDA for October 2026?"
+  },
+  {
+   "t": 4.0764,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "transcript": "What was group EBITDA for October 2026?"
+  },
+  {
+   "t": 4.0767,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "delta": 8
+  },
+  {
+   "t": 4.133123749998049,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 10.1209,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f"
+  },
+  {
+   "t": 10.1212,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f"
+  },
+  {
+   "t": 10.1214,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 10.1215,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_66194c31faf84ef0b3b021c91c576d3f",
+   "transcript": "What was group EBITDA for October 2026?"
+  },
+  {
+   "t": 10.1216,
+   "type": "response.created"
+  },
+  {
+   "t": 10.1216,
+   "type": "response.output_item.added",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358"
+  },
+  {
+   "t": 10.1218,
+   "type": "response.content_part.added",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358"
+  },
+  {
+   "t": 10.1219,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 99
+  },
+  {
+   "t": 11.8181,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.8285,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.8373,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.8489,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.8638,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.8763,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.8872,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.8991,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.9111,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.9225,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.9355,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.9466,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.959,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.9697,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.9827,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 11.9951,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.007,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.0187,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.0303,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.0415,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.0524,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.064,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.0761,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.0877,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.0995,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.1116,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.123,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.1345,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.1454,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.1562,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.1678,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.1794,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.1914,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.2028,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.2138,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.2255,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.2374,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.249,
+   "type": "response.output_audio.delta",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "delta": 8192
+  },
+  {
+   "t": 12.2607,
+   "type": "response.output_audio.done",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358"
+  },
+  {
+   "t": 12.2618,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358",
+   "transcript": "I don't have access to future financial data, so I can't provide the group EBITDA for October 2026."
+  },
+  {
+   "t": 12.2619,
+   "type": "response.content_part.done",
+   "item_id": "item_329183d794514bd6adda6828f78e29a6",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358"
+  },
+  {
+   "t": 12.262,
+   "type": "response.output_item.done",
+   "response_id": "resp_4fefdf698f594fa98af53a8ee81b6358"
+  },
+  {
+   "t": 12.2621,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 7.3,
+ "summary": {
+  "partial_after_speech_begin_ms": 2273,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 5988,
+  "final_after_vad_stop_ms": 1,
+  "vad_stop_after_speech_end_ms": 5988,
+  "first_audio_after_final_ms": 1697,
+  "user_final_text": "What was group EBITDA for October 2026?",
+  "assistant_spoken_text": "I don't have access to future financial data, so I can't provide the group EBITDA for October 2026.",
+  "audio_out_seconds": 7.3
+ }
+}

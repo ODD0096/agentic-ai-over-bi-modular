@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "Normalised KPIs",
+  "required": [
+    "method_note"
+  ],
+  "properties": {
+    "method_note": {
+      "type": "string",
+      "title": "Normalisation and definition notes (EBITDA, leases, year ends)",
+      "format": "textarea",
+      "minLength": 10,
+      "maxLength": 4000
+    }
+  },
+  "x-order": [
+    "method_note"
+  ]
+}

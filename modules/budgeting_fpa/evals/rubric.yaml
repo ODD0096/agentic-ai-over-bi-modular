@@ -1,0 +1,9 @@
+# What the judge scores in an FP&A explanation or a final gate review (1-5 each); a case passes with every figure
+# grounded and a mean >= pass_mean.
+pass_mean: 4.0
+criteria:
+  grounded: Every figure is quoted from the given evidence; nothing is computed or invented.
+  version: Versions, cutoffs and hashes are named where they matter.
+  separation: Calculated contributions are kept apart from hypotheses about causes.
+  actions: Each action names the deciding role.
+  plain: Short, plain sentences.

@@ -1,0 +1,62 @@
+erDiagram
+  division ||--o{ facility : "division_id"
+  counterparty ||--o{ cargo : "counterparty_id"
+  contract ||--o{ cargo : "contract_id"
+  facility ||--o{ cargo : "terminal_id"
+  counterparty ||--o{ contract : "counterparty_id"
+  cargo ||--o{ commercial_invoice : "cargo_id"
+  contract ||--o{ commercial_invoice : "contract_id"
+  counterparty ||--o{ commercial_invoice : "counterparty_id"
+  contract {
+    text contract_id PK
+    text counterparty_id
+    text contract_type
+    text delivery_facility_id
+    money price_differential
+    date effective_from
+    date effective_to
+  }
+  counterparty {
+    text counterparty_id PK
+    text counterparty_name
+  }
+  facility {
+    text facility_id PK
+    text facility_name
+    text division_id
+  }
+  commercial_invoice {
+    text invoice_id PK
+    text cargo_id
+    text contract_id
+    text counterparty_id
+    text product
+    text facility_id
+    date revenue_month
+    number quantity
+    money unit_price_local
+    text currency
+    money amount_local
+    money amount_usd
+  }
+  fx_rate {
+    text currency
+    date effective_from
+    date effective_to
+    number usd_per_unit
+  }
+  cargo {
+    text cargo_id PK
+    text counterparty_id
+    text contract_id
+    date loaded_date
+    text product
+  }
+  benchmark_price {
+    date price_date
+    money price_usd_per_bbl
+  }
+  division {
+    text division_id PK
+    text division_name
+  }

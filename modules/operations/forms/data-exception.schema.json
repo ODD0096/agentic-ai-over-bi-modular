@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "title": "Data exception",
+  "required": ["resolution"],
+  "properties": {
+    "resolution": {"type": "string", "title": "How the data exception is resolved", "format": "textarea", "minLength": 10, "maxLength": 2000},
+    "snapshot_date": {"type": "string", "title": "Snapshot to use", "format": "date"}
+  }
+}

@@ -1,0 +1,4770 @@
+{
+  "account": [
+    {
+      "ebitda": false,
+      "erp": "100100",
+      "id": "NEG-GA-100100",
+      "kind": "BS",
+      "mgmt_line": "BS_CASH",
+      "name": "Bank - operating"
+    },
+    {
+      "ebitda": false,
+      "erp": "110100",
+      "id": "NEG-GA-110100",
+      "kind": "BS",
+      "mgmt_line": "BS_AR",
+      "name": "Trade receivables"
+    },
+    {
+      "ebitda": false,
+      "erp": "110200",
+      "id": "NEG-GA-110200",
+      "kind": "BS",
+      "mgmt_line": "BS_IC_AR",
+      "name": "Intercompany receivables"
+    },
+    {
+      "ebitda": false,
+      "erp": "130100",
+      "id": "NEG-GA-130100",
+      "kind": "BS",
+      "mgmt_line": "BS_JV_ADV",
+      "name": "JV cash-call advances"
+    },
+    {
+      "ebitda": false,
+      "erp": "150100",
+      "id": "NEG-GA-150100",
+      "kind": "BS",
+      "mgmt_line": "BS_PPE",
+      "name": "PP&E - producing assets"
+    },
+    {
+      "ebitda": false,
+      "erp": "150200",
+      "id": "NEG-GA-150200",
+      "kind": "BS",
+      "mgmt_line": "BS_AUC",
+      "name": "Assets under construction"
+    },
+    {
+      "ebitda": false,
+      "erp": "150900",
+      "id": "NEG-GA-150900",
+      "kind": "BS",
+      "mgmt_line": "BS_PPE",
+      "name": "Accumulated DD&A"
+    },
+    {
+      "ebitda": false,
+      "erp": "200100",
+      "id": "NEG-GA-200100",
+      "kind": "BS",
+      "mgmt_line": "BS_AP",
+      "name": "Trade payables - operating"
+    },
+    {
+      "ebitda": false,
+      "erp": "200110",
+      "id": "NEG-GA-200110",
+      "kind": "BS",
+      "mgmt_line": "BS_AP_CAPEX",
+      "name": "Trade payables - capital"
+    },
+    {
+      "ebitda": false,
+      "erp": "200200",
+      "id": "NEG-GA-200200",
+      "kind": "BS",
+      "mgmt_line": "BS_IC_AP",
+      "name": "Intercompany payables"
+    },
+    {
+      "ebitda": false,
+      "erp": "200300",
+      "id": "NEG-GA-200300",
+      "kind": "BS",
+      "mgmt_line": "BS_GRIR",
+      "name": "GR/IR clearing - operating"
+    },
+    {
+      "ebitda": false,
+      "erp": "200310",
+      "id": "NEG-GA-200310",
+      "kind": "BS",
+      "mgmt_line": "BS_GRIR_CAPEX",
+      "name": "GR/IR clearing - capital"
+    },
+    {
+      "ebitda": false,
+      "erp": "200400",
+      "id": "NEG-GA-200400",
+      "kind": "BS",
+      "mgmt_line": "BS_ACCR",
+      "name": "Accrued payroll and interest"
+    },
+    {
+      "ebitda": false,
+      "erp": "210100",
+      "id": "NEG-GA-210100",
+      "kind": "BS",
+      "mgmt_line": "BS_DEBT",
+      "name": "Borrowings"
+    },
+    {
+      "ebitda": false,
+      "erp": "300100",
+      "id": "NEG-GA-300100",
+      "kind": "BS",
+      "mgmt_line": "BS_EQUITY",
+      "name": "Share capital"
+    },
+    {
+      "ebitda": false,
+      "erp": "300200",
+      "id": "NEG-GA-300200",
+      "kind": "BS",
+      "mgmt_line": "BS_EQUITY",
+      "name": "Retained earnings"
+    },
+    {
+      "ebitda": true,
+      "erp": "400100",
+      "id": "NEG-GA-400100",
+      "kind": "PL",
+      "mgmt_line": "REV_OIL",
+      "name": "Crude oil sales - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "400110",
+      "id": "NEG-GA-400110",
+      "kind": "PL",
+      "mgmt_line": "REV_OIL",
+      "name": "Crude oil sales - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "400200",
+      "id": "NEG-GA-400200",
+      "kind": "PL",
+      "mgmt_line": "REV_GAS",
+      "name": "Natural gas sales - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "400210",
+      "id": "NEG-GA-400210",
+      "kind": "PL",
+      "mgmt_line": "REV_GAS",
+      "name": "Natural gas sales - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "400300",
+      "id": "NEG-GA-400300",
+      "kind": "PL",
+      "mgmt_line": "REV_PRODUCTS",
+      "name": "Refined product sales - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "400310",
+      "id": "NEG-GA-400310",
+      "kind": "PL",
+      "mgmt_line": "REV_PRODUCTS",
+      "name": "Refined product sales - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "400400",
+      "id": "NEG-GA-400400",
+      "kind": "PL",
+      "mgmt_line": "REV_TARIFF",
+      "name": "Tariff and processing income - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "400410",
+      "id": "NEG-GA-400410",
+      "kind": "PL",
+      "mgmt_line": "REV_TARIFF",
+      "name": "Tariff income - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "400500",
+      "id": "NEG-GA-400500",
+      "kind": "PL",
+      "mgmt_line": "REV_SERVICES",
+      "name": "Services revenue - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "400510",
+      "id": "NEG-GA-400510",
+      "kind": "PL",
+      "mgmt_line": "REV_SERVICES",
+      "name": "Services revenue - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "400600",
+      "id": "NEG-GA-400600",
+      "kind": "PL",
+      "mgmt_line": "REV_OTHER",
+      "name": "Marketing fee income - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "400700",
+      "id": "NEG-GA-400700",
+      "kind": "PL",
+      "mgmt_line": "REV_OTHER",
+      "name": "Management fee income - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "400800",
+      "id": "NEG-GA-400800",
+      "kind": "PL",
+      "mgmt_line": "REV_NGL",
+      "name": "NGL sales - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "500100",
+      "id": "NEG-GA-500100",
+      "kind": "PL",
+      "mgmt_line": "COGS",
+      "name": "Crude purchases - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "500110",
+      "id": "NEG-GA-500110",
+      "kind": "PL",
+      "mgmt_line": "COGS",
+      "name": "Crude purchases - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "500200",
+      "id": "NEG-GA-500200",
+      "kind": "PL",
+      "mgmt_line": "COGS",
+      "name": "Product purchases - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "500300",
+      "id": "NEG-GA-500300",
+      "kind": "PL",
+      "mgmt_line": "COGS",
+      "name": "Gas purchases - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "510100",
+      "id": "NEG-GA-510100",
+      "kind": "PL",
+      "mgmt_line": "OPEX_LIFTING",
+      "name": "Lifting cost - contractor services"
+    },
+    {
+      "ebitda": true,
+      "erp": "510110",
+      "id": "NEG-GA-510110",
+      "kind": "PL",
+      "mgmt_line": "OPEX_LIFTING",
+      "name": "Lifting cost - chemicals and consumables"
+    },
+    {
+      "ebitda": true,
+      "erp": "510120",
+      "id": "NEG-GA-510120",
+      "kind": "PL",
+      "mgmt_line": "OPEX_LIFTING",
+      "name": "Lifting cost - power and fuel"
+    },
+    {
+      "ebitda": true,
+      "erp": "510200",
+      "id": "NEG-GA-510200",
+      "kind": "PL",
+      "mgmt_line": "OPEX_INTERVENTION",
+      "name": "Well intervention and workover"
+    },
+    {
+      "ebitda": true,
+      "erp": "510300",
+      "id": "NEG-GA-510300",
+      "kind": "PL",
+      "mgmt_line": "OPEX_MAINTENANCE",
+      "name": "Maintenance"
+    },
+    {
+      "ebitda": true,
+      "erp": "510400",
+      "id": "NEG-GA-510400",
+      "kind": "PL",
+      "mgmt_line": "OPEX_JV",
+      "name": "JV operated costs (operator billing)"
+    },
+    {
+      "ebitda": true,
+      "erp": "510500",
+      "id": "NEG-GA-510500",
+      "kind": "PL",
+      "mgmt_line": "OPEX_TRANSPORT",
+      "name": "Transportation and terminal fees - third party"
+    },
+    {
+      "ebitda": true,
+      "erp": "510510",
+      "id": "NEG-GA-510510",
+      "kind": "PL",
+      "mgmt_line": "OPEX_TRANSPORT",
+      "name": "Transportation tariffs - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "510600",
+      "id": "NEG-GA-510600",
+      "kind": "PL",
+      "mgmt_line": "OPEX_MARKETING",
+      "name": "Marketing fee - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "510700",
+      "id": "NEG-GA-510700",
+      "kind": "PL",
+      "mgmt_line": "OPEX_REFINING",
+      "name": "Refinery operating cost"
+    },
+    {
+      "ebitda": true,
+      "erp": "510800",
+      "id": "NEG-GA-510800",
+      "kind": "PL",
+      "mgmt_line": "OPEX_MIDSTREAM",
+      "name": "Processing and pipeline operating cost"
+    },
+    {
+      "ebitda": true,
+      "erp": "510900",
+      "id": "NEG-GA-510900",
+      "kind": "PL",
+      "mgmt_line": "OPEX_SERVICES",
+      "name": "Services cost of delivery"
+    },
+    {
+      "ebitda": true,
+      "erp": "520100",
+      "id": "NEG-GA-520100",
+      "kind": "PL",
+      "mgmt_line": "STAFF",
+      "name": "Staff cost - salaries"
+    },
+    {
+      "ebitda": true,
+      "erp": "520110",
+      "id": "NEG-GA-520110",
+      "kind": "PL",
+      "mgmt_line": "STAFF",
+      "name": "Staff cost - allowances and benefits"
+    },
+    {
+      "ebitda": true,
+      "erp": "530100",
+      "id": "NEG-GA-530100",
+      "kind": "PL",
+      "mgmt_line": "GA",
+      "name": "G&A - IT and software"
+    },
+    {
+      "ebitda": true,
+      "erp": "530200",
+      "id": "NEG-GA-530200",
+      "kind": "PL",
+      "mgmt_line": "GA",
+      "name": "G&A - professional fees"
+    },
+    {
+      "ebitda": true,
+      "erp": "530300",
+      "id": "NEG-GA-530300",
+      "kind": "PL",
+      "mgmt_line": "GA",
+      "name": "G&A - insurance"
+    },
+    {
+      "ebitda": true,
+      "erp": "530400",
+      "id": "NEG-GA-530400",
+      "kind": "PL",
+      "mgmt_line": "GA",
+      "name": "G&A - office and facilities"
+    },
+    {
+      "ebitda": true,
+      "erp": "530500",
+      "id": "NEG-GA-530500",
+      "kind": "PL",
+      "mgmt_line": "GA",
+      "name": "Management fee - intercompany"
+    },
+    {
+      "ebitda": true,
+      "erp": "530600",
+      "id": "NEG-GA-530600",
+      "kind": "PL",
+      "mgmt_line": "OTHER_OPEX",
+      "name": "Incident response and environmental"
+    },
+    {
+      "ebitda": true,
+      "erp": "540100",
+      "id": "NEG-GA-540100",
+      "kind": "PL",
+      "mgmt_line": "EXPLORATION",
+      "name": "Exploration expense"
+    },
+    {
+      "ebitda": true,
+      "erp": "599990",
+      "id": "NEG-GA-599990",
+      "kind": "PL",
+      "mgmt_line": "UNALLOCATED",
+      "name": "Unallocated cost - clearing"
+    },
+    {
+      "ebitda": false,
+      "erp": "600100",
+      "id": "NEG-GA-600100",
+      "kind": "PL",
+      "mgmt_line": "DDA",
+      "name": "Depreciation, depletion and amortisation"
+    },
+    {
+      "ebitda": false,
+      "erp": "610100",
+      "id": "NEG-GA-610100",
+      "kind": "PL",
+      "mgmt_line": "FINANCE",
+      "name": "Interest expense"
+    },
+    {
+      "ebitda": false,
+      "erp": "610200",
+      "id": "NEG-GA-610200",
+      "kind": "PL",
+      "mgmt_line": "FINANCE",
+      "name": "Dividend income - intercompany"
+    }
+  ],
+  "asset": [
+    {
+      "entity": "NEG-002",
+      "grade": "ALPHA-BLEND",
+      "id": "FLD-UAE-A",
+      "kind": "field",
+      "name": "Field UAE-A (onshore)",
+      "operated": true,
+      "operator": "NEG-002",
+      "prod_code": "UAEA",
+      "segment": "SEG-UP"
+    },
+    {
+      "entity": "NEG-003",
+      "grade": "BRAVO-OFFSHORE",
+      "id": "FLD-UAE-B",
+      "kind": "field",
+      "name": "Field UAE-B (offshore)",
+      "operated": true,
+      "operator": "NEG-003",
+      "prod_code": "UAEB",
+      "segment": "SEG-UP"
+    },
+    {
+      "entity": "NEG-008",
+      "grade": "OMAN-C",
+      "id": "FLD-OMN-A",
+      "kind": "field",
+      "name": "Field OMN-A (onshore)",
+      "operated": true,
+      "operator": "NEG-008",
+      "prod_code": "OMNA",
+      "segment": "SEG-UP"
+    },
+    {
+      "entity": "NEG-010",
+      "grade": "QJV-CONDENSATE",
+      "id": "FLD-QAT-JV",
+      "kind": "field",
+      "name": "Field QAT-JV (non-operated)",
+      "operated": false,
+      "operator": "OPR-Q",
+      "prod_code": "QATJV",
+      "segment": "SEG-UP"
+    },
+    {
+      "entity": "NEG-002",
+      "grade": "UJV-LIGHT",
+      "id": "FLD-UAE-JV",
+      "kind": "field",
+      "name": "Field UAE-JV (non-operated)",
+      "operated": false,
+      "operator": "OPR-U",
+      "prod_code": "UAEJV",
+      "segment": "SEG-UP"
+    },
+    {
+      "entity": "NEG-004",
+      "grade": null,
+      "id": "FAC-GP-AE",
+      "kind": "gas_plant",
+      "name": "Gas Processing Plant AE-1",
+      "operated": true,
+      "operator": "NEG-004",
+      "prod_code": "GP-AE",
+      "segment": "SEG-MID"
+    },
+    {
+      "entity": "NEG-009",
+      "grade": null,
+      "id": "FAC-PL-OM",
+      "kind": "pipeline",
+      "name": "Oman Crude Trunkline (1",
+      "operated": true,
+      "operator": "NEG-009",
+      "prod_code": "PL-OM",
+      "segment": "SEG-MID"
+    },
+    {
+      "entity": "NEG-015",
+      "grade": null,
+      "id": "FAC-REF-NL",
+      "kind": "refinery",
+      "name": "Refinery NL-1",
+      "operated": true,
+      "operator": "NEG-015",
+      "prod_code": "REF-NL",
+      "segment": "SEG-DOWN"
+    }
+  ],
+  "asset_interest": [
+    {
+      "asset": "FLD-UAE-A",
+      "from": "2018-01-01",
+      "holder": "NEG-002",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "asset": "FLD-UAE-B",
+      "from": "2018-01-01",
+      "holder": "NEG-003",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "asset": "FLD-OMN-A",
+      "from": "2018-01-01",
+      "holder": "NEG-008",
+      "share": 0.7,
+      "to": null
+    },
+    {
+      "asset": "FLD-QAT-JV",
+      "from": "2018-01-01",
+      "holder": "NEG-010",
+      "share": 0.3,
+      "to": "2026-06-30"
+    },
+    {
+      "asset": "FLD-QAT-JV",
+      "from": "2026-07-01",
+      "holder": "NEG-010",
+      "share": 0.325,
+      "to": null
+    },
+    {
+      "asset": "FLD-UAE-JV",
+      "from": "2018-01-01",
+      "holder": "NEG-002",
+      "share": 0.3,
+      "to": null
+    },
+    {
+      "asset": "FAC-GP-AE",
+      "from": "2018-01-01",
+      "holder": "NEG-004",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "asset": "FAC-PL-OM",
+      "from": "2018-01-01",
+      "holder": "NEG-009",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "asset": "FAC-REF-NL",
+      "from": "2018-01-01",
+      "holder": "NEG-015",
+      "share": 1.0,
+      "to": null
+    }
+  ],
+  "business_unit": [
+    {
+      "id": "BU-CORP",
+      "name": "Corporate Centre"
+    },
+    {
+      "id": "BU-UP-AE",
+      "name": "Upstream UAE"
+    },
+    {
+      "id": "BU-UP-OM",
+      "name": "Upstream Oman"
+    },
+    {
+      "id": "BU-UP-QA",
+      "name": "Upstream Qatar (non-operated)"
+    },
+    {
+      "id": "BU-MID",
+      "name": "Midstream"
+    },
+    {
+      "id": "BU-MKT",
+      "name": "Marketing & Trading"
+    },
+    {
+      "id": "BU-REF",
+      "name": "Refining & Marketing Europe"
+    },
+    {
+      "id": "BU-SVC",
+      "name": "Services UK"
+    }
+  ],
+  "cost_centre": [
+    {
+      "entity": "NEG-001",
+      "erp": "0010000100",
+      "fn": "EXEC",
+      "hr": "ORG-HOLD-EXEC",
+      "id": "CC-NEG-001-EXEC",
+      "name": "Nerava Energy Holdings - Executive office",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-HQ/EXEC"
+    },
+    {
+      "entity": "NEG-001",
+      "erp": "0010000200",
+      "fn": "BOARD",
+      "hr": "ORG-HOLD-BOARD",
+      "id": "CC-NEG-001-BOARD",
+      "name": "Nerava Energy Holdings - Board & governance",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-HQ/BOARD"
+    },
+    {
+      "entity": "NEG-001",
+      "erp": "0010000300",
+      "fn": "FIN",
+      "hr": "ORG-HOLD-FIN",
+      "id": "CC-NEG-001-FIN",
+      "name": "Nerava Energy Holdings - Group finance",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-HQ/FIN"
+    },
+    {
+      "entity": "NEG-002",
+      "erp": "0011000100",
+      "fn": "OPS",
+      "hr": "ORG-AEUP-OPS",
+      "id": "CC-NEG-002-OPS",
+      "name": "Nerava UAE Upstream - Field operations",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-UP/OPS"
+    },
+    {
+      "entity": "NEG-002",
+      "erp": "0011000200",
+      "fn": "MAINT",
+      "hr": "ORG-AEUP-MAINT",
+      "id": "CC-NEG-002-MAINT",
+      "name": "Nerava UAE Upstream - Maintenance",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-UP/MAINT"
+    },
+    {
+      "entity": "NEG-002",
+      "erp": "0011000300",
+      "fn": "WELLS",
+      "hr": "ORG-AEUP-WELLS",
+      "id": "CC-NEG-002-WELLS",
+      "name": "Nerava UAE Upstream - Well services",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-UP/WELLS"
+    },
+    {
+      "entity": "NEG-002",
+      "erp": "0011000400",
+      "fn": "HSE",
+      "hr": "ORG-AEUP-HSE",
+      "id": "CC-NEG-002-HSE",
+      "name": "Nerava UAE Upstream - HSE",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-UP/HSE"
+    },
+    {
+      "entity": "NEG-002",
+      "erp": "0011000500",
+      "fn": "ADMIN",
+      "hr": "ORG-AEUP-ADMIN",
+      "id": "CC-NEG-002-ADMIN",
+      "name": "Nerava UAE Upstream - Site administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-UP/ADMIN"
+    },
+    {
+      "entity": "NEG-002",
+      "erp": "0011000600",
+      "fn": "JVMGT",
+      "hr": "ORG-AEUP-JVMGT",
+      "id": "CC-NEG-002-JVMGT",
+      "name": "Nerava UAE Upstream - Non-operated JV management",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-UP/JVMGT"
+    },
+    {
+      "entity": "NEG-003",
+      "erp": "0012000100",
+      "fn": "OPS",
+      "hr": "ORG-AEOF-OPS",
+      "id": "CC-NEG-003-OPS",
+      "name": "Nerava Offshore Operations - Offshore operations",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-OF/OPS"
+    },
+    {
+      "entity": "NEG-003",
+      "erp": "0012000200",
+      "fn": "MAINT",
+      "hr": "ORG-AEOF-MAINT",
+      "id": "CC-NEG-003-MAINT",
+      "name": "Nerava Offshore Operations - Offshore maintenance",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-OF/MAINT"
+    },
+    {
+      "entity": "NEG-003",
+      "erp": "0012000300",
+      "fn": "WELLS",
+      "hr": "ORG-AEOF-WELLS",
+      "id": "CC-NEG-003-WELLS",
+      "name": "Nerava Offshore Operations - Well services",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-OF/WELLS"
+    },
+    {
+      "entity": "NEG-003",
+      "erp": "0012000400",
+      "fn": "MARINE",
+      "hr": "ORG-AEOF-MARINE",
+      "id": "CC-NEG-003-MARINE",
+      "name": "Nerava Offshore Operations - Marine & logistics",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-OF/MARINE"
+    },
+    {
+      "entity": "NEG-003",
+      "erp": "0012000500",
+      "fn": "HSE",
+      "hr": "ORG-AEOF-HSE",
+      "id": "CC-NEG-003-HSE",
+      "name": "Nerava Offshore Operations - HSE",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-OF/HSE"
+    },
+    {
+      "entity": "NEG-003",
+      "erp": "0012000600",
+      "fn": "ADMIN",
+      "hr": "ORG-AEOF-ADMIN",
+      "id": "CC-NEG-003-ADMIN",
+      "name": "Nerava Offshore Operations - Site administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-OF/ADMIN"
+    },
+    {
+      "entity": "NEG-004",
+      "erp": "0013000100",
+      "fn": "PLANT",
+      "hr": "ORG-AEMS-PLANT",
+      "id": "CC-NEG-004-PLANT",
+      "name": "Nerava UAE Midstream - Gas plant operations",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-MS/PLANT"
+    },
+    {
+      "entity": "NEG-004",
+      "erp": "0013000200",
+      "fn": "PIPE",
+      "hr": "ORG-AEMS-PIPE",
+      "id": "CC-NEG-004-PIPE",
+      "name": "Nerava UAE Midstream - Pipelines",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-MS/PIPE"
+    },
+    {
+      "entity": "NEG-004",
+      "erp": "0013000300",
+      "fn": "ADMIN",
+      "hr": "ORG-AEMS-ADMIN",
+      "id": "CC-NEG-004-ADMIN",
+      "name": "Nerava UAE Midstream - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-MS/ADMIN"
+    },
+    {
+      "entity": "NEG-005",
+      "erp": "0014000100",
+      "fn": "TRADE",
+      "hr": "ORG-AETR-TRADE",
+      "id": "CC-NEG-005-TRADE",
+      "name": "Nerava Energy Trading - Trading desk",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-TR/TRADE"
+    },
+    {
+      "entity": "NEG-005",
+      "erp": "0014000200",
+      "fn": "ADMIN",
+      "hr": "ORG-AETR-ADMIN",
+      "id": "CC-NEG-005-ADMIN",
+      "name": "Nerava Energy Trading - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-TR/ADMIN"
+    },
+    {
+      "entity": "NEG-006",
+      "erp": "0015000100",
+      "fn": "FIN",
+      "hr": "ORG-AESS-FIN",
+      "id": "CC-NEG-006-FIN",
+      "name": "Nerava Corporate Services - Finance shared services",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-SS/FIN"
+    },
+    {
+      "entity": "NEG-006",
+      "erp": "0015000200",
+      "fn": "IT",
+      "hr": "ORG-AESS-IT",
+      "id": "CC-NEG-006-IT",
+      "name": "Nerava Corporate Services - IT",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-SS/IT"
+    },
+    {
+      "entity": "NEG-006",
+      "erp": "0015000300",
+      "fn": "HR",
+      "hr": "ORG-AESS-HR",
+      "id": "CC-NEG-006-HR",
+      "name": "Nerava Corporate Services - Human resources",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-SS/HR"
+    },
+    {
+      "entity": "NEG-006",
+      "erp": "0015000400",
+      "fn": "PROC",
+      "hr": "ORG-AESS-PROC",
+      "id": "CC-NEG-006-PROC",
+      "name": "Nerava Corporate Services - Procurement",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-SS/PROC"
+    },
+    {
+      "entity": "NEG-006",
+      "erp": "0015000500",
+      "fn": "LEGAL",
+      "hr": "ORG-AESS-LEGAL",
+      "id": "CC-NEG-006-LEGAL",
+      "name": "Nerava Corporate Services - Legal",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-AE-SS/LEGAL"
+    },
+    {
+      "entity": "NEG-007",
+      "erp": "0020000100",
+      "fn": "EXPL",
+      "hr": "ORG-OMEX-EXPL",
+      "id": "CC-NEG-007-EXPL",
+      "name": "Nerava Oman Exploration - Exploration & G&G",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-EX/EXPL"
+    },
+    {
+      "entity": "NEG-007",
+      "erp": "0020000200",
+      "fn": "ADMIN",
+      "hr": "ORG-OMEX-ADMIN",
+      "id": "CC-NEG-007-ADMIN",
+      "name": "Nerava Oman Exploration - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-EX/ADMIN"
+    },
+    {
+      "entity": "NEG-008",
+      "erp": "0021000100",
+      "fn": "OPS",
+      "hr": "ORG-OMPR-OPS",
+      "id": "CC-NEG-008-OPS",
+      "name": "Nerava Oman Production - Field operations",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-PR/OPS"
+    },
+    {
+      "entity": "NEG-008",
+      "erp": "0021000200",
+      "fn": "MAINT",
+      "hr": "ORG-OMPR-MAINT",
+      "id": "CC-NEG-008-MAINT",
+      "name": "Nerava Oman Production - Maintenance",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-PR/MAINT"
+    },
+    {
+      "entity": "NEG-008",
+      "erp": "0021000300",
+      "fn": "WELLS",
+      "hr": "ORG-OMPR-WELLS",
+      "id": "CC-NEG-008-WELLS",
+      "name": "Nerava Oman Production - Well services",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-PR/WELLS"
+    },
+    {
+      "entity": "NEG-008",
+      "erp": "0021000400",
+      "fn": "HSE",
+      "hr": "ORG-OMPR-HSE",
+      "id": "CC-NEG-008-HSE",
+      "name": "Nerava Oman Production - HSE",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-PR/HSE"
+    },
+    {
+      "entity": "NEG-008",
+      "erp": "0021000500",
+      "fn": "ADMIN",
+      "hr": "ORG-OMPR-ADMIN",
+      "id": "CC-NEG-008-ADMIN",
+      "name": "Nerava Oman Production - Site administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-PR/ADMIN"
+    },
+    {
+      "entity": "NEG-009",
+      "erp": "0022000100",
+      "fn": "PIPE",
+      "hr": "ORG-OMPL-PIPE",
+      "id": "CC-NEG-009-PIPE",
+      "name": "Nerava Oman Pipeline - Pipeline operations",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-PL/PIPE"
+    },
+    {
+      "entity": "NEG-009",
+      "erp": "0022000200",
+      "fn": "ADMIN",
+      "hr": "ORG-OMPL-ADMIN",
+      "id": "CC-NEG-009-ADMIN",
+      "name": "Nerava Oman Pipeline - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-OM-PL/ADMIN"
+    },
+    {
+      "entity": "NEG-010",
+      "erp": "0030000100",
+      "fn": "JVMGT",
+      "hr": "ORG-QAJV-JVMGT",
+      "id": "CC-NEG-010-JVMGT",
+      "name": "Nerava Qatar JV Investments - JV management",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-QA-JV/JVMGT"
+    },
+    {
+      "entity": "NEG-010",
+      "erp": "0030000200",
+      "fn": "ADMIN",
+      "hr": "ORG-QAJV-ADMIN",
+      "id": "CC-NEG-010-ADMIN",
+      "name": "Nerava Qatar JV Investments - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-QA-JV/ADMIN"
+    },
+    {
+      "entity": "NEG-011",
+      "erp": "0031000100",
+      "fn": "GASOPS",
+      "hr": "ORG-QAGS-GASOPS",
+      "id": "CC-NEG-011-GASOPS",
+      "name": "Nerava Qatar Gas - Gas operations",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-QA-GS/GASOPS"
+    },
+    {
+      "entity": "NEG-011",
+      "erp": "0031000200",
+      "fn": "ADMIN",
+      "hr": "ORG-QAGS-ADMIN",
+      "id": "CC-NEG-011-ADMIN",
+      "name": "Nerava Qatar Gas - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-QA-GS/ADMIN"
+    },
+    {
+      "entity": "NEG-012",
+      "erp": "0040000100",
+      "fn": "TREAS",
+      "hr": "ORG-GBTR-TREAS",
+      "id": "CC-NEG-012-TREAS",
+      "name": "Nerava UK Treasury - Treasury planning",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-GB-TR/TREAS"
+    },
+    {
+      "entity": "NEG-013",
+      "erp": "0041000100",
+      "fn": "SERV",
+      "hr": "ORG-GBES-SERV",
+      "id": "CC-NEG-013-SERV",
+      "name": "Nerava UK Energy Services - Field services",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-GB-ES/SERV"
+    },
+    {
+      "entity": "NEG-013",
+      "erp": "0041000200",
+      "fn": "ADMIN",
+      "hr": "ORG-GBES-ADMIN",
+      "id": "CC-NEG-013-ADMIN",
+      "name": "Nerava UK Energy Services - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-GB-ES/ADMIN"
+    },
+    {
+      "entity": "NEG-014",
+      "erp": "0042000100",
+      "fn": "PROJ",
+      "hr": "ORG-GBPJ-PROJ",
+      "id": "CC-NEG-014-PROJ",
+      "name": "Nerava UK Projects - Project delivery",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-GB-PJ/PROJ"
+    },
+    {
+      "entity": "NEG-014",
+      "erp": "0042000200",
+      "fn": "ADMIN",
+      "hr": "ORG-GBPJ-ADMIN",
+      "id": "CC-NEG-014-ADMIN",
+      "name": "Nerava UK Projects - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-GB-PJ/ADMIN"
+    },
+    {
+      "entity": "NEG-015",
+      "erp": "0050000100",
+      "fn": "REFOPS",
+      "hr": "ORG-NLRF-REFOPS",
+      "id": "CC-NEG-015-REFOPS",
+      "name": "Nerava Netherlands Refining - Refinery operations",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-NL-RF/REFOPS"
+    },
+    {
+      "entity": "NEG-015",
+      "erp": "0050000200",
+      "fn": "REFMAINT",
+      "hr": "ORG-NLRF-REFMAINT",
+      "id": "CC-NEG-015-REFMAINT",
+      "name": "Nerava Netherlands Refining - Refinery maintenance",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-NL-RF/REFMAINT"
+    },
+    {
+      "entity": "NEG-015",
+      "erp": "0050000300",
+      "fn": "HSE",
+      "hr": "ORG-NLRF-HSE",
+      "id": "CC-NEG-015-HSE",
+      "name": "Nerava Netherlands Refining - HSE",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-NL-RF/HSE"
+    },
+    {
+      "entity": "NEG-015",
+      "erp": "0050000400",
+      "fn": "ADMIN",
+      "hr": "ORG-NLRF-ADMIN",
+      "id": "CC-NEG-015-ADMIN",
+      "name": "Nerava Netherlands Refining - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-NL-RF/ADMIN"
+    },
+    {
+      "entity": "NEG-016",
+      "erp": "0051000100",
+      "fn": "SALES",
+      "hr": "ORG-NLMK-SALES",
+      "id": "CC-NEG-016-SALES",
+      "name": "Nerava Netherlands Marketing - Product sales",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-NL-MK/SALES"
+    },
+    {
+      "entity": "NEG-016",
+      "erp": "0051000200",
+      "fn": "LOGIST",
+      "hr": "ORG-NLMK-LOGIST",
+      "id": "CC-NEG-016-LOGIST",
+      "name": "Nerava Netherlands Marketing - Logistics",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-NL-MK/LOGIST"
+    },
+    {
+      "entity": "NEG-016",
+      "erp": "0051000300",
+      "fn": "ADMIN",
+      "hr": "ORG-NLMK-ADMIN",
+      "id": "CC-NEG-016-ADMIN",
+      "name": "Nerava Netherlands Marketing - Administration",
+      "owner_persona": "PER-BUD-OWN",
+      "proc": "PUR-NL-MK/ADMIN"
+    }
+  ],
+  "country": [
+    {
+      "currency": "AED",
+      "id": "AE",
+      "name": "United Arab Emirates"
+    },
+    {
+      "currency": "OMR",
+      "id": "OM",
+      "name": "Oman"
+    },
+    {
+      "currency": "QAR",
+      "id": "QA",
+      "name": "Qatar"
+    },
+    {
+      "currency": "GBP",
+      "id": "GB",
+      "name": "United Kingdom"
+    },
+    {
+      "currency": "EUR",
+      "id": "NL",
+      "name": "Netherlands"
+    }
+  ],
+  "currency": [
+    {
+      "decimals": 2,
+      "id": "USD",
+      "name": "US dollar",
+      "pegged_to": null
+    },
+    {
+      "decimals": 2,
+      "id": "AED",
+      "name": "UAE dirham",
+      "peg_units_per_usd": 3.6725,
+      "pegged_to": "USD"
+    },
+    {
+      "decimals": 3,
+      "id": "OMR",
+      "name": "Omani rial",
+      "peg_units_per_usd": 0.3845,
+      "pegged_to": "USD"
+    },
+    {
+      "decimals": 2,
+      "id": "QAR",
+      "name": "Qatari riyal",
+      "peg_units_per_usd": 3.64,
+      "pegged_to": "USD"
+    },
+    {
+      "decimals": 2,
+      "id": "GBP",
+      "name": "Pound sterling",
+      "pegged_to": null
+    },
+    {
+      "decimals": 2,
+      "id": "EUR",
+      "name": "Euro",
+      "pegged_to": null
+    }
+  ],
+  "customer": [
+    {
+      "comm": "C-10011",
+      "country": "AE",
+      "erp": "0000100005",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD01",
+      "kind": "crude",
+      "name": "Crude buyer 01 (DEMO)"
+    },
+    {
+      "comm": "C-10022",
+      "country": "AE",
+      "erp": "0000100010",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD02",
+      "kind": "crude",
+      "name": "Crude buyer 02 (DEMO)"
+    },
+    {
+      "comm": "C-10033",
+      "country": "GB",
+      "erp": "0000100015",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD03",
+      "kind": "crude",
+      "name": "Crude buyer 03 (DEMO)"
+    },
+    {
+      "comm": "C-10044",
+      "country": "NL",
+      "erp": "0000100020",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD04",
+      "kind": "crude",
+      "name": "Crude buyer 04 (DEMO)"
+    },
+    {
+      "comm": "C-10055",
+      "country": "NL",
+      "erp": "0000100025",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD05",
+      "kind": "crude",
+      "name": "Crude buyer 05 (DEMO)"
+    },
+    {
+      "comm": "C-10066",
+      "country": "GB",
+      "erp": "0000100030",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD06",
+      "kind": "crude",
+      "name": "Crude buyer 06 (DEMO)"
+    },
+    {
+      "comm": "C-10077",
+      "country": "NL",
+      "erp": "0000100035",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD07",
+      "kind": "crude",
+      "name": "Crude buyer 07 (DEMO)"
+    },
+    {
+      "comm": "C-10088",
+      "country": "GB",
+      "erp": "0000100040",
+      "ic_entity": null,
+      "id": "NEG-CUS-CRD08",
+      "kind": "crude",
+      "name": "Crude buyer 08 (DEMO)"
+    },
+    {
+      "comm": "C-10099",
+      "country": "OM",
+      "erp": "0000100045",
+      "ic_entity": null,
+      "id": "CUS-GAS-OM",
+      "kind": "gas",
+      "name": "Gas offtaker OM (DEMO)"
+    },
+    {
+      "comm": "C-10110",
+      "country": "QA",
+      "erp": "0000100050",
+      "ic_entity": null,
+      "id": "CUS-GAS-QA",
+      "kind": "gas",
+      "name": "LNG feed buyer QA (DEMO)"
+    },
+    {
+      "comm": "C-10121",
+      "country": "AE",
+      "erp": "0000100055",
+      "ic_entity": null,
+      "id": "CUS-GAS-AE",
+      "kind": "gas",
+      "name": "Gas buyer AE (DEMO)"
+    },
+    {
+      "comm": "C-10132",
+      "country": "AE",
+      "erp": "0000100060",
+      "ic_entity": null,
+      "id": "CUS-GAS-RES",
+      "kind": "gas",
+      "name": "Residue gas buyer AE (DEMO)"
+    },
+    {
+      "comm": "C-10143",
+      "country": "AE",
+      "erp": "0000100065",
+      "ic_entity": null,
+      "id": "CUS-NGL-01",
+      "kind": "ngl",
+      "name": "NGL buyer (DEMO)"
+    },
+    {
+      "comm": "C-10154",
+      "country": "NL",
+      "erp": "0000100070",
+      "ic_entity": null,
+      "id": "NEG-CUS-PRD01",
+      "kind": "products",
+      "name": "Product customer 01 (DEMO)"
+    },
+    {
+      "comm": "C-10165",
+      "country": "NL",
+      "erp": "0000100075",
+      "ic_entity": null,
+      "id": "NEG-CUS-PRD02",
+      "kind": "products",
+      "name": "Product customer 02 (DEMO)"
+    },
+    {
+      "comm": "C-10176",
+      "country": "NL",
+      "erp": "0000100080",
+      "ic_entity": null,
+      "id": "NEG-CUS-PRD03",
+      "kind": "products",
+      "name": "Product customer 03 (DEMO)"
+    },
+    {
+      "comm": "C-10187",
+      "country": "NL",
+      "erp": "0000100085",
+      "ic_entity": null,
+      "id": "NEG-CUS-PRD04",
+      "kind": "products",
+      "name": "Product customer 04 (DEMO)"
+    },
+    {
+      "comm": "C-10198",
+      "country": "NL",
+      "erp": "0000100090",
+      "ic_entity": null,
+      "id": "NEG-CUS-PRD05",
+      "kind": "products",
+      "name": "Product customer 05 (DEMO)"
+    },
+    {
+      "comm": "C-10209",
+      "country": "NL",
+      "erp": "0000100095",
+      "ic_entity": null,
+      "id": "NEG-CUS-PRD06",
+      "kind": "products",
+      "name": "Product customer 06 (DEMO)"
+    },
+    {
+      "comm": "C-10220",
+      "country": "OM",
+      "erp": "0000100100",
+      "ic_entity": null,
+      "id": "NEG-CUS-SHP01",
+      "kind": "shipper",
+      "name": "Pipeline shipper 01 (DEMO)"
+    },
+    {
+      "comm": "C-10231",
+      "country": "OM",
+      "erp": "0000100105",
+      "ic_entity": null,
+      "id": "NEG-CUS-SHP02",
+      "kind": "shipper",
+      "name": "Pipeline shipper 02 (DEMO)"
+    },
+    {
+      "comm": "C-10242",
+      "country": "OM",
+      "erp": "0000100110",
+      "ic_entity": null,
+      "id": "NEG-CUS-SHP03",
+      "kind": "shipper",
+      "name": "Pipeline shipper 03 (DEMO)"
+    },
+    {
+      "comm": "C-10253",
+      "country": "GB",
+      "erp": "0000100115",
+      "ic_entity": null,
+      "id": "NEG-CUS-SVC01",
+      "kind": "services",
+      "name": "Services client 01 (DEMO)"
+    },
+    {
+      "comm": "C-10264",
+      "country": "GB",
+      "erp": "0000100120",
+      "ic_entity": null,
+      "id": "NEG-CUS-SVC02",
+      "kind": "services",
+      "name": "Services client 02 (DEMO)"
+    },
+    {
+      "comm": "C-10275",
+      "country": "GB",
+      "erp": "0000100125",
+      "ic_entity": null,
+      "id": "NEG-CUS-SVC03",
+      "kind": "services",
+      "name": "Services client 03 (DEMO)"
+    },
+    {
+      "comm": "C-10286",
+      "country": "GB",
+      "erp": "0000100130",
+      "ic_entity": null,
+      "id": "NEG-CUS-SVC04",
+      "kind": "services",
+      "name": "Services client 04 (DEMO)"
+    },
+    {
+      "comm": "C-10297",
+      "country": "QA",
+      "erp": "0000100135",
+      "ic_entity": null,
+      "id": "CUS-QA-TOLL",
+      "kind": "services",
+      "name": "Gas tolling client QA (DEMO)"
+    },
+    {
+      "comm": "IC-1000",
+      "country": "AE",
+      "erp": "IC1000",
+      "ic_entity": "NEG-001",
+      "id": "IC-NEG-001",
+      "kind": "intercompany",
+      "name": "Nerava Energy Holdings (intercompany)"
+    },
+    {
+      "comm": "IC-1100",
+      "country": "AE",
+      "erp": "IC1100",
+      "ic_entity": "NEG-002",
+      "id": "IC-NEG-002",
+      "kind": "intercompany",
+      "name": "Nerava UAE Upstream (intercompany)"
+    },
+    {
+      "comm": "IC-1200",
+      "country": "AE",
+      "erp": "IC1200",
+      "ic_entity": "NEG-003",
+      "id": "IC-NEG-003",
+      "kind": "intercompany",
+      "name": "Nerava Offshore Operations (intercompany)"
+    },
+    {
+      "comm": "IC-1300",
+      "country": "AE",
+      "erp": "IC1300",
+      "ic_entity": "NEG-004",
+      "id": "IC-NEG-004",
+      "kind": "intercompany",
+      "name": "Nerava UAE Midstream (intercompany)"
+    },
+    {
+      "comm": "IC-1400",
+      "country": "AE",
+      "erp": "IC1400",
+      "ic_entity": "NEG-005",
+      "id": "IC-NEG-005",
+      "kind": "intercompany",
+      "name": "Nerava Energy Trading (intercompany)"
+    },
+    {
+      "comm": "IC-1500",
+      "country": "AE",
+      "erp": "IC1500",
+      "ic_entity": "NEG-006",
+      "id": "IC-NEG-006",
+      "kind": "intercompany",
+      "name": "Nerava Corporate Services (intercompany)"
+    },
+    {
+      "comm": "IC-2000",
+      "country": "OM",
+      "erp": "IC2000",
+      "ic_entity": "NEG-007",
+      "id": "IC-NEG-007",
+      "kind": "intercompany",
+      "name": "Nerava Oman Exploration (intercompany)"
+    },
+    {
+      "comm": "IC-2100",
+      "country": "OM",
+      "erp": "IC2100",
+      "ic_entity": "NEG-008",
+      "id": "IC-NEG-008",
+      "kind": "intercompany",
+      "name": "Nerava Oman Production (intercompany)"
+    },
+    {
+      "comm": "IC-2200",
+      "country": "OM",
+      "erp": "IC2200",
+      "ic_entity": "NEG-009",
+      "id": "IC-NEG-009",
+      "kind": "intercompany",
+      "name": "Nerava Oman Pipeline (intercompany)"
+    },
+    {
+      "comm": "IC-3000",
+      "country": "QA",
+      "erp": "IC3000",
+      "ic_entity": "NEG-010",
+      "id": "IC-NEG-010",
+      "kind": "intercompany",
+      "name": "Nerava Qatar JV Investments (intercompany)"
+    },
+    {
+      "comm": "IC-3100",
+      "country": "QA",
+      "erp": "IC3100",
+      "ic_entity": "NEG-011",
+      "id": "IC-NEG-011",
+      "kind": "intercompany",
+      "name": "Nerava Qatar Gas (intercompany)"
+    },
+    {
+      "comm": "IC-4000",
+      "country": "GB",
+      "erp": "IC4000",
+      "ic_entity": "NEG-012",
+      "id": "IC-NEG-012",
+      "kind": "intercompany",
+      "name": "Nerava UK Treasury (intercompany)"
+    },
+    {
+      "comm": "IC-4100",
+      "country": "GB",
+      "erp": "IC4100",
+      "ic_entity": "NEG-013",
+      "id": "IC-NEG-013",
+      "kind": "intercompany",
+      "name": "Nerava UK Energy Services (intercompany)"
+    },
+    {
+      "comm": "IC-4200",
+      "country": "GB",
+      "erp": "IC4200",
+      "ic_entity": "NEG-014",
+      "id": "IC-NEG-014",
+      "kind": "intercompany",
+      "name": "Nerava UK Projects (intercompany)"
+    },
+    {
+      "comm": "IC-5000",
+      "country": "NL",
+      "erp": "IC5000",
+      "ic_entity": "NEG-015",
+      "id": "IC-NEG-015",
+      "kind": "intercompany",
+      "name": "Nerava Netherlands Refining (intercompany)"
+    },
+    {
+      "comm": "IC-5100",
+      "country": "NL",
+      "erp": "IC5100",
+      "ic_entity": "NEG-016",
+      "id": "IC-NEG-016",
+      "kind": "intercompany",
+      "name": "Nerava Netherlands Marketing (intercompany)"
+    }
+  ],
+  "doa": [
+    {
+      "action": "budget_transfer",
+      "approver_persona": "PER-BUD-OWN",
+      "id": "DOA-TRF-1",
+      "max_usd": 250000
+    },
+    {
+      "action": "budget_transfer",
+      "approver_persona": "PER-FPA-MGR",
+      "id": "DOA-TRF-2",
+      "max_usd": 1000000
+    },
+    {
+      "action": "budget_transfer",
+      "approver_persona": "PER-CFO",
+      "id": "DOA-TRF-3",
+      "max_usd": 5000000
+    },
+    {
+      "action": "budget_transfer",
+      "approver_persona": "BOARD",
+      "id": "DOA-TRF-4",
+      "max_usd": null
+    },
+    {
+      "action": "afe_approval",
+      "approver_persona": "PER-BU-HEAD",
+      "id": "DOA-AFE-1",
+      "max_usd": 2000000
+    },
+    {
+      "action": "afe_approval",
+      "approver_persona": "PER-CFO",
+      "id": "DOA-AFE-2",
+      "max_usd": 25000000
+    },
+    {
+      "action": "afe_approval",
+      "approver_persona": "BOARD",
+      "id": "DOA-AFE-3",
+      "max_usd": null
+    },
+    {
+      "action": "management_adjustment",
+      "approver_persona": "PER-FIN-CTRL",
+      "id": "DOA-ADJ-1",
+      "max_usd": 1000000
+    },
+    {
+      "action": "management_adjustment",
+      "approver_persona": "PER-CFO",
+      "id": "DOA-ADJ-2",
+      "max_usd": null
+    }
+  ],
+  "entity": [
+    {
+      "bu": "BU-CORP",
+      "capex": "C001",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "1000",
+      "hr": "ORG-HOLD",
+      "id": "NEG-001",
+      "name": "Nerava Energy Holdings",
+      "proc": "PUR-AE-HQ",
+      "role": "parent / corporate",
+      "segment": "SEG-CORP"
+    },
+    {
+      "bu": "BU-UP-AE",
+      "capex": "C002",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "1100",
+      "hr": "ORG-AEUP",
+      "id": "NEG-002",
+      "name": "Nerava UAE Upstream",
+      "proc": "PUR-AE-UP",
+      "role": "operated upstream",
+      "segment": "SEG-UP"
+    },
+    {
+      "bu": "BU-UP-AE",
+      "capex": "C003",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "1200",
+      "hr": "ORG-AEOF",
+      "id": "NEG-003",
+      "name": "Nerava Offshore Operations",
+      "proc": "PUR-AE-OF",
+      "role": "offshore operated upstream",
+      "segment": "SEG-UP"
+    },
+    {
+      "bu": "BU-MID",
+      "capex": "C004",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "1300",
+      "hr": "ORG-AEMS",
+      "id": "NEG-004",
+      "name": "Nerava UAE Midstream",
+      "proc": "PUR-AE-MS",
+      "role": "gas processing / pipelines",
+      "segment": "SEG-MID"
+    },
+    {
+      "bu": "BU-MKT",
+      "capex": "C005",
+      "ccy": "USD",
+      "country": "AE",
+      "erp": "1400",
+      "fx_rationale": "trades and settles crude in USD; USD functional by IAS 21 primary-economic-environment test",
+      "hr": "ORG-AETR",
+      "id": "NEG-005",
+      "name": "Nerava Energy Trading",
+      "proc": "PUR-AE-TR",
+      "role": "marketing / trading",
+      "segment": "SEG-DOWN"
+    },
+    {
+      "bu": "BU-CORP",
+      "capex": "C006",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "1500",
+      "hr": "ORG-AESS",
+      "id": "NEG-006",
+      "name": "Nerava Corporate Services",
+      "proc": "PUR-AE-SS",
+      "role": "shared services",
+      "segment": "SEG-CORP"
+    },
+    {
+      "bu": "BU-UP-OM",
+      "capex": "C007",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "2000",
+      "hr": "ORG-OMEX",
+      "id": "NEG-007",
+      "name": "Nerava Oman Exploration",
+      "proc": "PUR-OM-EX",
+      "role": "exploration",
+      "segment": "SEG-UP"
+    },
+    {
+      "bu": "BU-UP-OM",
+      "capex": "C008",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "2100",
+      "hr": "ORG-OMPR",
+      "id": "NEG-008",
+      "name": "Nerava Oman Production",
+      "proc": "PUR-OM-PR",
+      "role": "operated upstream",
+      "segment": "SEG-UP"
+    },
+    {
+      "bu": "BU-MID",
+      "capex": "C009",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "2200",
+      "hr": "ORG-OMPL",
+      "id": "NEG-009",
+      "name": "Nerava Oman Pipeline",
+      "proc": "PUR-OM-PL",
+      "role": "midstream transport",
+      "segment": "SEG-MID"
+    },
+    {
+      "bu": "BU-UP-QA",
+      "capex": "C010",
+      "ccy": "USD",
+      "country": "QA",
+      "erp": "3000",
+      "fx_rationale": "JV operator bills, cash calls and liftings are all USD-denominated",
+      "hr": "ORG-QAJV",
+      "id": "NEG-010",
+      "name": "Nerava Qatar JV Investments",
+      "proc": "PUR-QA-JV",
+      "role": "non-operated JV",
+      "segment": "SEG-UP"
+    },
+    {
+      "bu": "BU-MID",
+      "capex": "C011",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "3100",
+      "hr": "ORG-QAGS",
+      "id": "NEG-011",
+      "name": "Nerava Qatar Gas",
+      "proc": "PUR-QA-GS",
+      "role": "gas interest / processing",
+      "segment": "SEG-MID"
+    },
+    {
+      "bu": "BU-CORP",
+      "capex": "C012",
+      "ccy": "USD",
+      "country": "GB",
+      "erp": "4000",
+      "fx_rationale": "holds the group's USD borrowings; planning entity in the reporting currency",
+      "hr": "ORG-GBTR",
+      "id": "NEG-012",
+      "name": "Nerava UK Treasury",
+      "proc": "PUR-GB-TR",
+      "role": "treasury planning only (no payments)",
+      "segment": "SEG-CORP"
+    },
+    {
+      "bu": "BU-SVC",
+      "capex": "C013",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "4100",
+      "hr": "ORG-GBES",
+      "id": "NEG-013",
+      "name": "Nerava UK Energy Services",
+      "proc": "PUR-GB-ES",
+      "role": "oilfield services",
+      "segment": "SEG-CORP"
+    },
+    {
+      "bu": "BU-SVC",
+      "capex": "C014",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "4200",
+      "hr": "ORG-GBPJ",
+      "id": "NEG-014",
+      "name": "Nerava UK Projects",
+      "proc": "PUR-GB-PJ",
+      "role": "project services",
+      "segment": "SEG-CORP"
+    },
+    {
+      "bu": "BU-REF",
+      "capex": "C015",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "5000",
+      "hr": "ORG-NLRF",
+      "id": "NEG-015",
+      "name": "Nerava Netherlands Refining",
+      "proc": "PUR-NL-RF",
+      "role": "refinery",
+      "segment": "SEG-DOWN"
+    },
+    {
+      "bu": "BU-REF",
+      "capex": "C016",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "5100",
+      "hr": "ORG-NLMK",
+      "id": "NEG-016",
+      "name": "Nerava Netherlands Marketing",
+      "proc": "PUR-NL-MK",
+      "role": "refined products distribution",
+      "segment": "SEG-DOWN"
+    }
+  ],
+  "hierarchy": [
+    {
+      "level": "group",
+      "name": "Nerava Energy Group",
+      "node": "NEG",
+      "parent": null
+    },
+    {
+      "level": "segment",
+      "name": "Upstream",
+      "node": "SEG-UP",
+      "parent": "NEG"
+    },
+    {
+      "level": "segment",
+      "name": "Midstream",
+      "node": "SEG-MID",
+      "parent": "NEG"
+    },
+    {
+      "level": "segment",
+      "name": "Downstream",
+      "node": "SEG-DOWN",
+      "parent": "NEG"
+    },
+    {
+      "level": "segment",
+      "name": "Corporate",
+      "node": "SEG-CORP",
+      "parent": "NEG"
+    },
+    {
+      "level": "region",
+      "name": "AE region",
+      "node": "SEG-CORP-AE",
+      "parent": "SEG-CORP"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Energy Holdings",
+      "node": "NEG-001",
+      "parent": "SEG-CORP-AE"
+    },
+    {
+      "level": "region",
+      "name": "AE region",
+      "node": "SEG-UP-AE",
+      "parent": "SEG-UP"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava UAE Upstream",
+      "node": "NEG-002",
+      "parent": "SEG-UP-AE"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Offshore Operations",
+      "node": "NEG-003",
+      "parent": "SEG-UP-AE"
+    },
+    {
+      "level": "region",
+      "name": "AE region",
+      "node": "SEG-MID-AE",
+      "parent": "SEG-MID"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava UAE Midstream",
+      "node": "NEG-004",
+      "parent": "SEG-MID-AE"
+    },
+    {
+      "level": "region",
+      "name": "AE region",
+      "node": "SEG-DOWN-AE",
+      "parent": "SEG-DOWN"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Energy Trading",
+      "node": "NEG-005",
+      "parent": "SEG-DOWN-AE"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Corporate Services",
+      "node": "NEG-006",
+      "parent": "SEG-CORP-AE"
+    },
+    {
+      "level": "region",
+      "name": "OM region",
+      "node": "SEG-UP-OM",
+      "parent": "SEG-UP"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Oman Exploration",
+      "node": "NEG-007",
+      "parent": "SEG-UP-OM"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Oman Production",
+      "node": "NEG-008",
+      "parent": "SEG-UP-OM"
+    },
+    {
+      "level": "region",
+      "name": "OM region",
+      "node": "SEG-MID-OM",
+      "parent": "SEG-MID"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Oman Pipeline",
+      "node": "NEG-009",
+      "parent": "SEG-MID-OM"
+    },
+    {
+      "level": "region",
+      "name": "QA region",
+      "node": "SEG-UP-QA",
+      "parent": "SEG-UP"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Qatar JV Investments",
+      "node": "NEG-010",
+      "parent": "SEG-UP-QA"
+    },
+    {
+      "level": "region",
+      "name": "QA region",
+      "node": "SEG-MID-QA",
+      "parent": "SEG-MID"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Qatar Gas",
+      "node": "NEG-011",
+      "parent": "SEG-MID-QA"
+    },
+    {
+      "level": "region",
+      "name": "GB region",
+      "node": "SEG-CORP-GB",
+      "parent": "SEG-CORP"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava UK Treasury",
+      "node": "NEG-012",
+      "parent": "SEG-CORP-GB"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava UK Energy Services",
+      "node": "NEG-013",
+      "parent": "SEG-CORP-GB"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava UK Projects",
+      "node": "NEG-014",
+      "parent": "SEG-CORP-GB"
+    },
+    {
+      "level": "region",
+      "name": "NL region",
+      "node": "SEG-DOWN-NL",
+      "parent": "SEG-DOWN"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Netherlands Refining",
+      "node": "NEG-015",
+      "parent": "SEG-DOWN-NL"
+    },
+    {
+      "level": "entity",
+      "name": "Nerava Netherlands Marketing",
+      "node": "NEG-016",
+      "parent": "SEG-DOWN-NL"
+    }
+  ],
+  "jv": [
+    {
+      "field": "FLD-QAT-JV",
+      "id": "JV-QAT",
+      "name": "Qatar JV (DEMO)",
+      "neg_entity": "NEG-010",
+      "operator": "OPR-Q",
+      "operator_name": "Operator Q (DEMO)",
+      "opex_usd_per_boe": 7.0
+    },
+    {
+      "field": "FLD-UAE-JV",
+      "id": "JV-UAE",
+      "name": "UAE JV (DEMO)",
+      "neg_entity": "NEG-002",
+      "operator": "OPR-U",
+      "operator_name": "Operator U (DEMO)",
+      "opex_usd_per_boe": 8.5
+    }
+  ],
+  "jv_partner_interest": [
+    {
+      "from": "2018-01-01",
+      "jv": "JV-QAT",
+      "name": "Partner Q1 (DEMO)",
+      "partner": "JVP-Q1",
+      "share": 0.45,
+      "to": null
+    },
+    {
+      "from": "2018-01-01",
+      "jv": "JV-QAT",
+      "name": "Partner Q2 (DEMO)",
+      "partner": "JVP-Q2",
+      "share": 0.25,
+      "to": "2026-06-30"
+    },
+    {
+      "from": "2026-07-01",
+      "jv": "JV-QAT",
+      "name": "Partner Q2 (DEMO)",
+      "partner": "JVP-Q2",
+      "share": 0.225,
+      "to": null
+    },
+    {
+      "from": "2018-01-01",
+      "jv": "JV-UAE",
+      "name": "Partner U1 (DEMO)",
+      "partner": "JVP-U1",
+      "share": 0.55,
+      "to": null
+    },
+    {
+      "from": "2018-01-01",
+      "jv": "JV-UAE",
+      "name": "Partner U2 (DEMO)",
+      "partner": "JVP-U2",
+      "share": 0.15,
+      "to": null
+    }
+  ],
+  "materiality": [
+    {
+      "abs_usd": 250000,
+      "id": "MAT-CC",
+      "level": "cost_centre",
+      "pct": 0.1
+    },
+    {
+      "abs_usd": 2000000,
+      "id": "MAT-ENT",
+      "level": "entity",
+      "pct": 0.05
+    },
+    {
+      "abs_usd": 10000000,
+      "id": "MAT-SEG",
+      "level": "segment",
+      "pct": 0.03
+    }
+  ],
+  "mgmt_line": [
+    {
+      "bridge": "REVENUE",
+      "ebitda": true,
+      "id": "REV_OIL",
+      "name": "Crude oil revenue",
+      "order": 10,
+      "sign": 1
+    },
+    {
+      "bridge": "REVENUE",
+      "ebitda": true,
+      "id": "REV_GAS",
+      "name": "Gas revenue",
+      "order": 11,
+      "sign": 1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "REV_NGL",
+      "name": "NGL revenue",
+      "order": 12,
+      "sign": 1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "REV_PRODUCTS",
+      "name": "Refined product revenue",
+      "order": 13,
+      "sign": 1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "REV_TARIFF",
+      "name": "Tariff and processing revenue",
+      "order": 14,
+      "sign": 1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "REV_SERVICES",
+      "name": "Services revenue",
+      "order": 15,
+      "sign": 1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "REV_OTHER",
+      "name": "Other operating income",
+      "order": 16,
+      "sign": 1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "COGS",
+      "name": "Cost of purchased crude, gas and products",
+      "order": 20,
+      "sign": -1
+    },
+    {
+      "bridge": "LIFT_INTERV",
+      "ebitda": true,
+      "id": "OPEX_LIFTING",
+      "name": "Lifting cost",
+      "order": 30,
+      "sign": -1
+    },
+    {
+      "bridge": "LIFT_INTERV",
+      "ebitda": true,
+      "id": "OPEX_INTERVENTION",
+      "name": "Well intervention",
+      "order": 31,
+      "sign": -1
+    },
+    {
+      "bridge": "LIFT_INTERV",
+      "ebitda": true,
+      "id": "OPEX_MAINTENANCE",
+      "name": "Maintenance",
+      "order": 32,
+      "sign": -1
+    },
+    {
+      "bridge": "LIFT_INTERV",
+      "ebitda": true,
+      "id": "OPEX_JV",
+      "name": "JV operated costs",
+      "order": 33,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "OPEX_TRANSPORT",
+      "name": "Transportation",
+      "order": 34,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "OPEX_MARKETING",
+      "name": "Marketing fees",
+      "order": 35,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "OPEX_REFINING",
+      "name": "Refining opex",
+      "order": 36,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "OPEX_MIDSTREAM",
+      "name": "Midstream opex",
+      "order": 37,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "OPEX_SERVICES",
+      "name": "Services delivery cost",
+      "order": 38,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "STAFF",
+      "name": "Staff cost",
+      "order": 40,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "GA",
+      "name": "General and administrative",
+      "order": 41,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "OTHER_OPEX",
+      "name": "Incident and environmental",
+      "order": 42,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "EXPLORATION",
+      "name": "Exploration expense",
+      "order": 43,
+      "sign": -1
+    },
+    {
+      "bridge": "OTHER",
+      "ebitda": true,
+      "id": "UNALLOCATED",
+      "name": "Unallocated (needs reclassification)",
+      "order": 49,
+      "sign": -1
+    },
+    {
+      "bridge": null,
+      "ebitda": false,
+      "id": "DDA",
+      "name": "DD&A",
+      "order": 60,
+      "sign": -1
+    },
+    {
+      "bridge": null,
+      "ebitda": false,
+      "id": "FINANCE",
+      "name": "Net finance cost",
+      "order": 70,
+      "sign": -1
+    }
+  ],
+  "ownership": [
+    {
+      "entity": "NEG-002",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-003",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-004",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-005",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-006",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-007",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-008",
+      "from": "2020-01-01",
+      "minority_holder": "Minority Holder OM-1 (DEMO)",
+      "owner": "NEG-001",
+      "share": 0.7,
+      "to": null
+    },
+    {
+      "entity": "NEG-009",
+      "from": "2020-01-01",
+      "minority_holder": "Minority Holder OM-2 (DEMO)",
+      "owner": "NEG-008",
+      "share": 0.6,
+      "to": "2025-06-30"
+    },
+    {
+      "entity": "NEG-009",
+      "from": "2025-07-01",
+      "minority_holder": "Minority Holder OM-2 (DEMO)",
+      "owner": "NEG-008",
+      "share": 0.75,
+      "to": null
+    },
+    {
+      "entity": "NEG-010",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-011",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-012",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-013",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-014",
+      "from": "2020-01-01",
+      "owner": "NEG-013",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-015",
+      "from": "2020-01-01",
+      "owner": "NEG-001",
+      "share": 1.0,
+      "to": null
+    },
+    {
+      "entity": "NEG-016",
+      "from": "2020-01-01",
+      "owner": "NEG-015",
+      "share": 1.0,
+      "to": null
+    }
+  ],
+  "persona": [
+    {
+      "entity": "NEG-001",
+      "id": "PER-CFO",
+      "name": "Chief Financial Officer"
+    },
+    {
+      "entity": "NEG-006",
+      "id": "PER-FPA-MGR",
+      "name": "FP&A Manager"
+    },
+    {
+      "entity": "NEG-006",
+      "id": "PER-FPA-ANL",
+      "name": "FP&A Analyst"
+    },
+    {
+      "entity": "NEG-006",
+      "id": "PER-FIN-CTRL",
+      "name": "Financial Controller"
+    },
+    {
+      "entity": null,
+      "id": "PER-BUD-OWN",
+      "name": "Budget Owner"
+    },
+    {
+      "entity": null,
+      "id": "PER-BU-HEAD",
+      "name": "BU Head"
+    },
+    {
+      "entity": "NEG-006",
+      "id": "PER-PLAT-ADM",
+      "name": "Platform Administrator"
+    },
+    {
+      "entity": "NEG-001",
+      "id": "PER-INT-AUD",
+      "name": "Internal Audit"
+    }
+  ],
+  "product": [
+    {
+      "boe_factor": 1.0,
+      "id": "PRD-CRUDE",
+      "name": "Crude oil",
+      "unit": "BBL"
+    },
+    {
+      "boe_factor": 0.1666667,
+      "id": "PRD-GAS",
+      "name": "Natural gas",
+      "unit": "MSCF"
+    },
+    {
+      "boe_factor": 1.0,
+      "id": "PRD-NGL",
+      "name": "Natural gas liquids",
+      "unit": "BBL"
+    },
+    {
+      "boe_factor": null,
+      "id": "PRD-GASOLINE",
+      "name": "Gasoline",
+      "unit": "BBL"
+    },
+    {
+      "boe_factor": null,
+      "id": "PRD-DIESEL",
+      "name": "Diesel / gasoil",
+      "unit": "BBL"
+    },
+    {
+      "boe_factor": null,
+      "id": "PRD-JET",
+      "name": "Jet fuel",
+      "unit": "BBL"
+    },
+    {
+      "boe_factor": null,
+      "id": "PRD-FUELOIL",
+      "name": "Fuel oil",
+      "unit": "BBL"
+    },
+    {
+      "boe_factor": null,
+      "id": "PRD-NAPHTHA",
+      "name": "Naphtha",
+      "unit": "BBL"
+    }
+  ],
+  "profit_centre": [
+    {
+      "asset": null,
+      "entity": "NEG-001",
+      "erp": "P100000",
+      "id": "PC-NEG-001-GEN",
+      "name": "Nerava Energy Holdings - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-002",
+      "erp": "P110000",
+      "id": "PC-NEG-002-GEN",
+      "name": "Nerava UAE Upstream - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-003",
+      "erp": "P120000",
+      "id": "PC-NEG-003-GEN",
+      "name": "Nerava Offshore Operations - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-004",
+      "erp": "P130000",
+      "id": "PC-NEG-004-GEN",
+      "name": "Nerava UAE Midstream - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-005",
+      "erp": "P140000",
+      "id": "PC-NEG-005-GEN",
+      "name": "Nerava Energy Trading - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-006",
+      "erp": "P150000",
+      "id": "PC-NEG-006-GEN",
+      "name": "Nerava Corporate Services - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-007",
+      "erp": "P200000",
+      "id": "PC-NEG-007-GEN",
+      "name": "Nerava Oman Exploration - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-008",
+      "erp": "P210000",
+      "id": "PC-NEG-008-GEN",
+      "name": "Nerava Oman Production - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-009",
+      "erp": "P220000",
+      "id": "PC-NEG-009-GEN",
+      "name": "Nerava Oman Pipeline - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-010",
+      "erp": "P300000",
+      "id": "PC-NEG-010-GEN",
+      "name": "Nerava Qatar JV Investments - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-011",
+      "erp": "P310000",
+      "id": "PC-NEG-011-GEN",
+      "name": "Nerava Qatar Gas - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-012",
+      "erp": "P400000",
+      "id": "PC-NEG-012-GEN",
+      "name": "Nerava UK Treasury - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-013",
+      "erp": "P410000",
+      "id": "PC-NEG-013-GEN",
+      "name": "Nerava UK Energy Services - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-014",
+      "erp": "P420000",
+      "id": "PC-NEG-014-GEN",
+      "name": "Nerava UK Projects - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-015",
+      "erp": "P500000",
+      "id": "PC-NEG-015-GEN",
+      "name": "Nerava Netherlands Refining - general"
+    },
+    {
+      "asset": null,
+      "entity": "NEG-016",
+      "erp": "P510000",
+      "id": "PC-NEG-016-GEN",
+      "name": "Nerava Netherlands Marketing - general"
+    },
+    {
+      "asset": "FLD-UAE-A",
+      "entity": "NEG-002",
+      "erp": "P110001",
+      "id": "PC-FLD-UAE-A",
+      "name": "Field UAE-A (onshore) profit centre"
+    },
+    {
+      "asset": "FLD-UAE-B",
+      "entity": "NEG-003",
+      "erp": "P120002",
+      "id": "PC-FLD-UAE-B",
+      "name": "Field UAE-B (offshore) profit centre"
+    },
+    {
+      "asset": "FLD-OMN-A",
+      "entity": "NEG-008",
+      "erp": "P210003",
+      "id": "PC-FLD-OMN-A",
+      "name": "Field OMN-A (onshore) profit centre"
+    },
+    {
+      "asset": "FLD-QAT-JV",
+      "entity": "NEG-010",
+      "erp": "P300004",
+      "id": "PC-FLD-QAT-JV",
+      "name": "Field QAT-JV (non-operated) profit centre"
+    },
+    {
+      "asset": "FLD-UAE-JV",
+      "entity": "NEG-002",
+      "erp": "P110005",
+      "id": "PC-FLD-UAE-JV",
+      "name": "Field UAE-JV (non-operated) profit centre"
+    },
+    {
+      "asset": "FAC-GP-AE",
+      "entity": "NEG-004",
+      "erp": "P130051",
+      "id": "PC-FAC-GP-AE",
+      "name": "Gas Processing Plant AE-1 profit centre"
+    },
+    {
+      "asset": "FAC-PL-OM",
+      "entity": "NEG-009",
+      "erp": "P220052",
+      "id": "PC-FAC-PL-OM",
+      "name": "Oman Crude Trunkline (1 profit centre"
+    },
+    {
+      "asset": "FAC-REF-NL",
+      "entity": "NEG-015",
+      "erp": "P500053",
+      "id": "PC-FAC-REF-NL",
+      "name": "Refinery NL-1 profit centre"
+    }
+  ],
+  "segment": [
+    {
+      "id": "SEG-UP",
+      "name": "Upstream"
+    },
+    {
+      "id": "SEG-MID",
+      "name": "Midstream"
+    },
+    {
+      "id": "SEG-DOWN",
+      "name": "Downstream"
+    },
+    {
+      "id": "SEG-CORP",
+      "name": "Corporate"
+    }
+  ],
+  "supplier": [
+    {
+      "category": "CONTRACTOR",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400003",
+      "id": "NEG-SUP-0001",
+      "name": "Oilfield contractor services supplier 01 (DEMO)",
+      "proc": "S-10007"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400006",
+      "id": "NEG-SUP-0002",
+      "name": "Oilfield contractor services supplier 02 (DEMO)",
+      "proc": "S-10014"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400009",
+      "id": "NEG-SUP-0003",
+      "name": "Oilfield contractor services supplier 03 (DEMO)",
+      "proc": "S-10021"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400012",
+      "id": "NEG-SUP-0004",
+      "name": "Oilfield contractor services supplier 04 (DEMO)",
+      "proc": "S-10028"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400015",
+      "id": "NEG-SUP-0005",
+      "name": "Oilfield contractor services supplier 05 (DEMO)",
+      "proc": "S-10035"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400018",
+      "id": "NEG-SUP-0006",
+      "name": "Oilfield contractor services supplier 06 (DEMO)",
+      "proc": "S-10042"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400021",
+      "id": "NEG-SUP-0007",
+      "name": "Oilfield contractor services supplier 07 (DEMO)",
+      "proc": "S-10049"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400024",
+      "id": "NEG-SUP-0008",
+      "name": "Oilfield contractor services supplier 08 (DEMO)",
+      "proc": "S-10056"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400027",
+      "id": "NEG-SUP-0009",
+      "name": "Oilfield contractor services supplier 09 (DEMO)",
+      "proc": "S-10063"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400030",
+      "id": "NEG-SUP-0010",
+      "name": "Oilfield contractor services supplier 10 (DEMO)",
+      "proc": "S-10070"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400033",
+      "id": "NEG-SUP-0011",
+      "name": "Oilfield contractor services supplier 11 (DEMO)",
+      "proc": "S-10077"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400036",
+      "id": "NEG-SUP-0012",
+      "name": "Oilfield contractor services supplier 12 (DEMO)",
+      "proc": "S-10084"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400039",
+      "id": "NEG-SUP-0013",
+      "name": "Oilfield contractor services supplier 13 (DEMO)",
+      "proc": "S-10091"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400042",
+      "id": "NEG-SUP-0014",
+      "name": "Oilfield contractor services supplier 14 (DEMO)",
+      "proc": "S-10098"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400045",
+      "id": "NEG-SUP-0015",
+      "name": "Oilfield contractor services supplier 15 (DEMO)",
+      "proc": "S-10105"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400048",
+      "id": "NEG-SUP-0016",
+      "name": "Oilfield contractor services supplier 16 (DEMO)",
+      "proc": "S-10112"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400051",
+      "id": "NEG-SUP-0017",
+      "name": "Oilfield contractor services supplier 17 (DEMO)",
+      "proc": "S-10119"
+    },
+    {
+      "category": "CONTRACTOR",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400054",
+      "id": "NEG-SUP-0018",
+      "name": "Oilfield contractor services supplier 18 (DEMO)",
+      "proc": "S-10126"
+    },
+    {
+      "category": "CHEMICALS",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400057",
+      "id": "NEG-SUP-0019",
+      "name": "Production chemicals supplier 01 (DEMO)",
+      "proc": "S-10133"
+    },
+    {
+      "category": "CHEMICALS",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400060",
+      "id": "NEG-SUP-0020",
+      "name": "Production chemicals supplier 02 (DEMO)",
+      "proc": "S-10140"
+    },
+    {
+      "category": "CHEMICALS",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400063",
+      "id": "NEG-SUP-0021",
+      "name": "Production chemicals supplier 03 (DEMO)",
+      "proc": "S-10147"
+    },
+    {
+      "category": "CHEMICALS",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400066",
+      "id": "NEG-SUP-0022",
+      "name": "Production chemicals supplier 04 (DEMO)",
+      "proc": "S-10154"
+    },
+    {
+      "category": "CHEMICALS",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400069",
+      "id": "NEG-SUP-0023",
+      "name": "Production chemicals supplier 05 (DEMO)",
+      "proc": "S-10161"
+    },
+    {
+      "category": "CHEMICALS",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400072",
+      "id": "NEG-SUP-0024",
+      "name": "Production chemicals supplier 06 (DEMO)",
+      "proc": "S-10168"
+    },
+    {
+      "category": "POWER",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400075",
+      "id": "NEG-SUP-0025",
+      "name": "Power and fuel supplier 01 (DEMO)",
+      "proc": "S-10175"
+    },
+    {
+      "category": "POWER",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400078",
+      "id": "NEG-SUP-0026",
+      "name": "Power and fuel supplier 02 (DEMO)",
+      "proc": "S-10182"
+    },
+    {
+      "category": "POWER",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400081",
+      "id": "NEG-SUP-0027",
+      "name": "Power and fuel supplier 03 (DEMO)",
+      "proc": "S-10189"
+    },
+    {
+      "category": "POWER",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400084",
+      "id": "NEG-SUP-0028",
+      "name": "Power and fuel supplier 04 (DEMO)",
+      "proc": "S-10196"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400087",
+      "id": "NEG-SUP-0029",
+      "name": "Maintenance services supplier 01 (DEMO)",
+      "proc": "S-10203"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400090",
+      "id": "NEG-SUP-0030",
+      "name": "Maintenance services supplier 02 (DEMO)",
+      "proc": "S-10210"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400093",
+      "id": "NEG-SUP-0031",
+      "name": "Maintenance services supplier 03 (DEMO)",
+      "proc": "S-10217"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400096",
+      "id": "NEG-SUP-0032",
+      "name": "Maintenance services supplier 04 (DEMO)",
+      "proc": "S-10224"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400099",
+      "id": "NEG-SUP-0033",
+      "name": "Maintenance services supplier 05 (DEMO)",
+      "proc": "S-10231"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400102",
+      "id": "NEG-SUP-0034",
+      "name": "Maintenance services supplier 06 (DEMO)",
+      "proc": "S-10238"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400105",
+      "id": "NEG-SUP-0035",
+      "name": "Maintenance services supplier 07 (DEMO)",
+      "proc": "S-10245"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400108",
+      "id": "NEG-SUP-0036",
+      "name": "Maintenance services supplier 08 (DEMO)",
+      "proc": "S-10252"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400111",
+      "id": "NEG-SUP-0037",
+      "name": "Maintenance services supplier 09 (DEMO)",
+      "proc": "S-10259"
+    },
+    {
+      "category": "MAINT",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400114",
+      "id": "NEG-SUP-0038",
+      "name": "Maintenance services supplier 10 (DEMO)",
+      "proc": "S-10266"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400117",
+      "id": "NEG-SUP-0039",
+      "name": "Well services and workover supplier 01 (DEMO)",
+      "proc": "S-10273"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400120",
+      "id": "NEG-SUP-0040",
+      "name": "Well services and workover supplier 02 (DEMO)",
+      "proc": "S-10280"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400123",
+      "id": "NEG-SUP-0041",
+      "name": "Well services and workover supplier 03 (DEMO)",
+      "proc": "S-10287"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400126",
+      "id": "NEG-SUP-0042",
+      "name": "Well services and workover supplier 04 (DEMO)",
+      "proc": "S-10294"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400129",
+      "id": "NEG-SUP-0043",
+      "name": "Well services and workover supplier 05 (DEMO)",
+      "proc": "S-10301"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400132",
+      "id": "NEG-SUP-0044",
+      "name": "Well services and workover supplier 06 (DEMO)",
+      "proc": "S-10308"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400135",
+      "id": "NEG-SUP-0045",
+      "name": "Well services and workover supplier 07 (DEMO)",
+      "proc": "S-10315"
+    },
+    {
+      "category": "WELLSVC",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400138",
+      "id": "NEG-SUP-0046",
+      "name": "Well services and workover supplier 08 (DEMO)",
+      "proc": "S-10322"
+    },
+    {
+      "category": "VESSEL",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400141",
+      "id": "NEG-SUP-0047",
+      "name": "Marine vessels supplier 01 (DEMO)",
+      "proc": "S-10329"
+    },
+    {
+      "category": "VESSEL",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400144",
+      "id": "NEG-SUP-0048",
+      "name": "Marine vessels supplier 02 (DEMO)",
+      "proc": "S-10336"
+    },
+    {
+      "category": "VESSEL",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400147",
+      "id": "NEG-SUP-0049",
+      "name": "Marine vessels supplier 03 (DEMO)",
+      "proc": "S-10343"
+    },
+    {
+      "category": "VESSEL",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400150",
+      "id": "NEG-SUP-0050",
+      "name": "Marine vessels supplier 04 (DEMO)",
+      "proc": "S-10350"
+    },
+    {
+      "category": "SUBSEA",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400153",
+      "id": "NEG-SUP-0051",
+      "name": "Subsea services supplier 01 (DEMO)",
+      "proc": "S-10357"
+    },
+    {
+      "category": "SUBSEA",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400156",
+      "id": "NEG-SUP-0052",
+      "name": "Subsea services supplier 02 (DEMO)",
+      "proc": "S-10364"
+    },
+    {
+      "category": "SUBSEA",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400159",
+      "id": "NEG-SUP-0053",
+      "name": "Subsea services supplier 03 (DEMO)",
+      "proc": "S-10371"
+    },
+    {
+      "category": "SUBSEA",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400162",
+      "id": "NEG-SUP-0054",
+      "name": "Subsea services supplier 04 (DEMO)",
+      "proc": "S-10378"
+    },
+    {
+      "category": "TERMINAL",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400165",
+      "id": "NEG-SUP-0055",
+      "name": "Export terminal operator supplier 01 (DEMO)",
+      "proc": "S-10385"
+    },
+    {
+      "category": "TERMINAL",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400168",
+      "id": "NEG-SUP-0056",
+      "name": "Export terminal operator supplier 02 (DEMO)",
+      "proc": "S-10392"
+    },
+    {
+      "category": "TERMINAL",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400171",
+      "id": "NEG-SUP-0057",
+      "name": "Export terminal operator supplier 03 (DEMO)",
+      "proc": "S-10399"
+    },
+    {
+      "category": "IT",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400174",
+      "id": "NEG-SUP-0058",
+      "name": "IT and software supplier 01 (DEMO)",
+      "proc": "S-10406"
+    },
+    {
+      "category": "IT",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400177",
+      "id": "NEG-SUP-0059",
+      "name": "IT and software supplier 02 (DEMO)",
+      "proc": "S-10413"
+    },
+    {
+      "category": "IT",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400180",
+      "id": "NEG-SUP-0060",
+      "name": "IT and software supplier 03 (DEMO)",
+      "proc": "S-10420"
+    },
+    {
+      "category": "IT",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400183",
+      "id": "NEG-SUP-0061",
+      "name": "IT and software supplier 04 (DEMO)",
+      "proc": "S-10427"
+    },
+    {
+      "category": "IT",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400186",
+      "id": "NEG-SUP-0062",
+      "name": "IT and software supplier 05 (DEMO)",
+      "proc": "S-10434"
+    },
+    {
+      "category": "IT",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400189",
+      "id": "NEG-SUP-0063",
+      "name": "IT and software supplier 06 (DEMO)",
+      "proc": "S-10441"
+    },
+    {
+      "category": "PROF",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400192",
+      "id": "NEG-SUP-0064",
+      "name": "Professional services supplier 01 (DEMO)",
+      "proc": "S-10448"
+    },
+    {
+      "category": "PROF",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400195",
+      "id": "NEG-SUP-0065",
+      "name": "Professional services supplier 02 (DEMO)",
+      "proc": "S-10455"
+    },
+    {
+      "category": "PROF",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400198",
+      "id": "NEG-SUP-0066",
+      "name": "Professional services supplier 03 (DEMO)",
+      "proc": "S-10462"
+    },
+    {
+      "category": "PROF",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400201",
+      "id": "NEG-SUP-0067",
+      "name": "Professional services supplier 04 (DEMO)",
+      "proc": "S-10469"
+    },
+    {
+      "category": "PROF",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400204",
+      "id": "NEG-SUP-0068",
+      "name": "Professional services supplier 05 (DEMO)",
+      "proc": "S-10476"
+    },
+    {
+      "category": "PROF",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400207",
+      "id": "NEG-SUP-0069",
+      "name": "Professional services supplier 06 (DEMO)",
+      "proc": "S-10483"
+    },
+    {
+      "category": "PROF",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400210",
+      "id": "NEG-SUP-0070",
+      "name": "Professional services supplier 07 (DEMO)",
+      "proc": "S-10490"
+    },
+    {
+      "category": "PROF",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400213",
+      "id": "NEG-SUP-0071",
+      "name": "Professional services supplier 08 (DEMO)",
+      "proc": "S-10497"
+    },
+    {
+      "category": "INSUR",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400216",
+      "id": "NEG-SUP-0072",
+      "name": "Insurance supplier 01 (DEMO)",
+      "proc": "S-10504"
+    },
+    {
+      "category": "INSUR",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400219",
+      "id": "NEG-SUP-0073",
+      "name": "Insurance supplier 02 (DEMO)",
+      "proc": "S-10511"
+    },
+    {
+      "category": "INSUR",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400222",
+      "id": "NEG-SUP-0074",
+      "name": "Insurance supplier 03 (DEMO)",
+      "proc": "S-10518"
+    },
+    {
+      "category": "FACIL",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400225",
+      "id": "NEG-SUP-0075",
+      "name": "Office and facilities supplier 01 (DEMO)",
+      "proc": "S-10525"
+    },
+    {
+      "category": "FACIL",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400228",
+      "id": "NEG-SUP-0076",
+      "name": "Office and facilities supplier 02 (DEMO)",
+      "proc": "S-10532"
+    },
+    {
+      "category": "FACIL",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400231",
+      "id": "NEG-SUP-0077",
+      "name": "Office and facilities supplier 03 (DEMO)",
+      "proc": "S-10539"
+    },
+    {
+      "category": "FACIL",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400234",
+      "id": "NEG-SUP-0078",
+      "name": "Office and facilities supplier 04 (DEMO)",
+      "proc": "S-10546"
+    },
+    {
+      "category": "FACIL",
+      "ccy": "OMR",
+      "country": "OM",
+      "erp": "0000400237",
+      "id": "NEG-SUP-0079",
+      "name": "Office and facilities supplier 05 (DEMO)",
+      "proc": "S-10553"
+    },
+    {
+      "category": "FACIL",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400240",
+      "id": "NEG-SUP-0080",
+      "name": "Office and facilities supplier 06 (DEMO)",
+      "proc": "S-10560"
+    },
+    {
+      "category": "SEISMIC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400243",
+      "id": "NEG-SUP-0081",
+      "name": "Seismic and G&G supplier 01 (DEMO)",
+      "proc": "S-10567"
+    },
+    {
+      "category": "SEISMIC",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400246",
+      "id": "NEG-SUP-0082",
+      "name": "Seismic and G&G supplier 02 (DEMO)",
+      "proc": "S-10574"
+    },
+    {
+      "category": "SEISMIC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400249",
+      "id": "NEG-SUP-0083",
+      "name": "Seismic and G&G supplier 03 (DEMO)",
+      "proc": "S-10581"
+    },
+    {
+      "category": "SEISMIC",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400252",
+      "id": "NEG-SUP-0084",
+      "name": "Seismic and G&G supplier 04 (DEMO)",
+      "proc": "S-10588"
+    },
+    {
+      "category": "DRILL",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400255",
+      "id": "NEG-SUP-0085",
+      "name": "Drilling contractor supplier 01 (DEMO)",
+      "proc": "S-10595"
+    },
+    {
+      "category": "DRILL",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400258",
+      "id": "NEG-SUP-0086",
+      "name": "Drilling contractor supplier 02 (DEMO)",
+      "proc": "S-10602"
+    },
+    {
+      "category": "DRILL",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400261",
+      "id": "NEG-SUP-0087",
+      "name": "Drilling contractor supplier 03 (DEMO)",
+      "proc": "S-10609"
+    },
+    {
+      "category": "DRILL",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400264",
+      "id": "NEG-SUP-0088",
+      "name": "Drilling contractor supplier 04 (DEMO)",
+      "proc": "S-10616"
+    },
+    {
+      "category": "DRILL",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400267",
+      "id": "NEG-SUP-0089",
+      "name": "Drilling contractor supplier 05 (DEMO)",
+      "proc": "S-10623"
+    },
+    {
+      "category": "DRILL",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400270",
+      "id": "NEG-SUP-0090",
+      "name": "Drilling contractor supplier 06 (DEMO)",
+      "proc": "S-10630"
+    },
+    {
+      "category": "EPC",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400273",
+      "id": "NEG-SUP-0091",
+      "name": "EPC contractor supplier 01 (DEMO)",
+      "proc": "S-10637"
+    },
+    {
+      "category": "EPC",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400276",
+      "id": "NEG-SUP-0092",
+      "name": "EPC contractor supplier 02 (DEMO)",
+      "proc": "S-10644"
+    },
+    {
+      "category": "EPC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400279",
+      "id": "NEG-SUP-0093",
+      "name": "EPC contractor supplier 03 (DEMO)",
+      "proc": "S-10651"
+    },
+    {
+      "category": "EPC",
+      "ccy": "GBP",
+      "country": "GB",
+      "erp": "0000400282",
+      "id": "NEG-SUP-0094",
+      "name": "EPC contractor supplier 04 (DEMO)",
+      "proc": "S-10658"
+    },
+    {
+      "category": "EPC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400285",
+      "id": "NEG-SUP-0095",
+      "name": "EPC contractor supplier 05 (DEMO)",
+      "proc": "S-10665"
+    },
+    {
+      "category": "EPC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400288",
+      "id": "NEG-SUP-0096",
+      "name": "EPC contractor supplier 06 (DEMO)",
+      "proc": "S-10672"
+    },
+    {
+      "category": "EPC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400291",
+      "id": "NEG-SUP-0097",
+      "name": "EPC contractor supplier 07 (DEMO)",
+      "proc": "S-10679"
+    },
+    {
+      "category": "EPC",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400294",
+      "id": "NEG-SUP-0098",
+      "name": "EPC contractor supplier 08 (DEMO)",
+      "proc": "S-10686"
+    },
+    {
+      "category": "REFCHEM",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400297",
+      "id": "NEG-SUP-0099",
+      "name": "Refinery catalysts and chemicals supplier 01 (DEMO)",
+      "proc": "S-10693"
+    },
+    {
+      "category": "REFCHEM",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400300",
+      "id": "NEG-SUP-0100",
+      "name": "Refinery catalysts and chemicals supplier 02 (DEMO)",
+      "proc": "S-10700"
+    },
+    {
+      "category": "REFCHEM",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400303",
+      "id": "NEG-SUP-0101",
+      "name": "Refinery catalysts and chemicals supplier 03 (DEMO)",
+      "proc": "S-10707"
+    },
+    {
+      "category": "REFCHEM",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400306",
+      "id": "NEG-SUP-0102",
+      "name": "Refinery catalysts and chemicals supplier 04 (DEMO)",
+      "proc": "S-10714"
+    },
+    {
+      "category": "REFCHEM",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400309",
+      "id": "NEG-SUP-0103",
+      "name": "Refinery catalysts and chemicals supplier 05 (DEMO)",
+      "proc": "S-10721"
+    },
+    {
+      "category": "ENVIRO",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400312",
+      "id": "NEG-SUP-0104",
+      "name": "Incident response and environmental supplier 01 (DEMO)",
+      "proc": "S-10728"
+    },
+    {
+      "category": "ENVIRO",
+      "ccy": "AED",
+      "country": "AE",
+      "erp": "0000400315",
+      "id": "NEG-SUP-0105",
+      "name": "Incident response and environmental supplier 02 (DEMO)",
+      "proc": "S-10735"
+    },
+    {
+      "category": "ENVIRO",
+      "ccy": "QAR",
+      "country": "QA",
+      "erp": "0000400318",
+      "id": "NEG-SUP-0106",
+      "name": "Incident response and environmental supplier 03 (DEMO)",
+      "proc": "S-10742"
+    },
+    {
+      "category": "LOGIST",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400321",
+      "id": "NEG-SUP-0107",
+      "name": "Logistics supplier 01 (DEMO)",
+      "proc": "S-10749"
+    },
+    {
+      "category": "LOGIST",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400324",
+      "id": "NEG-SUP-0108",
+      "name": "Logistics supplier 02 (DEMO)",
+      "proc": "S-10756"
+    },
+    {
+      "category": "LOGIST",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400327",
+      "id": "NEG-SUP-0109",
+      "name": "Logistics supplier 03 (DEMO)",
+      "proc": "S-10763"
+    },
+    {
+      "category": "LOGIST",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400330",
+      "id": "NEG-SUP-0110",
+      "name": "Logistics supplier 04 (DEMO)",
+      "proc": "S-10770"
+    },
+    {
+      "category": "LOGIST",
+      "ccy": "EUR",
+      "country": "NL",
+      "erp": "0000400333",
+      "id": "NEG-SUP-0111",
+      "name": "Logistics supplier 05 (DEMO)",
+      "proc": "S-10777"
+    },
+    {
+      "category": "JVOP",
+      "ccy": "USD",
+      "country": "QA",
+      "erp": "0000400336",
+      "id": "NEG-SUP-OPR-Q",
+      "name": "Operator Q (DEMO) - JV operator billing",
+      "proc": "S-10784"
+    },
+    {
+      "category": "JVOP",
+      "ccy": "USD",
+      "country": "AE",
+      "erp": "0000400339",
+      "id": "NEG-SUP-OPR-U",
+      "name": "Operator U (DEMO) - JV operator billing",
+      "proc": "S-10791"
+    },
+    {
+      "category": "CRUDE",
+      "ccy": "USD",
+      "country": "GB",
+      "erp": "0000400342",
+      "id": "NEG-SUP-CRD01",
+      "name": "Crude seller 01 (DEMO)",
+      "proc": "S-10798"
+    },
+    {
+      "category": "CRUDE",
+      "ccy": "USD",
+      "country": "NL",
+      "erp": "0000400345",
+      "id": "NEG-SUP-CRD02",
+      "name": "Crude seller 02 (DEMO)",
+      "proc": "S-10805"
+    },
+    {
+      "category": "CRUDE",
+      "ccy": "USD",
+      "country": "AE",
+      "erp": "0000400348",
+      "id": "NEG-SUP-CRD03",
+      "name": "Crude seller 03 (DEMO)",
+      "proc": "S-10812"
+    }
+  ],
+  "unit": [
+    {
+      "dimension": "volume",
+      "id": "BBL",
+      "name": "barrel"
+    },
+    {
+      "dimension": "gas volume",
+      "id": "MSCF",
+      "name": "thousand standard cubic feet"
+    },
+    {
+      "dimension": "gas volume",
+      "id": "MMSCF",
+      "name": "million standard cubic feet"
+    },
+    {
+      "dimension": "energy",
+      "id": "MMBTU",
+      "name": "million British thermal units"
+    },
+    {
+      "dimension": "energy-equivalent volume",
+      "id": "BOE",
+      "name": "barrel of oil equivalent"
+    },
+    {
+      "dimension": "people",
+      "id": "FTE",
+      "name": "full-time equivalent"
+    },
+    {
+      "dimension": "people",
+      "id": "HC",
+      "name": "headcount"
+    },
+    {
+      "dimension": "time",
+      "id": "HOUR",
+      "name": "hour"
+    },
+    {
+      "dimension": "ratio",
+      "id": "PCT",
+      "name": "percent"
+    },
+    {
+      "dimension": "length",
+      "id": "KM",
+      "name": "kilometre"
+    }
+  ],
+  "unit_conversion": [
+    {
+      "basis": "6 mscf = 1 boe",
+      "factor": 0.1666667,
+      "from": "MSCF",
+      "to": "BOE"
+    },
+    {
+      "factor": 1000,
+      "from": "MMSCF",
+      "to": "MSCF"
+    },
+    {
+      "basis": "contract heating value 1.05 mmbtu/mscf",
+      "factor": 1.05,
+      "from": "MSCF",
+      "to": "MMBTU"
+    },
+    {
+      "factor": 1.0,
+      "from": "BBL",
+      "to": "BOE"
+    }
+  ],
+  "well": [
+    {
+      "cum0": 2680039,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-001",
+      "meter": "MTR-UAEA-001",
+      "native": "UA-EA-001",
+      "spud_year": 2022,
+      "weight": 0.521180170026628
+    },
+    {
+      "cum0": 4599829,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-002",
+      "meter": "MTR-UAEA-002",
+      "native": "UA-EA-002",
+      "spud_year": 2011,
+      "weight": 0.6212639873926791
+    },
+    {
+      "cum0": 3829606,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-003",
+      "meter": "MTR-UAEA-003",
+      "native": "UA-EA-003",
+      "spud_year": 2010,
+      "weight": 1.2172734686188857
+    },
+    {
+      "cum0": 2064185,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-004",
+      "meter": "MTR-UAEA-004",
+      "native": "UA-EA-004",
+      "spud_year": 2014,
+      "weight": 0.575948313108354
+    },
+    {
+      "cum0": 1757983,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-005",
+      "meter": "MTR-UAEA-005",
+      "native": "UA-EA-005",
+      "spud_year": 2008,
+      "weight": 1.0823368270277056
+    },
+    {
+      "cum0": 3435619,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-006",
+      "meter": "MTR-UAEA-006",
+      "native": "UA-EA-006",
+      "spud_year": 2012,
+      "weight": 1.3113848014895277
+    },
+    {
+      "cum0": 1691792,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-007",
+      "meter": "MTR-UAEA-007",
+      "native": "UA-EA-007",
+      "spud_year": 2020,
+      "weight": 0.9144172736796268
+    },
+    {
+      "cum0": 1204337,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-008",
+      "meter": "MTR-UAEA-008",
+      "native": "UA-EA-008",
+      "spud_year": 2014,
+      "weight": 0.6710241312594143
+    },
+    {
+      "cum0": 1445816,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-009",
+      "meter": "MTR-UAEA-009",
+      "native": "UA-EA-009",
+      "spud_year": 2012,
+      "weight": 0.7018063388346211
+    },
+    {
+      "cum0": 1761305,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-010",
+      "meter": "MTR-UAEA-010",
+      "native": "UA-EA-010",
+      "spud_year": 2008,
+      "weight": 1.1901955197775864
+    },
+    {
+      "cum0": 2018641,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-011",
+      "meter": "MTR-UAEA-011",
+      "native": "UA-EA-011",
+      "spud_year": 2010,
+      "weight": 1.3195257414902195
+    },
+    {
+      "cum0": 964331,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-012",
+      "meter": "MTR-UAEA-012",
+      "native": "UA-EA-012",
+      "spud_year": 2015,
+      "weight": 0.8489816471415684
+    },
+    {
+      "cum0": 2741890,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-013",
+      "meter": "MTR-UAEA-013",
+      "native": "UA-EA-013",
+      "spud_year": 2022,
+      "weight": 0.7734147799512963
+    },
+    {
+      "cum0": 3899245,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-014",
+      "meter": "MTR-UAEA-014",
+      "native": "UA-EA-014",
+      "spud_year": 2017,
+      "weight": 1.3401184333950376
+    },
+    {
+      "cum0": 1241410,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-015",
+      "meter": "MTR-UAEA-015",
+      "native": "UA-EA-015",
+      "spud_year": 2020,
+      "weight": 1.1671707363619188
+    },
+    {
+      "cum0": 4244740,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-016",
+      "meter": "MTR-UAEA-016",
+      "native": "UA-EA-016",
+      "spud_year": 2019,
+      "weight": 0.7135569280385105
+    },
+    {
+      "cum0": 2048355,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-017",
+      "meter": "MTR-UAEA-017",
+      "native": "UA-EA-017",
+      "spud_year": 2016,
+      "weight": 0.7577595181969395
+    },
+    {
+      "cum0": 5419936,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-018",
+      "meter": "MTR-UAEA-018",
+      "native": "UA-EA-018",
+      "spud_year": 2009,
+      "weight": 0.6781875669352041
+    },
+    {
+      "cum0": 4791195,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-019",
+      "meter": "MTR-UAEA-019",
+      "native": "UA-EA-019",
+      "spud_year": 2015,
+      "weight": 0.5311571335635458
+    },
+    {
+      "cum0": 1660820,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-020",
+      "meter": "MTR-UAEA-020",
+      "native": "UA-EA-020",
+      "spud_year": 2010,
+      "weight": 1.3980948432534226
+    },
+    {
+      "cum0": 3400387,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-021",
+      "meter": "MTR-UAEA-021",
+      "native": "UA-EA-021",
+      "spud_year": 2019,
+      "weight": 1.2912752086371335
+    },
+    {
+      "cum0": 2569539,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-022",
+      "meter": "MTR-UAEA-022",
+      "native": "UA-EA-022",
+      "spud_year": 2009,
+      "weight": 1.0440437726473983
+    },
+    {
+      "cum0": 2216742,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-023",
+      "meter": "MTR-UAEA-023",
+      "native": "UA-EA-023",
+      "spud_year": 2018,
+      "weight": 1.1941801542860984
+    },
+    {
+      "cum0": 4533921,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-024",
+      "meter": "MTR-UAEA-024",
+      "native": "UA-EA-024",
+      "spud_year": 2018,
+      "weight": 1.0694857508586746
+    },
+    {
+      "cum0": 2554418,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-025",
+      "meter": "MTR-UAEA-025",
+      "native": "UA-EA-025",
+      "spud_year": 2020,
+      "weight": 1.1133411586485673
+    },
+    {
+      "cum0": 2415736,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-026",
+      "meter": "MTR-UAEA-026",
+      "native": "UA-EA-026",
+      "spud_year": 2012,
+      "weight": 1.4945280943928942
+    },
+    {
+      "cum0": 2805831,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-027",
+      "meter": "MTR-UAEA-027",
+      "native": "UA-EA-027",
+      "spud_year": 2018,
+      "weight": 1.3592812410211943
+    },
+    {
+      "cum0": 4180532,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-028",
+      "meter": "MTR-UAEA-028",
+      "native": "UA-EA-028",
+      "spud_year": 2013,
+      "weight": 0.5463192241846622
+    },
+    {
+      "cum0": 2267507,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-029",
+      "meter": "MTR-UAEA-029",
+      "native": "UA-EA-029",
+      "spud_year": 2012,
+      "weight": 1.066390230115765
+    },
+    {
+      "cum0": 4679908,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-030",
+      "meter": "MTR-UAEA-030",
+      "native": "UA-EA-030",
+      "spud_year": 2022,
+      "weight": 0.662158685175457
+    },
+    {
+      "cum0": 5652739,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-031",
+      "meter": "MTR-UAEA-031",
+      "native": "UA-EA-031",
+      "spud_year": 2015,
+      "weight": 0.511794352809759
+    },
+    {
+      "cum0": 2842524,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-032",
+      "meter": "MTR-UAEA-032",
+      "native": "UA-EA-032",
+      "spud_year": 2010,
+      "weight": 0.6169430751651274
+    },
+    {
+      "cum0": 5870456,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-033",
+      "meter": "MTR-UAEA-033",
+      "native": "UA-EA-033",
+      "spud_year": 2020,
+      "weight": 1.472343882082405
+    },
+    {
+      "cum0": 2429445,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-034",
+      "meter": "MTR-UAEA-034",
+      "native": "UA-EA-034",
+      "spud_year": 2008,
+      "weight": 1.2400069144365031
+    },
+    {
+      "cum0": 4953779,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-035",
+      "meter": "MTR-UAEA-035",
+      "native": "UA-EA-035",
+      "spud_year": 2009,
+      "weight": 1.2803631564989524
+    },
+    {
+      "cum0": 2890034,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-036",
+      "meter": "MTR-UAEA-036",
+      "native": "UA-EA-036",
+      "spud_year": 2012,
+      "weight": 0.9632047515203854
+    },
+    {
+      "cum0": 5301761,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-037",
+      "meter": "MTR-UAEA-037",
+      "native": "UA-EA-037",
+      "spud_year": 2017,
+      "weight": 0.8218087085497416
+    },
+    {
+      "cum0": 490504,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-038",
+      "meter": "MTR-UAEA-038",
+      "native": "UA-EA-038",
+      "spud_year": 2019,
+      "weight": 0.6811053736625916
+    },
+    {
+      "cum0": 2281953,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-039",
+      "meter": "MTR-UAEA-039",
+      "native": "UA-EA-039",
+      "spud_year": 2018,
+      "weight": 1.300767034728107
+    },
+    {
+      "cum0": 2122625,
+      "field": "FLD-UAE-A",
+      "id": "WEL-UAEA-040",
+      "meter": "MTR-UAEA-040",
+      "native": "UA-EA-040",
+      "spud_year": 2019,
+      "weight": 1.083631899821592
+    },
+    {
+      "cum0": 3284793,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-001",
+      "meter": "MTR-UAEB-001",
+      "native": "UA-EB-001",
+      "spud_year": 2019,
+      "weight": 0.8289732812621294
+    },
+    {
+      "cum0": 5686762,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-002",
+      "meter": "MTR-UAEB-002",
+      "native": "UA-EB-002",
+      "spud_year": 2013,
+      "weight": 0.5455302089922633
+    },
+    {
+      "cum0": 4396494,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-003",
+      "meter": "MTR-UAEB-003",
+      "native": "UA-EB-003",
+      "spud_year": 2021,
+      "weight": 1.2131099150144866
+    },
+    {
+      "cum0": 4934097,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-004",
+      "meter": "MTR-UAEB-004",
+      "native": "UA-EB-004",
+      "spud_year": 2018,
+      "weight": 0.8418396550908406
+    },
+    {
+      "cum0": 3392548,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-005",
+      "meter": "MTR-UAEB-005",
+      "native": "UA-EB-005",
+      "spud_year": 2018,
+      "weight": 1.2094604110061682
+    },
+    {
+      "cum0": 3487640,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-006",
+      "meter": "MTR-UAEB-006",
+      "native": "UA-EB-006",
+      "spud_year": 2020,
+      "weight": 0.6152439210934482
+    },
+    {
+      "cum0": 2460216,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-007",
+      "meter": "MTR-UAEB-007",
+      "native": "UA-EB-007",
+      "spud_year": 2018,
+      "weight": 0.9263692209968604
+    },
+    {
+      "cum0": 1536423,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-008",
+      "meter": "MTR-UAEB-008",
+      "native": "UA-EB-008",
+      "spud_year": 2014,
+      "weight": 1.211868218479058
+    },
+    {
+      "cum0": 5785603,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-009",
+      "meter": "MTR-UAEB-009",
+      "native": "UA-EB-009",
+      "spud_year": 2022,
+      "weight": 0.5243003142977462
+    },
+    {
+      "cum0": 2747818,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-010",
+      "meter": "MTR-UAEB-010",
+      "native": "UA-EB-010",
+      "spud_year": 2012,
+      "weight": 1.0787368567563007
+    },
+    {
+      "cum0": 4467173,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-011",
+      "meter": "MTR-UAEB-011",
+      "native": "UA-EB-011",
+      "spud_year": 2009,
+      "weight": 0.9765488173403459
+    },
+    {
+      "cum0": 1567276,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-012",
+      "meter": "MTR-UAEB-012",
+      "native": "UA-EB-012",
+      "spud_year": 2022,
+      "weight": 0.8163800678534643
+    },
+    {
+      "cum0": 415698,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-013",
+      "meter": "MTR-UAEB-013",
+      "native": "UA-EB-013",
+      "spud_year": 2019,
+      "weight": 0.8176943739943056
+    },
+    {
+      "cum0": 2033554,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-014",
+      "meter": "MTR-UAEB-014",
+      "native": "UA-EB-014",
+      "spud_year": 2014,
+      "weight": 1.0235140944661354
+    },
+    {
+      "cum0": 603154,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-015",
+      "meter": "MTR-UAEB-015",
+      "native": "UA-EB-015",
+      "spud_year": 2020,
+      "weight": 0.8247966380079872
+    },
+    {
+      "cum0": 3077530,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-016",
+      "meter": "MTR-UAEB-016",
+      "native": "UA-EB-016",
+      "spud_year": 2020,
+      "weight": 1.2478663870351099
+    },
+    {
+      "cum0": 1295315,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-017",
+      "meter": "MTR-UAEB-017",
+      "native": "UA-EB-017",
+      "spud_year": 2014,
+      "weight": 0.6419927714622774
+    },
+    {
+      "cum0": 2166595,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-018",
+      "meter": "MTR-UAEB-018",
+      "native": "UA-EB-018",
+      "spud_year": 2017,
+      "weight": 0.5664391307452901
+    },
+    {
+      "cum0": 1135102,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-019",
+      "meter": "MTR-UAEB-019",
+      "native": "UA-EB-019",
+      "spud_year": 2022,
+      "weight": 0.8605215203771033
+    },
+    {
+      "cum0": 2804298,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-020",
+      "meter": "MTR-UAEB-020",
+      "native": "UA-EB-020",
+      "spud_year": 2013,
+      "weight": 1.1275315841330888
+    },
+    {
+      "cum0": 2099554,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-021",
+      "meter": "MTR-UAEB-021",
+      "native": "UA-EB-021",
+      "spud_year": 2022,
+      "weight": 0.754264974399373
+    },
+    {
+      "cum0": 4159717,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-022",
+      "meter": "MTR-UAEB-022",
+      "native": "UA-EB-022",
+      "spud_year": 2012,
+      "weight": 0.5256545805188989
+    },
+    {
+      "cum0": 3681539,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-023",
+      "meter": "MTR-UAEB-023",
+      "native": "UA-EB-023",
+      "spud_year": 2021,
+      "weight": 1.0923630584102861
+    },
+    {
+      "cum0": 978857,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-024",
+      "meter": "MTR-UAEB-024",
+      "native": "UA-EB-024",
+      "spud_year": 2011,
+      "weight": 0.9171558755327016
+    },
+    {
+      "cum0": 555972,
+      "field": "FLD-UAE-B",
+      "id": "WEL-UAEB-025",
+      "meter": "MTR-UAEB-025",
+      "native": "UA-EB-025",
+      "spud_year": 2014,
+      "weight": 0.8755322104880705
+    },
+    {
+      "cum0": 1804969,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-001",
+      "meter": "MTR-OMNA-001",
+      "native": "OM-NA-001",
+      "spud_year": 2012,
+      "weight": 0.6124181209686528
+    },
+    {
+      "cum0": 2148673,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-002",
+      "meter": "MTR-OMNA-002",
+      "native": "OM-NA-002",
+      "spud_year": 2008,
+      "weight": 0.5916677228766839
+    },
+    {
+      "cum0": 2551157,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-003",
+      "meter": "MTR-OMNA-003",
+      "native": "OM-NA-003",
+      "spud_year": 2021,
+      "weight": 0.9699741516281533
+    },
+    {
+      "cum0": 4768349,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-004",
+      "meter": "MTR-OMNA-004",
+      "native": "OM-NA-004",
+      "spud_year": 2009,
+      "weight": 0.6397543092291933
+    },
+    {
+      "cum0": 869074,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-005",
+      "meter": "MTR-OMNA-005",
+      "native": "OM-NA-005",
+      "spud_year": 2013,
+      "weight": 1.487167088808195
+    },
+    {
+      "cum0": 4399097,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-006",
+      "meter": "MTR-OMNA-006",
+      "native": "OM-NA-006",
+      "spud_year": 2015,
+      "weight": 0.7694418127420728
+    },
+    {
+      "cum0": 5554037,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-007",
+      "meter": "MTR-OMNA-007",
+      "native": "OM-NA-007",
+      "spud_year": 2010,
+      "weight": 0.6354233445105049
+    },
+    {
+      "cum0": 1286625,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-008",
+      "meter": "MTR-OMNA-008",
+      "native": "OM-NA-008",
+      "spud_year": 2011,
+      "weight": 0.5845398160485713
+    },
+    {
+      "cum0": 1460563,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-009",
+      "meter": "MTR-OMNA-009",
+      "native": "OM-NA-009",
+      "spud_year": 2021,
+      "weight": 0.5143998058562632
+    },
+    {
+      "cum0": 1629588,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-010",
+      "meter": "MTR-OMNA-010",
+      "native": "OM-NA-010",
+      "spud_year": 2021,
+      "weight": 0.9196422579052088
+    },
+    {
+      "cum0": 1825707,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-011",
+      "meter": "MTR-OMNA-011",
+      "native": "OM-NA-011",
+      "spud_year": 2009,
+      "weight": 0.897971562710717
+    },
+    {
+      "cum0": 3725701,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-012",
+      "meter": "MTR-OMNA-012",
+      "native": "OM-NA-012",
+      "spud_year": 2016,
+      "weight": 1.2280997565956633
+    },
+    {
+      "cum0": 2449391,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-013",
+      "meter": "MTR-OMNA-013",
+      "native": "OM-NA-013",
+      "spud_year": 2008,
+      "weight": 1.3732647967757594
+    },
+    {
+      "cum0": 1058803,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-014",
+      "meter": "MTR-OMNA-014",
+      "native": "OM-NA-014",
+      "spud_year": 2015,
+      "weight": 0.5324688427625971
+    },
+    {
+      "cum0": 3596045,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-015",
+      "meter": "MTR-OMNA-015",
+      "native": "OM-NA-015",
+      "spud_year": 2019,
+      "weight": 1.3258484539567077
+    },
+    {
+      "cum0": 1030680,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-016",
+      "meter": "MTR-OMNA-016",
+      "native": "OM-NA-016",
+      "spud_year": 2014,
+      "weight": 0.6627534712617944
+    },
+    {
+      "cum0": 5065547,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-017",
+      "meter": "MTR-OMNA-017",
+      "native": "OM-NA-017",
+      "spud_year": 2016,
+      "weight": 0.9218909476132322
+    },
+    {
+      "cum0": 4332766,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-018",
+      "meter": "MTR-OMNA-018",
+      "native": "OM-NA-018",
+      "spud_year": 2009,
+      "weight": 0.8426579997507642
+    },
+    {
+      "cum0": 4657886,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-019",
+      "meter": "MTR-OMNA-019",
+      "native": "OM-NA-019",
+      "spud_year": 2013,
+      "weight": 0.8799580209231836
+    },
+    {
+      "cum0": 3324872,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-020",
+      "meter": "MTR-OMNA-020",
+      "native": "OM-NA-020",
+      "spud_year": 2018,
+      "weight": 1.4487004306660318
+    },
+    {
+      "cum0": 2429036,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-021",
+      "meter": "MTR-OMNA-021",
+      "native": "OM-NA-021",
+      "spud_year": 2012,
+      "weight": 0.5456599911727081
+    },
+    {
+      "cum0": 4816534,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-022",
+      "meter": "MTR-OMNA-022",
+      "native": "OM-NA-022",
+      "spud_year": 2017,
+      "weight": 1.4164077631739138
+    },
+    {
+      "cum0": 1957030,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-023",
+      "meter": "MTR-OMNA-023",
+      "native": "OM-NA-023",
+      "spud_year": 2010,
+      "weight": 0.6862512847350093
+    },
+    {
+      "cum0": 3998273,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-024",
+      "meter": "MTR-OMNA-024",
+      "native": "OM-NA-024",
+      "spud_year": 2015,
+      "weight": 0.573751506479042
+    },
+    {
+      "cum0": 5455412,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-025",
+      "meter": "MTR-OMNA-025",
+      "native": "OM-NA-025",
+      "spud_year": 2019,
+      "weight": 0.8765490596570102
+    },
+    {
+      "cum0": 962031,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-026",
+      "meter": "MTR-OMNA-026",
+      "native": "OM-NA-026",
+      "spud_year": 2009,
+      "weight": 0.5018158822775716
+    },
+    {
+      "cum0": 5276447,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-027",
+      "meter": "MTR-OMNA-027",
+      "native": "OM-NA-027",
+      "spud_year": 2017,
+      "weight": 1.2577313380816078
+    },
+    {
+      "cum0": 1831566,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-028",
+      "meter": "MTR-OMNA-028",
+      "native": "OM-NA-028",
+      "spud_year": 2016,
+      "weight": 0.9614469276424834
+    },
+    {
+      "cum0": 1022942,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-029",
+      "meter": "MTR-OMNA-029",
+      "native": "OM-NA-029",
+      "spud_year": 2021,
+      "weight": 0.9104709758858891
+    },
+    {
+      "cum0": 5786928,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-030",
+      "meter": "MTR-OMNA-030",
+      "native": "OM-NA-030",
+      "spud_year": 2010,
+      "weight": 1.3810243898820775
+    },
+    {
+      "cum0": 725957,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-031",
+      "meter": "MTR-OMNA-031",
+      "native": "OM-NA-031",
+      "spud_year": 2020,
+      "weight": 1.1173272194333435
+    },
+    {
+      "cum0": 1306260,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-032",
+      "meter": "MTR-OMNA-032",
+      "native": "OM-NA-032",
+      "spud_year": 2022,
+      "weight": 1.455915400055376
+    },
+    {
+      "cum0": 2897207,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-033",
+      "meter": "MTR-OMNA-033",
+      "native": "OM-NA-033",
+      "spud_year": 2010,
+      "weight": 1.051886884936936
+    },
+    {
+      "cum0": 3193430,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-034",
+      "meter": "MTR-OMNA-034",
+      "native": "OM-NA-034",
+      "spud_year": 2022,
+      "weight": 0.9021725595221981
+    },
+    {
+      "cum0": 1029367,
+      "field": "FLD-OMN-A",
+      "id": "WEL-OMNA-035",
+      "meter": "MTR-OMNA-035",
+      "native": "OM-NA-035",
+      "spud_year": 2011,
+      "weight": 1.0253514436897209
+    }
+  ]
+}

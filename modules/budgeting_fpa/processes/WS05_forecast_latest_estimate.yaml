@@ -1,0 +1,139 @@
+# W5 · Forecast / Latest Estimate — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: Interval approved, or a trigger breach. Frequency: Monthly roll; full reforecast quarterly or on trigger. Outcome: Published forecast version.
+# Rules: Earlier versions stay read-only and comparable; a forecast with an unexplained residual above tolerance is not published.
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws05_forecast_latest_estimate
+title: Forecast / Latest Estimate
+module_id: budgeting_fpa
+template_key: WS5
+family: budgeting_fpa_workspaces
+description: 'Trigger: Interval approved, or a trigger breach. Frequency: Monthly roll; full reforecast quarterly or on
+  trigger. Outcome: Published forecast version.'
+output: Published forecast version
+startable_by:
+- head_fpa
+- fpa_analyst
+steps:
+- key: start
+  type: START
+  next: roll
+- key: roll
+  stage: Rolling update
+  title: Rolling update
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: The Planning & Forecasting Agent replaces the closed period with actuals and drafts the remaining
+    periods with a statistical baseline and range.'
+  type: HUMAN_FORM
+  form: &id001
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: drivers
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: drivers
+  stage: Driver adjustment
+  title: Driver adjustment
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Proposes driver values with their source.'
+  type: HUMAN_FORM
+  form: *id001
+  next: owner
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: owner
+  stage: Owner input
+  title: Owner input
+  assignee:
+    role: budget_owner
+  due_in_days: 3
+  description: 'Agent support: Pre-fills from commitments and pipeline.'
+  type: HUMAN_FORM
+  form: *id001
+  next: bridge
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: bridge
+  stage: Forecast bridge
+  title: Forecast bridge
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Explains every movement from the previous forecast.'
+  type: HUMAN_FORM
+  form: *id001
+  next: trigger
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: trigger
+  stage: Reforecast trigger
+  title: Reforecast trigger
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Advises whether a full reforecast is needed.'
+  type: HUMAN_DECISION
+  gate:
+    id: D5
+    name: Reforecast trigger
+    postgate_review: required
+    agent: workflow_review
+  routes:
+  - key: 'no'
+    title: 'No full reforecast: publish'
+    next: publish
+  - key: 'yes'
+    title: 'Full reforecast: back to the drivers'
+    next: drivers
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: publish
+  stage: Publish forecast
+  title: G1 · Approve and publish
+  assignee:
+    role: cfo
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Drafts the forecast note.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Approve and publish
+    postgate_review: required
+    agent: workflow_review
+    rework: bridge
+  routes:
+  - key: approve
+    title: Approve and publish
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: bridge
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: done
+  type: END

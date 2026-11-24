@@ -1,0 +1,29 @@
+{
+  "batch_id": "SRC-PROC-B0002",
+  "checksum": "48d34fe754b8f55828078313f000a43211f0f853ea6e61df1a321593cdd34400",
+  "effective_period": "2026-11..2026-11",
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [],
+  "high_water_mark": "2026-11-13T08:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "commitment_snapshot": 203,
+    "po_lines": 1,
+    "vendor_invoices": 13
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-PROC",
+  "status": "committed",
+  "table_hwm": {
+    "commitment_snapshot": "2026-11-13T05:00:00Z",
+    "po_lines": "2026-11-12T15:20:00Z",
+    "vendor_invoices": "2026-11-13T08:00:00Z"
+  },
+  "tables": {
+    "commitment_snapshot": "81ac9da2b1d55705584cb51817525da623d3ed3d3d7e70e458aa91108d24caf3",
+    "po_lines": "727691fcb5733b2d22207b02d961085115faa3cf49e60e2b0769d4fb774f9676",
+    "vendor_invoices": "8ceb8ea982bc542cbd33064e1bc078d04cff70758b2f348aad668ae2bdbcc86a"
+  }
+}

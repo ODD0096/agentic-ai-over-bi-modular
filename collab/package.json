@@ -1,0 +1,21 @@
+{
+	"name": "ecl-narrator-collab",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Live collaboration for ECL Narrator pages: a Hocuspocus server that keeps each page's Yjs document in Postgres.",
+	"type": "module",
+	"main": "server.mjs",
+	"scripts": {
+		"start": "node server.mjs"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"@hocuspocus/extension-database": "4.7.1",
+		"@hocuspocus/server": "4.7.1",
+		"jose": "6.2.13",
+		"pg": "8.23.1",
+		"yjs": "13.6.33"
+	}
+}

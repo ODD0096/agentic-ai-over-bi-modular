@@ -1,0 +1,47 @@
+{
+  "batch_id": "SRC-COMM-B0001",
+  "checksum": "c1bef23ae89c3c88bed439e3f82b0223a95b52ce8eb31b4f03dc882c25e302b7",
+  "effective_period": "2023-01..2027-09",
+  "extracted_at": "2026-11-12T06:00:00Z",
+  "files": [],
+  "high_water_mark": "2026-11-12T04:00:00Z",
+  "ingested_at": "2026-11-13T18:14:53Z",
+  "mode": "full",
+  "row_counts": {
+    "contracts": 37,
+    "counterparties": 46,
+    "crude_receipts": 214,
+    "liftings": 698,
+    "refinery_daily": 1046,
+    "refinery_yields": 5230,
+    "sales_invoices": 2330,
+    "stock_daily": 11506,
+    "turnarounds": 3
+  },
+  "schema_version": "1",
+  "seq": 1,
+  "source_id": "SRC-COMM",
+  "status": "committed",
+  "table_hwm": {
+    "contracts": "2023-01-03T08:00:00Z",
+    "counterparties": "2023-01-03T08:00:00Z",
+    "crude_receipts": "2026-11-08T19:00:00Z",
+    "liftings": "2026-11-06T20:00:00Z",
+    "refinery_daily": "2026-11-12T04:00:00Z",
+    "refinery_yields": "2026-11-12T04:00:00Z",
+    "sales_invoices": "2026-11-06T21:00:00Z",
+    "stock_daily": "2026-11-12T04:00:00Z",
+    "turnarounds": "2024-11-15T09:00:00Z"
+  },
+  "tables": {
+    "contracts": "8c85dd3d4d7a71fab15f1233c43773788572dae4880a08d58dc5d29dd6d8e88c",
+    "counterparties": "5459ad9ec4f73208ec213ff07ee64f82ecfee36887b09c08d9739688f12e736e",
+    "crude_receipts": "0faf5f4af6c05566fa23fa4f0576109c9e6fe70cef13d1193c1d49a57acb7961",
+    "liftings": "44c24e09d24a293b9a1cf539a49050117d51819b743f1664920d187c9d9ffa63",
+    "refinery_daily": "cb44ede33e73b769f1afaea42cb1ed6188c6fabce5f0cbc0807b94d135280f84",
+    "refinery_yields": "df1d21226576d6fab41a5ad28d2882d42a29c62c017c0af9d560779f959eb92a",
+    "sales_invoices": "ac40208a8961a7627c0406ebc4206a3c4be0d90c4abc3a31ad4b6b728161c798",
+    "stock_daily": "3f5aa016e6668fb7627cc998f2d707a18121a7c60dbf8d2af32a6833791ce47b",
+    "turnarounds": "b8c746e3c2c6ea2bd7571d968748c70157aa54f428b522848bf57c8f1b7d00b8"
+  }
+}

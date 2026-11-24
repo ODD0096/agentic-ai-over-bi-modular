@@ -1,0 +1,102 @@
+# W1 · Targets & Assumptions — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: Budget calendar start (configurable date). Frequency: Annual; optional mid-year refresh. Outcome: Locked targets and planning assumptions.
+# Rules: Mandatory assumptions need a source and an owner before the cascade; a locked assumption changes only through a new CFO-approved version.
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws01_targets_assumptions
+title: Targets & Assumptions
+module_id: budgeting_fpa
+template_key: WS1
+family: budgeting_fpa_workspaces
+description: 'Trigger: Budget calendar start (configurable date). Frequency: Annual; optional mid-year refresh. Outcome:
+  Locked targets and planning assumptions.'
+output: Locked targets and planning assumptions
+startable_by:
+- head_fpa
+- fpa_analyst
+steps:
+- key: start
+  type: START
+  next: assumptions
+- key: assumptions
+  stage: Assumption register
+  title: Assumption register
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Proposes values from actuals, external feeds and the last cycle; flags values outside tolerance.'
+  type: HUMAN_FORM
+  form: &id001
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: approach
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: approach
+  stage: Planning approach
+  title: Planning approach
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Recommends driver-based, top-down or bottom-up per category, with the reason.'
+  type: HUMAN_FORM
+  form: *id001
+  next: cascade
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: cascade
+  stage: Target cascade
+  title: Target cascade
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Cascades on the allocation key; blocks when totals do not tie.'
+  type: HUMAN_FORM
+  form: *id001
+  next: approve
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: approve
+  stage: Approve targets
+  title: G1 · Approve and lock
+  assignee:
+    role: cfo
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Writes the approval summary.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Approve and lock
+    postgate_review: required
+    agent: workflow_review
+    rework: assumptions
+  routes:
+  - key: approve
+    title: Approve and lock
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: assumptions
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: done
+  type: END

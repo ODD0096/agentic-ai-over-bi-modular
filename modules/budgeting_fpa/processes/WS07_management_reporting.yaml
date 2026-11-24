@@ -1,0 +1,112 @@
+# W7 · Management Reporting — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: Interval approved and forecast published. Frequency: Monthly, quarterly, annual. Outcome: Released management pack.
+# Rules: Pages use only locked actuals, published forecasts and accepted commentary; a released pack is immutable and a correction is a new version.
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws07_management_reporting
+title: Management Reporting
+module_id: budgeting_fpa
+template_key: WS7
+family: budgeting_fpa_workspaces
+description: 'Trigger: Interval approved and forecast published. Frequency: Monthly, quarterly, annual. Outcome: Released
+  management pack.'
+output: Released management pack
+startable_by:
+- head_fpa
+- fpa_analyst
+steps:
+- key: start
+  type: START
+  next: assemble
+- key: assemble
+  stage: Assemble pack
+  title: Assemble pack
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: The Management Reporting Agent builds the pages from locked data and accepted commentary
+    and marks missing inputs.'
+  type: HUMAN_FORM
+  form: &id001
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: prereview
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: prereview
+  stage: Pre-review
+  title: Pre-review
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Checks consistency between pages, stale data, unsupported statements and missing commentary.'
+  type: HUMAN_FORM
+  form: *id001
+  next: summary
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: summary
+  stage: Executive summary
+  title: Executive summary
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Drafts the summary.'
+  type: HUMAN_FORM
+  form: *id001
+  next: comments
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: comments
+  stage: Review comments
+  title: Review comments
+  assignee:
+    role: fpa_reviewer
+  due_in_days: 3
+  description: 'Agent support: Suggests resolution text.'
+  type: HUMAN_FORM
+  form: *id001
+  next: release
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: release
+  stage: Approve and release
+  title: G1 · Approve and release
+  assignee:
+    role: cfo
+    exclude:
+    - started_by
+  due_in_days: 3
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Approve and release
+    postgate_review: required
+    agent: workflow_review
+    rework: summary
+  routes:
+  - key: approve
+    title: Approve and release
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: summary
+    rework: true
+- key: done
+  type: END

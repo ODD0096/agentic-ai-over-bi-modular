@@ -1,0 +1,133 @@
+# Commercial margin: tiles on the Commercial module's contract (moved from Azirra's pack, 8 Nov 2026).
+id: commercial
+title: Commercial margin
+tiles:
+- id: kpis
+  type: kpis
+  cards:
+  - Differential
+  - Realized price
+  metrics:
+  - realized_price
+  - revenue
+  - price_exposure
+  sql: |
+    WITH c AS (SELECT i.*, (SELECT avg(b.price_usd_per_bbl) FROM benchmark_price b
+                            WHERE b.price_date BETWEEN g.loaded_date - 2 AND g.loaded_date + 2) AS bench
+               FROM commercial_invoice i JOIN cargo g USING (cargo_id) JOIN facility fa ON fa.facility_id = i.facility_id
+               WHERE i.product = 'crude_oil' AND (:division = 'all' OR fa.division_id = :division) AND i.revenue_month BETWEEN :prev_start AND :cur_end),
+    gs AS (SELECT i.* FROM commercial_invoice i JOIN facility fa ON fa.facility_id = i.facility_id
+           WHERE i.product = 'sales_gas' AND (:division = 'all' OR fa.division_id = :division) AND i.revenue_month BETWEEN :prev_start AND :cur_end)
+    SELECT 'Crude sold' AS label, sum(quantity) FILTER (WHERE revenue_month >= :cur_start) AS value, sum(quantity) FILTER (WHERE revenue_month <= :prev_end) AS prev, 'bbl' AS unit, 'number' AS format, 'up' AS better, NULL AS metric_id, 'cargoes invoiced' AS how FROM c
+    UNION ALL SELECT 'Realized price', sum(amount_usd) FILTER (WHERE revenue_month >= :cur_start) / nullif(sum(quantity) FILTER (WHERE revenue_month >= :cur_start), 0),
+           sum(amount_usd) FILTER (WHERE revenue_month <= :prev_end) / nullif(sum(quantity) FILTER (WHERE revenue_month <= :prev_end), 0), 'USD/bbl', 'money2', 'up', 'realized_price', 'crude revenue ÷ barrels' FROM c
+    UNION ALL SELECT 'Benchmark at loading', sum(bench * quantity) FILTER (WHERE revenue_month >= :cur_start) / nullif(sum(quantity) FILTER (WHERE revenue_month >= :cur_start), 0),
+           sum(bench * quantity) FILTER (WHERE revenue_month <= :prev_end) / nullif(sum(quantity) FILTER (WHERE revenue_month <= :prev_end), 0), 'USD/bbl', 'money2', 'up', NULL, 'GMS 5-day average around loading, volume-weighted' FROM c
+    UNION ALL SELECT 'Differential', sum((unit_price_local - bench) * quantity) FILTER (WHERE revenue_month >= :cur_start) / nullif(sum(quantity) FILTER (WHERE revenue_month >= :cur_start), 0),
+           sum((unit_price_local - bench) * quantity) FILTER (WHERE revenue_month <= :prev_end) / nullif(sum(quantity) FILTER (WHERE revenue_month <= :prev_end), 0), 'USD/bbl', 'money2', 'up', NULL, 'realized − benchmark' FROM c
+    UNION ALL SELECT 'Gas revenue', sum(amount_usd) FILTER (WHERE revenue_month >= :cur_start), sum(amount_usd) FILTER (WHERE revenue_month <= :prev_end), 'USD', 'money', 'up', 'revenue', 'local currency at the effective FX rate' FROM gs
+- id: revenue_bridge
+  type: waterfall
+  span: 2
+  title: Revenue bridge
+  subtitle: Previous period to this period, USD
+  format: money
+  ask: What part of the revenue change is price versus volume versus FX?
+  metrics:
+  - revenue
+  - realized_price
+  sql: |
+    WITH c AS (SELECT i.revenue_month, i.quantity, i.unit_price_local AS price, i.amount_usd,
+                      (SELECT avg(b.price_usd_per_bbl) FROM benchmark_price b WHERE b.price_date BETWEEN g.loaded_date - 2 AND g.loaded_date + 2) AS bench
+               FROM commercial_invoice i JOIN cargo g USING (cargo_id) JOIN facility fa ON fa.facility_id = i.facility_id
+               WHERE i.product = 'crude_oil' AND (:division = 'all' OR fa.division_id = :division) AND i.revenue_month BETWEEN :prev_start AND :cur_end),
+    a AS (SELECT sum(quantity) FILTER (WHERE revenue_month >= :cur_start) AS v1, sum(quantity) FILTER (WHERE revenue_month <= :prev_end) AS v0,
+                 sum(amount_usd) FILTER (WHERE revenue_month >= :cur_start) AS r1, sum(amount_usd) FILTER (WHERE revenue_month <= :prev_end) AS r0,
+                 sum(bench * quantity) FILTER (WHERE revenue_month >= :cur_start) / nullif(sum(quantity) FILTER (WHERE revenue_month >= :cur_start), 0) AS b1,
+                 sum(bench * quantity) FILTER (WHERE revenue_month <= :prev_end) / nullif(sum(quantity) FILTER (WHERE revenue_month <= :prev_end), 0) AS b0
+          FROM c),
+    k AS (SELECT *, r1 / nullif(v1, 0) - b1 AS d1, r0 / nullif(v0, 0) - b0 AS d0 FROM a),
+    gs AS (SELECT i.revenue_month, i.amount_usd, i.amount_local,
+                  (SELECT x.usd_per_unit FROM fx_rate x WHERE x.currency = i.currency AND :prev_end BETWEEN x.effective_from AND x.effective_to) AS prev_rate
+           FROM commercial_invoice i JOIN facility fa ON fa.facility_id = i.facility_id
+           WHERE i.product = 'sales_gas' AND (:division = 'all' OR fa.division_id = :division) AND i.revenue_month BETWEEN :prev_start AND :cur_end),
+    g AS (SELECT sum(amount_usd) FILTER (WHERE revenue_month >= :cur_start) AS g1, sum(amount_usd) FILTER (WHERE revenue_month <= :prev_end) AS g0,
+                 sum(amount_usd - amount_local * prev_rate) FILTER (WHERE revenue_month >= :cur_start) AS fx FROM gs)
+    SELECT 'Revenue, previous period' AS step, r0 + g0 AS value, 'start' AS kind FROM k, g
+    UNION ALL SELECT 'Crude volume', (v1 - v0) * (b0 + d0), 'delta' FROM k
+    UNION ALL SELECT 'Benchmark price', v1 * (b1 - b0), 'delta' FROM k
+    UNION ALL SELECT 'Contract differential', v1 * (d1 - d0), 'delta' FROM k
+    UNION ALL SELECT 'Gas volume and price', (g1 - g0) - fx, 'delta' FROM g
+    UNION ALL SELECT 'FX on local-currency invoices', fx, 'delta' FROM g
+    UNION ALL SELECT 'Revenue, this period', r1 + g1, 'end' FROM k, g
+- id: price_vs_benchmark
+  type: line
+  span: 2
+  title: Realized crude price against the benchmark
+  subtitle: Monthly, USD/bbl
+  format: money2
+  order:
+  - GMS benchmark
+  dashed:
+  - benchmark
+  ask: How did the realized crude price compare with the benchmark by terminal over the last year?
+  sql: |
+    WITH c AS (SELECT i.revenue_month AS m, i.quantity, i.amount_usd, fa.facility_name
+               FROM commercial_invoice i JOIN facility fa ON fa.facility_id = i.facility_id
+               WHERE i.product = 'crude_oil' AND (:division = 'all' OR fa.division_id = :division) AND i.revenue_month BETWEEN :trend_start AND :cur_end)
+    SELECT m AS x, 'Realized · ' || facility_name AS series, sum(amount_usd) / sum(quantity) AS value FROM c GROUP BY 1, 2
+    UNION ALL
+    SELECT date_trunc('month', price_date)::date, 'GMS benchmark', avg(price_usd_per_bbl) FROM benchmark_price
+    WHERE price_date BETWEEN :trend_start AND :cur_end GROUP BY 1
+    ORDER BY 1
+- id: product_mix
+  type: stacked
+  title: Revenue by product
+  subtitle: Monthly, USD, last 12 months
+  format: money
+  sql: |
+    SELECT i.revenue_month AS x, CASE i.product WHEN 'crude_oil' THEN 'Crude oil' ELSE 'Sales gas' END AS series, sum(i.amount_usd) AS value
+    FROM commercial_invoice i JOIN facility fa ON fa.facility_id = i.facility_id
+    WHERE (:division = 'all' OR fa.division_id = :division) AND i.revenue_month > (:cur_end - INTERVAL '12 months')::date AND i.revenue_month <= :cur_end
+    GROUP BY 1, 2 ORDER BY 1, 2
+- id: counterparties
+  type: bars
+  title: Revenue by counterparty
+  subtitle: This period against the previous period, USD, top 8
+  format: money
+  sql: |
+    SELECT cp.counterparty_name AS label,
+           sum(i.amount_usd) FILTER (WHERE i.revenue_month BETWEEN :cur_start AND :cur_end) AS value,
+           sum(i.amount_usd) FILTER (WHERE i.revenue_month BETWEEN :prev_start AND :prev_end) AS prev
+    FROM commercial_invoice i JOIN counterparty cp USING (counterparty_id) JOIN facility fa ON fa.facility_id = i.facility_id
+    WHERE (:division = 'all' OR fa.division_id = :division) AND i.revenue_month BETWEEN :prev_start AND :cur_end
+    GROUP BY 1 HAVING sum(i.amount_usd) FILTER (WHERE i.revenue_month BETWEEN :cur_start AND :cur_end) > 0
+    ORDER BY value DESC LIMIT 8
+- id: contracts
+  type: table
+  title: Crude term contracts in force
+  subtitle: Price = benchmark + differential
+  columns:
+  - key: counterparty_name
+    label: Counterparty
+  - key: terminal
+    label: Terminal
+  - key: price_differential
+    label: Differential
+    format: money2
+    unit: per bbl
+  - key: effective_from
+    label: From
+    format: date
+  - key: effective_to
+    label: To
+    format: date
+  - key: barrels
+    label: Barrels this period
+    format: number
+  sql: |
+    SELECT cp.counterparty_name, fa.facility_name AS terminal, k.price_differential, k.effective_from, k.effective_to,
+           (SELECT sum(i.quantity) FROM commercial_invoice i WHERE i.contract_id = k.contract_id AND i.revenue_month BETWEEN :cur_start AND :cur_end) AS barrels
+    FROM contract k JOIN counterparty cp USING (counterparty_id) JOIN facility fa ON fa.facility_id = k.delivery_facility_id
+    WHERE k.contract_type = 'crude_term' AND (:division = 'all' OR fa.division_id = :division) AND k.effective_to >= :prev_start
+    ORDER BY k.effective_from

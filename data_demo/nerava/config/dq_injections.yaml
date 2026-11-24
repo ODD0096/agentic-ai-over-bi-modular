@@ -1,0 +1,27 @@
+# Deterministic, reversible data-quality injection cases. `inject --case X` changes the source and re-ingests the
+# source in full; `inject --revert X` restores the source and re-ingests in full, which restores the clean baseline.
+cases:
+  unmapped_account:
+    source: SRC-ERP
+    change: "post one balanced November document at company code 1500 to account 699999, which has no MDM mapping"
+    expect: {DQ-MAP-ACCOUNT: 1}
+  stale_hr_extract:
+    source: SRC-HR
+    change: "withhold every HR drop after period 2026-08 (as if the HR extract stopped)"
+    expect: {DQ-HR-STALE: 1, DQ-FRESH-SRC-HR: 1}
+  duplicate_vendor_invoice:
+    source: SRC-PROC
+    change: "re-enter one posted vendor invoice under a new document number (same supplier, vendor reference, amount)"
+    expect: {DQ-PROC-DUP-INVOICE: 1}
+  missing_fx_rate:
+    source: SRC-MKT
+    change: "publish an October 2026 snapshot v3 without EUR rates for 2026-10-05..2026-10-16"
+    expect: {DQ-FX-MISSING: "number of EUR GL lines with no EUR rate on or up to 3 days before the posting date (predicted from the clean data)", DQ-REC-R03: 1}
+  out_of_period_gl_line:
+    source: SRC-ERP
+    change: "post one balanced document dated 2026-09-29 (closed period) entered on the as-of date"
+    expect: {DQ-ERP-OUT-OF-PERIOD: 1, DQ-REC-R12: 1}   # R12: the locked close version ACT-2026-09 no longer matches its checksum
+  stale_commodity_deck:
+    source: SRC-MKT
+    change: "withhold the current base planning deck PD27-BASE v2, leaving v1 (as of 2026-06-26) as the latest base deck"
+    expect: {DQ-MKT-STALE-DECK: 1}

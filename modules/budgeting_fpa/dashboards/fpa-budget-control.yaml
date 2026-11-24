@@ -1,0 +1,456 @@
+part: cockpit  # Budgeting & FP&A, the FP&A cockpit's part of the contract (data/contract.cockpit.yaml)
+# Budget Control: available budget, commitments, contingency, budget changes and project cost against progress.
+id: fpa-budget-control
+title: Budget Control
+subtitle: Budget available now, commitments (PRs and POs), contingency, budget changes and project cost against progress
+question: Which budget codes will run out, and which requests need a decision?
+# the fit grid (as the other FP&A dashboards): the screen in two rows, never a scroll; each tile's secondary parts
+# (why it runs out, the options, extra columns) are in its Analyse pop-up
+fit: [5.8, 4.2]
+# budget control runs on the budget year to the last month loaded whatever period is picked (screen audit, 20 Nov
+# 2026: a period toggle that changes nothing is not offered); the entity and region filters apply
+fixed_period: true
+window_label: The budget year to the last month loaded · opex and capex budget codes · open commitments today
+# the header's status badges, the same on every cockpit dashboard (screen audit, 20 Nov 2026, priority 2): the close
+# of the last month in the data (open: that month's figures are preliminary; the newest interval close, workflow W3, is
+# the close of the last month loaded), when the data last loaded, and the forecast version in force with its status
+badges:
+- label: Close status
+  sql: |
+    WITH c AS (
+      SELECT project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked
+        FROM process_task WHERE workflow_id = 'W3' GROUP BY project_id, project_name
+       ORDER BY max(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT CASE WHEN c.done = c.n THEN to_char(:asof::date, 'FMMonth YYYY') || ' closed'
+                ELSE to_char(:asof::date, 'FMMonth YYYY') || ' preliminary · close ' || c.done || ' of ' || c.n || ' steps'
+                     || CASE WHEN c.blocked THEN ', blocked' ELSE '' END END AS value,
+           CASE WHEN c.done = c.n THEN 'plain' ELSE 'warn' END AS tone
+      FROM c
+- label: Data freshness
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load
+                   ORDER BY source_system, started_at DESC)
+    SELECT 'Data loaded ' || to_char((SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded'), 'DD Mon HH24:MI')
+           || CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0
+                   THEN ' · ' || count(*) FILTER (WHERE load_status <> 'Succeeded') || ' source not current' ELSE '' END AS value,
+           CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0 THEN 'warn' ELSE 'plain' END AS tone
+      FROM last
+- label: Forecast
+  sql: |
+    SELECT 'Forecast ' || vname.le
+           || CASE WHEN vname.le_status <> 'published' THEN ' · last published ' || coalesce(
+                (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+                    AND status = 'published' ORDER BY status_date DESC LIMIT 1), 'none') ELSE '' END AS value,
+           'plain' AS tone
+      FROM vname
+tiles:
+- id: kpis
+  type: kpis
+  cards: [Available now, Budget codes over budget, Open commitments]
+  # each KPI opens its detail in the Analyse pop-up
+  opens: {Budget of the codes: budget_split, Actual spend: codes, Open commitments: commitments, Available now: codes,
+          Budget codes over budget: codes, Contingency balance: pool, Change requests pending: requests}
+  sql: |
+    WITH bc AS (SELECT * FROM budget_code WHERE (:entity = 'all' OR entity_id = :entity) AND (:region = 'all' OR region_id = :region)),
+    act AS (
+      SELECT cc.budget_code, -sum(g.pl_amount_usd_m) AS spent
+        FROM gl g JOIN cc USING (cost_centre_id) JOIN gl_account a USING (account_id)
+       WHERE a.is_controllable AND g.fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof GROUP BY 1
+      UNION ALL
+      SELECT afe_id, sum(actual_usd_m) FROM afe_cost_monthly WHERE fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof GROUP BY 1),
+    com AS (SELECT budget_code, sum(open_value_usd_m) AS open FROM commitment_document
+             WHERE document_status = 'open' AND NOT coalesce(is_duplicate, false) GROUP BY 1),
+    t AS (
+      SELECT sum(bc.approved_budget_usd_m) AS bud, count(*) AS codes, sum(coalesce(act.spent, 0)) AS spent,
+             sum(bc.approved_budget_usd_m) FILTER (WHERE bc.spend_type = 'Opex') AS bud_opex,
+             sum(bc.approved_budget_usd_m) FILTER (WHERE bc.spend_type = 'Capex') AS bud_capex,
+             sum(coalesce(com.open, 0)) AS committed,
+             count(*) FILTER (WHERE coalesce(act.spent, 0) + coalesce(com.open, 0) > bc.approved_budget_usd_m) AS over
+        FROM bc LEFT JOIN (SELECT budget_code, sum(spent) AS spent FROM act GROUP BY 1) act USING (budget_code) LEFT JOIN com USING (budget_code)),
+    yr AS (SELECT extract(doy FROM :asof::date) / extract(doy FROM (date_trunc('year', :asof::date) + INTERVAL '1 year - 1 day')) AS elapsed),
+    cp AS (SELECT sum(approved_usd_m - used_usd_m - pending_usd_m) AS bal, sum(minimum_reserve_usd_m) AS minr FROM contingency_pool WHERE (:entity = 'all' OR entity_id = :entity)),
+    cr AS (SELECT count(*) AS n, sum(amount_usd_m) AS usd FROM change_request WHERE request_status = 'Pending' AND (:entity = 'all' OR entity_id = :entity))
+    -- the scope of every figure said (screen audit, 20 Nov 2026: "4,184" matched neither the P&L opex budget nor capex):
+    -- the controlled budget codes of the budget year, opex codes (controllable cost centres) and capex AFEs, so not the
+    -- P&L's operating cost and G&A budget and not the capex plan by month
+    SELECT 'Budget of the codes' AS label, t.bud AS value, NULL::numeric AS prev, 'USD m' AS unit, 'number' AS format, 'up' AS better,
+           'approved budget of the budget codes in scope for the budget year, incl. approved budget changes: opex codes (controllable cost centres) plus capex AFEs, not the P&L Opex budget' AS how,
+           to_char(t.bud_opex, 'FM999,990') || ' opex + ' || to_char(t.bud_capex, 'FM999,990') || ' capex · ' || t.codes || ' codes' AS sub,
+           'FY' || right(fy.y::text, 2) || ', full year' AS tag FROM t, fy
+    UNION ALL SELECT 'Actual spend', t.spent, NULL, 'USD m', 'number', 'down', 'controllable actuals this year and AFE actuals since each project started',
+           round((t.spent / nullif(t.bud, 0) * 100)::numeric, 0) || '% of budget · ' || round((yr.elapsed * 100)::numeric, 0) || '% of the year gone',
+           'year to date' FROM t, yr
+    UNION ALL SELECT 'Open commitments', t.committed, NULL, 'USD m', 'number', 'down', 'open value of open, non-duplicate PRs, POs, release orders and contracts', 'promised, not yet spent', 'today' FROM t
+    UNION ALL SELECT 'Available now', t.bud - t.spent - t.committed, NULL, 'USD m', 'number', 'up', 'budget − actual − commitments',
+           round(((t.bud - t.spent - t.committed) / nullif(t.bud, 0) * 100)::numeric, 0) || '% of budget', 'today' FROM t
+    UNION ALL SELECT 'Budget codes over budget', t.over, NULL, 'codes', 'number', 'down', 'codes where actual + commitments exceed the budget', 'actual + commitments', 'today' FROM t
+    UNION ALL SELECT 'Contingency balance', cp.bal, NULL, 'USD m', 'number', 'up', 'approved − used − pending', 'minimum ' || round(cp.minr::numeric, 0) || ' (sum of the entity pools)', 'after pending' FROM cp
+    UNION ALL SELECT 'Change requests pending', cr.n, NULL, 'requests', 'number', 'down', 'budget change requests awaiting approval', 'USD ' || round(coalesce(cr.usd, 0)::numeric, 1) || ' m', 'today' FROM cr
+- id: burn
+  row: 1
+  cols: 6.6
+  type: burn_down
+  span: 3
+  title: Budget burn-down
+  subtitle: "How much of each budget code is left and when it runs out. Opex code: forecast spend = actual to date + the average of the last 3 months × the months left in the year. Project (AFE): forecast spend = actual ÷ % physically complete (earned value), to the project end. Gap = budget − forecast spend. Not in the forecast: open commitments, pending budget changes, seasonality."
+  format: number1
+  # what the AI analysis reads of each row (the card draws the rows itself; months and requests stay out)
+  columns:
+  - {key: code, label: Budget code}
+  - {key: name, label: Name}
+  - {key: budget, label: Budget, format: number1}
+  - {key: spent, label: Spent, format: number1}
+  - {key: committed, label: Committed, format: number1}
+  - {key: available, label: Available now, format: number1}
+  - {key: pace, label: Spend pace per month (run-rate, or the pace to the estimate at completion), format: number1}
+  - {key: basis, label: Projection basis}
+  - {key: eac, label: Estimate at completion, format: number1}
+  - {key: plan_pace, label: Plan pace per month, format: number1}
+  - {key: months_left, label: Months left in the window, format: number}
+  - {key: gap, label: Forecast gap at the end of the window, format: number1}
+  - {key: runs_out, label: Runs out}
+  - {key: start, label: Window start, format: date}
+  - {key: end, label: Window end, format: date}
+  # one row per budget code. A project (AFE) runs over its own window, planned_start to planned_end, not the calendar
+  # year (owner, 19 Nov 2026): its plan pace, months left and run-out date are counted to the project's end; an opex
+  # code runs January to December. Each row carries its month-end remaining budget (months) and its pending budget
+  # change requests (requests); the card draws the chart, the run-out list, why it runs out and the options.
+  sql: |
+    WITH bc AS (
+      SELECT b.*, coalesce(a.planned_start, date_trunc('year', :asof::date)::date) AS w_start,
+             coalesce(a.planned_end, (date_trunc('year', :asof::date) + INTERVAL '11 months')::date) AS w_end,
+             a.afe_id IS NOT NULL AS is_project, a.physical_progress_pct
+        FROM budget_code b LEFT JOIN afe a ON a.afe_id = b.budget_code
+       WHERE (:entity = 'all' OR b.entity_id = :entity) AND (:region = 'all' OR b.region_id = :region)),
+    m AS (
+      SELECT cc.budget_code AS code, g.fiscal_period, -sum(g.pl_amount_usd_m) AS spent
+        FROM gl g JOIN cc USING (cost_centre_id) JOIN gl_account a USING (account_id)
+       WHERE a.is_controllable AND g.fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof GROUP BY 1, 2
+      UNION ALL SELECT afe_id, fiscal_period, sum(actual_usd_m) FROM afe_cost_monthly WHERE fiscal_period <= :asof GROUP BY 1, 2),
+    s AS (SELECT code, sum(spent) AS spent,
+                 sum(spent) FILTER (WHERE fiscal_period > (:asof::date - INTERVAL '3 months')) / 3.0 AS pace FROM m GROUP BY 1),
+    com AS (SELECT budget_code AS code, sum(open_value_usd_m) AS open FROM commitment_document WHERE document_status = 'open' AND NOT coalesce(is_duplicate, false) GROUP BY 1),
+    hist AS (
+      SELECT bc.budget_code AS code,
+             json_agg(json_build_object('x', mo.x, 'y', bc.approved_budget_usd_m - coalesce((SELECT sum(spent) FROM m WHERE m.code = bc.budget_code AND m.fiscal_period <= mo.x), 0)) ORDER BY mo.x) AS months
+        FROM bc, LATERAL (SELECT generate_series(bc.w_start, least(date_trunc('month', :asof::date)::date, bc.w_end), INTERVAL '1 month')::date AS x) mo
+       GROUP BY 1),
+    req AS (
+      SELECT split_part(to_line, ' ', 1) AS code,
+             json_agg(json_build_object('id', request_id, 'type', request_type, 'usd', amount_usd_m, 'from', coalesce(from_line, '')) ORDER BY submitted_on) AS requests
+        FROM change_request WHERE request_status = 'Pending' GROUP BY 1),
+    x0 AS (
+      SELECT bc.budget_code AS code, bc.budget_code_name AS name, bc.approved_budget_usd_m AS budget, coalesce(s.spent, 0) AS spent,
+             coalesce(com.open, 0) AS committed, bc.approved_budget_usd_m - coalesce(s.spent, 0) - coalesce(com.open, 0) AS available,
+             coalesce(s.pace, 0) AS rr, bc.w_start, bc.w_end, bc.is_project, bc.physical_progress_pct,
+             -- earned value for a project with progress: the estimate at completion is its actual over its % complete
+             CASE WHEN bc.is_project AND bc.physical_progress_pct > 0 THEN coalesce(s.spent, 0) / (bc.physical_progress_pct / 100.0) END AS eac,
+             (extract(year FROM age(bc.w_end, bc.w_start)) * 12 + extract(month FROM age(bc.w_end, bc.w_start)) + 1) AS months_total,
+             greatest(0, extract(year FROM age(bc.w_end, date_trunc('month', :asof::date))) * 12 + extract(month FROM age(bc.w_end, date_trunc('month', :asof::date)))) AS months_left
+        FROM bc LEFT JOIN s ON s.code = bc.budget_code LEFT JOIN com ON com.code = bc.budget_code),
+    x AS (
+      SELECT x0.*, CASE WHEN x0.eac IS NOT NULL THEN 'earned value' ELSE 'run-rate' END AS basis,
+             CASE WHEN x0.eac IS NOT NULL THEN coalesce(greatest(x0.eac - x0.spent, 0) / nullif(x0.months_left, 0), 0) ELSE x0.rr END AS pace
+        FROM x0)
+    SELECT x.code, x.name, x.budget, x.spent, x.committed, x.available,
+           CASE WHEN x.eac IS NOT NULL THEN x.budget - x.eac ELSE x.budget - x.spent - x.pace * x.months_left END AS gap, x.pace,
+           x.basis, x.eac, x.rr AS run_rate, x.budget / x.months_total AS plan_pace, x.months_left,
+           x.months_total, (x.months_total - x.months_left) / x.months_total AS elapsed, x.w_start AS start, x.w_end AS "end",
+           x.is_project, x.physical_progress_pct / 100.0 AS complete_pct,
+           CASE WHEN x.pace <= 0 OR x.budget - x.spent >= x.pace * x.months_left - 0.0001
+                  THEN CASE WHEN x.is_project THEN 'Not before project end' ELSE 'Not this year' END
+                ELSE to_char(date_trunc('month', :asof::date) + make_interval(months => (ceil((x.budget - x.spent) / x.pace))::int), 'Mon-YY') END AS runs_out,
+           hist.months, coalesce(req.requests, '[]'::json) AS requests
+      FROM x JOIN hist USING (code) LEFT JOIN req USING (code)
+     ORDER BY CASE WHEN x.eac IS NOT NULL THEN x.budget - x.eac ELSE x.budget - x.spent - x.pace * x.months_left END
+# the AFE register (screen audit, 20 Nov 2026, priority 4): each capital project's approved AFE, its supplements
+# (budget change requests into the AFE: approved and pending), the funds left after actual and commitments, and the
+# estimate at completion by earned value; JV partner approvals are not in the source, so not shown
+- id: afe_register
+  row: 1
+  cols: 3.3
+  type: table
+  span: 3
+  title: AFE register
+  subtitle: "Per capital project (AFE), USD m: the approved AFE, its supplements (approved and pending budget change requests into it), actual and open commitments, the funds left (approved + approved supplements − actual − commitments) and the estimate at completion by earned value (actual ÷ % complete) against the approved AFE. JV partner approvals are not recorded in the source"
+  columns:
+  - {key: project, label: Project, wrap: true}
+  - {key: afe_id, label: AFE, wide: true}
+  - {key: phase, label: Phase, wide: true}
+  - {key: approved, label: Approved, format: number1}
+  - {key: supplement_pending, label: Suppl. pending, format: number1}
+  - {key: eac, label: Est. at completion, format: number1}
+  - {key: eac_vs_approved, label: EAC vs approved, format: number1}
+  - {key: supplement_approved, label: Suppl. approved, format: number1, wide: true}
+  - {key: actual, label: Actual, format: number1, wide: true}
+  - {key: committed, label: Committed, format: number1, wide: true}
+  - {key: funds_left, label: Funds left, format: number1, wide: true}
+  - {key: complete_pct, label: '% complete', format: pct, wide: true}
+  sql: |
+    WITH c AS (SELECT DISTINCT ON (afe_id) afe_id, actual_to_date_usd_m AS actual, committed_usd_m AS committed FROM afe_cost_monthly
+                WHERE fiscal_period <= :asof ORDER BY afe_id, fiscal_period DESC),
+    sup AS (SELECT split_part(to_line, ' ', 1) AS afe_id,
+                   coalesce(sum(amount_usd_m) FILTER (WHERE request_status = 'Approved'), 0) AS approved,
+                   coalesce(sum(amount_usd_m) FILTER (WHERE request_status = 'Pending'), 0) AS pending
+              FROM change_request WHERE to_line LIKE 'AFE-%' GROUP BY 1)
+    SELECT a.afe_name AS project, a.afe_id, a.project_phase AS phase, a.approved_budget_usd_m AS approved,
+           coalesce(sup.approved, 0) AS supplement_approved, coalesce(sup.pending, 0) AS supplement_pending,
+           c.actual, c.committed, a.approved_budget_usd_m + coalesce(sup.approved, 0) - c.actual - c.committed AS funds_left,
+           a.physical_progress_pct / 100.0 AS complete_pct,
+           CASE WHEN a.physical_progress_pct > 0 THEN c.actual / (a.physical_progress_pct / 100.0) END AS eac,
+           CASE WHEN a.physical_progress_pct > 0 THEN c.actual / (a.physical_progress_pct / 100.0) - a.approved_budget_usd_m - coalesce(sup.approved, 0) END AS eac_vs_approved
+      FROM afe a JOIN c USING (afe_id) LEFT JOIN sup USING (afe_id)
+     WHERE (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region)
+     ORDER BY CASE WHEN a.physical_progress_pct > 0 THEN c.actual / (a.physical_progress_pct / 100.0) - a.approved_budget_usd_m END DESC NULLS LAST
+- id: projects
+  detail: true
+  type: project_progress
+  span: 3
+  title: Project cost vs progress
+  subtitle: "Per project and phase: budget, spent and committed against physical completion. Red when % spent runs more than 10 points ahead of % complete."
+  note: "Phase budget is the AFE budget for the current phase; % complete is physical progress reported by the project team."
+  # what the AI analysis reads of each row (the card draws the rows itself)
+  columns:
+  - {key: project, label: Project}
+  - {key: reference, label: AFE, wide: true}
+  - {key: phase, label: Phase}
+  - {key: window, label: Window}
+  - {key: budget, label: Phase budget, format: number1}
+  - {key: actual, label: Actual, format: number1}
+  - {key: committed, label: Committed, format: number1}
+  - {key: remaining, label: Remaining, format: number1}
+  - {key: spent_pct, label: '% spent', format: pct}
+  - {key: complete_pct, label: '% complete', format: pct}
+  - {key: ahead_pts, label: Points spent ahead of complete, format: number1}
+  - {key: status, label: Status}
+  sql: |
+    WITH c AS (SELECT DISTINCT ON (afe_id) afe_id, actual_to_date_usd_m AS actual, committed_usd_m AS committed FROM afe_cost_monthly
+                WHERE fiscal_period <= :asof ORDER BY afe_id, fiscal_period DESC)
+    SELECT a.afe_name AS project, a.afe_id AS reference, a.project_phase AS phase,
+           to_char(a.planned_start, 'Mon-YY') || ' → ' || to_char(a.planned_end, 'Mon-YY') AS window, a.approved_budget_usd_m AS budget, c.actual, c.committed,
+           a.approved_budget_usd_m - c.actual - c.committed AS remaining,
+           c.actual / nullif(a.approved_budget_usd_m, 0) AS spent_pct, a.physical_progress_pct / 100.0 AS complete_pct,
+           c.actual / nullif(a.approved_budget_usd_m, 0) * 100 - a.physical_progress_pct AS ahead_pts,
+           CASE WHEN c.actual / nullif(a.approved_budget_usd_m, 0) * 100 - a.physical_progress_pct > 10 THEN 'Spending ahead of progress'
+                WHEN c.actual / nullif(a.approved_budget_usd_m, 0) * 100 - a.physical_progress_pct > 5 THEN 'Watch' ELSE 'On track' END AS status
+      FROM afe a JOIN c USING (afe_id) WHERE (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region)
+     ORDER BY c.actual / nullif(a.approved_budget_usd_m, 0) * 100 - a.physical_progress_pct DESC
+- id: commitments
+  row: 2
+  cols: 3.2
+  type: table
+  span: 3
+  title: Commitments by budget line · PRs and POs
+  subtitle: Open purchase requisitions (PR) and purchase orders (PO) per budget line · USD m · never above the budget
+  note: "A purchase requisition (PR) is a request not yet ordered; a purchase order (PO) is placed with a supplier — release orders and contracts count with the POs. Both reduce the budget available now."
+  total: true
+  columns:
+  - {key: line, label: Budget line, wrap: true}
+  - {key: reference, label: Code, wide: true}
+  - {key: pr_count, label: PR count, format: number, wide: true}
+  - {key: pr_usd, label: PRs, format: number1}
+  - {key: po_count, label: PO count, format: number, wide: true}
+  - {key: po_usd, label: POs, format: number1}
+  - {key: total, label: Total, format: number1}
+  sql: |
+    SELECT b.budget_code_name AS line, d.budget_code AS reference,
+           count(*) FILTER (WHERE d.document_prefix = 'PR') AS pr_count, coalesce(sum(d.open_value_usd_m) FILTER (WHERE d.document_prefix = 'PR'), 0) AS pr_usd,
+           count(*) FILTER (WHERE d.document_prefix <> 'PR') AS po_count, coalesce(sum(d.open_value_usd_m) FILTER (WHERE d.document_prefix <> 'PR'), 0) AS po_usd,
+           sum(d.open_value_usd_m) AS total
+      FROM commitment_document d JOIN budget_code b USING (budget_code)
+     WHERE d.document_status = 'open' AND NOT coalesce(d.is_duplicate, false)
+       AND (:entity = 'all' OR b.entity_id = :entity) AND (:region = 'all' OR b.region_id = :region)
+     GROUP BY 1, 2 ORDER BY total DESC
+- id: requests
+  row: 2
+  cols: 3.5
+  type: table
+  span: 2
+  title: Budget change requests pending
+  subtitle: Every pending transfer, contingency use and revision (the KPI's count) · DoA route and recommendation per request · approved and returned ones are in its pop-up and on Cycle & Process Control
+  all_rows: true
+  columns:
+  - {key: request, label: Request, wrap: true}
+  - {key: request_id, label: Reference, wide: true}
+  - {key: request_type, label: Type, wide: true}
+  - {key: amount_usd_m, label: USD m, format: number1}
+  - {key: from_to, label: From · To, wrap: true, wide: true}
+  - {key: approval_route, label: DoA route, wide: true}
+  - {key: request_status, label: Status, pill: true}
+  - {key: recommendation, label: Recommendation, wrap: true, wide: true}
+  # the recommendation is a rule on the rows, stated in its words: a contingency request against the pool's minimum
+  # reserve, a transfer against what the giving line has available
+  sql: |
+    WITH cp AS (SELECT entity_id, approved_usd_m - used_usd_m - pending_usd_m AS bal, minimum_reserve_usd_m AS minr FROM contingency_pool),
+    av AS (
+      SELECT b.budget_code, b.approved_budget_usd_m
+             - coalesce((SELECT sum(open_value_usd_m) FROM commitment_document d WHERE d.budget_code = b.budget_code AND d.document_status = 'open' AND NOT coalesce(d.is_duplicate, false)), 0)
+             - coalesce((SELECT -sum(g.pl_amount_usd_m) FROM gl g JOIN cc USING (cost_centre_id) JOIN gl_account a USING (account_id)
+                          WHERE cc.budget_code = b.budget_code AND a.is_controllable AND g.fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof), 0) AS available
+        FROM budget_code b)
+    SELECT r.request_type || ' for ' || substr(r.to_line, strpos(r.to_line, ' ') + 1) AS request, r.request_id, r.request_type, r.amount_usd_m,
+           coalesce(nullif(r.from_line, ''), 'New budget') || ' → ' || r.to_line AS from_to, r.approval_route, r.request_status,
+           CASE WHEN r.request_status = 'Approved' THEN 'Approved, no action needed'
+                WHEN r.request_status = 'Returned' THEN 'Returned to the requester'
+                WHEN r.request_type = 'Contingency' AND cp.bal >= cp.minr
+                  THEN 'Approve: the entity pool stays above its minimum reserve (' || round(cp.bal) || ' vs ' || round(cp.minr) || ')'
+                WHEN r.request_type = 'Contingency' THEN 'Escalate: the entity pool falls below its minimum reserve (' || round(cp.bal) || ' vs ' || round(cp.minr) || ')'
+                WHEN r.request_type = 'Transfer' AND av.available >= r.amount_usd_m
+                  THEN 'Approve: the giving line has ' || round(av.available::numeric, 1) || ' available'
+                WHEN r.request_type = 'Transfer' THEN 'Review: the giving line has only ' || round(av.available::numeric, 1) || ' available'
+                ELSE 'Review: a revision changes the approved budget' END AS recommendation
+      FROM change_request r LEFT JOIN cp USING (entity_id) LEFT JOIN av ON av.budget_code = split_part(r.from_line, ' ', 1)
+     WHERE (:entity = 'all' OR r.entity_id = :entity) AND r.request_status = 'Pending' ORDER BY r.amount_usd_m DESC
+- id: pool
+  row: 1
+  cols: 2.2
+  type: contingency_pool
+  title: Contingency pool
+  subtitle: Approved, used, pending and balance vs minimum reserve
+  # what the AI analysis reads of each row (the card draws the rows itself)
+  columns:
+  - {key: entity, label: Entity}
+  - {key: approved, label: Approved, format: number1}
+  - {key: used, label: Used, format: number1}
+  - {key: pending, label: Pending, format: number1}
+  - {key: balance, label: Balance, format: number1}
+  - {key: reserve, label: Minimum reserve, format: number1}
+  - {key: headroom, label: Headroom over the reserve, format: number1}
+  sql: |
+    SELECT e.entity_short_name AS entity, approved_usd_m AS approved, used_usd_m AS used, pending_usd_m AS pending,
+           approved_usd_m - used_usd_m - pending_usd_m AS balance, minimum_reserve_usd_m AS reserve,
+           approved_usd_m - used_usd_m - pending_usd_m - minimum_reserve_usd_m AS headroom
+      FROM contingency_pool JOIN legal_entity e USING (entity_id) WHERE (:entity = 'all' OR entity_id = :entity) ORDER BY 1
+- id: moves
+  row: 2
+  cols: 2.8
+  type: table
+  title: Cost moves between projects
+  subtitle: Matched on release order (RO), then on amount, vendor and date · USD m
+  columns:
+  - {key: move, label: From · To, wrap: true}
+  - {key: release_order, label: Release order, wide: true}
+  - {key: amount_usd_m, label: USD m, format: number1}
+  - {key: match, label: Match, wide: true}
+  - {key: match_basis, label: Basis, wrap: true, wide: true}
+  sql: |
+    SELECT coalesce(nullif(release_order_no, ''), '—') AS release_order,
+           (SELECT afe_name FROM afe WHERE afe_id = from_afe_id) || ' → ' || (SELECT afe_name FROM afe WHERE afe_id = to_afe_id) AS move, amount_usd_m,
+           CASE WHEN match_confidence >= 1 THEN 'Exact' ELSE to_char(match_confidence, 'FM0.00') END AS match, match_basis
+      FROM cost_move WHERE (:entity = 'all' OR entity_id = :entity) ORDER BY moved_on DESC
+- id: carryover
+  row: 2
+  cols: 2.5
+  type: bars
+  title: Year-end carryover candidates
+  empty: No project qualifies now; every project in execution with budget left is projected over its budget at completion.
+  subtitle: AFEs in execution that run past year end and are not projected over budget · budget left after actual and commitments · window opens 1 November
+  format: number1
+  # the carryover window opens on 1 November of the year (the in-year budget calendar); a candidate is a capex AFE in
+  # execution that runs past the year end, with budget left after its actual and open commitments
+  sql: |
+    WITH c AS (SELECT DISTINCT ON (afe_id) afe_id, actual_to_date_usd_m + committed_usd_m AS used FROM afe_cost_monthly
+                WHERE fiscal_period <= :asof ORDER BY afe_id, fiscal_period DESC)
+    SELECT a.afe_id AS label, a.approved_budget_usd_m - c.used AS value
+      FROM afe a JOIN c USING (afe_id)
+     WHERE a.project_phase = 'Execution' AND a.approved_budget_usd_m - c.used > 0
+       AND a.planned_end > (date_trunc('year', :asof::date) + INTERVAL '11 months')
+       AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region)
+       -- not a candidate when the burn-down projects it over budget by its own end (the same earned-value estimate at
+       -- completion: actual ÷ % complete)
+       AND (a.physical_progress_pct <= 0 OR a.approved_budget_usd_m
+           - coalesce((SELECT sum(m.actual_usd_m) FROM afe_cost_monthly m WHERE m.afe_id = a.afe_id AND m.fiscal_period <= :asof), 0)
+             / (a.physical_progress_pct / 100.0) >= 0)
+     ORDER BY 2 DESC
+# detail tiles (detail: true): drawn only inside a card's pop-up in the cockpit, never as a card of their own
+- id: burn_monthly
+  type: line
+  detail: true
+  title: Remaining budget per code by month
+  subtitle: Budget minus the cumulative actual spend at each month end, this year, USD m
+  format: number1
+  sql: |
+    WITH bc AS (SELECT * FROM budget_code WHERE (:entity = 'all' OR entity_id = :entity) AND (:region = 'all' OR region_id = :region)),
+    m AS (
+      SELECT cc.budget_code AS code, g.fiscal_period, -sum(g.pl_amount_usd_m) AS spent
+        FROM gl g JOIN cc USING (cost_centre_id) JOIN gl_account a USING (account_id)
+       WHERE a.is_controllable AND g.fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof GROUP BY 1, 2
+      UNION ALL SELECT afe_id, fiscal_period, sum(actual_usd_m) FROM afe_cost_monthly
+       WHERE fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof GROUP BY 1, 2),
+    months AS (SELECT generate_series(date_trunc('year', :asof::date), date_trunc('month', :asof::date), INTERVAL '1 month')::date AS x)
+    SELECT bc.budget_code AS code, months.x, 'Remaining' AS series,
+           bc.approved_budget_usd_m - coalesce((SELECT sum(spent) FROM m WHERE m.code = bc.budget_code AND m.fiscal_period <= months.x), 0) AS value
+      FROM bc, months ORDER BY 1, 2
+- id: doa
+  type: table
+  detail: true
+  title: Delegation of authority
+  subtitle: Approver by change type and amount, as the budget change requests are routed
+  columns:
+  - {key: change_type, label: Change type}
+  - {key: band, label: Amount}
+  - {key: approver_role, label: Approver}
+  sql: SELECT change_type, band, approver_role FROM doa_rule ORDER BY change_type, band
+- id: cr_lines
+  type: table
+  detail: true
+  title: Budget change requests, lines
+  subtitle: Every budget change request with the lines it moves from and to
+  columns:
+  - {key: request_id, label: Request}
+  - {key: request_type, label: Type}
+  - {key: amount_usd_m, label: USD m, format: number1}
+  - {key: from_line, label: From}
+  - {key: to_line, label: To}
+  - {key: request_status, label: Status}
+  sql: |
+    SELECT request_id, request_type, amount_usd_m, coalesce(from_line, '') AS from_line, coalesce(to_line, '') AS to_line, request_status
+      FROM change_request WHERE (:entity = 'all' OR entity_id = :entity) ORDER BY submitted_on DESC
+- id: codes
+  type: table
+  detail: true
+  title: Budget codes · actual, commitments and available
+  subtitle: Per budget code in scope this year, USD m; over budget where actual + commitments exceed the budget
+  columns:
+  - {key: code, label: Budget code}
+  - {key: name, label: Name}
+  - {key: owner, label: Owner}
+  - {key: budget, label: Budget, format: number1}
+  - {key: spent, label: Actual, format: number1}
+  - {key: committed, label: Committed, format: number1}
+  - {key: available, label: Available now, format: number1}
+  - {key: status, label: Status, pill: true}
+  sql: |
+    WITH bc AS (SELECT * FROM budget_code WHERE (:entity = 'all' OR entity_id = :entity) AND (:region = 'all' OR region_id = :region)),
+    act AS (
+      SELECT cc.budget_code AS code, -sum(g.pl_amount_usd_m) AS spent
+        FROM gl g JOIN cc USING (cost_centre_id) JOIN gl_account a USING (account_id)
+       WHERE a.is_controllable AND g.fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof GROUP BY 1
+      UNION ALL
+      SELECT afe_id, sum(actual_usd_m) FROM afe_cost_monthly WHERE fiscal_period BETWEEN date_trunc('year', :asof::date) AND :asof GROUP BY 1),
+    com AS (SELECT budget_code AS code, sum(open_value_usd_m) AS open FROM commitment_document
+             WHERE document_status = 'open' AND NOT coalesce(is_duplicate, false) GROUP BY 1)
+    SELECT bc.budget_code AS code, bc.budget_code_name AS name, coalesce(bc.budget_owner, 'Not recorded') AS owner,
+           bc.approved_budget_usd_m AS budget, coalesce(a.spent, 0) AS spent, coalesce(com.open, 0) AS committed,
+           bc.approved_budget_usd_m - coalesce(a.spent, 0) - coalesce(com.open, 0) AS available,
+           CASE WHEN coalesce(a.spent, 0) + coalesce(com.open, 0) > bc.approved_budget_usd_m THEN 'Over budget' ELSE 'Within budget' END AS status
+      FROM bc LEFT JOIN (SELECT code, sum(spent) AS spent FROM act GROUP BY 1) a ON a.code = bc.budget_code
+      LEFT JOIN com ON com.code = bc.budget_code
+     ORDER BY bc.approved_budget_usd_m - coalesce(a.spent, 0) - coalesce(com.open, 0)
+- id: budget_split
+  type: table
+  detail: true
+  title: Budget by entity, region, spend type and code
+  subtitle: Approved budget of the budget codes in scope, USD m
+  columns:
+  - {key: dim, label: By}
+  - {key: label, label: Item}
+  - {key: value, label: USD m, format: number1}
+  sql: |
+    WITH bc AS (SELECT * FROM budget_code WHERE (:entity = 'all' OR entity_id = :entity) AND (:region = 'all' OR region_id = :region))
+    SELECT 'By entity' AS dim, e.entity_short_name AS label, sum(bc.approved_budget_usd_m) AS value, 0 AS o FROM bc JOIN legal_entity e USING (entity_id) GROUP BY 2
+    UNION ALL SELECT 'By region', r.region_name, sum(bc.approved_budget_usd_m), 1 FROM bc JOIN region r USING (region_id) GROUP BY 2
+    UNION ALL SELECT 'By spend type', initcap(bc.spend_type), sum(bc.approved_budget_usd_m), 2 FROM bc GROUP BY 2
+    UNION ALL SELECT 'By budget code', bc.budget_code, sum(bc.approved_budget_usd_m), 3 FROM bc GROUP BY 2
+    ORDER BY o, value DESC

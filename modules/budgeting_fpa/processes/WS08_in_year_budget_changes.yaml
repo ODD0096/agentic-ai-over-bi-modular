@@ -1,0 +1,104 @@
+# W8 · In-year Budget Changes — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: A budget owner's request (transfer, contingency, revision). Frequency: On demand. Outcome: Approved change and ERP upload file.
+# Rules: Routing by amount, type and entity in the DoA matrix; a transfer between capex and opex needs the CFO whatever the amount (configurable).
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws08_in_year_budget_changes
+title: In-year Budget Changes
+module_id: budgeting_fpa
+template_key: WS8
+family: budgeting_fpa_workspaces
+description: 'Trigger: A budget owner''s request (transfer, contingency, revision). Frequency: On demand. Outcome: Approved
+  change and ERP upload file.'
+output: Approved change and ERP upload file
+startable_by:
+- budget_owner
+- fpa_analyst
+- head_fpa
+- cfo
+steps:
+- key: start
+  type: START
+  next: request
+- key: request
+  stage: Change request
+  title: Change request
+  assignee:
+    role: budget_owner
+  due_in_days: 3
+  description: 'Agent support: Pre-fills the budget position.'
+  type: HUMAN_FORM
+  form: &id001
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: funds
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: funds
+  stage: Eligibility and funds check
+  title: Eligibility and funds check
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Ranks the funding sources and checks the rules.'
+  type: HUMAN_FORM
+  form: *id001
+  next: justify
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: justify
+  stage: Justification
+  title: Justification
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: The Planning & Forecasting Agent drafts the justification with the budget position and evidence.'
+  type: HUMAN_FORM
+  form: *id001
+  next: doa
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: doa
+  stage: DoA approval
+  title: G1 · Approve; ERP upload file
+  assignee:
+    role: cfo
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Summarises.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Approve; ERP upload file
+    postgate_review: required
+    agent: workflow_review
+    rework: request
+  routes:
+  - key: approve
+    title: Approve
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: request
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: done
+  type: END

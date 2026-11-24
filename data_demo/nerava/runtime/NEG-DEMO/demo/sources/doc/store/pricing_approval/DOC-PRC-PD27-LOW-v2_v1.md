@@ -1,0 +1,13 @@
+# Pricing approval — deck PD27-LOW v2 (SYNTHETIC DEMO)
+
+Document ID: DOC-PRC-PD27-LOW-v2 · Scenario LOW · Purpose: planning 2027
+
+Approved on 2026-10-16 by persona PER-CFO; effective from 2026-10-15; market as-of 2026-10-09.
+
+| Series | Period | Value | Unit |
+|---|---|---|---|
+| BRENT | 2027 | 65.0 | USD/BBL |
+| FX_EURUSD | 2027 | 1.16 | USD/EUR |
+| FX_GBPUSD | 2027 | 1.36 | USD/GBP |
+| OSP_ALPHA-BLEND | 2027 | 0.5 | USD/BBL |
+| GAS_CONTRACT_ADJ | 2027 | 0.0 | USD/MMBTU |

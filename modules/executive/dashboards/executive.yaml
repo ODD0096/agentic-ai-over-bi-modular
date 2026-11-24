@@ -1,0 +1,158 @@
+# Overview: tiles on the Executive overview module's contract (moved from Azirra's pack, 8 Nov 2026).
+id: executive
+title: Overview
+question: Why did profitability weaken in Eastern Operations despite stable production?
+tiles:
+- id: kpis
+  type: kpis
+  cards:
+  - Operating margin
+  - Margin rate
+  - Revenue
+  metrics:
+  - production_boe
+  - revenue
+  - operating_cost
+  - operating_margin
+  - unplanned_downtime
+  - flaring_intensity
+  - trir
+  # {{metric:<id>}} / {{metric_prev:<id>}}: the metric registry's definition in force, this period and the previous
+  # one, with the dashboard's division filter (spec 1.2); the other cards are this tile's own queries
+  sql: |
+    WITH dt AS (
+      SELECT sum(CASE WHEN d.start_date BETWEEN :cur_start AND :cur_end THEN d.duration_hours END) AS cur,
+             sum(CASE WHEN d.start_date BETWEEN :prev_start AND :prev_end THEN d.duration_hours END) AS prev
+      FROM downtime_event d
+      LEFT JOIN field f ON f.field_id = d.location_id
+      LEFT JOIN facility fa ON fa.facility_id = d.location_id
+      WHERE d.downtime_category = 'unplanned' AND (:division = 'all' OR coalesce(f.division_id, fa.division_id) = :division)),
+    fl AS (
+      SELECT sum(CASE WHEN flare_date BETWEEN :cur_start AND :cur_end THEN flared_mscf END) AS cur,
+             sum(CASE WHEN flare_date BETWEEN :prev_start AND :prev_end THEN flared_mscf END) AS prev
+      FROM flaring_daily x JOIN facility fa USING (facility_id)
+      WHERE (:division = 'all' OR fa.division_id = :division))
+    SELECT 'Production' AS label, {{metric:production_boe}} AS value, {{metric_prev:production_boe}} AS prev, 'boe/d' AS unit, 'number' AS format, 'up' AS better, 'production_boe' AS metric_id, 'oil bbl + gas Mscf / 6, per day' AS how
+    UNION ALL SELECT 'Revenue', {{metric:revenue}}, {{metric_prev:revenue}}, 'USD', 'money', 'up', 'revenue', 'monthly revenue allocation'
+    UNION ALL SELECT 'Operating costs', {{metric:operating_cost}}, {{metric_prev:operating_cost}}, 'USD', 'money', 'down', 'operating_cost', 'all operating cost categories'
+    UNION ALL SELECT 'Operating margin', {{metric:operating_margin}}, {{metric_prev:operating_margin}}, 'USD', 'money', 'up', 'operating_margin', 'revenue − operating costs'
+    UNION ALL SELECT 'Margin rate', {{metric:operating_margin}} / nullif({{metric:revenue}}, 0), {{metric_prev:operating_margin}} / nullif({{metric_prev:revenue}}, 0), '%', 'pct', 'up', 'operating_margin', 'margin ÷ revenue'
+    UNION ALL SELECT 'Unplanned downtime', dt.cur, dt.prev, 'hours', 'number', 'down', 'unplanned_downtime', 'wells and equipment' FROM dt
+    UNION ALL SELECT 'Flaring', fl.cur / 1000, fl.prev / 1000, 'MMscf', 'number1', 'down', 'flaring_intensity', 'routine + non-routine' FROM fl
+    UNION ALL SELECT 'TRIR', {{metric:trir}}, {{metric_prev:trir}}, 'per 1M h', 'number2', 'down', 'trir', 'group-wide, per million hours'
+- id: margin_trend
+  type: line
+  span: 2
+  title: Revenue, operating costs and margin
+  subtitle: Monthly, USD · operating margin = revenue − operating costs
+  format: money
+  order:
+  - Revenue
+  - Operating margin
+  - Operating costs
+  metrics:
+  - revenue
+  - operating_margin
+  sql: |
+    WITH fld AS (SELECT field_id FROM field WHERE (:division = 'all' OR division_id = :division)),
+    r AS (SELECT revenue_month AS m, sum(allocated_revenue_usd) AS v FROM revenue_allocation_monthly
+          WHERE field_id IN (SELECT field_id FROM fld) AND revenue_month BETWEEN :trend_start AND :cur_end GROUP BY 1),
+    c AS (SELECT cost_month AS m, sum(amount_usd) AS v FROM operating_cost_monthly
+          WHERE (:division = 'all' OR division_id = :division) AND cost_month BETWEEN :trend_start AND :cur_end GROUP BY 1)
+    SELECT r.m AS x, 'Revenue' AS series, r.v AS value FROM r
+    UNION ALL SELECT c.m, 'Operating costs', c.v FROM c
+    UNION ALL SELECT r.m, 'Operating margin', r.v - c.v FROM r JOIN c USING (m)
+    ORDER BY 1
+- id: margin_by_division
+  type: bars
+  title: Operating margin by division
+  subtitle: This period against the previous period, USD
+  format: money
+  metrics:
+  - operating_margin
+  sql: |
+    WITH r AS (SELECT f.division_id, sum(CASE WHEN revenue_month BETWEEN :cur_start AND :cur_end THEN allocated_revenue_usd END) AS cur,
+                      sum(CASE WHEN revenue_month BETWEEN :prev_start AND :prev_end THEN allocated_revenue_usd END) AS prev
+               FROM revenue_allocation_monthly a JOIN field f USING (field_id) GROUP BY 1),
+    c AS (SELECT division_id, sum(CASE WHEN cost_month BETWEEN :cur_start AND :cur_end THEN amount_usd END) AS cur,
+                 sum(CASE WHEN cost_month BETWEEN :prev_start AND :prev_end THEN amount_usd END) AS prev
+          FROM operating_cost_monthly GROUP BY 1)
+    SELECT d.division_name AS label, r.cur - c.cur AS value, r.prev - c.prev AS prev,
+           (r.cur - c.cur) / nullif(r.cur, 0) AS rate, (r.prev - c.prev) / nullif(r.prev, 0) AS prev_rate
+    FROM r JOIN c USING (division_id) JOIN division d USING (division_id)
+    WHERE (:division = 'all' OR d.division_id = :division)
+    ORDER BY value
+- id: margin_bridge
+  type: waterfall
+  span: 2
+  title: Operating margin bridge
+  subtitle: Previous period to this period, USD
+  format: money
+  ask: Why did operating margin decline in the Eastern Operations division last quarter?
+  metrics:
+  - operating_margin
+  - revenue
+  sql: |
+    WITH fld AS (SELECT field_id FROM field WHERE (:division = 'all' OR division_id = :division)),
+    r AS (SELECT product,
+                 sum(CASE WHEN revenue_month BETWEEN :cur_start AND :cur_end THEN allocated_revenue_usd ELSE 0 END) AS cur,
+                 sum(CASE WHEN revenue_month BETWEEN :prev_start AND :prev_end THEN allocated_revenue_usd ELSE 0 END) AS prev
+          FROM revenue_allocation_monthly WHERE field_id IN (SELECT field_id FROM fld) GROUP BY 1),
+    c AS (SELECT cost_category,
+                 sum(CASE WHEN cost_month BETWEEN :cur_start AND :cur_end THEN amount_usd ELSE 0 END) AS cur,
+                 sum(CASE WHEN cost_month BETWEEN :prev_start AND :prev_end THEN amount_usd ELSE 0 END) AS prev
+          FROM operating_cost_monthly WHERE (:division = 'all' OR division_id = :division) GROUP BY 1),
+    steps AS (
+      SELECT 0 AS ord, 'Margin, previous period' AS step, (SELECT sum(prev) FROM r) - (SELECT sum(prev) FROM c) AS value, 'start' AS kind
+      UNION ALL SELECT 1, CASE product WHEN 'crude_oil' THEN 'Crude oil revenue' ELSE 'Sales gas revenue' END, cur - prev, 'delta' FROM r
+      UNION ALL SELECT 2, initcap(replace(replace(cost_category, '_and_', ' & '), '_', ' ')), -(cur - prev), 'delta' FROM c
+      UNION ALL SELECT 9, 'Margin, this period', (SELECT sum(cur) FROM r) - (SELECT sum(cur) FROM c), 'end')
+    SELECT step, value, kind FROM steps ORDER BY ord, abs(value) DESC
+- id: field_scorecard
+  type: table
+  title: Field scorecard
+  subtitle: This period, per-day rates · margin = allocated revenue − field costs
+  metrics:
+  - production_oil
+  - revenue
+  - lifting_cost
+  columns:
+  - key: field_name
+    label: Field
+  - key: division_name
+    label: Division
+  - key: oil_bpd
+    label: Oil
+    format: number
+    unit: bbl/d
+  - key: gas_mmscfd
+    label: Gas
+    format: number1
+    unit: MMscf/d
+  - key: revenue
+    label: Revenue
+    format: money
+  - key: field_costs
+    label: Field costs
+    format: money
+  - key: field_margin_rate
+    label: Field margin
+    format: pct
+  - key: lifting_cost_boe
+    label: Lifting cost
+    format: money2
+    unit: per boe
+  sql: |
+    WITH p AS (SELECT field_id, sum(oil_bbl) / (:cur_end - :cur_start + 1) AS oil_bpd, sum(gas_mscf) / 1000 / (:cur_end - :cur_start + 1) AS gas_mmscfd,
+                      sum(oil_bbl + gas_mscf / 6) AS boe
+               FROM production_daily WHERE prod_date BETWEEN :cur_start AND :cur_end GROUP BY 1),
+    r AS (SELECT field_id, sum(allocated_revenue_usd) AS revenue FROM revenue_allocation_monthly WHERE revenue_month BETWEEN :cur_start AND :cur_end GROUP BY 1),
+    c AS (SELECT cost_center_id AS field_id, sum(amount_usd) AS field_costs,
+                 sum(amount_usd) FILTER (WHERE cost_category IN ('lifting_opex', 'chemicals', 'power_fuel', 'maintenance')) AS lifting
+          FROM operating_cost_monthly WHERE cost_month BETWEEN :cur_start AND :cur_end GROUP BY 1)
+    SELECT f.field_name, d.division_name, p.oil_bpd, p.gas_mmscfd, r.revenue, c.field_costs,
+           (r.revenue - c.field_costs) / nullif(r.revenue, 0) AS field_margin_rate, c.lifting / nullif(p.boe, 0) AS lifting_cost_boe
+    FROM field f JOIN division d USING (division_id)
+    LEFT JOIN p USING (field_id) LEFT JOIN r USING (field_id) LEFT JOIN c USING (field_id)
+    WHERE (:division = 'all' OR f.division_id = :division)
+    ORDER BY d.division_name, f.field_name

@@ -1,0 +1,72 @@
+# A material ECL or staging change investigated and decided by named people (spec §14.2). The agent prepares the
+# evidence from the credit-risk dashboard and the bank's documents; it never changes an ECL figure. Platform test
+# case: the remediation itself (a case, a model review) happens outside this process.
+id: ecl_exception_review
+title: ECL exception review
+module_id: credit_risk
+description: Investigate a material ECL or Stage 2/3 movement, decide the remediation route, and have it approved.
+startable_by: [risk_manager, credit_risk_analyst, cfo]
+instance_setup:
+  form: forms/ecl-exception-setup.schema.json
+steps:
+  - key: start
+    type: START
+    next: check_data
+  - key: check_data
+    type: SYSTEM_VALIDATE
+    title: Check the portfolio data is current
+    checks:
+      - {name: data_fresh, params: {max_age_days: 60}}
+      - {name: setup_complete, params: {fields: [portfolio_scope, trigger]}}
+    on_success: baseline
+    on_failure: resolve_data
+  - key: resolve_data
+    type: HUMAN_REVIEW
+    title: Resolve the data exception
+    description: The data check failed. Confirm the snapshot to use or correct the setup, then submit.
+    assignee: {role: financial_controller}
+    form: forms/data-exception.schema.json
+    due_in_days: 2
+    next: check_data
+  - key: baseline
+    type: AGENT_PREPARE
+    title: Gather the baseline evidence
+    agent: work_preparer
+    next: review
+  - key: review
+    type: HUMAN_DECISION
+    title: Decide the remediation route
+    description: Review the evidence and choose how the bank responds to the movement.
+    assignee: {role: risk_manager, exclude: [started_by]}
+    preparation: {agent: work_preparer, trigger: on_ready}
+    due_in_days: 3
+    priority: 2
+    gates:
+      - {name: evidence_complete, params: {min_verified: 1}}
+      - {name: no_contradicted_evidence}
+    routes:
+      - {key: remediate, title: Open a remediation case, next: approve}
+      - {key: more_analysis, title: Ask for more analysis first, next: analysis}
+      - {key: no_action, title: Accept the movement without action, next: approve}
+  - key: analysis
+    type: HUMAN_FORM
+    title: Add the requested analysis
+    assignee: {role: credit_risk_analyst}
+    form: forms/analysis-note.schema.json
+    due_in_days: 3
+    next: review
+  - key: approve
+    type: HUMAN_APPROVAL
+    title: Approve the remediation route
+    description: The CFO approves the route the risk manager chose, or sends it back.
+    assignee: {role: cfo, exclude: [deciders, started_by]}
+    preparation: {agent: work_preparer, trigger: on_ready}
+    due_in_days: 2
+    priority: 1
+    gates:
+      - {name: no_contradicted_evidence}
+    routes:
+      - {key: approve, title: Approve, next: done}
+      - {key: send_back, title: Send back to the risk manager, next: review}
+  - key: done
+    type: END

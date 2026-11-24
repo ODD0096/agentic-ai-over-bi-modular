@@ -1,0 +1,369 @@
+# The Budgeting & FP&A module's registered metrics (spec 1.2): each one defined once, over this module's data contract
+# (data/contract.yaml), so Qarnet, Cedarline and every organisation that binds the module get the same definition. The
+# metric registry (auto_ontology/server/metrics/) compiles them through the organisation's binding; the chat's
+# definitions and vocabulary, the dashboards and the verification gate read them from there. A change goes through
+# Admin → Data → Metrics (proposed, approved, versioned), never by editing a figure here.
+#
+# The P&L lines follow the engine's own subtotals (engine/statements.py: gross_profit = revenue + cogs; ebitda =
+# gross_profit + personnel + other_opex; ebit = ebitda + depreciation; net_profit = ebit + interest + tax), over the
+# contract's sign convention: a P&L amount is its effect on profit, income positive and expense negative. A cost
+# metric is shown as a positive amount (-sum(amount)). Amounts are in the entity's functional currency (the row's
+# `currency`): an organisation with entities in more than one currency is not summed across them.
+#
+# Not registered, on purpose: CAPEX and operating cash flow are not stored as facts in the contract (CAPEX is only
+# implicit in the PPE movement plus depreciation; cash flow is derived by the engine), and a definition here may read
+# one period of one entity only. They stay engine derivations until the contract carries them (Phase 0 matrix,
+# docs/data/PHASE0_REUSE_MATRIX.md).
+metrics:
+  revenue:
+    name: Revenue
+    synonyms: [sales, turnover, top line, income, omzet, opbrengst, opbrengsten, revenus, chiffre d'affaires,
+               الإيرادات, إيرادات, المبيعات]
+    description: Posted revenue per month from the general ledger (the P&L accounts on the revenue line).
+    entity: pl_actual
+    expression: sum(amount)
+    where: line = 'revenue'
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      segment: {column: segment, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+      cost_center: {column: cc_name, via: {entity: cost_center, key: cost_center_id}}
+    source: >-
+      The general ledger's P&L postings (journal lines) on the accounts whose planning line is revenue, read through
+      the binding's pl_actual; income is positive.
+  cost_of_sales:
+    name: Cost of sales
+    synonyms: [cogs, cost of goods sold, direct costs, kostprijs omzet, inkoopwaarde, coût des ventes, تكلفة المبيعات]
+    description: Posted cost of sales per month, shown as a positive cost.
+    entity: pl_actual
+    expression: -sum(amount)
+    where: line = 'cogs'
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: false
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+      cost_center: {column: cc_name, via: {entity: cost_center, key: cost_center_id}}
+    source: The general ledger's P&L postings on the cogs line, sign reversed so a cost reads positive.
+  gross_profit:
+    name: Gross profit
+    synonyms: [gross margin amount, brutowinst, brutomarge, marge brute, إجمالي الربح]
+    description: Revenue less cost of sales per month.
+    entity: pl_actual
+    expression: sum(amount)
+    where: line IN ('revenue', 'cogs')
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+    source: The engine's gross_profit (revenue + cogs) over the general ledger's P&L postings.
+  personnel_cost:
+    name: Personnel cost
+    synonyms: [staff cost, payroll cost, people cost, personeelskosten, loonkosten, frais de personnel,
+               تكاليف الموظفين]
+    description: Posted personnel cost per month, shown as a positive cost.
+    entity: pl_actual
+    expression: -sum(amount)
+    where: line = 'personnel'
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: false
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+      cost_center: {column: cc_name, via: {entity: cost_center, key: cost_center_id}}
+    source: The general ledger's P&L postings on the personnel line, sign reversed so a cost reads positive.
+  opex:
+    name: Operating expenses
+    synonyms: [opex, operating costs, operating expenses, overheads, bedrijfskosten, operationele kosten,
+               charges d'exploitation, المصاريف التشغيلية, التكاليف التشغيلية]
+    description: Personnel cost plus other operating expenses per month, shown as a positive cost (excludes cost of
+      sales, depreciation, interest and tax).
+    entity: pl_actual
+    expression: -sum(amount)
+    where: line IN ('personnel', 'other_opex')
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: false
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+      cost_center: {column: cc_name, via: {entity: cost_center, key: cost_center_id}}
+    source: The general ledger's P&L postings on the personnel and other_opex lines, sign reversed.
+  ebitda:
+    name: EBITDA
+    synonyms: [ebitda, operating result before depreciation, bedrijfsresultaat voor afschrijvingen,
+               excédent brut d'exploitation, الأرباح قبل الفوائد والضرائب والإهلاك]
+    description: Earnings before interest, tax, depreciation and amortisation per month — revenue less cost of sales,
+      personnel cost and other operating expenses.
+    entity: pl_actual
+    expression: sum(amount)
+    where: line IN ('revenue', 'cogs', 'personnel', 'other_opex')
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      segment: {column: segment, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+    source: The engine's ebitda (gross_profit + personnel + other_opex) over the general ledger's P&L postings.
+    decided: >-
+      The FP&A targets are set on this EBITDA (fpa_target line 'ebitda'); it is the engine's definition, registered
+      so the chat, the dashboards and the targets use one figure.
+  ebitda_margin:
+    name: EBITDA margin
+    synonyms: [ebitda margin, ebitda %, ebitda-marge, marge d'ebitda, هامش الأرباح قبل الفوائد والضرائب والإهلاك]
+    description: EBITDA as a share of revenue.
+    formula: ebitda / nullif(revenue, 0)
+    unit: ratio
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {}
+      segment: {}
+      business_unit: {}
+    source: The engine's ebitda_margin_pct (ebitda / revenue).
+  depreciation:
+    name: Depreciation
+    synonyms: [depreciation, amortisation, d&a, afschrijvingen, amortissements, الإهلاك]
+    description: Posted depreciation per month, shown as a positive cost.
+    entity: pl_actual
+    expression: -sum(amount)
+    where: line = 'depreciation'
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: false
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+    source: The general ledger's P&L postings on the depreciation line, sign reversed.
+  ebit:
+    name: EBIT
+    synonyms: [ebit, operating profit, operating income, bedrijfsresultaat, resultat d'exploitation, الربح التشغيلي]
+    description: EBITDA less depreciation per month.
+    entity: pl_actual
+    expression: sum(amount)
+    where: line IN ('revenue', 'cogs', 'personnel', 'other_opex', 'depreciation')
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+    source: The engine's ebit (ebitda + depreciation) over the general ledger's P&L postings.
+  net_profit:
+    name: Net profit
+    synonyms: [net income, net result, profit after tax, bottom line, nettowinst, nettoresultaat, résultat net,
+               صافي الربح]
+    description: The result after interest and tax per month (every P&L line).
+    entity: pl_actual
+    expression: sum(amount)
+    time_column: period_start
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+    source: The engine's net_profit (ebit + interest + tax), i.e. every P&L posting.
+  cash:
+    name: Cash
+    synonyms: [cash, cash balance, cash and equivalents, liquide middelen, kaspositie, trésorerie, النقد]
+    description: Cash on the balance sheet at the month end.
+    entity: bs_balance
+    expression: sum(balance)
+    where: line = 'cash'
+    time_column: period_start
+    time_basis: snapshot
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+    source: The month-end balance snapshot of the accounts on the cash line (positive on the normal side).
+  net_debt:
+    name: Net debt
+    synonyms: [net debt, net borrowings, netto schuld, nettoschuld, dette nette, صافي الدين]
+    description: Term debt plus drawn facilities less cash, at the month end.
+    entity: bs_balance
+    expression: sum(balance) FILTER (WHERE line IN ('debt', 'facility')) - coalesce(sum(balance) FILTER (WHERE line = 'cash'), 0)
+    time_column: period_start
+    time_basis: snapshot
+    period_dates: month_start
+    unit: currency
+    currency_column: currency
+    grain: month
+    higher_is_better: false
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+    source: The month-end balance snapshot of the debt, facility and cash lines (each positive on its normal side).
+  headcount:
+    name: Headcount (FTE)
+    synonyms: [headcount, fte, employees, staff, personeel, medewerkers, effectifs, عدد الموظفين]
+    description: Full-time equivalents at the month end.
+    entity: headcount_monthly
+    expression: sum(closing_fte)
+    time_column: period_start
+    time_basis: snapshot
+    period_dates: month_start
+    unit: quantity
+    grain: month
+    higher_is_better: true
+    dimensions:
+      legal_entity: {column: entity_name, via: {entity: legal_entity, key: entity_id}}
+      business_unit: {column: bu_name, via: {entity: business_unit, key: bu_id}}
+      department: {column: department}
+    source: The aggregated HR headcount's closing FTE per month (no individual records).
+
+  # ---- the cockpit part (data/contract.cockpit.yaml; moved from modules/fpa_cockpit/metrics.yaml on 20 Nov 2026):
+  # amounts in the contract's USD millions (unit_label "USD m"); a cost is shown positive as -sum(pl_amount_usd_m)
+  operating_cost:
+    part: cockpit
+    name: Operating cost
+    synonyms: [opex, operating expenses, lifting cost base, bedrijfskosten]
+    description: Posted operating cost per month from the general ledger, shown as a positive cost.
+    entity: gl_line
+    expression: -sum(pl_amount_usd_m)
+    where: pl_line = 'Operating cost'
+    time_column: fiscal_period
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    unit_label: USD m
+    grain: month
+    higher_is_better: false
+    dimensions:
+      cost_centre: {column: cost_centre_name, via: {entity: cost_centre, key: cost_centre_id}}
+    source: The general ledger's lines on the Operating cost P&L line (gl_line), sign reversed so a cost reads positive.
+    status: draft
+  g_and_a:
+    part: cockpit
+    name: G&A
+    synonyms: [general and administrative, overheads, sg&a, algemene kosten]
+    description: Posted general and administrative cost per month, shown as a positive cost.
+    entity: gl_line
+    expression: -sum(pl_amount_usd_m)
+    where: pl_line = 'G&A'
+    time_column: fiscal_period
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    unit_label: USD m
+    grain: month
+    higher_is_better: false
+    dimensions:
+      cost_centre: {column: cost_centre_name, via: {entity: cost_centre, key: cost_centre_id}}
+    source: The general ledger's lines on the G&A P&L line (gl_line), sign reversed so a cost reads positive.
+    status: draft
+  capex:
+    part: cockpit
+    name: Capex
+    synonyms: [capital expenditure, investments, investeringen]
+    description: Actual capital expenditure per month.
+    entity: capex_monthly
+    expression: sum(actual_usd_m)
+    time_column: fiscal_period
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    unit_label: USD m
+    grain: month
+    dimensions:
+      legal_entity: {column: entity_short_name, via: {entity: legal_entity, key: entity_id}}
+    source: The capital expenditure actuals by entity and month (capex_monthly).
+    status: draft
+  payroll:
+    part: cockpit
+    name: Payroll
+    synonyms: [personnel cost, salaries, loonkosten]
+    description: Payroll cost per month across the cost centres.
+    entity: headcount
+    expression: sum(payroll_usd_m)
+    time_column: headcount_month
+    time_basis: flow
+    period_dates: month_start
+    unit: currency
+    currency: USD
+    unit_label: USD m
+    grain: month
+    higher_is_better: false
+    dimensions:
+      cost_centre: {column: cost_centre_name, via: {entity: cost_centre, key: cost_centre_id}}
+    source: Payroll by cost centre and month (headcount).
+    status: draft
+  fte:
+    part: cockpit
+    name: Headcount (FTE)
+    synonyms: [headcount, fte, full-time equivalents, personeel]
+    description: Full-time equivalents at the last month of the period, across the cost centres.
+    entity: headcount
+    expression: sum(fte)
+    time_column: headcount_month
+    time_basis: snapshot
+    period_dates: month_start
+    unit: count
+    unit_label: FTE
+    grain: month
+    dimensions:
+      cost_centre: {column: cost_centre_name, via: {entity: cost_centre, key: cost_centre_id}}
+    source: Full-time equivalents by cost centre and month (headcount), the latest month of the period.
+    status: draft
+  brent_price:
+    part: cockpit
+    name: Brent price
+    synonyms: [brent, oil price, olieprijs]
+    description: The month's Brent average.
+    entity: market_price
+    expression: avg(brent_usd_bbl)
+    time_column: price_month
+    time_basis: flow
+    period_dates: month_start
+    unit: quantity
+    unit_label: USD/bbl
+    grain: month
+    source: Monthly benchmark prices (market_price).
+    status: draft

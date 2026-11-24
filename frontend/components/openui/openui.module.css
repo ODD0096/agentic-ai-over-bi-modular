@@ -1,0 +1,756 @@
+/* OpenUI pages in the ECL Narrator house style. */
+.frame {
+	position: relative;
+	margin: 0;
+	color: var(--ff-fg);
+	font-family: var(--font-ff), 'Inter Tight', sans-serif;
+}
+.marker {
+	position: absolute;
+	top: 2px;
+	right: 0;
+	font-size: 0.68rem;
+	font-weight: 700;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: var(--ff-accent);
+	color: var(--ff-lime);
+	letter-spacing: 0.02em;
+}
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.pageTitle {
+	margin: 0 90px 0 0;
+	font-size: 1.15rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+.grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: stretch;
+}
+.grid > * {
+	flex: 1 1 340px;
+	min-width: 0;
+}
+.grid > .wide {
+	flex-basis: 100%;
+}
+.compact {
+	max-width: 760px;
+}
+.compact .page {
+	gap: 8px;
+}
+.compact .pageTitle {
+	font-size: 1rem;
+}
+.compact .grid > * {
+	flex-basis: 100%;
+}
+.compact .card {
+	padding: 14px 16px;
+}
+.compact .kpiVal {
+	font-size: 1.4rem;
+}
+.compact .vbars {
+	height: 180px;
+}
+.compact .donut {
+	width: 130px;
+	height: 130px;
+}
+.wide {
+	flex-basis: 100%;
+}
+.card {
+	background: var(--ff-surface);
+	border-radius: 20px;
+	padding: 16px 18px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	border: 1px solid var(--ff-border);
+}
+.cardTitle {
+	margin: 0;
+	font-size: 0.98rem;
+	font-weight: 500;
+}
+.missing {
+	margin: 0;
+	font-size: 0.8rem;
+	color: var(--ff-fg-muted);
+}
+.note {
+	margin: 0;
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted);
+}
+.noteBox {
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--ff-fg-2);
+	background: var(--ff-accent-soft);
+	border-radius: 14px;
+	padding: 10px 14px;
+}
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted);
+}
+.legend i {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	margin-right: 5px;
+}
+
+/* kpis */
+.kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+	border-top: 1px solid var(--ff-border);
+	border-bottom: 1px solid var(--ff-border);
+	overflow: hidden;
+}
+.kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 16px;
+	border-left: 1px solid var(--ff-border);
+	margin-left: -1px;
+	min-width: 0;
+}
+.kpiLabel {
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+.kpiVal {
+	font-size: 1.7rem;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+/* horizontal bars */
+.hbars {
+	display: grid;
+	gap: 7px;
+}
+.hrow {
+	display: grid;
+	grid-template-columns: minmax(90px, 34%) minmax(0, 1fr);
+	gap: 10px;
+	align-items: center;
+}
+.hlabel {
+	font-size: 0.8rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.hstack {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+.hline {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+.hbar {
+	height: 16px;
+	border-radius: 5px;
+	min-width: 3px;
+}
+.hval,
+.vval {
+	font-size: 0.7rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* vertical bars */
+.vbars {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 8px;
+	height: 220px;
+}
+.vcol {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	gap: 4px;
+}
+.vtrack {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 3px;
+}
+.vbarWrap {
+	height: 100%;
+	flex: 1;
+	max-width: 34px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 3px;
+}
+.vbar {
+	width: 100%;
+	border-radius: 8px;
+}
+.vlabel {
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+	text-align: center;
+	line-height: 1.15;
+}
+
+/* line */
+.svg {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+.tick {
+	font-size: 11px;
+	fill: var(--ff-fg-muted);
+}
+.endLabel {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* donut */
+.donutWrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px;
+}
+.donut {
+	width: 150px;
+	height: 150px;
+	flex: none;
+}
+.donutTotal {
+	font-size: 20px;
+	font-weight: 500;
+	fill: var(--ff-fg);
+}
+.donutCaption {
+	font-size: 11px;
+	fill: var(--ff-fg-muted);
+	letter-spacing: 0.02em;
+}
+.donutList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 6px;
+	font-size: 0.82rem;
+	min-width: 0;
+}
+.donutList li {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: 8px;
+	align-items: center;
+	white-space: nowrap;
+}
+.donutList i {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+}
+.donutList b {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* table */
+.tableWrap {
+	overflow-x: auto;
+	max-height: 360px;
+	overflow-y: auto;
+}
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.82rem;
+	font-variant-numeric: tabular-nums;
+}
+.table th {
+	position: sticky;
+	top: 0;
+	background: var(--ff-surface);
+	text-align: left;
+	font-weight: 600;
+	font-size: 0.72rem;
+	color: var(--ff-fg-muted);
+	padding: 6px 10px;
+	border-bottom: 1px solid var(--ff-border);
+	white-space: nowrap;
+}
+.table td {
+	padding: 7px 10px;
+	border-bottom: 1px solid var(--ff-border);
+	white-space: nowrap;
+}
+.table .num {
+	text-align: right;
+}
+.kpiHow {
+	font-size: 0.66rem;
+	color: var(--ff-fg-muted);
+}
+
+/* ---- v2: live pages, tabs, filters, drill, streaming ---- */
+.cardHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+.drillHint {
+	font-size: 0.66rem;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+	white-space: nowrap;
+}
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.sectionTitle {
+	margin: 4px 0 0;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--ff-fg-muted);
+}
+.tabs {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.tabBar {
+	display: inline-flex;
+	align-self: flex-start;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 999px;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-border);
+}
+.tab,
+.tabOn {
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 999px;
+	padding: 6px 14px;
+	cursor: pointer;
+	background: transparent;
+	color: var(--ff-fg-muted);
+}
+.tabOn {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+}
+.tabBody {
+	animation: fadeUp 0.3s ease both;
+}
+.filterBar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.filter {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.78rem;
+	color: var(--ff-fg-muted);
+}
+.select {
+	font: inherit;
+	font-size: 0.84rem;
+	color: var(--ff-fg);
+	border: 1px solid var(--ff-border);
+	border-radius: 999px;
+	padding: 6px 12px;
+	background: var(--ff-input);
+}
+.kpiSkel {
+	display: inline-block;
+	width: 90px;
+	height: 1.4rem;
+	border-radius: 8px;
+	background: var(--ff-accent-soft);
+	animation: pulse 1s ease-in-out infinite alternate;
+}
+.deltaGood,
+.deltaBad,
+.deltaFlat {
+	font-size: 0.74rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.deltaGood {
+	color: var(--ff-ok-text);
+}
+.deltaBad {
+	color: var(--ff-bad-text);
+}
+.deltaFlat {
+	color: var(--ff-fg);
+}
+.loadingBlock {
+	height: 140px;
+	border-radius: 14px;
+	background: linear-gradient(
+		90deg,
+		var(--ff-accent-soft) 25%,
+		var(--ff-accent-soft) 50%,
+		var(--ff-accent-soft) 75%
+	);
+	background-size: 200% 100%;
+	animation: shimmer 1.2s infinite;
+}
+.queryLoader {
+	font-size: 0.75rem;
+	color: var(--ff-accent-text);
+}
+button.hrow,
+button.vcol {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 2px 4px;
+	margin: 0 -4px;
+	border-radius: 8px;
+	text-align: left;
+}
+button.hrow:not(:disabled),
+button.vcol:not(:disabled) {
+	cursor: pointer;
+}
+button.hrow:not(:disabled):hover,
+button.vcol:not(:disabled):hover {
+	background: var(--ff-accent-soft);
+}
+.hbar,
+.vbar {
+	animation: grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	transform-origin: left center;
+}
+.vbar {
+	transform-origin: center bottom;
+	animation-name: growUp;
+}
+.linePath {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	animation: draw 0.9s ease forwards;
+}
+.slice {
+	cursor: pointer;
+	transition: opacity 0.15s;
+}
+.slice:hover {
+	opacity: 0.8;
+}
+.donutList button {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: 8px;
+	align-items: center;
+	width: 100%;
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 1px 4px;
+	border-radius: 6px;
+	text-align: left;
+}
+.donutList button:not(:disabled) {
+	cursor: pointer;
+}
+.donutList button:not(:disabled):hover {
+	background: var(--ff-accent-soft);
+}
+.clickRow {
+	cursor: pointer;
+}
+.clickRow:hover td {
+	background: var(--ff-accent-soft);
+}
+.callout {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 12px 16px;
+	border-radius: 16px;
+	font-size: 0.88rem;
+}
+.callout b {
+	font-weight: 600;
+}
+.tone_info {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+}
+.tone_warning {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.tone_critical {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.tone_critical b {
+	color: var(--ff-lime);
+}
+.card,
+.kpis,
+.callout,
+.filterBar {
+	animation: fadeUp 0.35s ease both;
+}
+.liveDot {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--ff-lime);
+	animation: pulse 0.7s ease-in-out infinite alternate;
+}
+.streaming .card {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--ff-accent) 12%, transparent);
+}
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+@keyframes grow {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes growUp {
+	from {
+		transform: scaleY(0);
+	}
+}
+@keyframes draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes pulse {
+	to {
+		opacity: 0.4;
+	}
+}
+@keyframes shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.kpis,
+	.callout,
+	.filterBar,
+	.tabBody,
+	.hbar,
+	.vbar,
+	.linePath,
+	.loadingBlock,
+	.kpiSkel,
+	.liveDot {
+		animation: none;
+	}
+	.linePath {
+		stroke-dashoffset: 0;
+	}
+}
+
+.kpiText {
+	font-size: 1.25rem;
+	letter-spacing: -0.01em;
+}
+.svgBox {
+	width: 100%;
+	min-width: 0;
+	overflow: hidden;
+}
+.svgBox .svg {
+	width: 100%;
+	height: auto;
+}
+
+/* ---- a custom dashboard tab: the same look as the ECL overview (eclRisk.module.css) ---- */
+.dash .marker,
+.dash .pageTitle,
+.dash .filterBar {
+	display: none; /* the dashboard page shows the title and its own filters, which drive the queries */
+}
+.dash .page {
+	gap: 12px;
+}
+.dash .grid > * {
+	flex: 1 1 360px;
+}
+.dash .grid > .wide {
+	flex-basis: 100%;
+}
+.dash .card {
+	background: var(--ff-surface-2);
+	border: 1px solid transparent;
+	border-radius: 22px;
+	padding: 14px 18px;
+	gap: 8px;
+	transition:
+		border-color 0.15s,
+		box-shadow 0.15s;
+}
+.dash .card:hover {
+	border-color: color-mix(in srgb, var(--ff-accent) 35%, transparent);
+	box-shadow: 0 10px 30px color-mix(in srgb, var(--ff-accent) 8%, transparent);
+}
+.dash .cardHead {
+	align-items: flex-start;
+}
+.dash .cardTitle {
+	font-size: 1.05rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+.dash .drillHint {
+	font-size: 0.72rem;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--ff-surface);
+	color: var(--ff-accent-text);
+}
+.dash .kpis {
+	background: var(--ff-surface);
+}
+.dash .kpiVal {
+	font-size: 2rem;
+	font-weight: 400;
+}
+.dash .section {
+	gap: 10px;
+}
+.dash .sectionTitle {
+	margin: 8px 0 0;
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+/* bars as on the overview: a fixed label column, slim bars with their value beside */
+.dash .hbars {
+	gap: 6px;
+}
+.dash .hrow {
+	grid-template-columns: minmax(96px, 150px) minmax(0, 1fr);
+	gap: 12px;
+}
+.dash .hlabel {
+	font-size: 0.82rem;
+}
+.dash .hstack {
+	gap: 2px;
+}
+.dash .hbar {
+	height: 14px;
+	border-radius: 4px;
+}
+.dash .hline + .hline .hbar {
+	height: 8px; /* the comparison series sits under the main one, thinner */
+}
+.dash .hval {
+	font-size: 0.72rem;
+}
+.dash .tabBar {
+	background: transparent;
+	border: 0;
+	padding: 0;
+	gap: 4px;
+}
+.dash .tab {
+	color: var(--ff-fg-2);
+}
+.dash .tab:hover {
+	background: var(--ff-hover-bg);
+}
+.dash .tabOn {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+.dash .callout {
+	border-radius: 22px;
+	padding: 14px 18px;
+	font-size: 0.86rem;
+	gap: 4px;
+}
+.dash .callout b {
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+.dash .tone_warning {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+}
+.dash .tone_info {
+	background: var(--ff-surface-2);
+	color: var(--ff-fg);
+}
+/* a note sits beside its chart, as a narrow card, not across the page */
+.dash .grid > .callout {
+	flex: 1 1 260px;
+	max-width: 420px;
+}
+/* bar rows as tight as on the overview */
+.dash .hline {
+	line-height: 1;
+}
+.dash .hval {
+	line-height: 1;
+}
+.dash .hstack {
+	gap: 3px;
+}

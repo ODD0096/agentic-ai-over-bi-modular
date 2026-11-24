@@ -1,0 +1,551 @@
+{
+ "input": "fixtures/q05.pcm",
+ "events": [
+  {
+   "t": 0.14834691700525582,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.1488,
+   "type": "session.created"
+  },
+  {
+   "t": 0.1494,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.5878,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad"
+  },
+  {
+   "t": 2.8902,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand."
+  },
+  {
+   "t": 3.3048,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand price case of 66."
+  },
+  {
+   "t": 3.3056,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "delta": 15
+  },
+  {
+   "t": 3.3781,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand price case of $67."
+  },
+  {
+   "t": 3.3781,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "delta": 17
+  },
+  {
+   "t": 3.7338,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand price case of $67 per"
+  },
+  {
+   "t": 3.7339,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "delta": 3
+  },
+  {
+   "t": 4.2515,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand price case of $67 per barrel with the"
+  },
+  {
+   "t": 4.2516,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "delta": 4
+  },
+  {
+   "t": 4.7706,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand price case of $67 per barrel with the base."
+  },
+  {
+   "t": 4.7708,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "delta": 16
+  },
+  {
+   "t": 5.2715,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand price case of $67 per barrel with the base case."
+  },
+  {
+   "t": 5.2717,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "delta": 4
+  },
+  {
+   "t": 5.385663708002539,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 21.1002,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad"
+  },
+  {
+   "t": 21.1007,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad"
+  },
+  {
+   "t": 21.101,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 21.1012,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_a8b81aae5302486081c32ab6606da0ad",
+   "transcript": "Compare the low brand price case of $67 per barrel with the base case."
+  },
+  {
+   "t": 21.1013,
+   "type": "response.created"
+  },
+  {
+   "t": 21.1014,
+   "type": "response.output_item.added",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22"
+  },
+  {
+   "t": 21.1017,
+   "type": "response.content_part.added",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22"
+  },
+  {
+   "t": 21.1018,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 155
+  },
+  {
+   "t": 23.5584,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.5733,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.5865,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.6073,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.617,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.6319,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.6452,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.6569,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.6745,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.6827,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.7045,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.7313,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.742,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.7473,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.7593,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.7731,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.7858,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.8079,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.8168,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.8275,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.8411,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.857,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.8694,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.8825,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.8923,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9107,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9186,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9314,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9424,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9556,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9663,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9793,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 23.9906,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.0025,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.0144,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.0272,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.0383,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.05,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.0623,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.0745,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.0856,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.097,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.1097,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.1227,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.1413,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.1614,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.1702,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.1833,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.1955,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.2137,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.2338,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 8192
+  },
+  {
+   "t": 24.2419,
+   "type": "response.output_audio.delta",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "delta": 6828
+  },
+  {
+   "t": 24.2494,
+   "type": "response.output_audio.done",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22"
+  },
+  {
+   "t": 24.2495,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22",
+   "transcript": "The low brand price case of $67 per barrel represents a significant reduction compared to the base case, reflecting a much more optimistic market scenario."
+  },
+  {
+   "t": 24.2497,
+   "type": "response.content_part.done",
+   "item_id": "item_6c0dde3f25c2435cb5550570e96f5c1b",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22"
+  },
+  {
+   "t": 24.2499,
+   "type": "response.output_item.done",
+   "response_id": "resp_1e17be194b804b9c893b9b751d119e22"
+  },
+  {
+   "t": 24.25,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 9.95,
+ "summary": {
+  "partial_after_speech_begin_ms": 2742,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 15716,
+  "final_after_vad_stop_ms": 1,
+  "vad_stop_after_speech_end_ms": 15715,
+  "first_audio_after_final_ms": 2457,
+  "user_final_text": "Compare the low brand price case of $67 per barrel with the base case.",
+  "assistant_spoken_text": "The low brand price case of $67 per barrel represents a significant reduction compared to the base case, reflecting a much more optimistic market scenario.",
+  "audio_out_seconds": 9.95
+ }
+}

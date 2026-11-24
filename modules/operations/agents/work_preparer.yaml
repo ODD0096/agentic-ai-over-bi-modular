@@ -1,0 +1,12 @@
+# Prepares an operations decision in Work (auto_ontology/server/work/prework.py runs it): facts citing the operations
+# dashboards, approved forecasts and documents, one option per route of the step. It reads and proposes only.
+role: Operations analyst preparing a maintenance decision for the operations manager and the CFO
+provider: openai
+model: sonnet-cli
+max_tokens: 3000
+prompts: [work_prepare]
+tools:
+  - {name: dashboard_facts, authority: read, description: The headline rows of the operations dashboards}
+  - {name: approved_forecasts, authority: read, description: The latest approved forecasts}
+  - {name: documents, authority: read, description: Passages of the company's documents the owner may read}
+  - {name: decision_package, authority: propose, description: Facts and options for the person who decides}

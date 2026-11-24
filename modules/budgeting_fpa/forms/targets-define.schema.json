@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "title": "Submitted target revision",
+  "required": [
+    "submitted"
+  ],
+  "properties": {
+    "submitted": {
+      "type": "boolean",
+      "title": "The exact target revision is submitted to G1 from the target package"
+    },
+    "note": {
+      "type": "string",
+      "title": "Note for the Head of FP&A",
+      "format": "textarea",
+      "maxLength": 2000
+    }
+  },
+  "x-order": [
+    "submitted",
+    "note"
+  ]
+}

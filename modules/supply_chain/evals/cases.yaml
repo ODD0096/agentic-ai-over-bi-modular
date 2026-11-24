@@ -1,0 +1,14 @@
+# Eval cases for the Supply chain module, run per organisation:
+#   python -m modules._platform.evals.run supply_chain --tenant demo_mena_energy_001
+# figure: a dashboard figure against an independent query on the contract; analysis: grounded and judged (rubric.yaml)
+cases:
+- id: cargoes
+  kind: figure
+  dashboard: supply-chain
+  tile: kpis
+  label: Cargoes lifted
+  expected_sql: SELECT count(*) FROM cargo g JOIN facility fa ON fa.facility_id = g.terminal_id WHERE g.loaded_date BETWEEN :cur_start AND :cur_end
+- id: kpis-analysis
+  kind: analysis
+  dashboard: supply-chain
+  tile: kpis

@@ -1,0 +1,17 @@
+{
+  "delivered_at": "2025-12-04T09:00:00Z",
+  "files": {
+    "cash_calls.csv": "5b4217857f8daf1797e683a06fc4b9c8cc8a49798219482e045ab3dac168a144",
+    "disputes.csv": "bfed9ab99bce93018a568a471a84b17857b62760967e304497d1d2695b7deb4a",
+    "jib.xlsx": "aeca449cea54a83b3a971ed9532d6fa63de8ba2db73cc2d44d6b5f334bebfeba",
+    "jv_master.csv": "fd27c3e130031ac2f0cd124c8313d7e14434b82f9db30f3be5096944c3497210",
+    "partner_invoice.csv": "b334b9bf859aca7436bb01ad2cac308ea6dd8368eb1a6b51e0294f279763b86c",
+    "production_allocation.csv": "9d54e574d6eef9f9637e69f6cb24b40352ed158f647eaa9fa2e4c598155da582",
+    "wi_schedule.csv": "f01e80dd759d5c64d313045b42e47ee04494f3332c8224ecd37f768b190056cb"
+  },
+  "jv_code": "UJV-BRAVO",
+  "label": "SYNTHETIC DEMO",
+  "package_id": "OPR-U-2025-11-v1",
+  "period": "2025-11",
+  "version": 1
+}

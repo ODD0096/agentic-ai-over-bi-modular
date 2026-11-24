@@ -1,0 +1,293 @@
+# Data contract for SRC-COMM (NEG-DEMO, synthetic). Grain, keys, dedup, nulls, measures with currency/unit, effective dates.
+source_id: SRC-COMM
+schema_version: '1'
+owner_persona: PER-BU-HEAD
+format: sqlite
+refresh: daily
+freshness_sla_hours: 54
+label: SYNTHETIC DEMO
+notes: Commercial and refinery system. Product codes CRD/GAS/NGL/MOGAS/GASOIL/JET/FO/NAP.
+tables:
+  counterparties:
+    grain: one counterparty
+    primary_key: &id001
+    - cp_code
+    dedup: latest changed_at per primary key wins
+    columns:
+      cp_code:
+        type: TEXT
+      name:
+        type: TEXT
+      kind:
+        type: TEXT
+      country:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id001
+  contracts:
+    grain: one contract
+    primary_key: &id002
+    - contract_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      contract_no:
+        type: TEXT
+      kind:
+        type: TEXT
+      cp_code:
+        type: TEXT
+      seller_code:
+        type: TEXT
+      product_code:
+        type: TEXT
+      pricing_basis:
+        type: TEXT
+      premium:
+        type: REAL
+      currency:
+        type: TEXT
+      start_date:
+        type: TEXT
+      end_date:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id002
+    effective_date: start_date..end_date
+  liftings:
+    grain: one lifting/cargo (B/L)
+    primary_key: &id003
+    - lifting_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      lifting_no:
+        type: TEXT
+      terminal_code:
+        type: TEXT
+      product_code:
+        type: TEXT
+      bl_date:
+        type: TEXT
+      bl_qty:
+        type: INTEGER
+      outturn_qty:
+        type: INTEGER
+      unit:
+        type: TEXT
+      cp_code:
+        type: TEXT
+      contract_no:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id003
+    measures:
+      bl_qty:
+        unit_column: unit
+      outturn_qty:
+        unit_column: unit
+    effective_date: bl_date
+  sales_invoices:
+    grain: one sales invoice (crude, gas, NGL, tariff, tolling, products)
+    primary_key: &id004
+    - invoice_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      invoice_no:
+        type: TEXT
+      kind:
+        type: TEXT
+      lifting_no:
+        type: TEXT
+      contract_no:
+        type: TEXT
+      cp_code:
+        type: TEXT
+      seller_code:
+        type: TEXT
+      terminal_code:
+        type: TEXT
+      product_code:
+        type: TEXT
+      invoice_date:
+        type: TEXT
+      qty:
+        type: INTEGER
+      unit:
+        type: TEXT
+      benchmark_price:
+        type: REAL
+      osp_diff:
+        type: REAL
+      premium:
+        type: REAL
+      unit_price:
+        type: REAL
+      currency:
+        type: TEXT
+      amount:
+        type: REAL
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id004
+    measures:
+      amount:
+        currency_column: currency
+      qty:
+        unit_column: unit
+    effective_date: invoice_date
+  crude_receipts:
+    grain: one refinery crude receipt
+    primary_key: &id005
+    - receipt_no
+    dedup: latest changed_at per primary key wins
+    columns:
+      receipt_no:
+        type: TEXT
+      receipt_date:
+        type: TEXT
+      qty:
+        type: INTEGER
+      unit:
+        type: TEXT
+      source:
+        type: TEXT
+      cp_code:
+        type: TEXT
+      bl_date:
+        type: TEXT
+      unit_price:
+        type: REAL
+      amount:
+        type: REAL
+      invoice_ref:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id005
+    measures:
+      amount:
+        currency: USD
+      qty:
+        unit_column: unit
+    effective_date: receipt_date
+  stock_daily:
+    grain: one location/product/day stock movement
+    primary_key: &id006
+    - location
+    - product_code
+    - stock_date
+    dedup: latest changed_at per primary key wins
+    columns:
+      location:
+        type: TEXT
+      product_code:
+        type: TEXT
+      stock_date:
+        type: TEXT
+      opening:
+        type: INTEGER
+      production_in:
+        type: INTEGER
+      receipts:
+        type: INTEGER
+      liftings:
+        type: INTEGER
+      losses:
+        type: INTEGER
+      closing:
+        type: INTEGER
+      unit:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id006
+    measures:
+      closing:
+        unit_column: unit
+    effective_date: stock_date
+  refinery_daily:
+    grain: one refinery unit day
+    primary_key: &id007
+    - run_date
+    - unit_code
+    dedup: latest changed_at per primary key wins
+    columns:
+      run_date:
+        type: TEXT
+      unit_code:
+        type: TEXT
+      crude_intake:
+        type: INTEGER
+      utilisation:
+        type: REAL
+      availability:
+        type: REAL
+      fuel_and_loss:
+        type: INTEGER
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id007
+    measures:
+      crude_intake:
+        unit: BBL
+    effective_date: run_date
+  refinery_yields:
+    grain: one refinery product output per day
+    primary_key: &id008
+    - run_date
+    - unit_code
+    - product_code
+    dedup: latest changed_at per primary key wins
+    columns:
+      run_date:
+        type: TEXT
+      unit_code:
+        type: TEXT
+      product_code:
+        type: TEXT
+      output:
+        type: INTEGER
+      yield_pct:
+        type: REAL
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id008
+    measures:
+      output:
+        unit: BBL
+    effective_date: run_date
+  turnarounds:
+    grain: one planned turnaround
+    primary_key: &id009
+    - ta_id
+    dedup: latest changed_at per primary key wins
+    columns:
+      ta_id:
+        type: TEXT
+      unit_code:
+        type: TEXT
+      start_date:
+        type: TEXT
+      end_date:
+        type: TEXT
+      availability:
+        type: REAL
+      scope:
+        type: TEXT
+      kind:
+        type: TEXT
+      changed_at:
+        type: TEXT
+    watermark: changed_at
+    not_null: *id009
+    effective_date: start_date..end_date

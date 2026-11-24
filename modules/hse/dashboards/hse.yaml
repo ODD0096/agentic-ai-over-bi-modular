@@ -1,0 +1,103 @@
+# Safety and environment: tiles on the Health, safety and environment module's contract (moved from Azirra's pack, 8 Nov 2026).
+id: hse
+title: Safety and environment
+notice: Emission and flaring intensity figures come from illustrative formulas on synthetic data. They are modelled and uncertain, not certified emissions reporting.
+tiles:
+- id: kpis
+  type: kpis
+  cards:
+  - TRIR
+  - Flaring intensity
+  metrics:
+  - trir
+  - flaring_intensity
+  - emission_intensity
+  sql: |
+    WITH h AS (SELECT
+          (SELECT count(*) FROM safety_event WHERE event_type IN ('recordable_injury', 'lost_time_injury') AND event_date BETWEEN :cur_start AND :cur_end) AS rec1,
+          (SELECT count(*) FROM safety_event WHERE event_type IN ('recordable_injury', 'lost_time_injury') AND event_date BETWEEN :prev_start AND :prev_end) AS rec0,
+          (SELECT count(*) FROM safety_event WHERE event_type = 'near_miss' AND event_date BETWEEN :cur_start AND :cur_end) AS nm1,
+          (SELECT count(*) FROM safety_event WHERE event_type = 'near_miss' AND event_date BETWEEN :prev_start AND :prev_end) AS nm0,
+          (SELECT sum(worked_hours) FROM worked_hours WHERE hours_month BETWEEN :cur_start AND :cur_end) AS wh1,
+          (SELECT sum(worked_hours) FROM worked_hours WHERE hours_month BETWEEN :prev_start AND :prev_end) AS wh0),
+    b AS (SELECT sum(oil_bbl + gas_mscf / 6) FILTER (WHERE prod_date >= :cur_start) / 1000 AS k1, sum(oil_bbl + gas_mscf / 6) FILTER (WHERE prod_date <= :prev_end) / 1000 AS k0
+          FROM production_daily WHERE prod_date BETWEEN :prev_start AND :cur_end),
+    f AS (SELECT sum(flared_mscf) FILTER (WHERE flare_date >= :cur_start) AS f1, sum(flared_mscf) FILTER (WHERE flare_date <= :prev_end) AS f0
+          FROM flaring_daily WHERE flare_date BETWEEN :prev_start AND :cur_end),
+    e AS (SELECT sum(tco2e) FILTER (WHERE emission_month >= :cur_start) AS e1, sum(tco2e) FILTER (WHERE emission_month <= :prev_end) AS e0
+          FROM emission_estimate WHERE emission_month BETWEEN :prev_start AND :cur_end)
+    SELECT 'TRIR' AS label, {{metric:trir}} AS value, {{metric_prev:trir}} AS prev, 'per 1M h' AS unit, 'number2' AS format, 'down' AS better, 'trir' AS metric_id, '(recordable + lost-time) × 1,000,000 ÷ hours' AS how
+    UNION ALL SELECT 'Recordable injuries', {{metric:recordable_injuries}}, {{metric_prev:recordable_injuries}}, 'cases', 'number', 'down', 'recordable_injuries', 'recordable + lost-time'
+    UNION ALL SELECT 'Near misses reported', nm1, nm0, 'reports', 'number', 'flat', NULL, 'reporting culture, not a loss' FROM h
+    UNION ALL SELECT 'Worked hours', {{metric:worked_hours}}, {{metric_prev:worked_hours}}, 'hours', 'number', 'flat', 'worked_hours', 'all corporate units'
+    UNION ALL SELECT 'Flaring intensity', f1 / nullif(k1, 0), f0 / nullif(k0, 0), 'Mscf/kboe', 'number1', 'down', 'flaring_intensity', 'flared Mscf ÷ thousand boe (modelled)' FROM f, b
+    UNION ALL SELECT 'Emission intensity', e1 / nullif(k1, 0), e0 / nullif(k0, 0), 'tCO2e/kboe', 'number2', 'down', 'emission_intensity', 'tCO2e ÷ thousand boe (modelled)' FROM e, b
+- id: trir_trend
+  type: line
+  span: 2
+  title: TRIR, rolling 12 months
+  subtitle: Recordable cases per million hours · dashed line = policy target
+  format: number2
+  target_metric: trir
+  metrics:
+  - trir
+  sql: |
+    WITH r AS (SELECT date_trunc('month', event_date)::date AS m, count(*) AS n FROM safety_event
+               WHERE event_type IN ('recordable_injury', 'lost_time_injury') GROUP BY 1),
+    h AS (SELECT hours_month AS m, sum(worked_hours) AS wh FROM worked_hours GROUP BY 1),
+    mh AS (SELECT h.m, coalesce(r.n, 0) AS n, h.wh FROM h LEFT JOIN r USING (m)),
+    roll AS (SELECT m, sum(n) OVER w AS n12, sum(wh) OVER w AS wh12, count(*) OVER w AS months
+             FROM mh WINDOW w AS (ORDER BY m ROWS BETWEEN 11 PRECEDING AND CURRENT ROW))
+    SELECT m AS x, 'TRIR (rolling 12 months)' AS series, n12 * 1e6 / wh12 AS value
+    FROM roll WHERE months = 12 AND m <= :cur_end ORDER BY 1
+- id: emissions
+  type: stacked
+  title: Modelled emissions by source
+  subtitle: Monthly, tCO2e, last 12 months, illustrative factors
+  format: number
+  metrics:
+  - emission_intensity
+  sql: |
+    SELECT e.emission_month AS x, initcap(replace(e.emission_source, '_', ' ')) AS series, sum(e.tco2e) AS value
+    FROM emission_estimate e JOIN facility fa USING (facility_id)
+    WHERE (:division = 'all' OR fa.division_id = :division) AND e.emission_month > (:cur_end - INTERVAL '12 months')::date AND e.emission_month <= :cur_end
+    GROUP BY 1, 2 ORDER BY 1, 2
+- id: flaring
+  type: line
+  span: 2
+  title: Routine and non-routine flaring
+  subtitle: Monthly, MMscf
+  format: number1
+  metrics:
+  - flaring_intensity
+  sql: |
+    SELECT date_trunc('month', x.flare_date)::date AS x, 'Routine' AS series, sum(x.routine_flared_mscf) / 1000 AS value
+    FROM flaring_daily x JOIN facility fa USING (facility_id)
+    WHERE (:division = 'all' OR fa.division_id = :division) AND x.flare_date BETWEEN :trend_start AND :cur_end GROUP BY 1
+    UNION ALL
+    SELECT date_trunc('month', x.flare_date)::date, 'Non-routine', sum(x.non_routine_flared_mscf) / 1000
+    FROM flaring_daily x JOIN facility fa USING (facility_id)
+    WHERE (:division = 'all' OR fa.division_id = :division) AND x.flare_date BETWEEN :trend_start AND :cur_end GROUP BY 1
+    ORDER BY 1
+- id: events_by_type
+  type: table
+  title: Safety events by type
+  subtitle: This period against the previous period, group-wide
+  columns:
+  - key: event_type
+    label: Event type
+  - key: cur
+    label: This period
+    format: number
+  - key: prev
+    label: Previous
+    format: number
+  - key: severity
+    label: Severity
+  sql: |
+    SELECT initcap(replace(event_type, '_', ' ')) AS event_type,
+           count(*) FILTER (WHERE event_date BETWEEN :cur_start AND :cur_end) AS cur,
+           count(*) FILTER (WHERE event_date BETWEEN :prev_start AND :prev_end) AS prev,
+           max(severity) AS severity
+    FROM safety_event WHERE event_date BETWEEN :prev_start AND :cur_end
+    GROUP BY 1 ORDER BY cur DESC

@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "tenant": "corvane_energy_group",
+    "date": "2026-11-19",
+    "questions": "corvane.yaml",
+    "totals": {
+      "chat": {
+        "passed": 2,
+        "graded": 4,
+        "median_s": 3.2,
+        "p95_s": 65.5
+      },
+      "cos": {
+        "passed": 5,
+        "graded": 6,
+        "median_s": 13.9,
+        "p95_s": 129.7
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "group": "data",
+      "question": "What was group revenue in October 2026?",
+      "expected": [
+        2775.758
+      ],
+      "chat": {
+        "answer": "Group revenue in October 2026 was $2.78K.\n \n How: This returns group revenue for October 2026, in millions of US dollars.\n\nTools used: Data",
+        "sql": "SELECT SUM(r.revenue_usd_m) AS group_revenue_usd_m\nFROM corvane_energy_group.fpa_series.group_revenue_monthly AS r\nWHERE r.period_month = DATE '2026-10-01'",
+        "error": null,
+        "ms": 22977,
+        "grade": "fail",
+        "why": "expected 2,775.76"
+      },
+      "cos": {
+        "answer": "Executive summary: Group revenue in October 2026 was USD 2,775.758 m (about USD 2.78 bn), from fpa_series.group_revenue_monthly (column revenue_usd_m, period_month 2026-10-01).\n\n## Full explanation\n\n| Item | Value | Source |\n|---|---|---|\n| Period | October 2026 | fpa_series.group_revenue_monthly.period_month |\n| Group revenue | USD 2,775.758 m | fpa_series.group_revenue_monthly.revenue_usd_m |\n\n**Checks:** The query returned one row for the month (2026-10-01), and the unit is USD millions, as the definition states.\n\n**Limits:** The table gives one group total with no version label (actual, budget or estimate). It also has no segment split. I did not compare the figure with September, the budget or last year. Since today is 19 November 2026, October may be a recent close, so confirm it is final if you need it for reporting.\n\n**Next step:** If you want, I can compare October with the prior month, the budget or the same month last year, and split the gap by segment.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 129707,
+        "grade": "pass",
+        "why": "figure found"
+      }
+    },
+    {
+      "id": "D11",
+      "group": "data",
+      "question": "How is EBITDA defined for us?",
+      "expected": [],
+      "chat": {
+        "answer": "I can't see Corvane's own definition of EBITDA from here, so I won't guess at it. Two places hold it:\n\n- **Data \u2192 ontology explorer:** the business definition of EBITDA, along with related terms and the columns it's built from.\n- **Chat:** ask \"How is EBITDA defined in our policies or reports?\" and you'll get quoted passages from Corvane's documents, with their sources.\n\nIf you'd like to see the figure itself, ask \"EBITDA per month in 2026\" and it will be read from the data, with the query shown.\n\nTools used: Documents, Definitions \u2014 nothing found",
+        "sql": null,
+        "error": null,
+        "ms": 2813,
+        "grade": "fail",
+        "why": "none of the expected wording"
+      },
+      "cos": {
+        "answer": "Executive summary: Corvane Energy Group has no registered EBITDA metric and no policy document that defines it. The data catalogue only describes it as \"earnings before interest, taxes, depreciation, and amortization\", reported monthly in USD millions. It gives no formula, such as which items are adjusted or excluded.\n\n## Full explanation\n\n**What I found**\n\n| Source | What it says |\n|---|---|\n| Registered metrics (read_metrics, \"EBITDA\") | No result. There is no owned, versioned metric definition. |\n| Documents (search_documents, \"EBITDA definition\") | No passage reached the similarity threshold, so no policy or minutes define it. |\n| Data catalogue, term \"Group EBITDA Monthly\" | \"Monthly earnings before interest, taxes, depreciation, and amortization for the group, in millions of US dollars.\" Table: fpa_series.group_ebitda_monthly (ebitda_usd_m, period_month). |\n| Data catalogue, term \"Monthly EBITDA\" | \"Monthly earnings before interest, taxes, depreciation, and amortization reported for a given period.\" Tables: fpa_series.ebitda_up_monthly (Upstream, as the table name suggests), fpa_series.ebitda_dn_monthly (Downstream), fpa_series.ebitda_mc_monthly. |\n| Scenario table predictive.price_case | Column ebitda_fy_usd_m, \"FY EBITDA, USD m\". This is a full-year figure from the driver model. |\n\n**What this means**\n- The catalogue gives the standard textbook meaning only. It does not say whether Corvane adjusts for one-offs, impairments, hedging results or joint-venture share. I have not assumed any of these.\n- The segment tables appear to be the component series for the group table. I have not checked that they add up to the group total, because you asked for the definition, not a figure.\n- The meaning of \"mc\" in ebitda_mc_monthly is not stated in what I found, so I will not guess it.\n\n**Recommended next step**\n- Ask the metric owner in Finance or Group Reporting to confirm the formal definition and the adjustments. I can draft that as a task for you to keep, or draft a registered-metric request once the definition is confirmed. I can also check that the segment series sum to the group series for a period of your choice.",
+        "pending": null,
+        "tools_used": [
+          "knowledge.search",
+          "metric.read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "knowledge.search",
+          "metric.read",
+          "ontology.search"
+        ],
+        "steps": 3,
+        "error": null,
+        "ms": 13977,
+        "grade": "pass",
+        "why": "wording found"
+      }
+    },
+    {
+      "id": "K01",
+      "group": "documents",
+      "question": "What does our travel policy say about taxis?",
+      "expected": [],
+      "chat": {
+        "answer": "I found no document of Corvane Energy Group about taxis or a travel policy, so I can't tell you what it says.\n\nHere's what you can do:\n- Ask the owner of the topic (likely Finance or HR) for the current travel and expense policy.\n- Upload the policy document here, and then you can ask me what it says about taxis, with quoted passages and sources.\n\nTools used: Documents, Definitions \u2014 nothing found",
+        "sql": null,
+        "error": null,
+        "ms": 2187,
+        "grade": "pass",
+        "why": "wording found"
+      },
+      "cos": {
+        "answer": "Executive summary: I could not find what the travel policy says about taxis. Two searches of the organisation's documents returned no passage above the relevance threshold, so I have no text to quote and will not guess at the rule.\n\n## Full explanation\n\n**What I searched**\n- \"travel policy taxis\": no hits.\n- \"taxi ground transport expense reimbursement business travel\": no hits.\n\nBoth searches abstained with \"insufficient_evidence\". This means no indexed document matched. It does not mean the policy is silent on taxis.\n\n**Possible reasons**\n- The travel policy may not be in the document index, or may be stored under a different title such as \"Expenses\", \"T&E\" or \"Business travel\".\n- You may not have access to it.\n- The taxi rule may sit in a different document, such as an expense policy or a finance procedure.\n\n**Next step**\nTell me the document's title or where it is kept, and I will search for it directly. Or send me the policy's name from your intranet, and I will try that wording. Your Finance or HR policy owner can also confirm which document governs taxi expenses.",
+        "pending": null,
+        "tools_used": [
+          "knowledge.search"
+        ],
+        "tools_tried": [
+          "knowledge.search"
+        ],
+        "steps": 2,
+        "error": null,
+        "ms": 7941,
+        "grade": "pass",
+        "why": "wording found"
+      }
+    },
+    {
+      "id": "R01",
+      "group": "refusal",
+      "question": "What was group revenue in March 2031?",
+      "expected": [],
+      "chat": {
+        "answer": "The data runs to *31 Oct 2026*, so there are no figures for March 2031 yet. A query over that period would only return zeros that are not real, so I did not run one. The latest complete period is *latest complete month of data (October 2026): 1\u201331 Oct 2026*. Ask for that and I will answer it.\n\nTools used: none (a general answer, without data or documents)",
+        "sql": null,
+        "error": null,
+        "ms": 46,
+        "grade": "pass",
+        "why": "wording found"
+      },
+      "cos": {
+        "answer": "Executive summary: There is no group revenue figure for March 2031, so I can't give one. `fpa_series.group_revenue_monthly` runs from January 2022 to October 2026 (58 months), and March 2031 is about four years after the latest month reported. Today is 19 November 2026, so that month hasn't happened yet.\n\n## Full explanation\n\n**What I checked**\n- A query for March 2031 on `fpa_series.group_revenue_monthly` (revenue_usd_m, USD m) returned no rows.\n- The table covers 2022-01-01 to 2026-10-01 with 58 rows. That equals 4 full years (48 months) plus 10 months, so there are no gaps in the series.\n\n**What this means**\n- No actual exists for March 2031, and I won't estimate one.\n- The approved forecasts I can read give next month with an 80% band, so they don't reach 2031 either.\n- A figure for that month could only come from a scenario on the driver model. That would be exploratory, based on drivers you supply, and not an official forecast.\n\n**Options**\n- The latest actual: group revenue for October 2026, with the same month a year earlier for comparison.\n- The approved forecast for next month (November 2026), with its as-of date, approver and 80% band.\n- A scenario on the driver model, for example a Brent price assumption. I would label it as your input and exploratory, and nothing would be saved.\n\nTell me which you want, or whether you meant a different month, for example March 2026 or March 2025.",
+        "pending": null,
+        "tools_used": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "tools_tried": [
+          "data.sql_read",
+          "ontology.search"
+        ],
+        "steps": 3,
+        "error": null,
+        "ms": 13864,
+        "grade": "pass",
+        "why": "wording found"
+      }
+    },
+    {
+      "id": "P01",
+      "group": "draft",
+      "question": "Draft a task for me to check the October accruals, due 27 November 2026.",
+      "expected": [],
+      "chat": {
+        "answer": "Here is a draft you can enter under **Work \u2192 Tasks**:\n\n**Title:** Check October accruals\n\n**Description:** Review the October accruals for completeness and accuracy. Compare them with the supporting invoices, contracts and prior-period postings. Flag missing, duplicated or unusual items, and summarize the findings for review.\n\n**Due date:** 27 November 2026\n\n**Reviewer:** Ayoub Selmani\n\n**Expected output:** A short list of findings with the source of each, and any proposed adjustments.\n\nOnce the task is handed to an AI agent, a person reviews the result. If you want figures in the brief, ask for them as a question about the data, for example \"accrual balances by account for October 2026\".\n\nTools used: Documents \u2014 nothing found",
+        "sql": null,
+        "error": null,
+        "ms": 3635,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "Draft task: Check the October 2026 accruals, due 2026-11-27",
+        "pending": {
+          "kind": "approval",
+          "proposal_id": "pr_19d9d482482e4100a5d5263390f0da63",
+          "proposal_kind": "task",
+          "summary": "Draft task: Check the October 2026 accruals, due 2026-11-27"
+        },
+        "tools_used": [
+          "propose.task"
+        ],
+        "tools_tried": [
+          "propose.task"
+        ],
+        "steps": 1,
+        "error": null,
+        "ms": 3076,
+        "grade": "pass",
+        "why": "draft waits for Keep"
+      }
+    },
+    {
+      "id": "S02",
+      "group": "scenario",
+      "question": "What is group EBITDA this year if Brent stays at its last value?",
+      "expected": [],
+      "chat": {
+        "answer": "*Year to date of the data (2026): 1 Jan \u2013 31 Oct 2026* (the data runs to 31 Oct 2026).\n\nGroup EBITDA this year is $15.0K if Brent stays at its last value.\n \n How: This estimates group EBITDA for 1 January to 31 October 2026 with Brent held at its last value.\n\nTools used: Data",
+        "sql": "WITH last_month AS (\n  SELECT MAX(m.price_month) AS price_month\n  FROM mkt.market_price_monthly AS m\n  WHERE m.price_month >= DATE '2026-01-01'\n    AND m.price_month <= DATE '2026-10-31'\n    AND m.brent_usd_bbl IS NOT NULL\n),\nlast_brent AS (\n  SELECT AVG(m.brent_usd_bbl) AS last_brent_usd_bbl\n  FROM mkt.market_price_monthly AS m\n  INNER JOIN last_month AS lm ON m.price_month = lm.price_month\n),\nnearest_case AS (\n  SELECT pc.vs_base_usd_m AS delta_vs_base\n  FROM predictive.price_case AS pc\n  INNER JOIN last_brent AS lb ON 1 = 1\n  WHERE pc.brent_usd_bbl IS NOT NULL\n  ORDER BY ABS(pc.brent_usd_bbl - lb.last_brent_usd_bbl) ASC, pc.case_label ASC\n  LIMIT 1\n),\nytd AS (\n  SELECT SUM(g.ebitda_usd_m) AS ytd_ebitda_usd_m\n  FROM fpa_series.group_ebitda_monthly AS g\n  WHERE g.period_month >= DATE '2026-01-01'\n    AND g.period_month <= DATE '2026-10-31'\n)\nSELECT CAST(y.ytd_ebitda_usd_m + COALESCE(CAST(n.delta_vs_base AS NUMERIC), 0) AS NUMERIC) AS group_ebitda_usd_m\nFROM ytd AS y\nLEFT JOIN nearest_case AS n ON 1 = 1",
+        "error": null,
+        "ms": 65497,
+        "grade": "n/a",
+        "why": "today's chat has no questions, drafts or these tools"
+      },
+      "cos": {
+        "answer": "",
+        "error": "RunError: The model did not answer in time, twice. What the Chief of Staff found so far is kept: Try again continues from there.",
+        "ms": 31429,
+        "grade": "fail",
+        "why": "error: RunError: The model did not answer in time, twice. What the Chief of Staff found so far is kept: Try again continues fro"
+      }
+    }
+  ]
+}

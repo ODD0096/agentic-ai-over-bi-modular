@@ -1,0 +1,314 @@
+{
+ "input": "fixtures/q07.pcm",
+ "events": [
+  {
+   "t": 0.16639308299636468,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.176,
+   "type": "session.created"
+  },
+  {
+   "t": 0.1858,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.6227,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3"
+  },
+  {
+   "t": 2.7806,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3",
+   "transcript": "Which budget owner?"
+  },
+  {
+   "t": 3.0534,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3",
+   "transcript": "Which budget owners have not submitted their four"
+  },
+  {
+   "t": 3.0536,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3",
+   "delta": 5
+  },
+  {
+   "t": 3.3646,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3",
+   "transcript": "Which budget owners have not submitted their forecast yet?"
+  },
+  {
+   "t": 3.3647,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3",
+   "delta": 33
+  },
+  {
+   "t": 3.735925250002765,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 12.2288,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3"
+  },
+  {
+   "t": 12.23,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3"
+  },
+  {
+   "t": 12.2306,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 12.2309,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_83263e1780064cd6ae62646bd4ff59b3",
+   "transcript": "Which budget owners have not submitted their forecast yet?"
+  },
+  {
+   "t": 12.2311,
+   "type": "response.created"
+  },
+  {
+   "t": 12.2313,
+   "type": "response.output_item.added",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a"
+  },
+  {
+   "t": 12.2315,
+   "type": "response.content_part.added",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a"
+  },
+  {
+   "t": 12.2317,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 90
+  },
+  {
+   "t": 13.237,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.2483,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.2609,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.2733,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.2847,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.2965,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.3092,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.3241,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.3365,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.3519,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.3679,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.3756,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.3896,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.4007,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.4126,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.427,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.4381,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.4493,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.4621,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.4769,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.496,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.5045,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.5183,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.5309,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 8192
+  },
+  {
+   "t": 13.5424,
+   "type": "response.output_audio.delta",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "delta": 4096
+  },
+  {
+   "t": 13.5562,
+   "type": "response.output_audio.done",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a"
+  },
+  {
+   "t": 13.5569,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a",
+   "transcript": "I can't see your internal budget data, so I don't know which owners haven't submitted yet."
+  },
+  {
+   "t": 13.5575,
+   "type": "response.content_part.done",
+   "item_id": "item_861dd768556a4225bc1d302b49227210",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a"
+  },
+  {
+   "t": 13.5578,
+   "type": "response.output_item.done",
+   "response_id": "resp_45ac4463f604422ab6620062b3f4739a"
+  },
+  {
+   "t": 13.558,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 4.7,
+ "summary": {
+  "partial_after_speech_begin_ms": 2614,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 8495,
+  "final_after_vad_stop_ms": 2,
+  "vad_stop_after_speech_end_ms": 8493,
+  "first_audio_after_final_ms": 1006,
+  "user_final_text": "Which budget owners have not submitted their forecast yet?",
+  "assistant_spoken_text": "I can't see your internal budget data, so I don't know which owners haven't submitted yet.",
+  "audio_out_seconds": 4.7
+ }
+}

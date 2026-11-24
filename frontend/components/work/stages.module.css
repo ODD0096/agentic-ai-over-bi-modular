@@ -1,0 +1,169 @@
+/* The stage line of a process (Projects cards) and its compact bar (Home). */
+.line {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(96px, 1fr);
+	margin: 0;
+	padding: 4px 0 0;
+	list-style: none;
+	overflow-x: auto;
+}
+.stage {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+	padding-inline-end: 8px;
+}
+.track {
+	display: flex;
+	align-items: center;
+	height: 18px;
+	margin-bottom: 6px;
+}
+.dot {
+	width: 13px;
+	height: 13px;
+	border-radius: 999px;
+	flex: none;
+	display: grid;
+	place-items: center;
+	font-size: 0.7rem;
+	font-weight: 800;
+	line-height: 1;
+	box-sizing: border-box;
+}
+.dotDone {
+	background: var(--ff-fg);
+}
+.dotCurrent {
+	width: 16px;
+	height: 16px;
+	background: var(--ff-surface);
+	border: 2px solid var(--ff-accent);
+}
+.dotBlocked {
+	width: 16px;
+	height: 16px;
+	background: var(--ff-surface);
+	border: 2px solid var(--ff-bad-text);
+	color: var(--ff-bad-text);
+}
+.dotTodo {
+	background: var(--ff-surface);
+	border: 1.5px solid var(--ff-border-strong);
+}
+.bar {
+	flex: 1;
+	height: 2px;
+	background: var(--ff-border-strong);
+	margin-inline: 4px -8px;
+}
+.barDone {
+	background: var(--ff-fg);
+}
+.title {
+	font-size: 0.78rem;
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--ff-fg-2);
+	overflow-wrap: anywhere;
+}
+.titleCurrent {
+	color: var(--ff-accent-text);
+	font-weight: 700;
+}
+.titleBlocked {
+	color: var(--ff-bad-text);
+	font-weight: 700;
+}
+.who {
+	font-size: 0.7rem;
+	color: var(--ff-fg-muted);
+}
+.reason {
+	font-size: 0.72rem;
+	color: var(--ff-bad-text);
+	line-height: 1.35;
+}
+.barWrap {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+.segments {
+	display: flex;
+	gap: 3px;
+}
+.segment {
+	flex: 1;
+	height: 5px;
+	border-radius: 999px;
+	background: var(--ff-border-strong);
+}
+.seg_done {
+	background: var(--ff-fg);
+}
+.seg_current {
+	background: var(--ff-accent);
+}
+.seg_blocked {
+	background: var(--ff-bad-text);
+}
+.seg_todo {
+	background: var(--ff-border-strong);
+}
+.barText {
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+.barTextBlocked {
+	font-size: 0.74rem;
+	color: var(--ff-bad-text);
+}
+.gate {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	margin-inline-start: 5px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: var(--ff-hover-bg);
+	color: var(--ff-fg-muted);
+	font-size: 0.62rem;
+	font-weight: 700;
+	vertical-align: 1px;
+}
+.mark {
+	display: inline-grid;
+	place-items: center;
+	width: 12px;
+	height: 12px;
+	border-radius: 999px;
+	font-size: 0.56rem;
+	font-weight: 800;
+}
+.markPass {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.markWarn {
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+}
+.markBad {
+	background: var(--ff-bad-soft);
+	color: var(--ff-bad-text);
+}
+.markRun {
+	background: var(--ff-info-soft);
+	color: var(--ff-info-text);
+}
+
+/* the stage line still scrolls sideways when it has to, but without a visible scrollbar (owner, 12 Nov 2026) */
+.line {
+	scrollbar-width: none;
+}
+.line::-webkit-scrollbar {
+	display: none;
+}

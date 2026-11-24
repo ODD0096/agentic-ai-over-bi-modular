@@ -1,0 +1,726 @@
+part: cockpit  # Budgeting & FP&A, the FP&A cockpit's part of the contract (data/contract.cockpit.yaml)
+# Forecast & Outlook: where the year lands (forecast) and whether the forecast engine agrees with it.
+id: fpa-forecast
+title: Forecast & Outlook
+subtitle: Where the year lands (actuals for closed months plus the forecast for the rest), and how reliable the forecast is
+question: Where does the year land, and does the forecast model agree with finance's forecast?
+# The D3 reference (owner, 18 Nov 2026: the HTML and the photos lead): six figures, then the forecast trajectory and the
+# outlook by metric; the revision bridge, the sensitivity and model health. On the fit grid below the KPI row.
+fit: [1.3, 1]
+# the forecast is of the whole fiscal year (and the next twelve months): the period changes none of its figures, so it
+# is not offered (screen audit, 20 Nov 2026); the entity and region filters move the P&L figures, not the metric models
+fixed_period: true
+window_label: The fiscal year · actuals for the closed months, the forecast for the open months
+# the header's status badges, the same on every cockpit dashboard (screen audit, 20 Nov 2026, priority 2): the close
+# of the last month in the data (open: that month's figures are preliminary; the newest interval close, workflow W3, is
+# the close of the last month loaded), when the data last loaded, and the forecast version in force with its status
+badges:
+- label: Close status
+  sql: |
+    WITH c AS (
+      SELECT project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked
+        FROM process_task WHERE workflow_id = 'W3' GROUP BY project_id, project_name
+       ORDER BY max(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT CASE WHEN c.done = c.n THEN to_char(:asof::date, 'FMMonth YYYY') || ' closed'
+                ELSE to_char(:asof::date, 'FMMonth YYYY') || ' preliminary · close ' || c.done || ' of ' || c.n || ' steps'
+                     || CASE WHEN c.blocked THEN ', blocked' ELSE '' END END AS value,
+           CASE WHEN c.done = c.n THEN 'plain' ELSE 'warn' END AS tone
+      FROM c
+- label: Data freshness
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load
+                   ORDER BY source_system, started_at DESC)
+    SELECT 'Data loaded ' || to_char((SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded'), 'DD Mon HH24:MI')
+           || CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0
+                   THEN ' · ' || count(*) FILTER (WHERE load_status <> 'Succeeded') || ' source not current' ELSE '' END AS value,
+           CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0 THEN 'warn' ELSE 'plain' END AS tone
+      FROM last
+- label: Forecast
+  sql: |
+    SELECT 'Forecast ' || vname.le
+           || CASE WHEN vname.le_status <> 'published' THEN ' · last published ' || coalesce(
+                (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+                    AND status = 'published' ORDER BY status_date DESC LIMIT 1), 'none') ELSE '' END AS value,
+           'plain' AS tone
+      FROM vname
+tiles:
+- id: kpis
+  type: kpis
+  cards: ['EBITDA forecast, FY', Forecast vs budget, 'Forecast error, last month']
+  # owner, 19 Nov 2026 ("check the KPI cards and fix them, including the pop-ups"): no empty "not connected" cards, no
+  # figure of a model governance has not approved; each card opens a chart
+  opens: {"EBITDA forecast, FY": outlook, Forecast vs budget: le_bridge, This estimate vs the last: bridge, "Forecast error, last month": le_hit,
+          Actual to date: outlook, Forecast vs prior year: py_month}
+  sql: |
+    WITH v AS (
+      SELECT sum(pl_amount_usd_m) FILTER (WHERE version_id = ver.le) AS le,
+             sum(pl_amount_usd_m) FILTER (WHERE version_id = ver.le_prev) AS le_prev,
+             sum(pl_amount_usd_m) FILTER (WHERE version_id = ver.bud) AS bud
+        FROM pl, ver, fy WHERE extract(year FROM fiscal_period) = fy.y),
+    a AS (SELECT sum(pl_amount_usd_m) FILTER (WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof) AS ytd,
+                 sum(pl_amount_usd_m) FILTER (WHERE extract(year FROM fiscal_period) = fy.y - 1) AS py,
+                 sum(pl_amount_usd_m) FILTER (WHERE fiscal_period = date_trunc('month', :asof::date)) AS last_m
+            FROM gl, fy),
+    -- the last closed month as the previous estimate saw it (published before that month closed)
+    e AS (SELECT sum(pl_amount_usd_m) AS est FROM pl, ver WHERE version_id = ver.le_prev AND fiscal_period = date_trunc('month', :asof::date))
+    -- under the figure on All dashboards (owner, 19 Nov 2026): against last year's actual and the previous forecast
+    -- the version and status of every forecast figure beside its label (screen audit, 20 Nov 2026: which version is
+    -- 17,927?); the comparison's version in its words
+    SELECT 'EBITDA forecast, FY' AS label, v.le AS value, a.py AS prev, 'last year''s actual' AS vs, 'USD m' AS unit, 'number' AS format, 'up' AS better,
+           'the newest forecast for the year (actuals for the closed months, the forecast for the rest)' AS how, vname.le || ' · ' || vname.le_status AS sub,
+           v.le_prev AS fcst, vname.le_prev AS fcst_vs, vname.le AS tag FROM v, vname, a
+    UNION ALL SELECT 'Forecast vs budget', v.le - v.bud, NULL, NULL, 'USD m', 'number', 'up', 'forecast minus the budget, full year',
+           round(((v.le / nullif(v.bud, 0) - 1) * 100)::numeric, 1) || '% vs ' || vname.bud, NULL, NULL,
+           split_part(vname.le, ' ', 1) || ' vs ' || vname.bud FROM v, vname
+    UNION ALL SELECT 'This estimate vs the last', v.le - v.le_prev, NULL, NULL, 'USD m', 'number', 'up', 'forecast minus the one before it',
+           'vs ' || vname.le_prev || ' at ' || to_char(round(v.le_prev::numeric, 0), 'FM999,999'), NULL, NULL,
+           split_part(vname.le, ' ', 1) || ' vs ' || split_part(vname.le_prev, ' ', 1) FROM v, vname
+    -- one month's error, named so (it was "Forecast accuracy 98.9%" beside back-test accuracies of 99.3–99.7%: two
+    -- definitions under one word); the models' back-test accuracy is on the model health card
+    UNION ALL SELECT 'Forecast error, last month', abs(a.last_m - e.est) / nullif(abs(a.last_m), 0), NULL, NULL, '%', 'pct', 'down',
+           'the gap between the previous estimate for the last month in the data and its actual, as a % of the actual (one month, not a back-test)',
+           vname.le_prev || ' said ' || to_char(round(e.est::numeric, 0), 'FM999,999') || ', actual ' || to_char(round(a.last_m::numeric, 0), 'FM999,999'), NULL, NULL,
+           'EBITDA, ' || to_char(date_trunc('month', :asof::date), 'Mon YY') || ' · ' || split_part(vname.le_prev, ' ', 1)
+      FROM a, e, vname
+    UNION ALL SELECT 'Actual to date', a.ytd, NULL, NULL, 'USD m', 'number', 'up', 'EBITDA of the closed months of the year',
+           round((a.ytd / nullif(v.le, 0) * 100)::numeric, 0) || '% of the year''s forecast', NULL, NULL, 'Jan–' || to_char(:asof::date, 'Mon YY') FROM a, v
+    UNION ALL SELECT 'Forecast vs prior year', v.le - a.py, NULL, NULL, 'USD m', 'number', 'up', 'forecast for the year minus last year''s actual',
+           round(((v.le / nullif(a.py, 0) - 1) * 100)::numeric, 1) || '% vs last year''s actual', NULL, NULL, split_part(vname.le, ' ', 1) FROM v, a, vname
+- id: le_hit
+  type: line
+  detail: true
+  title: Forecast accuracy · estimate against actual
+  subtitle: EBITDA by month, the actual against the previous and the newest estimate, USD m
+  format: number
+  dashed: [Previous estimate, Newest estimate]
+  sql: |
+    SELECT fiscal_period AS x, 'Actual' AS series, sum(pl_amount_usd_m) AS value FROM gl, fy
+     WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof GROUP BY 1
+    UNION ALL
+    SELECT fiscal_period, CASE WHEN version_id = ver.le_prev THEN 'Previous estimate' ELSE 'Newest estimate' END, sum(pl_amount_usd_m)
+      FROM pl, ver, fy WHERE version_id IN (ver.le_prev, ver.le) AND extract(year FROM fiscal_period) = fy.y
+       AND fiscal_period >= (date_trunc('month', :asof::date) - INTERVAL '2 months') GROUP BY 1, 2
+    ORDER BY 1, 2
+- id: py_month
+  type: line
+  detail: true
+  title: Forecast against last year
+  subtitle: EBITDA by month, this year's actual and forecast against last year's actual, USD m
+  format: number
+  dashed: [Forecast, Last year]
+  sql: |
+    SELECT fiscal_period AS x, 'Actual' AS series, sum(pl_amount_usd_m) AS value FROM gl, fy
+     WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof GROUP BY 1
+    UNION ALL
+    SELECT fiscal_period, 'Forecast', sum(pl_amount_usd_m) FROM pl, ver, fy
+     WHERE version_id = ver.le AND extract(year FROM fiscal_period) = fy.y AND fiscal_period >= date_trunc('month', :asof::date) GROUP BY 1
+    UNION ALL
+    SELECT (fiscal_period + INTERVAL '1 year')::date, 'Last year', sum(pl_amount_usd_m) FROM gl, fy
+     WHERE extract(year FROM fiscal_period) = fy.y - 1 GROUP BY 1
+    ORDER BY 1, 2
+- id: outlook
+  row: 2
+  cols: 1.3
+  type: line
+  title: Forecast trajectory · EBITDA
+  subtitle: Actual for closed months, the forecast for the rest, against the budget, USD m
+  format: number
+  dashed: [Budget, Forecast]
+  # no model line: the Group EBITDA model is not approved (owner, 19 Nov 2026: a model that is not approved never shows);
+  # the forecast block draws a model's line once governance approved it
+  sql: |
+    SELECT fiscal_period AS x, 'Actual' AS series, sum(pl_amount_usd_m) AS value FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y GROUP BY 1
+    UNION ALL
+    SELECT fiscal_period, CASE WHEN version_id = ver.bud THEN 'Budget' ELSE 'Forecast' END, sum(pl_amount_usd_m)
+      FROM pl, ver, fy WHERE version_id IN (ver.bud, ver.le) AND extract(year FROM fiscal_period) = fy.y
+       AND (version_id = ver.bud OR fiscal_period >= date_trunc('month', :asof::date)) GROUP BY 1, 2
+    ORDER BY 1, 2
+- id: metrics
+  row: 1
+  cols: 1
+  type: forecast_table
+  title: Forecasts by metric
+  subtitle: "The next twelve months (a rolling window, not the fiscal year of the KPIs above) · the approved model forecast per metric against the plan for the same months · select a metric for its candidates, drivers and back-test"
+  opens: explorer
+  # owner, 19 Nov 2026 ("forecasting like this; the rest of the details as a pop-up; the whole forecasting page exactly
+  # like this", the photos of the earlier build). The forecast column is the approved run's own (filled in by the
+  # platform from governance: approved_totals); a metric whose model is not approved shows none.
+  approved_totals: true
+  sql: |
+    WITH cm AS (SELECT date_trunc('month', :asof::date)::date AS m),
+    win AS (SELECT (cm.m + INTERVAL '1 month')::date AS lo, (cm.m + INTERVAL '12 months')::date AS hi, cm.m FROM cm),
+    -- the same names as the KPI rows (screen audit, 20 Nov 2026): Upstream production (a 12-month average daily rate),
+    -- Opex = operating cost + G&A
+    names AS (SELECT * FROM (VALUES ('Upstream production', 'Upstream production, 12-month avg', 'kboe/d', 0), ('Group revenue', 'Net revenue', 'USD m', 1),
+                                    ('Operating costs', 'Opex (operating cost + G&A)', 'USD m', 2), ('Group EBITDA', 'EBITDA', 'USD m', 3),
+                                    ('Operating cash flow', 'Operating cash flow, before tax', 'USD m', 4)) v(prediction, label, unit, o)),
+    last AS (SELECT prediction, max(run_at) AS r FROM model_candidate GROUP BY 1),
+    cand AS (SELECT c.* FROM model_candidate c JOIN last ON last.prediction = c.prediction AND last.r = c.run_at),
+    p AS (SELECT DISTINCT ON (prediction) prediction, engine, accuracy_pct FROM cand WHERE promoted ORDER BY prediction, accuracy_pct DESC),
+    b AS (SELECT DISTINCT ON (prediction) prediction, engine, accuracy_pct FROM cand
+           WHERE NOT promoted AND engine NOT IN ('naive', 'seasonal_naive') ORDER BY prediction, accuracy_pct DESC),
+    pri AS (SELECT m.prediction, CASE WHEN max(m.unit) = 'kboe/d' THEN avg(m.value) ELSE sum(m.value) END AS prior
+              FROM metric_series m, win
+             WHERE m.period_month BETWEEN (win.lo - INTERVAL '12 months') AND (win.hi - INTERVAL '12 months') GROUP BY 1),
+    -- the plan for the same twelve months: the latest estimate for this year's open months, next year's newest budget after
+    pl12 AS (SELECT p2.pl_line, sum(p2.pl_amount_usd_m) AS v FROM pl p2, win
+              WHERE p2.fiscal_period BETWEEN win.lo AND win.hi
+                AND p2.version_id = CASE WHEN extract(year FROM p2.fiscal_period) = extract(year FROM win.m) THEN (SELECT le FROM ver)
+                    ELSE (SELECT v.version_id FROM plan_version v WHERE v.version_type = 'budget'
+                           AND v.fiscal_year = extract(year FROM p2.fiscal_period) ORDER BY v.status_date DESC LIMIT 1) END
+              GROUP BY 1),
+    plan AS (SELECT 'Group EBITDA' AS prediction, sum(v) AS plan FROM pl12
+             UNION ALL SELECT 'Group revenue', sum(v) FILTER (WHERE pl_line = 'Revenue') FROM pl12
+             UNION ALL SELECT 'Operating costs', -sum(v) FILTER (WHERE pl_line IN ('Operating cost', 'G&A')) FROM pl12
+             -- the fields' planned rate for the same months, averaged as the forecast is
+             UNION ALL SELECT 'Upstream production', avg(pv) FROM (
+               SELECT p.fiscal_period, sum(p.plan_volume) AS pv FROM production_monthly p JOIN asset a USING (asset_id), win
+                WHERE a.asset_type = 'field' AND p.fiscal_period BETWEEN win.lo AND win.hi GROUP BY 1) pp),
+    -- what "the plan, same months" is made of: this year's forecast for its open months, next year's newest budget after
+    pb AS (SELECT string_agg(name, ' + ' ORDER BY o) AS basis FROM (
+             SELECT 0 AS o, (SELECT version_id || ' (' || status || ')' FROM plan_version WHERE version_id = (SELECT le FROM ver))
+                    || ' ' || to_char(win.lo, 'Mon') || '–Dec ' || extract(year FROM win.lo) AS name FROM win
+             UNION ALL
+             SELECT 1, v.version_name || ' (' || v.status || ') Jan–' || to_char(win.hi, 'Mon YYYY')
+               FROM win, plan_version v WHERE extract(year FROM win.hi) > extract(year FROM win.lo) AND v.version_type = 'budget'
+                AND v.fiscal_year = extract(year FROM win.hi) AND v.status_date = (SELECT max(status_date) FROM plan_version
+                    WHERE version_type = 'budget' AND fiscal_year = extract(year FROM win.hi))) b),
+    -- the year to date first (owner, 20 Nov 2026: per metric the actual against the prior year, the AOP (the year's
+    -- budget) and the forecast (the estimate before the newest, which already holds the actuals), then model and accuracy)
+    ytd AS (SELECT m.prediction, CASE WHEN max(m.unit) = 'kboe/d' THEN avg(m.value) ELSE sum(m.value) END AS actual
+              FROM metric_series m, fy WHERE extract(year FROM m.period_month) = fy.y AND m.period_month <= :asof GROUP BY 1),
+    ytd_py AS (SELECT m.prediction, CASE WHEN max(m.unit) = 'kboe/d' THEN avg(m.value) ELSE sum(m.value) END AS actual_py
+                 FROM metric_series m, fy WHERE extract(year FROM m.period_month) = fy.y - 1
+                  AND m.period_month <= (:asof::date - INTERVAL '1 year') GROUP BY 1),
+    ytdpl AS (SELECT p2.pl_line, sum(p2.pl_amount_usd_m) FILTER (WHERE p2.version_id = ver.bud) AS bud,
+                     sum(p2.pl_amount_usd_m) FILTER (WHERE p2.version_id = ver.le_prev) AS fc
+                FROM pl p2, ver, fy WHERE extract(year FROM p2.fiscal_period) = fy.y AND p2.fiscal_period <= :asof GROUP BY 1),
+    aop AS (SELECT 'Group EBITDA' AS prediction, sum(bud) AS aop, sum(fc) AS fcst FROM ytdpl
+            UNION ALL SELECT 'Group revenue', sum(bud) FILTER (WHERE pl_line = 'Revenue'), sum(fc) FILTER (WHERE pl_line = 'Revenue') FROM ytdpl
+            UNION ALL SELECT 'Operating costs', -sum(bud) FILTER (WHERE pl_line IN ('Operating cost', 'G&A')),
+                             -sum(fc) FILTER (WHERE pl_line IN ('Operating cost', 'G&A')) FROM ytdpl
+            UNION ALL SELECT 'Upstream production', avg(pv), NULL FROM (
+              SELECT p.fiscal_period, sum(p.plan_volume) AS pv FROM production_monthly p JOIN asset a USING (asset_id), fy
+               WHERE a.asset_type = 'field' AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period <= :asof GROUP BY 1) pp)
+    SELECT 'metric' AS part, n.prediction, n.label, n.unit, n.o, p.engine AS model, p.accuracy_pct AS accuracy,
+           ytd.actual, ytd_py.actual_py, aop.aop, aop.fcst, (SELECT version_id FROM plan_version WHERE version_id = (SELECT le_prev FROM ver)) AS fcst_version,
+           b.engine AS best_engine, b.accuracy_pct AS best_accuracy, plan.plan, pri.prior,
+           to_char(win.lo, 'Mon YYYY') || ' – ' || to_char(win.hi, 'Mon YYYY') AS window, pb.basis AS plan_basis
+      FROM names n LEFT JOIN p USING (prediction) LEFT JOIN b USING (prediction) LEFT JOIN plan USING (prediction)
+      LEFT JOIN pri USING (prediction) LEFT JOIN ytd USING (prediction) LEFT JOIN ytd_py USING (prediction)
+      LEFT JOIN aop USING (prediction), win, pb
+     ORDER BY n.o
+- id: explorer
+  detail: true
+  type: metric_explorer
+  # the parts the AI analysis reads (the raw back-test and driver histories stay on the screen only)
+  ai_parts: [metric, series, candidate, sens]
+  ai_skip_series: [P10, P90, Prior year]
+  # the model's series is shown and read only for a prediction whose model governance approved and deployed
+  approved_series: [Model forecast, P10, P90]
+  ai_max_rows: 60
+  title: Forecast detail
+  subtitle: One metric's candidate models, figures, drivers, back-test and lineage
+  format: number
+  # owner, 19 Nov 2026: one long block; the chart follows the metric clicked; filters in the chart (vs plan, vs prior
+  # year, the model's P10–P90); the current month in the middle and the forecast on the right half.
+  # Rows: part 'metric' (one per metric: the by_metric figures) and part 'series' (prediction, x, series, value).
+  sql: |
+    WITH run AS (SELECT prediction, max(forecast_run_id) AS rid FROM approved_forecast GROUP BY 1),
+    cm AS (SELECT date_trunc('month', :asof::date)::date AS m),
+    win AS (SELECT (cm.m - INTERVAL '6 months')::date AS lo, (cm.m + INTERVAL '6 months')::date AS hi, cm.m FROM cm),
+    fs AS (SELECT prediction, entity_id, measure, unit FROM forecast_series),
+    -- each metric's figure in a plan version by month: EBITDA, revenue, or operating costs (shown as a positive cost)
+    pls AS (SELECT fs.prediction, pl.version_id, pl.fiscal_period AS x,
+                   sum(CASE WHEN fs.measure = 'opex' THEN -pl.pl_amount_usd_m ELSE pl.pl_amount_usd_m END) AS v
+              FROM fs JOIN plan_line pl ON fs.measure = 'ebitda' OR (fs.measure = 'revenue' AND pl.pl_line = 'Revenue')
+                                       OR (fs.measure = 'opex' AND pl.pl_line IN ('Operating cost', 'G&A'))
+              JOIN cost_centre c ON c.cost_centre_id = pl.cost_centre_id AND (fs.entity_id IS NULL OR c.entity_id = fs.entity_id)
+             GROUP BY 1, 2, 3),
+    f AS (SELECT a.prediction, CASE WHEN max(a.unit) = 'kboe/d' THEN avg(a.predicted_value) ELSE sum(a.predicted_value) END AS v,
+                 max(a.unit) AS unit, max(a.model_version) AS mv
+            FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id
+           WHERE a.target_date > :asof AND extract(year FROM a.target_date) = (SELECT y FROM fy) GROUP BY 1),
+    p AS (SELECT DISTINCT ON (prediction) prediction, engine, accuracy_pct FROM model_candidate WHERE promoted ORDER BY prediction, run_at DESC),
+    pri AS (SELECT m.prediction, CASE WHEN max(m.unit) = 'kboe/d' THEN avg(m.value) ELSE sum(m.value) END AS prior
+              FROM metric_series m, fy WHERE extract(year FROM m.period_month) = fy.y - 1
+               AND m.period_month > (:asof::date - INTERVAL '1 year') GROUP BY 1),
+    s AS (
+      -- actuals: the six months before the current month and the current month itself
+      SELECT m.prediction, m.period_month AS x, 'Actual' AS series, m.value FROM metric_series m, win
+       WHERE m.period_month BETWEEN win.lo AND win.m
+      UNION ALL
+      -- the model forecast for the six months after it, joined to the current month's actual
+      SELECT a.prediction, date_trunc('month', a.target_date)::date, 'Model forecast', a.predicted_value
+        FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id, win
+       WHERE date_trunc('month', a.target_date) > win.m AND date_trunc('month', a.target_date) <= win.hi
+      UNION ALL
+      SELECT m.prediction, m.period_month, 'Model forecast', m.value FROM metric_series m, win
+       WHERE m.period_month = win.m AND EXISTS (SELECT 1 FROM run WHERE run.prediction = m.prediction)
+      UNION ALL
+      SELECT a.prediction, date_trunc('month', a.target_date)::date, b.series, CASE b.series WHEN 'P10' THEN a.lower_80 ELSE a.upper_80 END
+        FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id, win,
+             (VALUES ('P10'), ('P90')) b(series)
+       WHERE date_trunc('month', a.target_date) > win.m AND date_trunc('month', a.target_date) <= win.hi
+      UNION ALL
+      -- finance's forecast (the latest estimate in force) for the months after the current one, joined to its actual
+      SELECT pls.prediction, pls.x, 'Forecast', pls.v FROM pls, ver, win
+       WHERE pls.version_id = ver.le AND pls.x > win.m AND pls.x <= win.hi
+      UNION ALL
+      SELECT m.prediction, m.period_month, 'Forecast', m.value FROM metric_series m, fs, win
+       WHERE fs.prediction = m.prediction AND fs.measure IN ('ebitda', 'revenue', 'opex') AND m.period_month = win.m
+      UNION ALL
+      -- the plan of each month's own year (the newest budget of that fiscal year: Budget FY27 is a draft)
+      SELECT pls.prediction, pls.x, 'Plan', pls.v FROM pls, win
+       WHERE pls.version_id = (SELECT v.version_id FROM plan_version v WHERE v.version_type = 'budget'
+                               AND v.fiscal_year = extract(year FROM pls.x) ORDER BY v.status_date DESC LIMIT 1)
+         AND pls.x BETWEEN win.lo AND win.hi
+      UNION ALL
+      -- the same month a year earlier, drawn on this year's month
+      SELECT m.prediction, (m.period_month + INTERVAL '1 year')::date, 'Prior year', m.value FROM metric_series m, win
+       WHERE m.period_month + INTERVAL '1 year' BETWEEN win.lo AND win.hi),
+    last AS (SELECT prediction, max(run_at) AS r FROM model_candidate GROUP BY 1),
+    cand AS (SELECT c.prediction, c.engine, c.model_version, c.promoted, c.accuracy_pct, c.rmse_pct, c.wape_pct, c.n_origins
+               FROM model_candidate c JOIN last ON last.prediction = c.prediction AND last.r = c.run_at),
+    fya AS (SELECT m.prediction, max(m.unit) AS unit, sum(m.value) AS s, count(*) AS n FROM metric_series m, fy
+             WHERE extract(year FROM m.period_month) = fy.y AND m.period_month <= (SELECT m FROM cm) GROUP BY 1),
+    fyl AS (SELECT pls.prediction, sum(pls.v) AS s, count(*) AS n FROM pls, ver, fy
+             WHERE pls.version_id = ver.le AND extract(year FROM pls.x) = fy.y AND pls.x > (SELECT m FROM cm) GROUP BY 1),
+    fym AS (SELECT a.prediction, sum(a.predicted_value) AS s, count(*) AS n
+              FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id, fy
+             WHERE date_trunc('month', a.target_date) > (SELECT m FROM cm) AND extract(year FROM a.target_date) = fy.y GROUP BY 1),
+    fyb AS (SELECT pls.prediction, sum(pls.v) AS s FROM pls, ver, fy
+             WHERE pls.version_id = ver.bud AND extract(year FROM pls.x) = fy.y GROUP BY 1),
+    fyp AS (SELECT m.prediction, sum(m.value) AS s, count(*) AS n FROM metric_series m, fy
+             WHERE extract(year FROM m.period_month) = fy.y - 1 GROUP BY 1),
+    fyx AS (SELECT fya.prediction, fya.unit, fy.y,
+                   CASE WHEN fyl.prediction IS NOT NULL THEN 'actual + finance forecast' ELSE 'actual + model forecast' END AS fy_basis,
+                   -- no year figure where nothing forecasts the open months (the actuals alone are not the year)
+                   CASE WHEN fya.unit = 'kboe/d' THEN (fya.s + coalesce(fyl.s, fym.s, fy.z)) / nullif(fya.n + coalesce(fyl.n, fym.n, fy.z), 0)
+                        ELSE fya.s + coalesce(fyl.s, fym.s, fy.z) END AS fy_value,
+                   CASE WHEN fya.unit = 'kboe/d' THEN (fya.s + coalesce(fym.s, fy.z)) / nullif(fya.n + coalesce(fym.n, fy.z), 0)
+                        ELSE fya.s + coalesce(fym.s, fy.z) END AS fy_model,
+                   fyb.s AS fy_plan,
+                   CASE WHEN fya.unit = 'kboe/d' THEN fyp.s / nullif(fyp.n, 0) ELSE fyp.s END AS fy_prior
+              FROM fya CROSS JOIN (SELECT fy.y, CASE WHEN extract(month FROM (SELECT m FROM cm)) = 12 THEN 0 END AS z FROM fy) fy
+              LEFT JOIN fyl USING (prediction) LEFT JOIN fym USING (prediction) LEFT JOIN fyb USING (prediction)
+              LEFT JOIN fyp USING (prediction))
+
+    SELECT * FROM (
+      SELECT 'metric' AS part, fs.prediction AS prediction, fs.unit AS unit, NULL::date AS x, NULL AS series, NULL::numeric AS value, fyx.fy_value AS forecast, p.accuracy_pct AS accuracy, fyx.fy_value / nullif(fyx.fy_plan, 0) - 1 AS vs_plan, fyx.fy_value / nullif(fyx.fy_prior, 0) - 1 AS vs_prior, fyx.fy_plan AS plan, fyx.fy_prior AS prior, coalesce(p.engine, '') || coalesce(' · ' || f.mv, '') AS model, (SELECT m FROM cm) AS current_month, NULL AS engine, NULL::boolean AS promoted, NULL::numeric AS rmse, NULL::numeric AS wape, NULL::int AS n, NULL AS driver, NULL::numeric AS correlation, NULL::numeric AS latest, fyx.fy_basis AS source, 'FY ' || fyx.y AS field, NULL AS text, NULL AS "window", NULL::int AS lag, NULL::numeric AS t, CASE fs.prediction WHEN 'Group EBITDA' THEN 0 WHEN 'Upstream EBITDA' THEN 1 WHEN 'Refining & Marketing EBITDA' THEN 2 WHEN 'Midstream & Corporate EBITDA' THEN 3 WHEN 'Group revenue' THEN 4 WHEN 'Operating costs' THEN 5 WHEN 'Operating cash flow' THEN 6 ELSE 7 END AS o
+        FROM fs LEFT JOIN f USING (prediction) LEFT JOIN p USING (prediction) LEFT JOIN fyx USING (prediction)
+      UNION ALL
+      SELECT 'series', s.prediction, NULL, s.x, s.series, s.value, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 9
+        FROM s
+      UNION ALL
+      -- the candidate models of the last engine run (only the promoted one's forecast is stored)
+      SELECT 'candidate', c.prediction, NULL, NULL, NULL, NULL, CASE WHEN c.promoted THEN fyx.fy_model END, c.accuracy_pct,
+             CASE WHEN c.promoted THEN fyx.fy_model / nullif(fyx.fy_plan, 0) - 1 END, NULL, NULL, NULL, c.model_version, NULL, c.engine, c.promoted, c.rmse_pct, c.wape_pct, c.n_origins, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 9
+        FROM cand c LEFT JOIN fyx USING (prediction)
+      UNION ALL
+      -- the driver model's effect of +1 standard deviation of each driver (where the metric has one)
+      SELECT 'sens', d.prediction, d.unit, NULL, NULL, d.effect_plus_1sd, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, d.driver_label, NULL, NULL, NULL, NULL, NULL, 'All months', NULL, NULL, 999
+        FROM driver_sensitivity d
+
+      ) z
+     WHERE z.prediction IN (SELECT prediction FROM fs)
+    ORDER BY part, o, prediction, x, series, engine
+- id: explorer_detail
+  detail: true
+  type: table
+  title: Forecast block · drivers and back-test
+  subtitle: Read by the forecast block (explorer) for its Drivers, Model health and lineage views, per metric
+  sql: |
+    WITH cm AS (SELECT date_trunc('month', :asof::date)::date AS m),
+    f AS (SELECT DISTINCT prediction FROM forecast_series),
+    -- every driver against the metric: Pearson r per window at the best lag of 0–2 months, with its t-statistic
+    xw AS (SELECT * FROM (VALUES ('6 months', 6), ('12 months', 12), ('24 months', 24), ('All months', 999)) v(win, n)),
+    xp AS (SELECT xw.win, xw.n AS wn, lg.lag, m.prediction, x.driver_label AS drv, m.value AS y, x.value AS v
+             FROM xw CROSS JOIN generate_series(0, 2) AS lg(lag)
+             JOIN metric_series m ON m.period_month <= (SELECT m FROM cm) AND m.period_month > ((SELECT m FROM cm) - make_interval(months => xw.n))
+             JOIN driver_series x ON x.period_month = (m.period_month - make_interval(months => lg.lag))::date AND x.driver_label <> m.prediction),
+    xc AS (SELECT win, wn, prediction, drv, lag, corr(y, v) AS r, count(*) AS n FROM xp GROUP BY 1, 2, 3, 4, 5 HAVING count(*) >= 5),
+    xb AS (SELECT DISTINCT ON (win, prediction, drv) * FROM xc WHERE r IS NOT NULL ORDER BY win, prediction, drv, abs(r) DESC),
+    dc AS (SELECT d.prediction, d.driver_label, corr(m.value, x.value) AS correlation, count(*) AS n
+             FROM forecast_driver d JOIN metric_series m ON m.prediction = d.prediction
+             JOIN driver_series x ON x.driver_label = d.driver_label AND x.period_month = m.period_month GROUP BY 1, 2),
+    dl AS (SELECT DISTINCT ON (driver_label) driver_label, value FROM driver_series WHERE value IS NOT NULL ORDER BY driver_label, period_month DESC),
+    drv AS (SELECT d.prediction, d.driver_label, ds.unit, dc.correlation, dc.n, coalesce(ds.latest, dl.value) AS latest, d.driver_table AS source
+              FROM forecast_driver d LEFT JOIN dc USING (prediction, driver_label) LEFT JOIN dl USING (driver_label)
+              LEFT JOIN driver_sensitivity ds ON ds.prediction = d.prediction AND ds.driver_label = d.driver_label),
+    lin AS (SELECT DISTINCT ON (a.prediction) a.prediction, a.forecast_run_id, a.model_version, a.prediction_as_of::text AS as_of,
+                   a.authorized_by, to_char(a.published_at, 'YYYY-MM-DD') AS published, fx.series_table || '.' || fx.value_column AS trained_on
+              FROM approved_forecast a JOIN forecast_series fx USING (prediction) ORDER BY a.prediction, a.forecast_run_id DESC)
+    SELECT * FROM (
+      SELECT 'corr' AS part, b.prediction, b.drv AS driver, NULL::date AS x, NULL AS series, b.r AS value, b.n, b.lag,
+             b.r * sqrt((b.n - 2) / nullif(1 - b.r * b.r, 0)) AS t, b.win AS "window", b.wn AS o, NULL AS engine, NULL::boolean AS promoted
+        FROM xb b
+      UNION ALL
+      -- each model driver's monthly history up to the current month (the block rescales it to the metric's range)
+      SELECT 'driver_series', d.prediction, d.driver_label, x.period_month, d.driver_label, x.value, NULL, NULL, NULL, NULL, 9, NULL, NULL
+        FROM forecast_driver d JOIN driver_series x USING (driver_label), cm
+       WHERE x.period_month BETWEEN (cm.m - INTERVAL '18 months') AND cm.m
+      UNION ALL
+      -- the rolling back-test: WAPE of every candidate at each origin
+      SELECT 'backtest', b.prediction, NULL, b.origin_month, b.engine, b.wape_pct, NULL, NULL, NULL, NULL, 9, b.engine, b.promoted
+        FROM backtest_origin b
+      UNION ALL
+      -- the drivers the metric's model reads: correlation over the common months, the latest value, unit and source
+      SELECT 'driver', d.prediction, d.driver_label, NULL, d.unit, d.latest, d.n, NULL, d.correlation, d.source, 9, NULL, NULL FROM drv d
+      UNION ALL
+      -- the run the forecast comes from
+      SELECT 'lineage', l.prediction, k.field, NULL, k.text, NULL, NULL, NULL, NULL, NULL, k.o, NULL, NULL
+        FROM lin l, LATERAL (VALUES ('Run', l.forecast_run_id::text, 1), ('Model version', l.model_version, 2), ('As of', l.as_of, 3),
+                                    ('Authorised by', l.authorized_by, 4), ('Published', l.published, 5), ('Trained on', l.trained_on, 6)) k(field, text, o)) z
+     WHERE z.prediction IN (SELECT prediction FROM f)
+    ORDER BY part, o, prediction, x, series
+- id: track
+  row: 2
+  cols: 1
+  type: line
+  title: Forecast track record
+  subtitle: "The full-year EBITDA each monthly estimate gave, against the budget, USD m: how the year's view moved as the months closed (each estimate holds the closed months' actuals)"
+  format: number
+  dashed: [Budget]
+  opens: bridge
+  sql: |
+    WITH fyv AS (
+      SELECT v.version_id, v.version_type, v.status_date, sum(p.pl_amount_usd_m) AS fy
+        FROM plan_version v JOIN pl p USING (version_id), fy
+       WHERE v.fiscal_year = fy.y AND v.version_type IN ('budget', 'latest_estimate') GROUP BY 1, 2, 3)
+    SELECT date_trunc('month', status_date)::date AS x, 'Full-year estimate' AS series, fy AS value
+      FROM fyv WHERE version_type = 'latest_estimate'
+    UNION ALL
+    SELECT date_trunc('month', l.status_date)::date, 'Budget', b.fy
+      FROM fyv l, (SELECT fy FROM fyv WHERE version_id = (SELECT bud FROM ver)) b WHERE l.version_type = 'latest_estimate'
+    ORDER BY 1, 2
+- id: bridge
+  detail: true
+  type: waterfall_cols
+  title: Forecast revision bridge
+  subtitle: Full year EBITDA by P&L line, USD m
+  format: number
+  sql: |
+    WITH x AS (
+      SELECT pl_line, sum(pl_amount_usd_m) FILTER (WHERE version_id = ver.le_prev) AS a, sum(pl_amount_usd_m) FILTER (WHERE version_id = ver.le) AS b
+        FROM pl, ver, fy WHERE extract(year FROM fiscal_period) = fy.y GROUP BY 1)
+    SELECT (SELECT le_prev FROM vname) AS step, sum(a) AS value, 'start' AS kind, 0 AS o FROM x
+    UNION ALL SELECT pl_line, b - a, 'delta', 1 FROM x
+    UNION ALL SELECT (SELECT le FROM vname), sum(b), 'end', 2 FROM x
+    ORDER BY o, step
+- id: by_metric
+  detail: true
+  type: table
+  title: Predictive outlook by metric
+  subtitle: Open months, the promoted model's engine forecast per metric (not an approved governance outcome), its accuracy and the best other candidate
+  # the reference's five columns; the model, the best other candidate, the plan and the prior year stay in the rows
+  # (the Analyse pop-up reads them)
+  columns:
+  - {key: metric, label: Metric, width: 40%}
+  - {key: forecast, label: Forecast, format: number1}
+  - {key: accuracy, label: Model acc. %, format: number2}
+  - {key: vs_plan, label: vs plan, format: pct}
+  - {key: vs_prior, label: vs prior year, format: pct}
+  sql: |
+    WITH run AS (SELECT prediction, max(forecast_run_id) AS rid FROM approved_forecast GROUP BY 1),
+    f AS (SELECT a.prediction, CASE WHEN max(a.unit) = 'kboe/d' THEN avg(a.predicted_value) ELSE sum(a.predicted_value) END AS v,
+                 max(a.unit) AS unit, max(a.model_version) AS mv
+            FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id
+           WHERE a.target_date > :asof AND extract(year FROM a.target_date) = (SELECT y FROM fy) GROUP BY 1),
+    p AS (SELECT DISTINCT ON (prediction) prediction, engine, engine || ' · ' || model_version AS model, accuracy_pct FROM model_candidate WHERE promoted ORDER BY prediction, run_at DESC),
+    b AS (SELECT DISTINCT ON (prediction) prediction, engine || ' ' || round(accuracy_pct::numeric, 2) || '%' AS best FROM model_candidate WHERE NOT promoted ORDER BY prediction, accuracy_pct DESC)
+    ,
+    fs AS (SELECT prediction, entity_id, measure FROM forecast_series),
+    pln AS (SELECT fs.prediction, sum(p.pl_amount_usd_m) AS plan
+              FROM fs JOIN plan_line p ON fs.measure IN ('ebitda', 'revenue') AND (fs.measure = 'ebitda' OR p.pl_line = 'Revenue')
+              JOIN cost_centre c ON c.cost_centre_id = p.cost_centre_id AND (fs.entity_id IS NULL OR c.entity_id = fs.entity_id), ver, fy
+             WHERE p.version_id = ver.bud AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period > :asof GROUP BY 1),
+    pri AS (SELECT m.prediction, CASE WHEN max(m.unit) = 'kboe/d' THEN avg(m.value) ELSE sum(m.value) END AS prior
+              FROM metric_series m, fy WHERE extract(year FROM m.period_month) = fy.y - 1
+               AND m.period_month > (:asof::date - INTERVAL '1 year') GROUP BY 1)
+    SELECT f.prediction || ' · ' || f.unit AS metric, f.v AS forecast,
+           f.v / nullif(pln.plan, 0) - 1 AS vs_plan, f.v / nullif(pri.prior, 0) - 1 AS vs_prior,
+           f.unit, coalesce(p.engine || ' · ' || f.mv, p.model, f.mv) AS model, p.accuracy_pct AS accuracy, coalesce(b.best, '—') AS best,
+           pln.plan, pri.prior
+      FROM f LEFT JOIN p USING (prediction) LEFT JOIN b USING (prediction) LEFT JOIN pln USING (prediction) LEFT JOIN pri USING (prediction)
+     ORDER BY CASE f.prediction WHEN 'Group EBITDA' THEN 0 WHEN 'Upstream EBITDA' THEN 1 WHEN 'Refining & Marketing EBITDA' THEN 2
+                                WHEN 'Midstream & Corporate EBITDA' THEN 3 WHEN 'Group revenue' THEN 4 ELSE 5 END
+- id: sensitivity
+  detail: true
+  type: bars
+  title: Forecast sensitivity
+  subtitle: FY Group EBITDA impact of +1 standard deviation per driver, open months, the model's driver model (not an approved governance outcome), USD m
+  format: number
+  better: up
+  sql: |
+    SELECT driver_label AS label, effect_plus_1sd AS value FROM driver_sensitivity
+     WHERE prediction = 'Group EBITDA' ORDER BY abs(effect_plus_1sd) DESC
+- id: price_cases
+  detail: true
+  type: table
+  title: Forecast at three Brent prices
+  subtitle: FY Group EBITDA, actual to date plus the model's driver model for the open months at each case price, USD m
+  columns:
+  - {key: case_label, label: Case}
+  - {key: brent_usd_bbl, label: Brent, format: number1}
+  - {key: ebitda_fy_usd_m, label: EBITDA, format: number}
+  - {key: vs_base_usd_m, label: vs base, format: number}
+  sql: SELECT case_label, brent_usd_bbl, ebitda_fy_usd_m, vs_base_usd_m FROM price_case ORDER BY brent_usd_bbl
+- id: drivers_ai
+  detail: true
+  type: driver_analysis
+  title: Driver analysis · EBITDA
+  subtitle: "Which drivers move EBITDA, by period: correlation (Pearson r, best lag 0–2 months, t-test) and the driver model's sensitivity (±1 sd)"
+  format: number
+  sql: |
+    WITH m AS (SELECT fiscal_period AS mth, sum(pl_amount_usd_m) AS y FROM gl WHERE fiscal_period <= :cur_end GROUP BY 1),
+    d AS (
+      SELECT price_month AS mth, 'Brent' AS drv, brent_usd_bbl AS v FROM mkt.market_price_monthly
+      UNION ALL SELECT price_month, '3-2-1 crack', crack_321_usd_bbl FROM mkt.market_price_monthly
+      UNION ALL SELECT price_month, 'Gas price', gas_price_usd_mmbtu FROM mkt.market_price_monthly
+      UNION ALL SELECT index_month, 'Cost inflation', cost_inflation_index FROM mkt.cost_index_monthly
+      UNION ALL SELECT index_month, 'Rig services index', rig_services_index FROM mkt.cost_index_monthly
+      UNION ALL SELECT period_month, 'Upstream production', production_kboe_d FROM fpa_series.upstream_production_monthly
+      UNION ALL SELECT period_month, 'USD/EUR', usd_eur FROM fpa_series.usd_eur_monthly
+      UNION ALL SELECT date_trunc('month', business_date)::date, 'Uptime', avg(uptime_pct) FROM daily_feed.uptime_daily GROUP BY 1),
+    w AS (SELECT * FROM (VALUES ('6 months', 6), ('12 months', 12), ('24 months', 24), ('All months', 999)) t(win, n)),
+    pairs AS (
+      SELECT w.win, w.n AS wn, lg.lag, d.drv, m.y, d.v
+        FROM w CROSS JOIN generate_series(0, 2) AS lg(lag)
+        JOIN m ON m.mth > (date_trunc('month', :cur_end::date) - make_interval(months => w.n))
+        JOIN d ON d.mth = (m.mth - make_interval(months => lg.lag))::date),
+    c AS (SELECT win, wn, drv, lag, corr(y, v) AS r, count(*) AS n FROM pairs GROUP BY 1, 2, 3, 4 HAVING count(*) >= 5),
+    best AS (SELECT DISTINCT ON (win, drv) * FROM c WHERE r IS NOT NULL ORDER BY win, drv, abs(r) DESC)
+    SELECT 'corr' AS kind, win AS "window", wn AS o, drv AS driver, lag, r AS value, n,
+           r * sqrt((n - 2) / nullif(1 - r * r, 0)) AS t
+      FROM best
+    UNION ALL
+    SELECT 'sens', 'All months', 999, driver_label, NULL, effect_plus_1sd, NULL, NULL FROM driver_sensitivity WHERE prediction = 'Group EBITDA'
+    ORDER BY 1, 3, 6 DESC
+- id: accuracy
+  row: 2
+  cols: 1
+  type: model_health
+  title: Model health & governance
+  subtitle: Back-test accuracy of each metric's promoted model, and whether another candidate scored better
+  format: number2
+  # an approved prediction shows its approved version and the best other candidate of the same prediction
+  governed_models: true
+  # owner, 19 Nov 2026: "make the model health easier to understand, I want to see the accuracy"
+  sql: |
+    WITH last AS (SELECT prediction, max(run_at) AS r FROM model_candidate GROUP BY 1),
+    c AS (SELECT m.* FROM model_candidate m JOIN last ON last.prediction = m.prediction AND last.r = m.run_at),
+    p AS (SELECT DISTINCT ON (prediction) prediction, engine, accuracy_pct, wape_pct, n_origins FROM c WHERE promoted ORDER BY prediction, accuracy_pct DESC),
+    b AS (SELECT DISTINCT ON (prediction) prediction, engine, accuracy_pct FROM c WHERE NOT promoted ORDER BY prediction, accuracy_pct DESC)
+    SELECT p.prediction AS label, p.engine, p.accuracy_pct AS accuracy, p.wape_pct AS wape, p.n_origins AS n,
+           b.engine AS best_engine, b.accuracy_pct AS best_accuracy
+      FROM p LEFT JOIN b USING (prediction)
+     ORDER BY CASE p.prediction WHEN 'Group EBITDA' THEN 0 WHEN 'Upstream EBITDA' THEN 1 WHEN 'Refining & Marketing EBITDA' THEN 2
+                                WHEN 'Midstream & Corporate EBITDA' THEN 3 WHEN 'Group revenue' THEN 4 ELSE 5 END
+- id: accuracy_origins
+  detail: true
+  type: line
+  title: Back-test WAPE by origin · Group EBITDA
+  subtitle: Back-test WAPE of the promoted Group EBITDA model by origin, %
+  format: number1
+  sql: |
+    SELECT origin_month AS x, 'WAPE' AS series, wape_pct AS value FROM backtest_origin
+     WHERE prediction = 'Group EBITDA' AND promoted ORDER BY 1
+- id: phasing
+  detail: true
+  type: columns
+  title: Capex phasing
+  subtitle: This year by month, actual and forecast, USD m
+  format: number
+  sql: |
+    SELECT to_char(fiscal_period, 'Mon') AS label,
+           sum(CASE WHEN fiscal_period <= :asof THEN actual_usd_m ELSE latest_estimate_usd_m END) AS value,
+           sum(budget_usd_m) AS prev
+      FROM capex_monthly, fy WHERE extract(year FROM fiscal_period) = fy.y AND (:entity = 'all' OR entity_id = :entity)
+     GROUP BY fiscal_period ORDER BY fiscal_period
+  prev_label: budget
+# detail tiles (detail: true): drawn only inside a card's pop-up in the cockpit, never as a card of their own
+- id: le_split
+  type: table
+  detail: true
+  title: Forecast for the year, actual plus the open months
+  subtitle: Full year EBITDA = actual for the closed months + the forecast for the open months, USD m
+  columns:
+  - {key: actual_to_date, label: Actual to date, format: number}
+  - {key: forecast_rest, label: Forecast, open months, format: number}
+  - {key: le_fy, label: Forecast FY, format: number}
+  - {key: budget_to_date, label: Budget to date, format: number}
+  - {key: budget_rest, label: Budget, open months, format: number}
+  - {key: budget_fy, label: Budget FY, format: number}
+  sql: |
+    WITH a AS (SELECT sum(pl_amount_usd_m) AS v FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof),
+    l AS (SELECT sum(pl_amount_usd_m) FILTER (WHERE fiscal_period > :asof) AS rest, sum(pl_amount_usd_m) AS fy_v
+            FROM pl, ver, fy WHERE version_id = ver.le AND extract(year FROM fiscal_period) = fy.y),
+    b AS (SELECT sum(pl_amount_usd_m) FILTER (WHERE fiscal_period <= :asof) AS to_date, sum(pl_amount_usd_m) FILTER (WHERE fiscal_period > :asof) AS rest,
+                 sum(pl_amount_usd_m) AS fy_v FROM pl, ver, fy WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y)
+    SELECT a.v AS actual_to_date, l.rest AS forecast_rest, l.fy_v AS le_fy, b.to_date AS budget_to_date, b.rest AS budget_rest, b.fy_v AS budget_fy,
+           (SELECT le FROM vname) AS le_name, (SELECT bud FROM vname) AS bud_name,
+           to_char(date_trunc('year', :asof::date), 'Mon-YY') AS first_month, to_char(:asof::date, 'Mon-YY') AS last_closed,
+           to_char(:asof::date + 1, 'Mon-YY') AS first_open, to_char(date_trunc('year', :asof::date) + INTERVAL '11 months', 'Mon-YY') AS last_month
+      FROM a, l, b
+- id: le_bridge
+  type: waterfall_cols
+  detail: true
+  title: Forecast vs budget, full year
+  subtitle: From the budget for the year to the forecast, through the gap in the closed months and in the open months, USD m
+  format: number
+  sql: |
+    WITH a AS (SELECT sum(pl_amount_usd_m) AS v FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof),
+    l AS (SELECT sum(pl_amount_usd_m) FILTER (WHERE fiscal_period > :asof) AS rest FROM pl, ver, fy WHERE version_id = ver.le AND extract(year FROM fiscal_period) = fy.y),
+    b AS (SELECT sum(pl_amount_usd_m) FILTER (WHERE fiscal_period <= :asof) AS to_date, sum(pl_amount_usd_m) FILTER (WHERE fiscal_period > :asof) AS rest,
+                 sum(pl_amount_usd_m) AS fy_v FROM pl, ver, fy WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y)
+    SELECT (SELECT bud FROM vname) AS step, b.fy_v AS value, 'start' AS kind, 0 AS o FROM b
+    UNION ALL SELECT 'Closed months', a.v - b.to_date, 'delta', 1 FROM a, b
+    UNION ALL SELECT 'Open months', l.rest - b.rest, 'delta', 2 FROM l, b
+    UNION ALL SELECT (SELECT le FROM vname), a.v + l.rest, 'end', 3 FROM a, l
+    ORDER BY o
+- id: le_month
+  type: table
+  detail: true
+  title: Forecast by month
+  subtitle: Actual for the closed months, the forecast for the open months, against the budget, USD m
+  columns:
+  - {key: month, label: Month}
+  - {key: kind, label: Type}
+  - {key: value, label: Actual or forecast, format: number}
+  - {key: budget, label: Budget, format: number}
+  - {key: variance, label: Variance, format: number}
+  sql: |
+    WITH a AS (SELECT fiscal_period AS m, sum(pl_amount_usd_m) AS v FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof GROUP BY 1),
+    l AS (SELECT fiscal_period AS m, sum(pl_amount_usd_m) AS v FROM pl, ver, fy WHERE version_id = ver.le AND extract(year FROM fiscal_period) = fy.y AND fiscal_period > :asof GROUP BY 1),
+    b AS (SELECT fiscal_period AS m, sum(pl_amount_usd_m) AS v FROM pl, ver, fy WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y GROUP BY 1),
+    x AS (SELECT m, 'Actual' AS kind, v FROM a UNION ALL SELECT m, 'Forecast', v FROM l)
+    SELECT x.m AS x, to_char(x.m, 'Mon-YY') AS month, x.kind, x.v AS value, b.v AS budget, x.v - b.v AS variance
+      FROM x LEFT JOIN b USING (m) ORDER BY x.m
+- id: le_entity
+  type: bars
+  detail: true
+  title: Forecast by entity
+  subtitle: Full year EBITDA, actual to date plus the forecast for the open months, USD m
+  format: number
+  sql: |
+    WITH a AS (SELECT entity_id, sum(pl_amount_usd_m) AS v FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof GROUP BY 1),
+    l AS (SELECT entity_id, sum(pl_amount_usd_m) AS v FROM pl, ver, fy WHERE version_id = ver.le AND extract(year FROM fiscal_period) = fy.y AND fiscal_period > :asof GROUP BY 1)
+    SELECT e.entity_short_name AS label, coalesce(a.v, 0) + coalesce(l.v, 0) AS value
+      FROM legal_entity e LEFT JOIN a USING (entity_id) LEFT JOIN l USING (entity_id)
+     WHERE a.v IS NOT NULL OR l.v IS NOT NULL ORDER BY 2 DESC
+- id: le_region
+  type: bars
+  detail: true
+  title: Forecast by region
+  subtitle: Full year EBITDA, actual to date plus the forecast for the open months, USD m
+  format: number
+  sql: |
+    WITH a AS (SELECT region_id, sum(pl_amount_usd_m) AS v FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y AND fiscal_period <= :asof GROUP BY 1),
+    l AS (SELECT region_id, sum(pl_amount_usd_m) AS v FROM pl, ver, fy WHERE version_id = ver.le AND extract(year FROM fiscal_period) = fy.y AND fiscal_period > :asof GROUP BY 1)
+    SELECT r.region_name AS label, coalesce(a.v, 0) + coalesce(l.v, 0) AS value
+      FROM region r LEFT JOIN a USING (region_id) LEFT JOIN l USING (region_id)
+     WHERE a.v IS NOT NULL OR l.v IS NOT NULL ORDER BY 2 DESC
+- id: fd_candidates
+  type: table
+  detail: true
+  title: Forecast candidates per metric
+  subtitle: Every candidate model of the last engine run, its back-test accuracy and RMSE; the promoted one's open-month forecast
+  columns:
+  - {key: prediction, label: Metric}
+  - {key: engine, label: Model}
+  - {key: accuracy_pct, label: Accuracy, format: number2}
+  - {key: rmse_pct, label: RMSE %, format: number2}
+  - {key: value_open, label: Open months, format: number1}
+  sql: |
+    WITH run AS (SELECT prediction, max(forecast_run_id) AS rid FROM approved_forecast GROUP BY 1),
+    f AS (SELECT a.prediction, CASE WHEN max(a.unit) = 'kboe/d' THEN avg(a.predicted_value) ELSE sum(a.predicted_value) END AS v
+            FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id
+           WHERE a.target_date > :asof AND extract(year FROM a.target_date) = (SELECT y FROM fy) GROUP BY 1),
+    last AS (SELECT prediction, max(run_at) AS r FROM model_candidate GROUP BY 1)
+    SELECT c.prediction, c.engine, c.model_version, c.promoted, c.accuracy_pct, c.rmse_pct, c.wape_pct, c.n_origins,
+           CASE WHEN c.promoted THEN f.v END AS value_open
+      FROM model_candidate c JOIN last ON last.prediction = c.prediction AND last.r = c.run_at LEFT JOIN f ON f.prediction = c.prediction
+     ORDER BY c.prediction, c.promoted DESC, c.accuracy_pct DESC
+- id: fd_series
+  type: line
+  detail: true
+  title: Forecast detail series
+  subtitle: Each metric's monthly actuals, the promoted model's engine forecast with its 80% interval (P10–P90), and the budget, in the metric's unit
+  format: number1
+  sql: |
+    WITH run AS (SELECT prediction, max(forecast_run_id) AS rid FROM approved_forecast GROUP BY 1),
+    fs AS (SELECT prediction, entity_id, measure FROM forecast_series)
+    SELECT prediction, period_month AS x, 'Actuals' AS series, value FROM metric_series, fy WHERE period_month >= make_date(fy.y - 1, 1, 1)
+    UNION ALL
+    SELECT a.prediction, date_trunc('month', a.target_date)::date, s.series,
+           CASE s.series WHEN 'Forecast' THEN a.predicted_value WHEN 'P10' THEN a.lower_80 ELSE a.upper_80 END
+      FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id,
+           (VALUES ('Forecast'), ('P10'), ('P90')) s(series)
+     WHERE a.target_date > :asof
+    UNION ALL
+    SELECT fs.prediction, p.fiscal_period, 'Plan', sum(p.pl_amount_usd_m)
+      FROM fs JOIN plan_line p ON fs.measure IN ('ebitda', 'revenue') AND (fs.measure = 'ebitda' OR p.pl_line = 'Revenue')
+      JOIN cost_centre c ON c.cost_centre_id = p.cost_centre_id AND (fs.entity_id IS NULL OR c.entity_id = fs.entity_id), ver, fy
+     WHERE p.version_id = ver.bud AND extract(year FROM p.fiscal_period) = fy.y GROUP BY 1, 2
+    ORDER BY 1, 2, 3
+- id: fd_drivers
+  type: table
+  detail: true
+  title: Forecast drivers per metric
+  subtitle: Each driver the metric's model reads, its correlation with the metric over the common months, and its latest value
+  columns:
+  - {key: driver_label, label: Driver}
+  - {key: unit, label: Unit}
+  - {key: correlation, label: Correlation, format: number2}
+  - {key: latest, label: Latest, format: number2}
+  - {key: used, label: Used by model}
+  - {key: source, label: Source}
+  sql: |
+    WITH c AS (
+      SELECT d.prediction, d.driver_label, corr(m.value, s.value) AS correlation, count(*) AS n
+        FROM forecast_driver d JOIN metric_series m ON m.prediction = d.prediction
+        JOIN driver_series s ON s.driver_label = d.driver_label AND s.period_month = m.period_month GROUP BY 1, 2),
+    l AS (SELECT DISTINCT ON (driver_label) driver_label, value FROM driver_series WHERE value IS NOT NULL ORDER BY driver_label, period_month DESC)
+    SELECT d.prediction, d.driver_label, ds.unit, c.correlation, c.n, coalesce(ds.latest, l.value) AS latest, 'Yes' AS used, d.driver_table AS source
+      FROM forecast_driver d LEFT JOIN c USING (prediction, driver_label) LEFT JOIN l USING (driver_label)
+      LEFT JOIN driver_sensitivity ds ON ds.prediction = d.prediction AND ds.driver_label = d.driver_label
+     ORDER BY d.prediction, abs(c.correlation) DESC NULLS LAST
+- id: fd_driver_series
+  type: line
+  detail: true
+  title: Driver series per metric
+  subtitle: The monthly history of every driver a metric's model reads, in the driver's own unit
+  format: number2
+  sql: |
+    SELECT d.prediction, s.period_month AS x, d.driver_label AS series, s.value
+      FROM forecast_driver d JOIN driver_series s USING (driver_label), fy
+     WHERE s.period_month >= make_date(fy.y - 1, 1, 1) AND s.period_month <= :asof ORDER BY 1, 3, 2
+- id: fd_backtest
+  type: table
+  detail: true
+  title: Back-test per metric
+  subtitle: WAPE of every candidate model at each rolling back-test origin, %
+  columns:
+  - {key: engine, label: Model}
+  - {key: origin_month, label: Origin}
+  - {key: wape_pct, label: WAPE %, format: number2}
+  sql: |
+    SELECT prediction, engine, promoted, origin_month, wape_pct FROM backtest_origin ORDER BY prediction, promoted DESC, engine, origin_month
+- id: fd_lineage
+  type: table
+  detail: true
+  title: Forecast lineage per metric
+  subtitle: The engine run each metric's forecast comes from, who ran it, and the series it was trained on
+  columns:
+  - {key: forecast_run_id, label: Run}
+  - {key: model_version, label: Model version}
+  - {key: prediction_as_of, label: As of}
+  - {key: authorized_by, label: Authorised by}
+  - {key: published_at, label: Published}
+  - {key: series_table, label: Trained on}
+  sql: |
+    SELECT DISTINCT ON (a.prediction) a.prediction, a.forecast_run_id, a.model_version, a.prediction_as_of::text AS prediction_as_of,
+           a.authorized_by, to_char(a.published_at, 'YYYY-MM-DD HH24:MI') AS published_at, f.series_table || '.' || f.value_column AS series_table, a.unit
+      FROM approved_forecast a JOIN forecast_series f USING (prediction) ORDER BY a.prediction, a.forecast_run_id DESC

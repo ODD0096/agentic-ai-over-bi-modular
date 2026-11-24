@@ -1,0 +1,372 @@
+{
+	"about": "The four checks of the Variance Investigation (VE-P0-08), one case set for the screen (varianceChecks.ts) and the variance contract (fpa/variance_contract.py), FF-V-04.",
+	"cases": [
+		{
+			"name": "complete and tied",
+			"rows": [
+				{
+					"part": "bridge",
+					"label": "Budget",
+					"value": 100
+				},
+				{
+					"part": "bridge",
+					"label": "Price",
+					"value": 3
+				},
+				{
+					"part": "bridge",
+					"label": "Volume",
+					"value": 2
+				},
+				{
+					"part": "bridge",
+					"label": "Lifting cost",
+					"value": -1
+				},
+				{
+					"part": "bridge",
+					"label": "Unexplained",
+					"value": 1
+				},
+				{
+					"part": "bridge",
+					"label": "Actual",
+					"value": 105
+				},
+				{
+					"part": "check",
+					"label": "Fields with actual, budget and volume",
+					"a": 4,
+					"b": 4,
+					"kind": null
+				},
+				{
+					"part": "check",
+					"label": "Ledger · Upstream fields · EBITDA · USD m",
+					"a": 105,
+					"b": 100
+				},
+				{
+					"part": "check",
+					"label": "Materiality · USD m",
+					"value": 5,
+					"a": 5
+				}
+			],
+			"want": {
+				"source": ["ok", "4 of 4 fields complete"],
+				"ledger": ["ok", "Ties to GL · difference 0.0 / 0.0"],
+				"sum": ["ok", "Bridge adds up"],
+				"explained": ["ok", "Drivers +4.0 · unexplained +1.0"]
+			}
+		},
+		{
+			"name": "a field dropped out",
+			"rows": [
+				{
+					"part": "bridge",
+					"label": "Budget",
+					"value": 100
+				},
+				{
+					"part": "bridge",
+					"label": "Price",
+					"value": 3
+				},
+				{
+					"part": "bridge",
+					"label": "Volume",
+					"value": 2
+				},
+				{
+					"part": "bridge",
+					"label": "Lifting cost",
+					"value": -1
+				},
+				{
+					"part": "bridge",
+					"label": "Unexplained",
+					"value": 1
+				},
+				{
+					"part": "bridge",
+					"label": "Actual",
+					"value": 105
+				},
+				{
+					"part": "check",
+					"label": "Fields with actual, budget and volume",
+					"a": 3,
+					"b": 4,
+					"kind": "Brask field"
+				},
+				{
+					"part": "check",
+					"label": "Ledger · Upstream fields · EBITDA · USD m",
+					"a": 112,
+					"b": 104
+				},
+				{
+					"part": "check",
+					"label": "Materiality · USD m",
+					"value": 5,
+					"a": 5
+				}
+			],
+			"want": {
+				"source": ["bad", "3 of 4 fields · left out: Brask field"],
+				"ledger": ["bad", "Off GL · actual −7.0, budget −4.0"],
+				"sum": ["ok", "Bridge adds up"],
+				"explained": ["ok", "Drivers +4.0 · unexplained +1.0"]
+			}
+		},
+		{
+			"name": "a missing driver",
+			"rows": [
+				{
+					"part": "bridge",
+					"label": "Budget",
+					"value": 100
+				},
+				{
+					"part": "bridge",
+					"label": "Price",
+					"value": 3
+				},
+				{
+					"part": "bridge",
+					"label": "Volume",
+					"value": null
+				},
+				{
+					"part": "bridge",
+					"label": "Lifting cost",
+					"value": -1
+				},
+				{
+					"part": "bridge",
+					"label": "Unexplained",
+					"value": 1
+				},
+				{
+					"part": "bridge",
+					"label": "Actual",
+					"value": 105
+				},
+				{
+					"part": "check",
+					"label": "Fields with actual, budget and volume",
+					"a": 4,
+					"b": 4,
+					"kind": null
+				},
+				{
+					"part": "check",
+					"label": "Ledger · Upstream fields · EBITDA · USD m",
+					"a": 105,
+					"b": 100
+				},
+				{
+					"part": "check",
+					"label": "Materiality · USD m",
+					"value": 5,
+					"a": 5
+				}
+			],
+			"want": {
+				"sum": ["bad", "Bridge incomplete · volume missing"],
+				"explained": ["bad", "Explanation not available"]
+			}
+		},
+		{
+			"name": "no check rows",
+			"rows": [
+				{
+					"part": "bridge",
+					"label": "Budget",
+					"value": 100
+				},
+				{
+					"part": "bridge",
+					"label": "Actual",
+					"value": 105
+				}
+			],
+			"want": {
+				"source": ["bad", "Field coverage not available"],
+				"ledger": ["bad", "Ledger tie not available"],
+				"sum": [
+					"bad",
+					"Bridge incomplete · price, volume, lifting cost, unexplained missing"
+				],
+				"explained": ["bad", "Explanation not available"]
+			}
+		},
+		{
+			"name": "unexplained above materiality",
+			"rows": [
+				{
+					"part": "bridge",
+					"label": "Budget",
+					"value": 100
+				},
+				{
+					"part": "bridge",
+					"label": "Price",
+					"value": 1
+				},
+				{
+					"part": "bridge",
+					"label": "Volume",
+					"value": -2
+				},
+				{
+					"part": "bridge",
+					"label": "Lifting cost",
+					"value": 0
+				},
+				{
+					"part": "bridge",
+					"label": "Unexplained",
+					"value": 6
+				},
+				{
+					"part": "bridge",
+					"label": "Actual",
+					"value": 105
+				},
+				{
+					"part": "check",
+					"label": "Fields with actual, budget and volume",
+					"a": 4,
+					"b": 4,
+					"kind": null
+				},
+				{
+					"part": "check",
+					"label": "Ledger · Upstream fields · EBITDA · USD m",
+					"a": 105,
+					"b": 100
+				},
+				{
+					"part": "check",
+					"label": "Materiality · USD m",
+					"value": 5,
+					"a": 5
+				}
+			],
+			"want": {
+				"explained": ["warn", "Unexplained +6.0 of the +5.0 gap · above materiality"]
+			}
+		},
+		{
+			"name": "no gap",
+			"rows": [
+				{
+					"part": "bridge",
+					"label": "Budget",
+					"value": 100
+				},
+				{
+					"part": "bridge",
+					"label": "Price",
+					"value": 0
+				},
+				{
+					"part": "bridge",
+					"label": "Volume",
+					"value": 0
+				},
+				{
+					"part": "bridge",
+					"label": "Lifting cost",
+					"value": 0
+				},
+				{
+					"part": "bridge",
+					"label": "Unexplained",
+					"value": 0
+				},
+				{
+					"part": "bridge",
+					"label": "Actual",
+					"value": 100
+				},
+				{
+					"part": "check",
+					"label": "Fields with actual, budget and volume",
+					"a": 4,
+					"b": 4,
+					"kind": null
+				},
+				{
+					"part": "check",
+					"label": "Ledger · Upstream fields · EBITDA · USD m",
+					"a": 100,
+					"b": 100
+				},
+				{
+					"part": "check",
+					"label": "Materiality · USD m",
+					"value": 5,
+					"a": 5
+				}
+			],
+			"want": {
+				"explained": ["ok", "No gap to explain"]
+			}
+		},
+		{
+			"name": "no materiality",
+			"rows": [
+				{
+					"part": "bridge",
+					"label": "Budget",
+					"value": 100
+				},
+				{
+					"part": "bridge",
+					"label": "Price",
+					"value": 3
+				},
+				{
+					"part": "bridge",
+					"label": "Volume",
+					"value": 2
+				},
+				{
+					"part": "bridge",
+					"label": "Lifting cost",
+					"value": -1
+				},
+				{
+					"part": "bridge",
+					"label": "Unexplained",
+					"value": 1
+				},
+				{
+					"part": "bridge",
+					"label": "Actual",
+					"value": 105
+				},
+				{
+					"part": "check",
+					"label": "Fields with actual, budget and volume",
+					"a": 4,
+					"b": 4,
+					"kind": null
+				},
+				{
+					"part": "check",
+					"label": "Ledger · Upstream fields · EBITDA · USD m",
+					"a": 105,
+					"b": 100
+				}
+			],
+			"want": {
+				"explained": ["bad", "Drivers +4.0 · unexplained +1.0 · no materiality"]
+			}
+		}
+	]
+}

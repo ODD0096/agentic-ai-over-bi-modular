@@ -1,0 +1,11 @@
+# Prepares a credit-risk decision in Work (auto_ontology/server/work/prework.py runs it): facts citing the dashboard
+# figures and the bank's documents, one option per route of the step. It reads and proposes; it never changes a figure.
+role: Credit risk analyst preparing a decision for the risk manager and the CFO
+provider: openai
+model: sonnet-cli
+max_tokens: 3000
+prompts: [work_prepare]
+tools:
+  - {name: dashboard_facts, authority: read, description: The headline rows of the credit-risk dashboard}
+  - {name: documents, authority: read, description: Passages of the bank's documents the owner may read}
+  - {name: decision_package, authority: propose, description: Facts and options for the person who decides}

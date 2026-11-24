@@ -1,0 +1,35 @@
+{
+  "batch_id": "SRC-DOC-B0002",
+  "checksum": "ddf62f3e2513b3c4aca1ae8b2b0fb31884b55d57020008b87d39d9331d91980a",
+  "effective_period": null,
+  "extracted_at": "2026-11-13T06:00:00Z",
+  "files": [
+    {
+      "path": "store/afe_approval/DOC-AFE-AFE-26-0130_v1.md",
+      "sha256": "223ee73587a56b752db00d7711ca6286e7587df6284b72ca9a8bbe3fe856529b"
+    },
+    {
+      "path": "store/budget_assumptions/DOC-BAR-2027_v2.md",
+      "sha256": "81b15637c4eb352b98046532b92df559bcbbe242e1eb17c1d67a4d7b0177a6f8"
+    }
+  ],
+  "high_water_mark": "2026-11-12T15:00:00Z",
+  "ingested_at": "2026-11-13T18:14:54Z",
+  "mode": "incremental",
+  "row_counts": {
+    "document_links": 4,
+    "documents": 2
+  },
+  "schema_version": "1",
+  "seq": 2,
+  "source_id": "SRC-DOC",
+  "status": "committed",
+  "table_hwm": {
+    "document_links": "2026-11-12T15:00:00Z",
+    "documents": "2026-11-12T15:00:00Z"
+  },
+  "tables": {
+    "document_links": "59a9d9e3c252d2faeb07af702288f6cb4db3dbaa5080a3a1bd2fa9648e16a2bb",
+    "documents": "1835411a1a0d55f8b1adb3a91f10c9cd16d74803cc2b32b62ed196c84e9caf7c"
+  }
+}

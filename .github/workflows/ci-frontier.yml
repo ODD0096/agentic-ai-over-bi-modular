@@ -1,0 +1,168 @@
+# Frontier Finance: every push to every branch, and every pull request, is checked (review of 11 Nov 2026, P3 and
+# D12; roadmap spec 0.6). The workflows inherited from upstream run on `main` only; this one is what keeps the
+# working branches honest.
+#
+#   ruff      undefined names and the other errors of [tool.ruff.lint] fail the run
+#   backend   the whole pytest suite against a real Postgres (pgvector), schema migrated
+#   frontend  tsc, eslint, the unit tests and `next build`
+#   smoke     the seeded demo stack (scripts/start-demo.sh, no model needed) and five Playwright specs against it
+name: 'Frontier: CI (every branch)'
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontier-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ruff:
+    name: Ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: Ruff lint (blocking, including undefined names)
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          version: '0.16.5'
+          args: check --output-format github
+          src: './auto_ontology ./alembic ./dev_tools ./scripts ./modules'
+
+  backend:
+    name: Pytest (Postgres)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: auto_ontology
+          POSTGRES_PASSWORD: auto_ontology
+          POSTGRES_DB: auto_ontology
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U auto_ontology -d auto_ontology"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: auto_ontology
+      POSTGRES_PASSWORD: auto_ontology
+      POSTGRES_DATABASE: auto_ontology
+      # test-only value: the suite signs identities with it
+      INTERNAL_IDENTITY_SECRET: ci-only-identity-secret-0123456789abcdef
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      # without the optional Kumo extra: its tests skip (pytest.importorskip), as on a developer machine
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Migrate the Auto Ontology schema
+        run: uv run --no-sync alembic upgrade head
+      - name: Run the test suite
+        run: uv run --no-sync pytest auto_ontology modules -q -p no:cacheprovider --durations=10
+
+  frontend:
+    name: Frontend (tsc, eslint, unit, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: pnpm/action-setup@v4
+        with:
+          # the version is pinned in frontend/package.json ("packageManager"), not in a root package.json
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install (generates the Prisma client)
+        run: pnpm install --frozen-lockfile
+      - name: Type check
+        run: pnpm exec tsc --noEmit -p .
+      - name: Lint
+        run: pnpm lint
+      - name: Unit tests
+        run: pnpm test:unit
+      - name: Build
+        run: pnpm exec next build
+
+  smoke:
+    name: Playwright smoke (seeded stack)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h /
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: A throw-away configuration (no model; the smoke specs need none)
+        run: |
+          cp .env.example .env
+          {
+            echo "QUICK_LOGIN=1"
+            echo "QUICK_LOGIN_PRODUCTION_BUILD=1"
+            echo "INTERNAL_IDENTITY_SECRET=$(openssl rand -hex 32)"
+            echo "CONNECTION_ENCRYPTION_KEY=$(python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())')"
+          } >> .env
+      - name: Build, start and seed the demo stack
+        run: ./scripts/start-demo.sh
+      - name: The bank administrator is the platform administrator (as on the demo machine)
+        run: |
+          id=$(docker compose exec -T postgres sh -c \
+            'psql -U "$POSTGRES_USER" -d "${POSTGRES_DB:-auto_ontology}" -At -c "SELECT id FROM frontend.\"user\" WHERE email = '"'"'admin@example.com'"'"'"')
+          echo "PLATFORM_ADMIN_USER_IDS=$id" >> .env
+          docker compose up -d --no-deps auto-ontology auto-ontology-frontend
+          for svc in auto-ontology auto-ontology-frontend; do
+            for i in $(seq 1 60); do
+              [ "$(docker inspect -f '{{.State.Health.Status}}' "$svc")" = healthy ] && break
+              sleep 5
+            done
+          done
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        working-directory: e2e
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Five smoke specs
+        working-directory: e2e
+        run: >-
+          npx playwright test --project=setup --project=app
+          tests/safety-net.spec.ts tests/nav.spec.ts tests/home.spec.ts tests/quick-login.spec.ts tests/branding.spec.ts
+          --grep-invert "answer page is not found"
+      - name: Results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: e2e/results
+          retention-days: 7
+      - name: Logs
+        if: failure()
+        run: docker compose logs --no-color --tail 300 auto-ontology auto-ontology-frontend

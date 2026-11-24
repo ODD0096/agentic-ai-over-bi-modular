@@ -1,0 +1,175 @@
+# W2 · Annual Budget — a Budgeting & FP&A workspace (owner, 20 Nov 2026: "these are the Budgeting & FP&A Work
+# Spaces"), from the V3 requirements §11 (Frontier_Finance_Budgeting_FPA_V3_Requirements_25_Screenshots.md).
+# Trigger: Targets locked (W1). Frequency: Annual. Outcome: Approved, locked budget and ERP upload file.
+# Rules: People costs come from the HR plan and are read-only; a submission below 100% completeness is not accepted; a board approval is logged as an external approval with its document reference.
+# Each screen is a step for its owner (the agent support of the spec prepares it where the spec names one); each
+# gate is a HUMAN_APPROVAL that returns to a named earlier screen with a required reason. Gate controls are
+# not listed: no registered check exists for them yet.
+id: fpa_ws02_annual_budget
+title: Annual Budget
+module_id: budgeting_fpa
+template_key: WS2
+family: budgeting_fpa_workspaces
+description: 'Trigger: Targets locked (W1). Frequency: Annual. Outcome: Approved, locked budget and ERP upload file.'
+output: Approved, locked budget and ERP upload file
+startable_by:
+- head_fpa
+steps:
+- key: start
+  type: START
+  next: setup
+- key: setup
+  stage: Cycle set-up
+  title: Cycle set-up
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Checks calendar conflicts and missing owners.'
+  type: HUMAN_FORM
+  form: &id001
+    type: object
+    x-order:
+    - notes
+    required:
+    - notes
+    properties:
+      notes:
+        type: string
+        title: What was done
+        format: textarea
+        minLength: 5
+  next: entry
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: entry
+  stage: Budget entry
+  title: Budget entry
+  assignee:
+    role: budget_owner
+  due_in_days: 3
+  description: 'Agent support: Pre-fills lines, explains the gap to target, suggests fixes.'
+  type: HUMAN_FORM
+  form: *id001
+  next: review
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: review
+  stage: Submission review
+  title: Submission review
+  assignee:
+    role: fpa_analyst
+  due_in_days: 3
+  description: 'Agent support: Flags outliers, missing sources, duplicates and headcount/cost mismatches.'
+  type: HUMAN_DECISION
+  gate:
+    id: D3
+    name: Submission review
+    postgate_review: required
+    agent: workflow_review
+  routes:
+  - key: accept
+    title: Accept the submission
+    next: consolidate
+  - key: return
+    title: Return to the budget owner with a reason
+    next: entry
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: consolidate
+  stage: Consolidation
+  title: Consolidation
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Runs the consolidation and explains the gaps.'
+  type: HUMAN_FORM
+  form: *id001
+  next: unit
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: unit
+  stage: Business unit review
+  title: G1 · Unit approval
+  assignee:
+    from_setup: bu_head
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Unit summary.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G1
+    name: Unit approval
+    postgate_review: required
+    agent: workflow_review
+    rework: entry
+  routes:
+  - key: approve
+    title: Unit approval
+    next: versions
+  - key: send_back
+    title: Return with a reason
+    next: entry
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: versions
+  stage: Version comparison
+  title: Version comparison
+  assignee:
+    role: head_fpa
+  due_in_days: 3
+  description: 'Agent support: Explains the differences between versions.'
+  type: HUMAN_FORM
+  form: *id001
+  next: lock
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: lock
+  stage: Approve and lock
+  title: G2 · Approve and lock; ERP upload file
+  assignee:
+    role: cfo
+    exclude:
+    - started_by
+  due_in_days: 3
+  description: 'Agent support: Drafts the approval pack.'
+  type: HUMAN_APPROVAL
+  priority: 1
+  gate:
+    id: G2
+    name: Approve and lock; ERP upload file
+    postgate_review: required
+    agent: workflow_review
+    rework: consolidate
+  routes:
+  - key: approve
+    title: Approve and lock
+    next: done
+  - key: send_back
+    title: Return with a reason
+    next: consolidate
+    rework: true
+  preparation:
+    agent: work_preparer
+    trigger: on_ready
+- key: done
+  type: END
+instance_setup:
+  form:
+    type: object
+    x-order:
+    - bu_head
+    required:
+    - bu_head
+    properties:
+      bu_head:
+        type: string
+        title: Business unit head (the person who approves the unit budget)

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SOP ENG-SOP-OPX-01 Operating cost control</title>
+</head>
+<body>
+<p><strong>SYNTHETIC DEMO DOCUMENT — Azirra Basin Energy is a fictional company; all cost centres, figures and roles are invented for a demo.</strong></p>
+
+<h1>SOP ENG-SOP-OPX-01 — Operating cost control and monthly opex review</h1>
+<p>Owner: Group Controller. Effective 1 February 2026. Applies to every cost centre in the operating cost ledger (erp_finance.operating_cost_monthly).</p>
+
+<h2>1 Purpose</h2>
+<p>This procedure explains how operating costs are coded, reviewed and explained each month, so that lifting cost per barrel and per BOE can be reported from one set of rows without manual adjustment.</p>
+
+<h2>2 Cost centres</h2>
+<p>Operating cost is booked to eight cost centres. Producing fields carry the field code; gas plants carry the facility code.</p>
+<ul>
+<li>Eastern division (DIV-E): FLD-LAY Layan, FLD-THA Tharwa, FLD-ZAF Zafran, FAC-EGP East Gas Plant.</li>
+<li>Western division (DIV-W): FLD-HAD Hadeel, FLD-NUW Nuwair, FLD-SIR Sirwah, FAC-WGP West Gas Plant.</li>
+</ul>
+<p>No other cost centre may receive operating cost. Costs for terminals and tank farms are recharged to the fields through the transport tariff.</p>
+
+<h2>3 Cost categories</h2>
+<p>Every cost line carries exactly one of the seven categories below. A new category needs the Group Controller's written approval and a change to this SOP.</p>
+<table>
+<tr><th>Category code</th><th>What belongs in it</th><th>Typical cost centres</th></tr>
+<tr><td>lifting_opex</td><td>Well operations, artificial lift, produced-water handling, field staff</td><td>Fields</td></tr>
+<tr><td>processing_opex</td><td>Gas plant operation: dehydration, compression, plant staff</td><td>FAC-EGP, FAC-WGP</td></tr>
+<tr><td>maintenance</td><td>Preventive, corrective and inspection work orders, spare parts consumed</td><td>All</td></tr>
+<tr><td>power_fuel</td><td>Purchased power, fuel gas and diesel for generation</td><td>All</td></tr>
+<tr><td>chemicals</td><td>Corrosion inhibitor, scale inhibitor, demulsifier</td><td>Fields</td></tr>
+<tr><td>transport_tariff</td><td>Pipeline and terminal throughput charges</td><td>Fields</td></tr>
+<tr><td>g_and_a_allocation</td><td>Allocated head-office cost</td><td>Fields</td></tr>
+</table>
+
+<h2>4 Monthly review</h2>
+<p>By working day 4 the cost centre owner reviews the month's rows against the approved budget and the prior month. Any category that moves by more than 15 percent against the prior month, or by more than USD 250,000, needs a written explanation in the close pack. Explanations name the work orders, purchase orders or tariff changes behind the movement; "timing" alone is not accepted.</p>
+<p>Example from the October 2026 close: Layan (FLD-LAY) booked 1,923,046.60 US dollars of lifting_opex and 343,457.00 US dollars of maintenance in October 2026. The maintenance line is reviewed against the Layan work orders closed in the month.</p>
+
+<h2>5 Maintenance cost and the work-order ledger</h2>
+<p>Maintenance cost in the ledger must reconcile to the cost on completed maintenance work orders (eam_maint.maintenance_work_order) within 2 percent per quarter. A deferred work order carries no cost until it is executed. The reconciliation is owned by the Maintenance Planner and reviewed by the Group Controller.</p>
+
+<h2>6 Lifting cost KPI</h2>
+<p>Lifting cost per barrel is the sum of lifting_opex, maintenance, power_fuel and chemicals for the field cost centres, divided by net oil production for the same month. Processing cost and the G&amp;A allocation are excluded. The metric definition, owner and version are held in the metric register (metric id lifting_cost).</p>
+
+<h2>7 Accruals</h2>
+<p>Services received but not invoiced by working day 2 are accrued at the purchase-order value. Accruals older than 90 days are reviewed with procurement and released or confirmed.</p>
+
+<h2>8 Records</h2>
+<p>The close pack, the variance explanations and the reconciliation are kept for seven years. Related: FIN-12 Month-end close; ENG-STD-MNT-01 Maintenance and downtime standard.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "Variance explanations",
+  "required": [
+    "explanations"
+  ],
+  "properties": {
+    "explanations": {
+      "type": "string",
+      "title": "Explanations of the material variances (with evidence)",
+      "format": "textarea",
+      "minLength": 20,
+      "maxLength": 6000
+    }
+  },
+  "x-order": [
+    "explanations"
+  ]
+}

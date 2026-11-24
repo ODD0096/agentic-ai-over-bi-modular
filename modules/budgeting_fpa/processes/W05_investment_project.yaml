@@ -1,0 +1,219 @@
+# W05 · Investment project (Investeringsproject) — 5 stages, spec v2.0 F3. A case without benefit evidence stays blocked
+# at G1. Where corporate policy requires an investment committee, its sign-off (G4b, independent) is required on top of
+# the FP&A Head's decision and cannot be overridden by the Head.
+id: fpa_w05_investment_project
+title: Investment project
+module_id: budgeting_fpa
+template_key: W05
+description: Business case, value and capacity, risks and alternatives, stage-gate approval, benefits tracking.
+output: An investment decision with its risk evidence and benefits tracking; the original assumptions kept.
+startable_by:
+- project_owner
+- fpa_analyst
+- head_fpa
+data_needs:
+- pl_actual
+- fiscal_period
+artifact_kind: investment_case
+steps:
+- key: start
+  type: START
+  next: case
+- key: case
+  type: HUMAN_FORM
+  stage: Business case
+  title: Write the business case
+  assignee:
+    role: project_owner
+  form: forms/w05-case.schema.json
+  due_in_days: 5
+  next: case_gate
+- key: case_gate
+  type: HUMAN_APPROVAL
+  stage: Business case
+  title: G1 · Business case complete
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G1
+    name: Business case complete
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_benefit_evidence_present
+    rework: case
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Complete
+    next: value
+  - key: send_back
+    title: Send back for rework
+    next: case
+    rework: true
+  gates:
+  - name: fpa_benefit_evidence_present
+- key: value
+  type: HUMAN_FORM
+  stage: Value & capacity
+  title: Value the case and its capacity impact
+  assignee:
+    role: fpa_analyst
+  form: forms/w05-value.schema.json
+  due_in_days: 5
+  next: value_gate
+- key: value_gate
+  type: HUMAN_APPROVAL
+  stage: Value & capacity
+  title: G2 · Calculation
+  assignee:
+    role: financial_controller
+  gate:
+    id: G2
+    name: Calculation
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_benefit_evidence_present
+    rework: value
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Calculation accepted
+    next: risk
+  - key: send_back
+    title: Send back for rework
+    next: value
+    rework: true
+- key: risk
+  type: HUMAN_FORM
+  stage: Risk & alternatives
+  title: Assess risks and alternatives
+  assignee:
+    role: project_owner
+  form: forms/w05-risk.schema.json
+  due_in_days: 5
+  next: risk_gate
+- key: risk_gate
+  type: HUMAN_APPROVAL
+  stage: Risk & alternatives
+  title: G3 · Risk review
+  assignee:
+    role: treasury
+  gate:
+    id: G3
+    name: Risk review
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    - fpa_cash_floor
+    hard_controls: &id001
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    rework: risk
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Risks accepted
+    next: stagegate_gate
+  - key: send_back
+    title: Send back for rework
+    next: risk
+    rework: true
+- key: stagegate_gate
+  type: HUMAN_APPROVAL
+  stage: Head stage-gate approval
+  title: G4 · FP&A Head stage gate
+  assignee:
+    role: head_fpa
+    exclude:
+    - submitters
+  gate:
+    id: G4
+    name: FP&A Head stage gate
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_benefit_evidence_present
+    - fpa_bs_balances
+    - fpa_cash_ties
+    - fpa_no_closed_period_change
+    hard_controls: *id001
+    rework: risk
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Approve the investment
+    next: committee_gate
+  - key: send_back
+    title: Send back for rework
+    next: risk
+    rework: true
+- key: committee_gate
+  type: HUMAN_APPROVAL
+  stage: Head stage-gate approval
+  title: G4b · Investment committee sign-off
+  assignee:
+    role: investment_committee
+  gate:
+    id: G4b
+    name: Investment committee sign-off
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_benefit_evidence_present
+    rework: risk
+    independent_signoff: true
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Committee approves
+    next: track
+  - key: send_back
+    title: Send back for rework
+    next: risk
+    rework: true
+- key: track
+  type: HUMAN_FORM
+  stage: Track benefits
+  title: Track the benefits
+  assignee:
+    role: project_owner
+  form: forms/w05-track.schema.json
+  due_in_days: 90
+  next: track_gate
+- key: track_gate
+  type: HUMAN_APPROVAL
+  stage: Track benefits
+  title: G5 · Benefit validation
+  assignee:
+    role: fpa_analyst
+  gate:
+    id: G5
+    name: Benefit validation
+    postgate_review: required
+    agent: workflow_review
+    controls:
+    - fpa_benefit_evidence_present
+    rework: track
+  due_in_days: 2
+  priority: 2
+  routes:
+  - key: approve
+    title: Close the project
+    next: done
+  - key: send_back
+    title: Send back for rework
+    next: track
+    rework: true
+- key: done
+  type: END

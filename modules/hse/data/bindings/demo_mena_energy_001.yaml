@@ -1,0 +1,25 @@
+# Azirra Basin Energy (synthetic): its warehouse tables (database demo_mena_energy_001) mapped onto the module's
+# contract, one CTE per entity.
+tenant_id: demo_mena_energy_001
+with: |
+  facility AS NOT MATERIALIZED (
+      SELECT facility_id, division_id
+        FROM eam_maint.facility),
+  emission_estimate AS NOT MATERIALIZED (
+      SELECT emission_month, facility_id, emission_source, tco2e
+        FROM env_reporting.emission_estimate),
+  flaring_daily AS NOT MATERIALIZED (
+      SELECT flare_date, facility_id, flared_mscf, routine_flared_mscf, non_routine_flared_mscf
+        FROM env_reporting.flaring_daily),
+  safety_event AS NOT MATERIALIZED (
+      SELECT event_id, event_date, event_type, severity
+        FROM hse_portal.safety_event),
+  worked_hours AS NOT MATERIALIZED (
+      SELECT hours_month, worked_hours
+        FROM hse_portal.worked_hours),
+  production_daily AS NOT MATERIALIZED (
+      SELECT prod_date, oil_bbl, gas_mscf
+        FROM well_ops.production_daily),
+  division AS NOT MATERIALIZED (
+      SELECT division_id, division_name
+        FROM well_ops.division)

@@ -1,0 +1,221 @@
+part: cockpit  # Budgeting & FP&A, the FP&A cockpit's part of the contract (data/contract.cockpit.yaml)
+# Cycle & Process Control: where each process is blocked and with whom.
+id: fpa-cycle
+title: Cycle & Process Control
+subtitle: Where each process is blocked and with whom — who is late, what is blocked, what needs approval
+question: Which processes are blocked, and who has to act?
+# the period and the filters do not change these figures (processes as they stand today): neither is offered, the
+# window is named instead (screen audit, 20 Nov 2026)
+fixed_period: true
+filters: []
+window_label: Processes as they stand today · overdue = an open step past its due date
+# The tiles sit on the fit grid like the other dashboards, so the page never scrolls (review, 19 Nov 2026: this
+# page still scrolled and cut the overdue steps off at the bottom). `fit` is the rows' heights as fractions;
+# each tile says its row and how many columns it takes.
+fit: [1, 1]
+# the header's status badges, the same on every cockpit dashboard (screen audit, 20 Nov 2026, priority 2): the close
+# of the last month in the data (open: that month's figures are preliminary; the newest interval close, workflow W3, is
+# the close of the last month loaded), when the data last loaded, and the forecast version in force with its status
+badges:
+- label: Close status
+  sql: |
+    WITH c AS (
+      SELECT project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked
+        FROM process_task WHERE workflow_id = 'W3' GROUP BY project_id, project_name
+       ORDER BY max(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT CASE WHEN c.done = c.n THEN to_char(:asof::date, 'FMMonth YYYY') || ' closed'
+                ELSE to_char(:asof::date, 'FMMonth YYYY') || ' preliminary · close ' || c.done || ' of ' || c.n || ' steps'
+                     || CASE WHEN c.blocked THEN ', blocked' ELSE '' END END AS value,
+           CASE WHEN c.done = c.n THEN 'plain' ELSE 'warn' END AS tone
+      FROM c
+- label: Data freshness
+  sql: |
+    WITH last AS (SELECT DISTINCT ON (source_system) source_system, load_status, started_at FROM data_load
+                   ORDER BY source_system, started_at DESC)
+    SELECT 'Data loaded ' || to_char((SELECT max(started_at) FROM data_load WHERE load_status = 'Succeeded'), 'DD Mon HH24:MI')
+           || CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0
+                   THEN ' · ' || count(*) FILTER (WHERE load_status <> 'Succeeded') || ' source not current' ELSE '' END AS value,
+           CASE WHEN count(*) FILTER (WHERE load_status <> 'Succeeded') > 0 THEN 'warn' ELSE 'plain' END AS tone
+      FROM last
+- label: Forecast
+  sql: |
+    SELECT 'Forecast ' || vname.le
+           || CASE WHEN vname.le_status <> 'published' THEN ' · last published ' || coalesce(
+                (SELECT version_id FROM plan_version, fy WHERE version_type = 'latest_estimate' AND fiscal_year = fy.y
+                    AND status = 'published' ORDER BY status_date DESC LIMIT 1), 'none') ELSE '' END AS value,
+           'plain' AS tone
+      FROM vname
+tiles:
+- id: kpis
+  type: kpis
+  cards: [Processes running, Open steps, Blocked steps]
+  sql: |
+    WITH t AS (SELECT * FROM process_task),
+    p AS (SELECT project_id FROM t GROUP BY 1 HAVING NOT bool_and(task_status = 'Completed')),
+    nc AS (SELECT project_id, project_name, min(started_on) AS s, max(completed_on) AS e, max(due_on) AS due,
+                  bool_and(task_status = 'Completed') AS done, count(*) FILTER (WHERE task_status = 'Completed') AS done_n, count(*) AS n
+             FROM t WHERE workflow_id = 'W3' GROUP BY 1, 2 ORDER BY min(started_on) DESC NULLS LAST LIMIT 1)
+    SELECT 'Processes running' AS label, (SELECT count(*) FROM p) AS value, 'processes' AS unit, 'number' AS format, 'down' AS better, 'processes with a step not completed' AS how, NULL AS sub
+    UNION ALL SELECT 'Open steps', count(*) FILTER (WHERE task_status <> 'Completed'), 'steps', 'number', 'down', 'steps not completed',
+           (SELECT count(*) FROM p) || ' processes' FROM t
+    UNION ALL SELECT 'Overdue', count(*) FILTER (WHERE task_status <> 'Completed' AND due_on < current_date), 'steps', 'number', 'down',
+           'open steps past their due date', NULL FROM t
+    UNION ALL SELECT 'Blocked steps', count(*) FILTER (WHERE task_status = 'Blocked'), 'steps', 'number', 'down', 'steps with status Blocked', NULL FROM t
+    UNION ALL SELECT 'Approvals pending', (SELECT count(*) FROM change_request WHERE request_status = 'Pending')
+                     + (SELECT count(*) FROM variance_commentary WHERE commentary_status = 'In review'),
+           'items', 'number', 'down', 'pending budget changes plus commentary in review',
+           (SELECT count(*) FROM change_request WHERE request_status = 'Pending') || ' budget changes · '
+             || (SELECT count(*) FROM variance_commentary WHERE commentary_status = 'In review') || ' commentary in review'
+    -- the close calendar (screen audit, 20 Nov 2026): the working day of the newest interval close against the working
+    -- days it was planned to take (first start to last due date, Monday to Friday); a cycle time only once it is closed
+    UNION ALL SELECT CASE WHEN (SELECT bool_and(task_status = 'Completed') FROM t WHERE project_id = (SELECT project_id FROM nc))
+                          THEN 'Close cycle time' ELSE 'Close working day' END,
+           (SELECT count(*) FROM generate_series((SELECT s FROM nc), (SELECT CASE WHEN done THEN e ELSE current_date END FROM nc), INTERVAL '1 day') d
+             WHERE extract(isodow FROM d) < 6),
+           'working days', 'number', 'down',
+           'working days (Monday to Friday) from the first step of the newest interval close to today while it runs, or to its last completed step once closed',
+           'of ' || (SELECT count(*) FROM generate_series((SELECT s FROM nc), (SELECT due FROM nc), INTERVAL '1 day') d WHERE extract(isodow FROM d) < 6)
+             || ' planned · ' || (SELECT project_name FROM nc) || ' · ' || (SELECT done_n || ' of ' || n || ' steps' FROM nc)
+    UNION ALL SELECT 'Returned items', (SELECT count(*) FROM change_request WHERE request_status = 'Returned'), 'items', 'number', 'down',
+           'budget change requests returned to the requester', 'reason captured on each'
+- id: active
+  row: 1
+  cols: 6.6
+  type: table
+  span: 2
+  title: Active cycles
+  subtitle: Steps done per cycle, the current step and its owner
+  columns:
+  - {key: process, label: Cycle}
+  - {key: progress, label: Steps done}
+  - {key: current, label: Current step, wide: true}
+  - {key: owner, label: Owner}
+  - {key: status, label: Status}
+  - {key: blocker, label: Blocker}
+  sql: |
+    WITH c AS (
+      SELECT project_id, project_name, count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked FROM process_task GROUP BY 1, 2 HAVING NOT bool_and(task_status = 'Completed')),
+    cur AS (SELECT DISTINCT ON (project_id) project_id, step_id, owner_role, task_status, blocker FROM process_task
+             WHERE task_status <> 'Completed' ORDER BY project_id, task_status = 'Blocked' DESC, step_id)
+    SELECT c.project_name AS process, c.done || ' of ' || c.n || ' steps' AS progress, cur.step_id AS current, cur.owner_role AS owner,
+           CASE WHEN c.blocked THEN 'Blocked' ELSE cur.task_status END AS status, coalesce(cur.blocker, '') AS blocker
+      FROM c JOIN cur USING (project_id) ORDER BY c.blocked DESC, c.project_name
+- id: bottlenecks
+  row: 1
+  cols: 3
+  # paired bars (design system batch 2): open steps and, overlaid, those past their due date, per owner role
+  type: paired_bars
+  series: [Open, Overdue]
+  title: Approval bottlenecks
+  subtitle: Open steps waiting per owner role, and how many are past their due date
+  format: number
+  better: down
+  sql: |
+    SELECT owner_role AS label, count(*) AS value, count(*) FILTER (WHERE due_on < current_date) AS second
+      FROM process_task WHERE task_status IN ('Blocked', 'In progress', 'Not started')
+     GROUP BY 1 ORDER BY 2 DESC
+- id: ageing
+  # owner, 22 Nov 2026: the cycle timeline takes this place on the grid (its buckets were all zero); kept as a detail
+  detail: true
+  type: columns
+  title: Exception ageing
+  subtitle: Blocked steps by days since they started
+  format: number
+  sql: |
+    WITH b AS (SELECT (current_date) - started_on AS age FROM process_task WHERE task_status = 'Blocked' AND started_on IS NOT NULL)
+    SELECT '0–2 days' AS label, count(*) FILTER (WHERE age <= 2) AS value, 0 AS o FROM b
+    UNION ALL SELECT '3–5 days', count(*) FILTER (WHERE age BETWEEN 3 AND 5), 1 FROM b
+    UNION ALL SELECT '6–10 days', count(*) FILTER (WHERE age BETWEEN 6 AND 10), 2 FROM b
+    UNION ALL SELECT '> 10 days', count(*) FILTER (WHERE age > 10), 3 FROM b ORDER BY o
+- id: due
+  row: 2
+  cols: 3.6
+  type: table
+  title: Steps due or overdue
+  subtitle: Open steps past their due date (overdue, whatever their status; the KPI counts these) or due within two days; the workflow sends the reminder
+  all_rows: true
+  columns:
+  - {key: step, label: Step}
+  - {key: process, label: Process, wrap: true}
+  - {key: due_on, label: Due, format: date}
+  - {key: status, label: Status}
+  sql: |
+    SELECT step_id AS step, project_name AS process, due_on,
+           CASE WHEN due_on < current_date THEN 'Overdue ' || (current_date - due_on) || ' d · ' || lower(task_status)
+                ELSE 'Due · ' || lower(task_status) END AS status
+      FROM process_task
+     WHERE task_status <> 'Completed' AND due_on <= current_date + 2 ORDER BY due_on
+- id: commentary
+  row: 2
+  cols: 2.2
+  type: bars
+  title: Variance commentary
+  subtitle: Material variances (above the organisation's materiality, default USD 5 m) of the last month in the data by commentary status, count (the same 12 as Performance & Variance)
+  format: number
+  sql: |
+    SELECT commentary_status AS label, count(*) AS value FROM variance_commentary
+     WHERE abs(amount_usd_m) > :materiality_abs_usd_m AND fiscal_period = (SELECT max(fiscal_period) FROM variance_commentary) GROUP BY 1 ORDER BY 2 DESC
+- id: afe_cycles
+  row: 2
+  cols: 3.6
+  type: table
+  title: AFE cycles
+  subtitle: One row per capital project (AFE), its phase and progress, and any supplement in its approval cycle (a budget change into the AFE); budget changes to opex codes are on Budget Control
+  columns:
+  - {key: item, label: AFE, wrap: true}
+  - {key: stage, label: Phase}
+  - {key: supplement, label: Supplement, wrap: true}
+  - {key: amount, label: Suppl. USD m, format: number1}
+  sql: |
+    WITH sup AS (SELECT split_part(to_line, ' ', 1) AS afe_id, string_agg(request_id || ' ' || lower(request_status), ', ') AS supplement,
+                        sum(amount_usd_m) AS amount
+                   FROM change_request WHERE to_line LIKE 'AFE-%' AND request_status <> 'Approved' GROUP BY 1)
+    SELECT a.afe_name AS item, a.project_phase || ' · ' || a.physical_progress_pct || '%' AS stage,
+           coalesce(sup.supplement, 'none open') AS supplement, sup.amount
+      FROM afe a LEFT JOIN sup USING (afe_id)
+     ORDER BY sup.amount IS NULL, a.project_phase <> 'Design', a.afe_name
+- id: versions
+  row: 2
+  cols: 3
+  type: table
+  title: Plan versions
+  subtitle: Budgets and forecasts, status and date
+  columns:
+  - {key: version_name, label: Version}
+  - {key: version_type, label: Type, wide: true}
+  - {key: status, label: Status}
+  - {key: status_date, label: Since, format: date}
+  sql: |
+    SELECT version_name, replace(version_type, '_', ' ') AS version_type, status, status_date
+      FROM plan_version, fy WHERE fiscal_year = fy.y ORDER BY status_date DESC
+# detail tiles (detail: true): drawn only inside a card's pop-up in the cockpit, never as a card of their own
+- id: gantt
+  row: 1
+  cols: 2.4
+  # the cycle timeline (design system batch 2) replaces the Gantt table: a pill per process from start to end, filled
+  # with its steps done, and today
+  type: cycle_timeline
+  title: Cycles over their span
+  subtitle: Every process from its first start to its last due or completion date, the steps done, and the current step and owner
+  columns:
+  - {key: process, label: Process}
+  - {key: start, label: Start}
+  - {key: finish, label: End}
+  - {key: progress, label: Steps}
+  - {key: state, label: State}
+  sql: |
+    WITH c AS (
+      SELECT project_id, project_name, min(started_on) AS s, greatest(max(due_on), max(completed_on)) AS e,
+             count(*) FILTER (WHERE task_status = 'Completed') AS done, count(*) AS n,
+             bool_or(task_status = 'Blocked') AS blocked,
+             bool_or(task_status <> 'Completed' AND due_on < current_date) AS late
+        FROM process_task GROUP BY 1, 2),
+    cur AS (SELECT DISTINCT ON (project_id) project_id, step_id, owner_role FROM process_task
+             WHERE task_status <> 'Completed' ORDER BY project_id, task_status = 'Blocked' DESC, step_id)
+    SELECT c.project_name AS process, c.s::text AS start, c.e::text AS finish, c.done, c.n, c.done || ' of ' || c.n || ' steps' AS progress,
+           cur.step_id AS step, cur.owner_role AS owner,
+           CASE WHEN c.done = c.n THEN 'Done' WHEN c.blocked OR c.late THEN 'Late or blocked' ELSE 'On time' END AS state,
+           current_date::text AS today
+      FROM c LEFT JOIN cur USING (project_id) ORDER BY c.s, c.project_name

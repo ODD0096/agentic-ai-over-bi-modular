@@ -1,0 +1,451 @@
+{
+ "input": "fixtures/q06.pcm",
+ "events": [
+  {
+   "t": 0.06284350001078565,
+   "type": "probe.q.speech_begin"
+  },
+  {
+   "t": 0.0637,
+   "type": "session.created"
+  },
+  {
+   "t": 0.0656,
+   "type": "session.updated"
+  },
+  {
+   "t": 0.5494,
+   "type": "input_audio_buffer.speech_started",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f"
+  },
+  {
+   "t": 2.5597,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "transcript": "How much KPX?"
+  },
+  {
+   "t": 2.6435,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "transcript": "How much capex is still available?"
+  },
+  {
+   "t": 2.6437,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "delta": 3
+  },
+  {
+   "t": 2.7605,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "transcript": "How much K-Pex is still available on AF?"
+  },
+  {
+   "t": 3.2928,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "transcript": "How much KPEX is still available on FUPT?"
+  },
+  {
+   "t": 3.8042,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "transcript": "How much capex is still available on FUP22?"
+  },
+  {
+   "t": 4.5531,
+   "type": "speech_to_speech.input_audio_transcription.snapshot",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "transcript": "How much capex is still available on FUP2291?"
+  },
+  {
+   "t": 4.5533,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "delta": 30
+  },
+  {
+   "t": 4.769304166009533,
+   "type": "probe.q.speech_end"
+  },
+  {
+   "t": 15.464,
+   "type": "input_audio_buffer.speech_stopped",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f"
+  },
+  {
+   "t": 15.465,
+   "type": "input_audio_buffer.committed",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f"
+  },
+  {
+   "t": 15.4653,
+   "type": "conversation.item.created"
+  },
+  {
+   "t": 15.4655,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "item_id": "item_5e780cfc98724e0baf724684e0cd292f",
+   "transcript": "How much capex is still available on FUP2291?"
+  },
+  {
+   "t": 15.4656,
+   "type": "response.created"
+  },
+  {
+   "t": 15.4657,
+   "type": "response.output_item.added",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8"
+  },
+  {
+   "t": 15.4658,
+   "type": "response.content_part.added",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8"
+  },
+  {
+   "t": 15.4659,
+   "type": "response.output_audio_transcript.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 109
+  },
+  {
+   "t": 17.7461,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.7564,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.7698,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.7811,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.7922,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.8076,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.8177,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.8321,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.8615,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.8645,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.8758,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.8891,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.9027,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.9164,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.9388,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.9521,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.9675,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.9795,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 17.9929,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.005,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.0176,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.0294,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.0407,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.053,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.0645,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.0769,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.0887,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1015,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1155,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1332,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1452,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1609,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1731,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1853,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.1985,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.211,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.2239,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.2371,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.2476,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.2609,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.274,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 8192
+  },
+  {
+   "t": 18.2901,
+   "type": "response.output_audio.delta",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "delta": 2732
+  },
+  {
+   "t": 18.3024,
+   "type": "response.output_audio.done",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8"
+  },
+  {
+   "t": 18.3054,
+   "type": "response.output_audio_transcript.done",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8",
+   "transcript": "I don't have access to real-time financial data for FUP2291, so I can't tell you how much capex is available."
+  },
+  {
+   "t": 18.3061,
+   "type": "response.content_part.done",
+   "item_id": "item_2a0279f465e34cef8a1f5e35514ee448",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8"
+  },
+  {
+   "t": 18.31,
+   "type": "response.output_item.done",
+   "response_id": "resp_b8326276799a4de5bd70712f62679ef8"
+  },
+  {
+   "t": 18.312,
+   "type": "response.done",
+   "status": "completed"
+  }
+ ],
+ "audio_out_seconds": 7.94,
+ "summary": {
+  "partial_after_speech_begin_ms": 2497,
+  "partial_before_final": true,
+  "final_after_speech_end_ms": 10696,
+  "final_after_vad_stop_ms": 2,
+  "vad_stop_after_speech_end_ms": 10695,
+  "first_audio_after_final_ms": 2281,
+  "user_final_text": "How much capex is still available on FUP2291?",
+  "assistant_spoken_text": "I don't have access to real-time financial data for FUP2291, so I can't tell you how much capex is available.",
+  "audio_out_seconds": 7.94
+ }
+}

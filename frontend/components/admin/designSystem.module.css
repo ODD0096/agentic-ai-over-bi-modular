@@ -1,0 +1,238 @@
+/* Admin → Design system (DesignSystem.tsx): the page's own layout only; every element shown uses the app's classes */
+
+.toc {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 4px 0 8px;
+}
+.toc a {
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	color: var(--ff-title);
+	text-decoration: none;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-border);
+	transition:
+		background 0.25s var(--ios-ease),
+		transform 0.45s var(--ios-spring);
+}
+.toc a:hover {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #1c1c1f);
+	transform: translateY(-1px);
+}
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: clamp(18px, 1.7vw, 30px);
+	border-radius: 28px;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-border);
+	scroll-margin-top: 24px;
+}
+.sectionHead {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.h2 {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 650;
+	color: var(--ff-title);
+}
+.sub,
+.label {
+	margin: 0;
+	font-size: 0.82rem;
+	color: var(--ff-fg-muted);
+}
+.label {
+	margin-top: 6px;
+	font-weight: 600;
+}
+.swatches {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 10px;
+}
+.swatches li {
+	display: grid;
+	grid-template-columns: 40px 1fr;
+	grid-template-rows: auto auto auto;
+	column-gap: 12px;
+	align-items: center;
+	padding: 10px;
+	border-radius: 18px;
+	border: 1px solid var(--ff-border);
+	font-size: 0.78rem;
+	transition: transform 0.45s var(--ios-spring);
+}
+.swatches li:hover {
+	transform: translateY(-2px);
+}
+.swatches li > :not(.swatch) {
+	grid-column: 2;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.swatches li > span:not(.swatch) {
+	color: var(--ff-fg-muted);
+}
+.swatches code {
+	font-size: 0.72rem;
+}
+.swatch {
+	grid-row: 1 / span 3;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	border: 1px solid var(--ff-border);
+}
+.series {
+	display: flex;
+	gap: 6px;
+}
+.series span {
+	flex: 1;
+	height: 28px;
+	border-radius: 10px;
+	transition: transform 0.45s var(--ios-spring);
+}
+.series span:hover {
+	transform: scaleY(1.2);
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+}
+.stage {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.8rem;
+}
+.stage i {
+	width: 28px;
+	height: 7px;
+	border-radius: 999px;
+}
+.tokens {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.tokens li {
+	display: grid;
+	grid-template-columns: minmax(120px, 180px) 1fr auto;
+	gap: 12px;
+	align-items: baseline;
+	padding: 8px 12px;
+	border-radius: 14px;
+	border: 1px solid var(--ff-border);
+	font-size: 0.82rem;
+}
+.tokens li span {
+	color: var(--ff-fg-muted);
+}
+.tokens li b {
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.type {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.display {
+	font-size: clamp(1.8rem, 3vw, 2.6rem);
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	text-transform: uppercase;
+	color: var(--ff-title);
+	line-height: 1;
+}
+.ink,
+.accent {
+	font: inherit;
+	font-size: 0.86rem;
+	padding: 9px 18px;
+	border-radius: 999px;
+	border: 0;
+	cursor: pointer;
+	transition:
+		background 0.25s var(--ios-ease),
+		transform 0.45s var(--ios-spring);
+}
+.ink {
+	background: var(--ff-title);
+	color: var(--ff-surface-solid, #fff);
+}
+.ink:hover {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #1c1c1f);
+}
+.accent {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #1c1c1f);
+}
+.ink:hover,
+.accent:hover {
+	transform: translateY(-1px);
+}
+/* a patch of the Home ground, where the glass elements are drawn as they are on Home */
+.stage2 {
+	padding: 18px;
+	border-radius: 22px;
+	background: var(--h-ground, #e3e3e6);
+}
+.cards {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 14px;
+	height: auto !important;
+	overflow: visible !important;
+	padding: 4px !important;
+}
+.narrow {
+	max-width: 380px;
+	margin-top: 40px;
+}
+.demo {
+	flex: 1 1 260px;
+	min-width: 0;
+}
+.kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 4px 18px 4px 0;
+	border-right: 1px solid var(--h-faint, #c4c5ca);
+	color: var(--h-ink, #1c1c1f);
+}
+.kpi:last-child {
+	border-right: 0;
+}
+.kpiLabel,
+.kpiSub {
+	font-size: 0.74rem;
+	color: var(--h-muted, #9b9ca2);
+}
+@media (max-width: 640px) {
+	.tokens li {
+		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+}

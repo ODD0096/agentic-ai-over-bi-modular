@@ -1,0 +1,284 @@
+/* 02 Configure in the studio: business setup, quality policy, target and drivers; profile and owner on the right. */
+.grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+	gap: 12px;
+	align-items: start;
+}
+.main,
+.side {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+.card,
+.profile {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	border: 1px solid var(--ff-border);
+	border-radius: 24px;
+	padding: clamp(16px, 1.5vw, 22px);
+	background: var(--ff-surface);
+	min-width: 0;
+}
+.profile {
+	background: var(--ff-card);
+	gap: 4px;
+}
+.head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.title,
+.ownerTitle {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--ff-title, var(--ff-fg));
+}
+.ownerTitle {
+	font-size: 19px;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+}
+.sub {
+	margin: 4px 0 0;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--ff-fg-muted);
+}
+.ok,
+.warn {
+	align-self: flex-start;
+	font-size: 11px;
+	border-radius: 999px;
+	padding: 4px 10px;
+	white-space: nowrap;
+}
+.ok {
+	background: var(--ff-ok-soft);
+	color: var(--ff-ok-text);
+}
+.warn {
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+}
+.fields {
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 16px;
+}
+.fields div {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+.fields dt {
+	font-size: 12px;
+	font-weight: 600;
+}
+.fields dd {
+	margin: 0;
+	font-size: 13.5px;
+	border: 1px solid var(--ff-border);
+	border-radius: 14px;
+	padding: 9px 12px;
+	overflow-wrap: anywhere;
+}
+.wide {
+	grid-column: 1 / -1;
+}
+.hint {
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+}
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+	gap: 8px;
+}
+.tile,
+.tileLoose {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	border-radius: 16px;
+	padding: 10px 12px;
+	background: var(--ff-card);
+}
+.tileLoose {
+	box-shadow: inset 0 0 0 1.5px var(--ff-warn-text);
+}
+.tileLabel {
+	font-size: 11.5px;
+	color: var(--ff-fg-muted);
+}
+.tileValue {
+	font-size: 19px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.tileNote {
+	font-size: 11px;
+	color: var(--ff-warn-text);
+}
+.eyebrow {
+	margin: 0;
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.profileName {
+	margin: 8px 0 0;
+	font-size: 20px;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+}
+.big {
+	margin-top: 10px;
+	font-size: clamp(44px, 4vw, 60px);
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+.facts {
+	margin: 14px 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 12.5px;
+}
+.facts div {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+}
+.facts dt {
+	color: var(--ff-fg-muted);
+}
+.facts dd {
+	margin: 0;
+	text-align: right;
+}
+@media (max-width: 900px) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 600px) {
+	.fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+/* 02 Configure for a scan result (ConfigureForm): the business setup as a form, in the reference's layout */
+.form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 16px;
+}
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+	font-size: 12.5px;
+	font-weight: 500;
+}
+.fieldWide {
+	grid-column: 1 / -1;
+}
+.input {
+	font: inherit;
+	font-size: 13.5px;
+	font-weight: 400;
+	border: 1px solid var(--ff-border);
+	border-radius: 14px;
+	padding: 10px 12px;
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	min-width: 0;
+	width: 100%;
+}
+.input:focus-visible {
+	outline: 2px solid #f2dc3b;
+	outline-offset: 1px;
+}
+textarea.input {
+	resize: vertical;
+}
+.actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+.inkBtn,
+.ghostBtn {
+	font: inherit;
+	font-size: 13px;
+	border-radius: 999px;
+	padding: 10px 18px;
+	cursor: pointer;
+	transition: transform 0.2s;
+}
+.inkBtn {
+	border: 1px solid var(--ff-fg);
+	background: var(--ff-fg);
+	color: var(--ff-surface);
+}
+.ghostBtn {
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+}
+.inkBtn:hover:not(:disabled),
+.ghostBtn:hover:not(:disabled) {
+	transform: translateY(-1px);
+}
+.inkBtn:disabled,
+.ghostBtn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+@media (max-width: 767px) {
+	.form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.drivers {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+	gap: 8px;
+}
+.driver,
+.driverOn {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid var(--ff-border);
+	border-radius: 14px;
+	padding: 9px 12px;
+	font-size: 13px;
+	cursor: pointer;
+	min-width: 0;
+}
+.driverOn {
+	box-shadow: inset 0 0 0 1px #f2dc3b;
+	border-color: #f2dc3b;
+}
+.driverName {
+	flex: 1;
+	min-width: 0;
+	font-weight: 500;
+}
