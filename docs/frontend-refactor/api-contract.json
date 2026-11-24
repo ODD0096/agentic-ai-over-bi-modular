@@ -67,27 +67,28 @@
     "status": 200,
     "shape": []
   },
-  "/api/datasources": {
-    "status": 404,
-    "shape": "text/html"
-  },
   "/api/conversations": {
     "status": 200,
     "shape": []
   },
-  "/api/home": {
-    "status": 404,
+  "/api/datasources/dbs": {
+    "status": 200,
     "shape": {
-      "detail": "string"
+      "count": "number",
+      "data": []
     }
   },
-  "/api/packs": {
-    "status": 404,
-    "shape": "text/html"
+  "/api/datasources/documents": {
+    "status": 200,
+    "shape": {
+      "sources": []
+    }
   },
-  "/api/organisation": {
-    "status": 404,
-    "shape": "text/html"
+  "/api/organisation/invitations": {
+    "status": 200,
+    "shape": {
+      "invitations": []
+    }
   },
   "/api/analytics": {
     "status": 200,
