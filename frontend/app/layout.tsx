@@ -2,9 +2,9 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { CallNotch } from '@/components/voice/CallNotch';
-import { PageTransition } from '@/components/common/PageTransition';
-import { PopupMotion } from '@/components/common/PopupMotion';
+import { CallNotch } from '@components/voice/CallNotch';
+import { PageTransition } from '@components/common/PageTransition';
+import { PopupMotion } from '@components/common/PopupMotion';
 import type { Metadata } from 'next';
 import { cookies, headers } from 'next/headers';
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Inter_Tight } from 'next/font/google';
@@ -16,17 +16,17 @@ import {
 	dehydrate,
 	type DehydratedState,
 } from '@tanstack/react-query';
-import { AdminShell } from '@/components/admin/AdminShell';
-import { readConnectionsEnvSource } from '@/lib/server/connections';
+import { AdminShell } from '@components/admin/AdminShell';
+import { readConnectionsEnvSource } from '@lib/server/connections';
 import { NavRail } from '@/common/NavRail';
 import { AppTopBar } from '@/common/AppTopBar';
 import { BreadcrumbProvider } from '@/contexts/BreadcrumbContext';
-import { QueryProvider } from '@/contexts/QueryProvider';
-import { ArabicLayer } from '@/components/i18n/ArabicLayer';
-import { CurrencyLayer } from '@/components/i18n/CurrencyLayer';
+import { QueryProvider } from '@core/query/QueryProvider';
+import { ArabicLayer } from '@components/i18n/ArabicLayer';
+import { CurrencyLayer } from '@components/i18n/CurrencyLayer';
 import { getCurrentSession } from '@/auth/auth-guards';
-import { getTenant } from '@/lib/tenant/server';
-import { TenantProvider } from '@/lib/tenant/context';
+import { getTenant } from '@lib/tenant/server';
+import { TenantProvider } from '@lib/tenant/context';
 import { Role } from '@/enums/auth';
 import { isPlatformAdmin } from '@/auth/platform-admin';
 import './globals.css';

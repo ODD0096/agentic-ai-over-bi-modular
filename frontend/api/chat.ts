@@ -2,8 +2,8 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { toolsParam } from '@/lib/chat/toolPick';
-import { pickParam } from '@/lib/chat/modelPick';
+import { toolsParam } from '@lib/chat/toolPick';
+import { pickParam } from '@lib/chat/modelPick';
 import type {
 	ChatRequest,
 	ChatStreamEvent,

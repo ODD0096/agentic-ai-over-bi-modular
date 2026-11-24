@@ -7,18 +7,19 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { tagsApi } from '@/api/tags';
 import { formatDate } from '@/common/date';
 import { EmptyState } from '@/common/EmptyState';
 import { Icon, IconName } from '@/common/icons';
 import { InfiniteScroll } from '@/common/InfiniteScroll';
+import { tagService } from '@core/services/tags';
+import { plainError } from '@lib/failText';
 import { SkeletonBlock, SkeletonTable } from '@/common/Skeleton';
 import { Table } from '@/common/Table';
 import { AUTO_GENERATED_LABEL } from '@/constants/tags';
 import { useBreadcrumbTrail } from '@/contexts/BreadcrumbContext';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { TagItemType } from '@/enums/tags';
-import { useInfiniteList } from '@/hooks/useInfiniteList';
+import { useInfiniteList } from '@hooks/useInfiniteList';
 import type { TableColumn } from '@/types/table';
 import type { Tag, TagItem } from '@/types/tags';
 
@@ -175,16 +176,18 @@ export const TagDetailView = ({ tagId }: TagDetailViewProps) => {
 
 	useEffect(() => {
 		let cancelled = false;
-		tagsApi.getById(tagId).then((response) => {
-			if (cancelled) return;
-			if (response.error) {
-				setError(response.message ?? 'Failed to load tag.');
-				setTag(null);
-			} else {
+		tagService.get(tagId).then(
+			(response) => {
+				if (cancelled) return;
 				setError(null);
 				setTag(response.data ?? null);
-			}
-		});
+			},
+			(failure) => {
+				if (cancelled) return;
+				setError(plainError(failure) || 'Failed to load tag.');
+				setTag(null);
+			},
+		);
 		return () => {
 			cancelled = true;
 		};
@@ -192,11 +195,12 @@ export const TagDetailView = ({ tagId }: TagDetailViewProps) => {
 
 	const fetchItemsPage = useCallback(
 		async (skip: number, limit: number) => {
-			const response = await tagsApi.getTargets(tagId, { skip, limit });
-			if (response.error) {
-				return { error: response.message ?? 'Failed to load tagged items.' };
+			try {
+				const response = await tagService.targets(tagId, { skip, limit });
+				return { items: response.data ?? [], total: response.total ?? 0 };
+			} catch (failure) {
+				return { error: plainError(failure) || 'Failed to load tagged items.' };
 			}
-			return { items: response.data ?? [], total: response.total ?? 0 };
 		},
 		[tagId],
 	);

@@ -4,16 +4,16 @@ The one way the frontend calls a backend. Built on native `fetch`; works in the 
 
 ## Structure
 
-| File | What it is |
-| --- | --- |
-| `client.ts` | `createHttpClient({ baseUrl, interceptors, retry })`: `get / post / put / patch / delete / request / stream`. Throws an `ApiError` for anything that is not a success |
-| `errors.ts` | `ApiError` (`status`, `code`, `message`, `details`, `requestId`); the message is the server's `detail` or `error`, else a plain sentence from `lib/failText` |
-| `query.ts` | query-string and URL building (arrays become one comma-separated value; missing values are left out) |
-| `retry.ts` | `fetchWithRetry` and the `BACKEND_RETRY` policy (reads are repeated twice on a lost connection or a 502/503; writes never) |
-| `interceptors/` | `requestId`, `unauthorized` (browser: a 401 sends the person to sign in, once), `identity` (server: the signed identity headers) |
-| `browser.ts` | `browserHttp`: the BFF on the same origin, cookies sent |
-| `server.ts` | `createServerHttp({ userId })`: straight to the Python API, signed, reads retried. `server-only` |
-| `stream.ts` | `readTextChunks`, `readLines`, `readSse` for streamed answers |
+| File            | What it is                                                                                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `client.ts`     | `createHttpClient({ baseUrl, interceptors, retry })`: `get / post / put / patch / delete / request / stream`. Throws an `ApiError` for anything that is not a success |
+| `errors.ts`     | `ApiError` (`status`, `code`, `message`, `details`, `requestId`); the message is the server's `detail` or `error`, else a plain sentence from `lib/failText`          |
+| `query.ts`      | query-string and URL building (arrays become one comma-separated value; missing values are left out)                                                                  |
+| `retry.ts`      | `fetchWithRetry` and the `BACKEND_RETRY` policy (reads are repeated twice on a lost connection or a 502/503; writes never)                                            |
+| `interceptors/` | `requestId`, `unauthorized` (browser: a 401 sends the person to sign in, once), `identity` (server: the signed identity headers)                                      |
+| `browser.ts`    | `browserHttp`: the BFF on the same origin, cookies sent                                                                                                               |
+| `server.ts`     | `createServerHttp({ userId })`: straight to the Python API, signed, reads retried. `server-only`                                                                      |
+| `stream.ts`     | `readTextChunks`, `readLines`, `readSse` for streamed answers                                                                                                         |
 
 ## Rules
 

@@ -4,7 +4,7 @@
    the dashboards' own queries (native PowerPoint charts and tables), so "Make it now" takes a second or two. */
 
 import { useCallback, useEffect, useState } from 'react';
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import shared from './packs.module.css';
 import { ScheduleDialog } from './ExportMenu';
 import styles from './reports.module.css';

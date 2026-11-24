@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { z } from 'zod';
-import { acronymSchema } from '@/lib/openapiSchemas';
+import { acronymSchema } from '@lib/openapiSchemas';
 import type { OpenApiRoute } from '@/types/openapi';
 
 // Both methods call Prisma directly, which raises on a missing row; nothing

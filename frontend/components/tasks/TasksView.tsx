@@ -6,7 +6,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AgentAvatar } from '@/components/personal/agents';
+import { AgentAvatar } from '@components/personal/agents';
 import { Assignee, RunBadge } from './bits';
 import { ago, tasksApi } from './api';
 import { PriorityIcon, StatusIcon, TOOL_KEYS, TOOL_SHORT } from './icons';

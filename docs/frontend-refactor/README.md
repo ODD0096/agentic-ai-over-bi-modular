@@ -76,6 +76,11 @@ frontend/
 Every folder gets a `README.md`: what lives here, how it is organised, the rule that keeps it clean, and why
 (Phase 10, but each phase writes the README of the folders it creates).
 
+## Import aliases (owner decision, 24 Nov 2026)
+
+One alias per layer, no `../`: `@core/*`, `@config/*`, `@components/*`, `@features/*`, `@lib/*`, `@hooks/*`, `@test/*`, and `@/*` for the rest.
+Defined in `tsconfig.json`, `vitest.config.ts` and `components.json`; the no-`../` rule is in `eslint.config.mjs`.
+
 ## Layer rules (enforced by ESLint in Phase 10)
 
 ```text

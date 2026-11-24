@@ -3,7 +3,7 @@
 /* A pack tile and what it needs to be drawn: shared by the curated dashboards and the dashboards people make
    themselves. Every figure is a row of the tile's query; the tile names its source tables and links to the chat. */
 
-import { DotOrText } from '@/components/home/DotNumber';
+import { DotOrText } from '@components/home/DotNumber';
 import { useContext, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { MetricExplorer } from './MetricExplorer';
@@ -18,7 +18,7 @@ import {
 	ForecastWidget,
 	type Kind as ForecastKind,
 	type WidgetData,
-} from '@/components/predict/ForecastWidget';
+} from '@components/predict/ForecastWidget';
 import {
 	Balance,
 	Bars,
@@ -61,9 +61,9 @@ import {
 } from './charts';
 import type { WidgetResult } from '@/types/widgets';
 import { OpenUITile } from './OpenUITile';
-import { ScenarioPanel } from '@/components/fpaCockpit/ScenarioPanel';
+import { ScenarioPanel } from '@components/fpaCockpit/ScenarioPanel';
 import styles from './packs.module.css';
-import { failText } from '@/lib/failText';
+import { failText } from '@lib/failText';
 
 export type Option = { value: string; label: string };
 export type Catalog = {

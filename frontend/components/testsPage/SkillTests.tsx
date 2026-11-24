@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import styles from './tests.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Check = { name: string; pass: boolean; detail: string };
 type Score = { dimension: string; score: number; reason: string };

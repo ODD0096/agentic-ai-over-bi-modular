@@ -31,9 +31,9 @@ import {
 } from '@/constants/search';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { TextMatchOption } from '@/enums/search';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
 import type { GlobalSearchItem, GlobalSearchRequest } from '@/types/search';
-import { useAppName } from '@/lib/tenant/context';
+import { useAppName } from '@lib/tenant/context';
 
 // Widened past names on both counts, and not yet a choice on screen: the panel
 // offers no toggles, so these are what every search here runs with — and what

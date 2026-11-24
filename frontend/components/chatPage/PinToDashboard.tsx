@@ -7,9 +7,9 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import type { ChatMessage } from '@/types/chat';
-import { turnOf, useCanvas } from '@/components/canvas/CanvasContext';
+import { turnOf, useCanvas } from '@components/canvas/CanvasContext';
 import styles from './PinToDashboard.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 type Mine = { id: number; title: string; mine: boolean; tiles: unknown[] };
 export type ChatVisual = {

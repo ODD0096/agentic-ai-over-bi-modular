@@ -4,7 +4,7 @@
 
 'use client';
 
-import { ConnectionInfoCard } from '@/components/connectionsPage/ConnectionInfoCard';
+import { ConnectionInfoCard } from '@components/connectionsPage/ConnectionInfoCard';
 import { EmptyState } from '@/common/EmptyState';
 import { IconName } from '@/common/icons';
 import { SkeletonCard } from '@/common/Skeleton';

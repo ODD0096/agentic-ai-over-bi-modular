@@ -4,7 +4,7 @@
 
 import { withPermission } from '@/auth/with-auth';
 import { proxyToBackend } from '@/auth/proxy-backend';
-import { withTagAuthors } from '@/lib/tagAuthors';
+import { withTagAuthors } from '@lib/tagAuthors';
 
 // sqlAttributesApi.get — fetch one SqlAttribute node, with the account behind
 // created_by / modified_by so the side panel can name them.

@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Spinner } from '@nvidia/foundations-react-core';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useChat } from '@/lib/useChat';
+import { useChat } from '@lib/useChat';
 import type { Conversation } from '@/types/chat';
 import {
 	conversationsApi,
@@ -21,22 +21,22 @@ import { MessageList } from './MessageList';
 import { AgentWorkspace } from './AgentWorkspace';
 import { ChatInput } from './ChatInput';
 import { ChatSuggestions } from './ChatSuggestions';
-import { hasArabic } from '@/lib/i18n/lang';
+import { hasArabic } from '@lib/i18n/lang';
 import { SemanticNotReady } from './SemanticNotReady';
-import { MemoryNotice, type Learned } from '@/components/personal/MemoryNotice';
-import { CanvasProvider, CanvasToggle } from '@/components/canvas/CanvasContext';
+import { MemoryNotice, type Learned } from '@components/personal/MemoryNotice';
+import { CanvasProvider, CanvasToggle } from '@components/canvas/CanvasContext';
 import dynamic from 'next/dynamic';
 
 // the canvas editor (Tiptap and its extensions) is the heaviest part of the chat: loaded when the panel opens
 const CanvasPanel = dynamic(
-	() => import('@/components/canvas/CanvasPanel').then((m) => m.CanvasPanel),
+	() => import('@components/canvas/CanvasPanel').then((m) => m.CanvasPanel),
 	{
 		ssr: false,
 	},
 );
-import { VoiceMode } from '@/components/voice/VoiceMode';
-import { primeVoiceAudio } from '@/lib/voice/realtime/audio';
-import { Dictation } from '@/components/voice/Dictation';
+import { VoiceMode } from '@components/voice/VoiceMode';
+import { primeVoiceAudio } from '@lib/voice/realtime/audio';
+import { Dictation } from '@components/voice/Dictation';
 
 // v2 (product owner, 19 Nov 2026): the history starts closed; a person's choice to open it is remembered
 const HISTORY_KEY = 'ecl.chat.history.v2';

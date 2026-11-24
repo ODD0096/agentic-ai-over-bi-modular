@@ -4,7 +4,7 @@
 
 'use client';
 
-import { COMPOSE_EVENT } from '@/lib/chat/compose';
+import { COMPOSE_EVENT } from '@lib/chat/compose';
 import { ModelPicker } from './ModelPicker';
 import { VisualPicker } from './VisualPicker';
 import { ToolChips, ToolPicker } from './ToolPicker';
@@ -22,7 +22,7 @@ import {
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 import { Icon, IconName } from '@/common/icons';
-import { useTenant } from '@/lib/tenant/context';
+import { useTenant } from '@lib/tenant/context';
 
 const ADV_KEY = 'ff_chat_advanced';
 const advListeners = new Set<() => void>();

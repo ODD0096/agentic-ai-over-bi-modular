@@ -8,7 +8,7 @@
    side menus fit to the right; crossing to them never closes them. Kept in this browser (lib/chat/modelPick.ts). */
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CLAUDE_MODELS, setPick, usePick, type ModelOption } from '@/lib/chat/modelPick';
+import { CLAUDE_MODELS, setPick, usePick, type ModelOption } from '@lib/chat/modelPick';
 
 const EFFORT: Record<string, string> = { low: 'Low', medium: 'Medium', high: 'High', xhigh: 'Extra', max: 'Max', ultra: 'Ultra' };
 const HEAVY = new Set(['max', 'ultra']);

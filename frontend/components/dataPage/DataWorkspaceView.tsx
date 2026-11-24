@@ -23,19 +23,19 @@ import { SinglePageView, type SinglePageFormat } from '@/common/SinglePageView';
 import type { ComposerEditValue } from '@/common/SinglePageComposer';
 import { Toast } from '@/common/Toast';
 import type { Column, Database, Schema, Table } from '@/types/datasources';
-import { isCatalogBranchLoadedForFocus } from '@/lib/data/catalog-branch-loaded';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
-import { buildTreeFocusPageFormat, resolveTreeNode } from '@/lib/data/tree-focus-page';
-import { TAGS_SECTION_ID, fetchTagOptions, stagedTagIds, syncTags } from '@/lib/tags';
-import { canEditEntity } from '@/lib/owners';
-import { fetchOwnerDirectory, ownerQueries } from '@/lib/queries/owners';
+import { isCatalogBranchLoadedForFocus } from '@lib/data/catalog-branch-loaded';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
+import { buildTreeFocusPageFormat, resolveTreeNode } from '@lib/data/tree-focus-page';
+import { TAGS_SECTION_ID, fetchTagOptions, stagedTagIds, syncTags } from '@lib/tags';
+import { canEditEntity } from '@lib/owners';
+import { fetchOwnerDirectory, ownerQueries } from '@core/services/owners';
 import { useSession } from '@/auth/auth-client';
 import {
 	mergeColumnsIntoTable,
 	mergeSchemasIntoDatabase,
 	mergeTablesIntoSchema,
 	patchNodeInTree,
-} from '@/lib/data/datasource-tree-merge';
+} from '@lib/data/datasource-tree-merge';
 import { datasources } from '@/api/datasources';
 
 export type DataWorkspaceViewProps = Record<string, never>;

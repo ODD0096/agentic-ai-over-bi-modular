@@ -5,7 +5,7 @@
 // The organisation's custom prompts (added to the SQL agent's instructions): read and written for the caller's
 // organisation only (roadmap spec 0.3).
 import { NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import { withPermission } from '@/auth/with-auth';
 import { callerTenantId, noOrganisation } from '@/auth/tenant-scope';
 

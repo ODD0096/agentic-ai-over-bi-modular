@@ -4,9 +4,9 @@
    headline values its own KPI tile names (`cards`), each against a year ago when the row carries the earlier value. */
 
 import Link from 'next/link';
-import { fmt, type Fmt } from '@/components/packs/charts';
-import { DashboardSwitcher } from '@/components/packs/DashboardSwitcher';
-import type { Catalog, Tile } from '@/components/packs/tiles';
+import { fmt, type Fmt } from '@components/packs/charts';
+import { DashboardSwitcher } from '@components/packs/DashboardSwitcher';
+import type { Catalog, Tile } from '@components/packs/tiles';
 import { n, s, tone } from './kit';
 import c from './cockpit.module.css';
 

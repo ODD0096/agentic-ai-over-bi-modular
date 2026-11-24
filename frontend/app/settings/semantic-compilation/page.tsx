@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { requireAdmin } from '@/auth/auth-guards';
-import { getPrisma } from '@/lib/prisma';
-import { DISTINCT_VALUE_PROBING_ENABLED_KEY, readOptOutFlag } from '@/lib/configurations';
-import { readConnectionCount, readConnectionsEnvSource } from '@/lib/server/connections';
+import { getPrisma } from '@lib/prisma';
+import { DISTINCT_VALUE_PROBING_ENABLED_KEY, readOptOutFlag } from '@lib/configurations';
+import { readConnectionCount, readConnectionsEnvSource } from '@lib/server/connections';
 import { SemanticCompilationForm } from './SemanticCompilationForm';
 
 const CONFIG_KEY = 'semantic_compilation_enabled';

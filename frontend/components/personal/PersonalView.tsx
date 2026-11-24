@@ -5,10 +5,10 @@
    what it remembers (Memory, MEM-01..05). */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { AGENT_FIGURES, AgentAvatar, DEFAULT_AGENT_LOOK, figureName, type AgentLook } from '@/components/personal/agents';
-import { DIALECTS, figureVoice, type Dialect } from '@/lib/voice/dialect';
-import { refreshPersonal, usePersonal, type Personal, type Settings, type Skill, type Thresholds } from '@/lib/personal/usePersonal';
-import { MorningBriefPrompt } from '@/components/work/MorningBriefPrompt';
+import { AGENT_FIGURES, AgentAvatar, DEFAULT_AGENT_LOOK, figureName, type AgentLook } from '@components/personal/agents';
+import { DIALECTS, figureVoice, type Dialect } from '@lib/voice/dialect';
+import { refreshPersonal, usePersonal, type Personal, type Settings, type Skill, type Thresholds } from '@lib/personal/usePersonal';
+import { MorningBriefPrompt } from '@components/work/MorningBriefPrompt';
 import styles from './personal.module.css';
 
 type Memory = {

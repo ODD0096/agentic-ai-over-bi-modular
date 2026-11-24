@@ -5,8 +5,8 @@
 
 import { useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { OpenUIPage } from '@/components/openui/OpenUIPage';
-import { useEclTools } from '@/components/eclRiskPage/CustomDashboards';
+import { OpenUIPage } from '@components/openui/OpenUIPage';
+import { useEclTools } from '@components/eclRiskPage/CustomDashboards';
 
 export function OpenUITile({ program }: { program: string }) {
 	const params = useSearchParams();

@@ -6,7 +6,7 @@
    checks themselves are the API's (predict/monitoring); nothing is judged here beyond counting their statuses. */
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import styles from './monitor.module.css';
 
 type Check = {

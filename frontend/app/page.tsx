@@ -5,7 +5,7 @@
 import { redirect } from 'next/navigation';
 import { Role } from '@/enums/auth';
 import { getCurrentSession } from '@/auth/auth-guards';
-import { dashboardHome, getTenant } from '@/lib/tenant/server';
+import { dashboardHome, getTenant } from '@lib/tenant/server';
 
 // Home is the organisation's own dashboards; an administrator starts in the admin console. With the Work platform
 // switched on (FRONTIER_HOME_COCKPIT=1) everyone else starts in their Home cockpit; /home works either way.

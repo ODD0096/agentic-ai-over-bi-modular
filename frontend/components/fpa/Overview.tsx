@@ -4,13 +4,13 @@
    each a compact preview from the same services and scope as the dashboard (never a second count), opening it by
    click, Enter or Space. A dashboard without data says "Needs data", never a zero. */
 
-import { DotOrText } from '@/components/home/DotNumber';
+import { DotOrText } from '@components/home/DotNumber';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { DashboardSwitcher } from '@/components/packs/DashboardSwitcher';
-import ps from '@/components/packs/packs.module.css';
-import { getJson, type Catalog } from '@/components/packs/tiles';
-import w from '@/components/work/work.module.css';
+import { DashboardSwitcher } from '@components/packs/DashboardSwitcher';
+import ps from '@components/packs/packs.module.css';
+import { getJson, type Catalog } from '@components/packs/tiles';
+import w from '@components/work/work.module.css';
 import s from './fpa.module.css';
 import { asOf, value, type Money } from './format';
 import type { Context, Overview as O, OverviewTile } from './types';

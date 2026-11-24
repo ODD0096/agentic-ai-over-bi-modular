@@ -12,7 +12,7 @@ import {
 	initials,
 	timeAgo,
 	type SpaceDetail,
-} from '@/lib/canvas/api';
+} from '@lib/canvas/api';
 import { ShareDialog } from './PageBits';
 import styles from './canvas.module.css';
 

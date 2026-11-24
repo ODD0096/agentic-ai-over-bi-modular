@@ -6,8 +6,8 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AgentAvatar } from '@/components/personal/agents';
-import { uiLang } from '@/lib/i18n/lang';
+import { AgentAvatar } from '@components/personal/agents';
+import { uiLang } from '@lib/i18n/lang';
 import { ago, tasksApi } from './api';
 import { PriorityIcon, StatusIcon, TOOL_KEYS, TOOL_NAME, TOOL_SHORT, ToolIcon } from './icons';
 import { RunBadge, RunTime, initials } from './bits';

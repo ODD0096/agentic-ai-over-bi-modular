@@ -4,7 +4,7 @@
 
 import type { Metadata } from 'next';
 import { requireAdmin } from '@/auth/auth-guards';
-import { readConnectionsEnvSource } from '@/lib/server/connections';
+import { readConnectionsEnvSource } from '@lib/server/connections';
 
 export const metadata: Metadata = {
 	title: 'Settings',

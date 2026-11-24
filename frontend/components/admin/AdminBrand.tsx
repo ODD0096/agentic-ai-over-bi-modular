@@ -5,11 +5,11 @@
    palettes ("linear", "classic", or the organisation's own design system made from screenshots) are kept under their
    stored ids — app/layout.tsx reads them for data-palette and the default theme — and listed below as other palettes. */
 
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import { useEffect, useState, type CSSProperties } from 'react';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Tokens = Record<string, string>;
 type View = {

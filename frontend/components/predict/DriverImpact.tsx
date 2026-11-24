@@ -6,13 +6,13 @@
    and the model's own trend. Below it, the overall importance of each input across the training data. */
 
 import { useEffect, useState } from 'react';
-import { fmt, monthYear } from '@/components/packs/charts';
-import { api } from '@/lib/predict/api';
+import { fmt, monthYear } from '@components/packs/charts';
+import { api } from '@lib/predict/api';
 import { DriverTimeline } from './DriverTimeline';
 import { DriverXY } from './DriverXY';
 import styles from './insights.module.css';
 import base from './predict.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Drivers = {
 	engine: string;

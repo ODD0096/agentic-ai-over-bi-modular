@@ -6,15 +6,15 @@
    Footer: Ask in chat (the chat with the question filled in), Open in workflow (a Work item for this widget, created
    by the person who clicks), Dismiss. "Notify owner" is left out: no endpoint notifies a widget's owner yet. */
 
-import { PopupContext } from '@/components/packs/charts';
+import { PopupContext } from '@components/packs/charts';
 import { useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useQuery, type QueryClient } from '@tanstack/react-query';
-import { getJson, sendJson, type Tile } from '@/components/packs/tiles';
+import { getJson, sendJson, type Tile } from '@components/packs/tiles';
 import { useEscape } from './kit';
 import c from './cockpit.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Graded = { text: string; grounded?: boolean; ungrounded_numbers?: string[] };
 type Insight = {

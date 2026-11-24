@@ -4,8 +4,8 @@
 // off, the old route goes straight to the screen that replaced it instead of showing a "retired" notice.
 import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
-import { useTenant } from '@/lib/tenant/context';
-import { legacyFpaOn } from '@/lib/tenant/types';
+import { useTenant } from '@lib/tenant/context';
+import { legacyFpaOn } from '@lib/tenant/types';
 
 export function LegacyOrRedirect({ to, children }: { to: string; children: ReactNode }) {
 	const tenant = useTenant();

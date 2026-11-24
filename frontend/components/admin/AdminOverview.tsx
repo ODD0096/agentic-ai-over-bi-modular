@@ -3,11 +3,11 @@
 /* Admin → Overview: how the organisation uses Frontier Finance. Every number is a count of rows (people, sign-ins in
    the last 7 days, questions, ratings, what is set up); nothing is estimated. */
 
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Overview = {
 	organisation: string;

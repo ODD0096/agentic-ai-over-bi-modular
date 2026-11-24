@@ -5,7 +5,7 @@
    Every word and figure comes from the synthesis content; Arabic decks run right to left, mirrored. */
 
 import PptxGenJS from 'pptxgenjs';
-import { deltaTone, isChange } from '@/lib/deltaTone';
+import { deltaTone, isChange } from '@lib/deltaTone';
 import { C, FONT, words } from './style';
 import type { SynthAnswer, SynthChart, SynthContent } from './types';
 

@@ -4,8 +4,8 @@
 
 import { Suspense } from 'react';
 
-import { ExplorationView } from '@/components/explorationPage';
-import { ExplorationLoader } from '@/components/explorationPage/ExplorationLoader';
+import { ExplorationView } from '@components/explorationPage';
+import { ExplorationLoader } from '@components/explorationPage/ExplorationLoader';
 
 export default function ExplorationPage() {
 	return (

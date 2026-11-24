@@ -1,4 +1,4 @@
-import { failText } from '@/lib/failText';
+import { failText } from '@lib/failText';
 /* Calls to the Budgeting & FP&A API (/api/fpa/…), relayed with the caller's identity. A refusal keeps the API's
    code (ACCESS_DENIED, MISSING_INPUT, STALE_VERSION, HARD_CONTROL_FAILED …) so a screen can say what to do. */
 

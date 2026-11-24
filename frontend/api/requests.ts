@@ -2,11 +2,11 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { apiBaseUrl } from '@/config/api';
-import { createHttpClient } from '@/core/http/client';
-import { isApiError } from '@/core/http/errors';
-import type { QueryParams } from '@/core/http/types';
-import { failText } from '@/lib/failText';
+import { apiBaseUrl } from '@config/api';
+import { createHttpClient } from '@core/http/client';
+import { isApiError } from '@core/http/errors';
+import type { QueryParams } from '@core/http/types';
+import { failText } from '@lib/failText';
 import type { PageParams, ResponseWithError } from './types';
 
 export type { QueryParams };

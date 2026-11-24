@@ -9,7 +9,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import w from '@/components/work/work.module.css';
+import w from '@components/work/work.module.css';
 import { DashboardFrame } from './DashboardFrame';
 import { PageShell } from './embed';
 import { FpaError, fpa, post } from './api';

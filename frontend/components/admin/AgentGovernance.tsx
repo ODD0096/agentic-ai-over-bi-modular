@@ -6,12 +6,12 @@
    box, status is plain text, and one chip marks the active revision. Every action asks for a reason; the API decides
    who may do it (four-eyes on decision-critical prompts). */
 
-import { Dialog } from '@/components/fpa/ui';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
+import { Dialog } from '@components/fpa/ui';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 // ----------------------------------------------------------------------------------------------- types
 

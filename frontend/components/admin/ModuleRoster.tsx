@@ -7,7 +7,7 @@
    on the figure states. No runs with tokens: "not recorded", never a zero. */
 
 import type { ReactNode } from 'react';
-import { AgentAvatar } from '@/components/personal/agents';
+import { AgentAvatar } from '@components/personal/agents';
 import styles from './admin.module.css';
 
 export type Usage = {

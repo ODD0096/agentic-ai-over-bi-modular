@@ -22,7 +22,7 @@ import {
 	type ParagraphChild,
 } from 'docx';
 import { ChartRun, type ChartRunOptions } from 'docx/charts';
-import { deltaTone, isChange } from '@/lib/deltaTone';
+import { deltaTone, isChange } from '@lib/deltaTone';
 import { C, FONT, words } from './style';
 import type { SynthAnswer, SynthChart, SynthContent } from './types';
 

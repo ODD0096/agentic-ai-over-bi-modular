@@ -62,3 +62,19 @@ keys. `keys.ts` has a type test (no string keys outside the factory).
 - [ ] `fetch-inventory.md` complete.
 - [ ] Contract + smoke specs green; the settings (tags, zones, users), connections, terms and data pages load with their data.
 - [ ] READMEs: `core/services`, `core/query`.
+
+## Progress (24 Nov 2026)
+
+**Done**
+- `core/http/app.ts` (the isomorphic client the services use), `core/query/` (`queryClient`, `QueryProvider`, `keys`), `core/services/{types,pagination}`.
+- Domains migrated end to end (service, queries and mutations, callers moved off `api/*` and `lib/queries/*`, old modules deleted): **tags, zones, owners, connections**.
+  `tagService`, `zoneService`, `ownerService`, `connectionService` throw an `ApiError`; callers use `try/catch` with `plainError`.
+- Endpoints for these four live in `endpoints` in `config/api.ts`; their keys in `queryKeys`.
+- Import aliases (`@core`, `@config`, `@components`, `@features`, `@lib`, `@hooks`, `@test`, `@/`) set up and applied across the frontend; ESLint forbids `../`.
+- Verified: `tsc`, 124 unit tests, production build, 72 smoke routes, API contract, and `e2e/tests/tags-flow.spec.ts` (create, duplicate-name message, rename, delete).
+
+**Remaining `api/*.ts` modules** (each becomes `core/services/<domain>` the same way): analyses, analytics, apiTokens, auth, chat, conversations,
+datasources, exploration, groups, invitations, modelInterchange, pqlAnalyses, rules, search, settings, sqlAttributes, terms, users.
+Then the ~80 files with a raw `fetch()` (see `fetch-inventory.md`, still to write), and the other TanStack Query files that build their own keys.
+
+**Note:** `retry` is now "one retry, never for a 4xx" (it was a flat one retry). This is the only behavioural change of the batch.

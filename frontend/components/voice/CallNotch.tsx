@@ -12,17 +12,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { streamChat } from '@/api/chat';
 import { conversationsApi } from '@/api/conversations';
-import { createVoiceEngines } from '@/lib/voice/engines';
-import { primeVoiceAudio } from '@/lib/voice/realtime/audio';
-import { createVoiceSession } from '@/lib/voice/realtime/session';
-import type { VoiceSessionController } from '@/lib/voice/realtime/types';
-import { useVoiceConfig } from '@/lib/voice/realtime/useRealtimeVoice';
-import { answerOnly } from '@/lib/voice/speakable';
-import { uiLang } from '@/lib/i18n/lang';
-import { usePersonal } from '@/lib/personal/usePersonal';
-import { AgentAvatar, DEFAULT_AGENT_LOOK, type AgentLook } from '@/components/personal/agents';
+import { createVoiceEngines } from '@lib/voice/engines';
+import { primeVoiceAudio } from '@lib/voice/realtime/audio';
+import { createVoiceSession } from '@lib/voice/realtime/session';
+import type { VoiceSessionController } from '@lib/voice/realtime/types';
+import { useVoiceConfig } from '@lib/voice/realtime/useRealtimeVoice';
+import { answerOnly } from '@lib/voice/speakable';
+import { uiLang } from '@lib/i18n/lang';
+import { usePersonal } from '@lib/personal/usePersonal';
+import { AgentAvatar, DEFAULT_AGENT_LOOK, type AgentLook } from '@components/personal/agents';
 import { MicIcon, MicOffIcon } from './icons';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Phase = 'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking';
 

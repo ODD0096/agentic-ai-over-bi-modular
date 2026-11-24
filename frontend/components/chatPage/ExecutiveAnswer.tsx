@@ -8,7 +8,7 @@ import { useState, type ReactNode } from 'react';
 import { ExplanationContent } from './ExplanationContent';
 import { FormattedContent } from './FormattedContent';
 import { GLASS } from './glass';
-import { splitExecutive, summaryParts } from '@/lib/chat/executive';
+import { splitExecutive, summaryParts } from '@lib/chat/executive';
 
 export { splitExecutive };
 

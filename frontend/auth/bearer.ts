@@ -22,7 +22,7 @@ import { createRemoteJWKSet, decodeJwt } from 'jose';
 import { bearerAudiences, verifyBearerToken, type BearerPrincipal } from '@/auth/bearer-claims';
 
 export type { BearerPrincipal };
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 
 
 

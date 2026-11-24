@@ -24,7 +24,7 @@ import { ConfirmModal } from '@/common/modal';
 import type { TableColumn } from '@/types/table';
 import type { UpdateUserInput } from '@/types/auth';
 import type { Invitation } from '@/types/invitation';
-import { invalidateOwners } from '@/lib/queries/owners';
+import { invalidateOwners } from '@core/services/owners';
 import { GroupsSection } from './GroupsSection';
 import { EditUserModal } from './EditUserModal';
 import { InviteUserModal, type InviteUserInput } from './InviteUserModal';

@@ -7,8 +7,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { answerSidekick, cancelChat, streamChat, watchChat, type SidekickReply } from '@/api/chat';
 import { conversationsApi, toConversation } from '@/api/conversations';
-import { GENERIC_ANSWER_ERROR, buildSqlAnswerMessage, isResultMessage } from '@/lib/answerMessages';
-import { foldTeam } from '@/lib/chat/team';
+import { GENERIC_ANSWER_ERROR, buildSqlAnswerMessage, isResultMessage } from '@lib/answerMessages';
+import { foldTeam } from '@lib/chat/team';
 import type {
 	ChartsEvent,
 	ChatMessage,

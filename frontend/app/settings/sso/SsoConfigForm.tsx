@@ -11,8 +11,8 @@
 
 import { useState } from 'react';
 import { authApi, type SsoProvider } from '@/api/auth';
-import { PageHeader } from '@/components/work/ui';
-import styles from '@/components/admin/admin.module.css';
+import { PageHeader } from '@components/work/ui';
+import styles from '@components/admin/admin.module.css';
 
 // Only one provider is supported; its id is a fixed constant. It's the DB key
 // and the providerId segment of the native callback (/api/auth/sso/callback/sso).

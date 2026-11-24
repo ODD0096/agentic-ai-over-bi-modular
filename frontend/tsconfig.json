@@ -20,7 +20,14 @@
 			}
 		],
 		"paths": {
-			"@/*": ["./*"]
+			"@/*": ["./*"],
+			"@core/*": ["./core/*"],
+			"@config/*": ["./config/*"],
+			"@components/*": ["./components/*"],
+			"@features/*": ["./features/*"],
+			"@lib/*": ["./lib/*"],
+			"@hooks/*": ["./hooks/*"],
+			"@test/*": ["./test/*"]
 		}
 	},
 	"include": [

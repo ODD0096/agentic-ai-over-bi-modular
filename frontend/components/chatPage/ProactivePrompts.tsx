@@ -5,7 +5,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AgentAvatar, DEFAULT_AGENT_LOOK } from '@/components/personal/agents';
+import { AgentAvatar, DEFAULT_AGENT_LOOK } from '@components/personal/agents';
 
 /* At the top of the chat (product owner, 19 Nov 2026): what the Chief of Staff noticed by itself — the largest
    movements in the organisation's KPIs, worst first — each with a recommendation to hand to it in one click. The

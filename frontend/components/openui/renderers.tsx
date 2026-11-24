@@ -4,10 +4,10 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { useIsQueryLoading, useIsStreaming, useRenderNode, useStateField, useTriggerAction, type ComponentRenderProps } from '@openuidev/react-lang';
-import type { Renderers } from '@/lib/openui/library';
-import { useHoverTip, type TipContent, type TipRow } from '@/components/charts/HoverTip';
+import type { Renderers } from '@lib/openui/library';
+import { useHoverTip, type TipContent, type TipRow } from '@components/charts/HoverTip';
 import styles from './openui.module.css';
-import { deltaColor, deltaTone, isChange } from '@/lib/deltaTone';
+import { deltaColor, deltaTone, isChange } from '@lib/deltaTone';
 
 type Fmt = 'money' | 'percent' | 'number' | 'text' | 'date' | undefined;
 const PALETTE = ['var(--ff-accent)', 'var(--ff-ink-series)', '#9ee01f', '#b89cf5', '#a1a1aa', '#3d0099'];

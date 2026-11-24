@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { OpenUIPage, type ToolMap } from '@/components/openui/OpenUIPage';
-import { fmtValue } from '@/components/openui/renderers';
-import { streamOpenUI, type AppliedMemory } from '@/lib/openui/stream';
-import { deltaColor, isChange } from '@/lib/deltaTone';
-import { usePersonal } from '@/lib/personal/usePersonal';
-import { OIUAnswer, longForm, viewOptions, type View } from '@/components/chatPage/oiu/OIUAnswer';
-import { ChartView } from '@/components/chatPage/oiu/ChartView';
-import oiuStyles from '@/components/chatPage/oiu/oiu.module.css';
+import { OpenUIPage, type ToolMap } from '@components/openui/OpenUIPage';
+import { fmtValue } from '@components/openui/renderers';
+import { streamOpenUI, type AppliedMemory } from '@lib/openui/stream';
+import { deltaColor, isChange } from '@lib/deltaTone';
+import { usePersonal } from '@lib/personal/usePersonal';
+import { OIUAnswer, longForm, viewOptions, type View } from '@components/chatPage/oiu/OIUAnswer';
+import { ChartView } from '@components/chatPage/oiu/ChartView';
+import oiuStyles from '@components/chatPage/oiu/oiu.module.css';
 
 /** Rows of the first ```chart / ```chart-carousel fence in an answer. */
 export function chartRows(content: string): Record<string, unknown>[] | null {

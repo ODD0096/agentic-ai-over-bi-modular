@@ -5,11 +5,11 @@
    one Drivers tab (D05); the Forecast widget's own Drivers sub-tab explains a predictive model, not these. */
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { DashboardFrame } from '../DashboardFrame';
-import { PageShell } from '../embed';
+import { DashboardFrame } from '@components/fpa/DashboardFrame';
+import { PageShell } from '@components/fpa/embed';
 import s from '../fpa.module.css';
-import type { Context } from '../types';
-import { Loading, Problem, useFpa } from '../ui';
+import type { Context } from '@components/fpa/types';
+import { Loading, Problem, useFpa } from '@components/fpa/ui';
 import { BudgetTab } from './BudgetTab';
 import { DriversTab } from './DriversTab';
 import { ForecastTab } from './ForecastTab';

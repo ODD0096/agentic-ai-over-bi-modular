@@ -4,8 +4,8 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { PageHeader } from '@/components/work/ui';
-import { AdminRefresh } from '@/components/admin/AdminRefresh';
+import { PageHeader } from '@components/work/ui';
+import { AdminRefresh } from '@components/admin/AdminRefresh';
 import type { GovLink, GovSection, GovTab } from './sections';
 import styles from '../admin.module.css';
 

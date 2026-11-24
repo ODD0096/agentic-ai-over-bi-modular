@@ -8,8 +8,8 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { LineChart, Waterfall } from '@/components/packs/charts';
-import w from '@/components/work/work.module.css';
+import { LineChart, Waterfall } from '@components/packs/charts';
+import w from '@components/work/work.module.css';
 import { DashboardFrame } from './DashboardFrame';
 import { PageShell, useEmbedded } from './embed';
 import { FpaError, post } from './api';

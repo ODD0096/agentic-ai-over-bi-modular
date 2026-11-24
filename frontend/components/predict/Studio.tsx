@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Icon, IconName } from '@/common/icons';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import styles from './studio.module.css';
 
 export type StudioTab =

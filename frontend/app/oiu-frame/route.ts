@@ -6,7 +6,7 @@
 // written for and the app keeps its strict one. It holds no data: the parent posts the widget's document, which
 // replaces this one (document.open keeps the policy), and only the parent window is listened to.
 import { withPublic } from '@/auth/with-auth';
-import { FRAME_POLICY, MSG } from '@/components/chatPage/oiu/frame';
+import { FRAME_POLICY, MSG } from '@components/chatPage/oiu/frame';
 
 export const dynamic = 'force-static';
 

@@ -4,7 +4,7 @@
    Each reads the dashboard's detail tiles (detail: true in modules/fpa_cockpit/dashboards) and states its arithmetic. */
 
 import { useState } from 'react';
-import { fmt, type Row } from '@/components/packs/charts';
+import { fmt, type Row } from '@components/packs/charts';
 import {
 	BarRows,
 	EmptySlot,

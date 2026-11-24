@@ -9,8 +9,8 @@ import {
 	MessageType,
 	formatAndModifyContent,
 	type ContentSegment,
-} from '@/lib/formatMessageContent';
-import { ChartBlock, fenceBareSpecs } from '@/components/ResultChart';
+} from '@lib/formatMessageContent';
+import { ChartBlock, fenceBareSpecs } from '@components/ResultChart';
 
 type FormattedContentProps = {
 	content: string;

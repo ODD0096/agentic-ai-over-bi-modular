@@ -6,7 +6,7 @@
 // like /api/chat/completions. The identity goes over the private upstream hop; the run's owner is checked there.
 
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';
 

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '../errors';
-import type { HttpRequest } from '../types';
+import { ApiError } from '@core/http/errors';
+import type { HttpRequest } from '@core/http/types';
 import {
 	redirectToLogin,
 	resetUnauthorizedGuard,

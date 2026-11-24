@@ -2,8 +2,8 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { safeNext } from '@/lib/safeNext';
-import type { Interceptor } from '../types';
+import { safeNext } from '@lib/safeNext';
+import type { Interceptor } from '@core/http/types';
 
 /** Pages a signed-out person is meant to see: an answer of 401 there is expected, not a reason to redirect. */
 const PUBLIC_PREFIXES = ['/login', '/invite', '/oauth'];

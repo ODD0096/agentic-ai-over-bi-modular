@@ -1,4 +1,4 @@
-import { WorkMonitor } from '@/components/work/admin/WorkAdmin';
+import { WorkMonitor } from '@components/work/admin/WorkAdmin';
 
 export default function AdminWorkMonitorPage() {
 	return <WorkMonitor />;

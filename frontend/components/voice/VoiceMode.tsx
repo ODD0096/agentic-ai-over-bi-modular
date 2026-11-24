@@ -10,17 +10,17 @@
    conversation, Kokoro's British voice (RV-05, docs/specs/FRONTIER_FINANCE_REALTIME_VOICE_ENGINE_SPEC_v1.md). */
 
 import type { ChatMessage } from '@/types/chat';
-import { MessageBubble } from '@/components/chatPage/MessageBubble';
-import { answerOnly } from '@/lib/voice/speakable';
+import { MessageBubble } from '@components/chatPage/MessageBubble';
+import { answerOnly } from '@lib/voice/speakable';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { uiLang } from '@/lib/i18n/lang';
-import { convertDollars } from '@/lib/money';
-import { usePersonal } from '@/lib/personal/usePersonal';
-import { createVoiceEngines, type VoiceError, type VoiceLang } from '@/lib/voice/engines';
-import { createMouth } from '@/lib/voice/mouth';
-import { useRealtimeVoice, useVoiceConfig } from '@/lib/voice/realtime/useRealtimeVoice';
-import { spokenText } from '@/lib/voice/arabic';
-import { voiceProfile } from '@/lib/voice/dialect';
+import { uiLang } from '@lib/i18n/lang';
+import { convertDollars } from '@lib/money';
+import { usePersonal } from '@lib/personal/usePersonal';
+import { createVoiceEngines, type VoiceError, type VoiceLang } from '@lib/voice/engines';
+import { createMouth } from '@lib/voice/mouth';
+import { useRealtimeVoice, useVoiceConfig } from '@lib/voice/realtime/useRealtimeVoice';
+import { spokenText } from '@lib/voice/arabic';
+import { voiceProfile } from '@lib/voice/dialect';
 import { AgentStage, type StageState } from './AgentStage';
 import { MicIcon, MicOffIcon, CaptionsIcon, CloseIcon, SendIcon } from './icons';
 import styles from './voice.module.css';

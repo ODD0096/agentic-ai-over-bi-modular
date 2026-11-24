@@ -4,7 +4,7 @@
    database and returns the rows; this page draws them, states every derived value on its face, and shows where each
    tile comes from (tables, metric definitions and their status, policy targets, the dataset version). */
 
-import { DashboardForecastRow } from '@/components/predict/ForecastWidget';
+import { DashboardForecastRow } from '@components/predict/ForecastWidget';
 import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
@@ -14,7 +14,7 @@ import { StatementsWorkspace } from './StatementsWorkspace';
 import { CustomDashboard, NameDialog, type CustomSummary } from './CustomDashboard';
 import { DashboardSwitcher, type SwitcherItem } from './DashboardSwitcher';
 import { ExportMenu } from './ExportMenu';
-import { CockpitDashboard } from '@/components/fpaCockpit/CockpitDashboard';
+import { CockpitDashboard } from '@components/fpaCockpit/CockpitDashboard';
 import { AnalyseModal, ComposeDialog, scopeLine } from './PackAnalysis';
 import {
 	Kpis,
@@ -31,16 +31,14 @@ import { SmallMultiples } from './SmallMultiples';
 import styles from './packs.module.css';
 import { dashboardQuery, usePrefetchLikelyNext } from './prefetch';
 import { DashContext, MetricExplorer } from './MetricExplorer';
-import { useTenant } from '@/lib/tenant/context';
-import { legacyFpaOn } from '@/lib/tenant/types';
+import { useTenant } from '@lib/tenant/context';
+import { legacyFpaOn } from '@lib/tenant/types';
 
 // a module's own tools under its dashboard's tiles (Budgeting & FP&A), loaded only where they are used
-const FpaWorkbench = dynamic(() =>
-	import('@/components/fpa/Workbench').then((m) => m.FpaWorkbench),
-);
+const FpaWorkbench = dynamic(() => import('@components/fpa/Workbench').then((m) => m.FpaWorkbench));
 // the WS4 variance worklist under Performance & Variance (FF-V-08a): the cases a reviewer works through
 const VarianceWorklist = dynamic(() =>
-	import('@/components/work/VarianceWorklist').then((m) => m.VarianceWorklist),
+	import('@components/work/VarianceWorklist').then((m) => m.VarianceWorklist),
 );
 
 type Dashboard = {

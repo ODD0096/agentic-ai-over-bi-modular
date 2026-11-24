@@ -4,7 +4,7 @@
 
 import { withPermission } from '@/auth/with-auth';
 import { proxyToBackend } from '@/auth/proxy-backend';
-import { authorsRequested, withTagAuthors } from '@/lib/tagAuthors';
+import { authorsRequested, withTagAuthors } from '@lib/tagAuthors';
 
 // tagsApi.getAll — list tags. Viewers too, unlike the rest of this file: the
 // tag picker on every detail page offers the whole vocabulary, and a tag's name

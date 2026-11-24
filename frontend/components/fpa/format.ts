@@ -2,7 +2,7 @@
    only scales it for reading — and every money figure carries its currency and its scale on its face (€112.0M,
    AED 106.8B, €850.0K), so a reader never has to guess whether a figure is in thousands or millions. */
 
-import { setMoneySymbol } from '@/components/packs/charts';
+import { setMoneySymbol } from '@components/packs/charts';
 
 export type Money = { currency: string; scale: 'thousands' | 'millions' | 'units' | null };
 

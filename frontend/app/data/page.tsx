@@ -4,7 +4,7 @@
 
 import { Suspense } from 'react';
 import { SkeletonBlock, SkeletonCard, SkeletonRows } from '@/common/Skeleton';
-import { DataWorkspaceView } from '@/components/dataPage';
+import { DataWorkspaceView } from '@components/dataPage';
 
 export default function DataPage() {
 	return (

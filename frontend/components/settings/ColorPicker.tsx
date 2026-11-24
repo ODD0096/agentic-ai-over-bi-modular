@@ -5,7 +5,7 @@
 'use client';
 
 import { Popover } from '@/common/Popover';
-import { ColorSwatch } from '@/components/settings/ColorSwatch';
+import { ColorSwatch } from '@components/settings/ColorSwatch';
 import { Size } from '@/enums/button';
 
 export type ColorOption = {

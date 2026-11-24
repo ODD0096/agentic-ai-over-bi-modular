@@ -11,8 +11,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { Dialog } from '@/components/fpa/ui';
-import { api } from '@/lib/predict/api';
+import { Dialog } from '@components/fpa/ui';
+import { api } from '@lib/predict/api';
 import { CATALOGUE, MARKS, SQL_TYPES } from './catalogue';
 import s from './dataOperations.module.css';
 

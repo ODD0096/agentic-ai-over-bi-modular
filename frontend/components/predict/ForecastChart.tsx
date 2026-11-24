@@ -4,8 +4,8 @@
    the history from the model's training dataset, the forecast from the forecast run. */
 
 import { useState } from 'react';
-import { fmt, fmtDate, type Fmt } from '@/components/packs/charts';
-import styles from '@/components/packs/packs.module.css';
+import { fmt, fmtDate, type Fmt } from '@components/packs/charts';
+import styles from '@components/packs/packs.module.css';
 
 export type Point = { period: string; value: number };
 export type FValue = {

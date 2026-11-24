@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { requireUser } from '@/auth/auth-guards';
-import { AutomationsView } from '@/components/automation/AutomationsView';
+import { AutomationsView } from '@components/automation/AutomationsView';
 
 export const metadata: Metadata = { title: 'Automations' };
 

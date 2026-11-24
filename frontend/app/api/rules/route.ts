@@ -4,7 +4,7 @@
 
 import { withPermission } from '@/auth/with-auth';
 import { proxyToBackend } from '@/auth/proxy-backend';
-import { withTagAuthors } from '@/lib/tagAuthors';
+import { withTagAuthors } from '@lib/tagAuthors';
 
 // rulesApi.getAll — list rules.
 //

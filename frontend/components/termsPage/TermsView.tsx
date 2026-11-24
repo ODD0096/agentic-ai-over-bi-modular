@@ -22,8 +22,8 @@ import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
 import { termsApi } from '@/api/terms';
 import { sqlAttributesApi } from '@/api/sqlAttributes';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@/hooks/useInfiniteList';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
+import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@hooks/useInfiniteList';
 import { type ComposerEditValue } from '@/common/SinglePageComposer';
 import { entitySidePanel } from '@/common/SidePanel';
 import { Label } from '@/common/Label';
@@ -33,17 +33,17 @@ import { CertificationStatus } from '@/enums/certification';
 import { useBreadcrumbTrail } from '@/contexts/BreadcrumbContext';
 import { TagItemType } from '@/enums/tags';
 import { ToastVariant } from '@/enums/toast';
-import { attributeStatus } from '@/lib/certification';
+import { attributeStatus } from '@lib/certification';
 import {
 	TAGS_SECTION_ID,
 	entityTagsSection,
 	fetchTagOptions,
 	stagedTagIds,
 	syncTags,
-} from '@/lib/tags';
-import { sampleValuesEditable, sampleValuesReadOnlyHint } from '@/lib/column-types';
-import { canEditEntity, changedOwnerId, entityOwnerSection, findOwner } from '@/lib/owners';
-import { fetchOwnerDirectory, ownerQueries } from '@/lib/queries/owners';
+} from '@lib/tags';
+import { sampleValuesEditable, sampleValuesReadOnlyHint } from '@lib/column-types';
+import { canEditEntity, changedOwnerId, entityOwnerSection, findOwner } from '@lib/owners';
+import { fetchOwnerDirectory, ownerQueries } from '@core/services/owners';
 import { OwnerPermission } from '@/types/owners';
 import { useSession } from '@/auth/auth-client';
 import { SinglePageView, type SinglePageFormat } from '@/common/SinglePageView';

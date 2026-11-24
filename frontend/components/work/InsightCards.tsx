@@ -9,13 +9,13 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { AnalyseModal, scopeLine } from '@/components/packs/PackAnalysis';
-import { getJson, type Glossary, type Target, type Tile } from '@/components/packs/tiles';
-import { asOfDay } from '@/components/home/titles';
+import { AnalyseModal, scopeLine } from '@components/packs/PackAnalysis';
+import { getJson, type Glossary, type Target, type Tile } from '@components/packs/tiles';
+import { asOfDay } from '@components/home/titles';
 import type { AiCard, MovementCard } from './types';
-import h$ from '@/components/home/home.module.css';
+import h$ from '@components/home/home.module.css';
 import s from './insightCards.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 /* ------------------------------------------------------------------------------------------------ ⓘ disclosure */
 

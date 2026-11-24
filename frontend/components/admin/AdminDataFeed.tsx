@@ -5,10 +5,10 @@
    daily_feed schema with checks. This page shows the source systems and their tables, the prices with where they came
    from, the headline series read back from the warehouse, the latest rows and every run; "Run now" starts a run. */
 
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Span = { rows: number; first: string | null; last: string | null } | null;
 type Table = { name: string; source: Span; warehouse: Span; columns: string[] };

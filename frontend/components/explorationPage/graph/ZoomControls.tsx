@@ -5,7 +5,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { GraphController } from '@/components/explorationPage/graph/GraphCanvas';
+import type { GraphController } from '@components/explorationPage/graph/GraphCanvas';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 

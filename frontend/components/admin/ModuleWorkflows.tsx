@@ -9,7 +9,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Dialog } from '@/components/fpa/ui';
+import { Dialog } from '@components/fpa/ui';
 import w from './moduleWorkflows.module.css';
 
 type StartableStep = {

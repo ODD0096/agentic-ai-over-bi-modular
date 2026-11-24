@@ -8,7 +8,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { FpaCards, FpaFocus, HeadQueueTile } from '@/components/fpa/HomeBlocks';
+import { FpaCards, FpaFocus, HeadQueueTile } from '@components/fpa/HomeBlocks';
 import { CockpitHost } from './Cockpit';
 import { AiHero, DashboardInsightCards, hasFinding, InsightCardView } from './InsightCards';
 import {
@@ -22,10 +22,10 @@ import { EditWidgetsDialog } from './EditWidgetsDialog';
 import { workApi } from './api';
 import type { HomeOverview, Insight } from './types';
 import { ErrorBox, day, useLoad, MODULE_LABEL } from './ui';
-import h$ from '@/components/home/home.module.css';
-import { DotNumber } from '@/components/home/DotNumber';
+import h$ from '@components/home/home.module.css';
+import { DotNumber } from '@components/home/DotNumber';
 import { WorkspaceBlocks } from './Workspaces';
-import { itemTitle } from '@/components/home/titles';
+import { itemTitle } from '@components/home/titles';
 
 const label = (m: string | null | undefined) =>
 	m

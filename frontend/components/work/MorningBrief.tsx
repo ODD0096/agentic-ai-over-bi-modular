@@ -16,8 +16,8 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { InsightModal } from '@/components/insight/InsightModal';
-import h$ from '@/components/home/home.module.css';
+import { InsightModal } from '@components/insight/InsightModal';
+import h$ from '@components/home/home.module.css';
 import {
 	briefApi,
 	type BriefBullet,
@@ -25,7 +25,7 @@ import {
 	type MorningBriefView,
 } from './morningBriefApi';
 import s from './morningBrief.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 const KIND: Record<BriefBullet['kind'], string> = {
 	top: 'Top priority',

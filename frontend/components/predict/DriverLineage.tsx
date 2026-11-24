@@ -5,9 +5,9 @@
    no longer knows is shown as not found; nothing is filled in here. */
 
 import { useEffect, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import styles from './lineage.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Input = {
 	role: 'target' | 'driver';

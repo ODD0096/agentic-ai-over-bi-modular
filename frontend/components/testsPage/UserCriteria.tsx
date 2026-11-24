@@ -17,7 +17,7 @@ import {
 	type Scores,
 } from './rubric';
 import styles from './tests.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 type Avg = { avg: number; n: number; min?: number };
 type Bar = { rated: boolean; meets: boolean; reasons: string[]; missing: string[] };

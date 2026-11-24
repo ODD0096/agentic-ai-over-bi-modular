@@ -8,10 +8,10 @@
    model's forecast of its own target, not the dashboard's metric: the note says which model and target. */
 
 import { useEffect, useMemo, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import { fmt, monthYear } from './charts';
 import styles from './packs.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Run = { run_id: number; name: string; unit: string | null; version: string; engine: string };
 type Driver = { id: number; name: string; mean_absolute?: number; mean_signed?: number };

@@ -11,11 +11,11 @@
    API (owner required, the screening rule, separation of duties); nothing is decided here. */
 
 import { useEffect, useMemo, useState } from 'react';
-import { api } from '@/lib/predict/api';
-import { prettySource } from '@/lib/predict/format';
+import { api } from '@lib/predict/api';
+import { prettySource } from '@lib/predict/format';
 import { ENGINE_NAMES, PretestLine, type CandidateLike } from './CandidateCards';
 import styles from './setup.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Person = { user_id: string; email: string; roles: string[] };
 type Engine = { id: string; baseline: boolean; available: boolean };

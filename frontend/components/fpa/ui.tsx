@@ -12,7 +12,7 @@ import {
 	type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
-import w from '@/components/work/work.module.css';
+import w from '@components/work/work.module.css';
 import { FpaError, fpa } from './api';
 import s from './fpa.module.css';
 import { stripValue as fmtValue, type Money } from './format';

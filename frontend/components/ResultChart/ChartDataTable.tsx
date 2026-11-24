@@ -4,8 +4,8 @@
 'use client';
 
 import { useMemo, type FC } from 'react';
-import { DynamicTable } from '@/components/chatPage/DynamicTable';
-import type { ParsedTable } from '@/lib/parseSqlResponse';
+import { DynamicTable } from '@components/chatPage/DynamicTable';
+import type { ParsedTable } from '@lib/parseSqlResponse';
 import type { ChartSpec } from './types';
 
 /** The chart's exact underlying rows, shown by the "Show data" toggle. */

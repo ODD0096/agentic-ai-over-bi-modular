@@ -13,14 +13,14 @@ import { ConfirmModal, ModalCreateNewItem } from '@/common/modal';
 import { PopoverMenu } from '@/common/PopoverMenu';
 import { SkeletonTable } from '@/common/Skeleton';
 import { Table } from '@/common/Table';
-import { ColorPicker } from '@/components/settings/ColorPicker';
-import type { ColorOption } from '@/components/settings/ColorPicker';
+import { ColorPicker } from '@components/settings/ColorPicker';
+import type { ColorOption } from '@components/settings/ColorPicker';
 import { Size, ButtonTheme } from '@/enums/button';
 import { Role } from '@/enums/auth';
 import type { User } from '@/types/auth';
 import { MAX_GROUP_NAME_LENGTH, type Group } from '@/types/groups';
 import type { TableColumn } from '@/types/table';
-import { invalidateOwners } from '@/lib/queries/owners';
+import { invalidateOwners } from '@core/services/owners';
 
 const GROUP_COLORS: readonly ColorOption[] = [
 	{ value: '#0ea5e9', label: 'Sky', colorClass: 'bg-sky-500' },

@@ -14,7 +14,7 @@ import { Button } from '@/common/Button';
 import { EmptyState } from '@/common/EmptyState';
 import { Size, ButtonTheme } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
 import type { Column } from '@/types/datasources';
 import type { TableExplorationDetails } from '@/types/exploration';
 import type { TableColumn } from '@/types/table';
@@ -23,7 +23,7 @@ import { SqlBlock } from '@/common/SqlBlock';
 import { Table } from '@/common/Table';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
-import { usePagination } from '@/hooks/usePagination';
+import { usePagination } from '@hooks/usePagination';
 import { Modal } from './Modal';
 
 export type DataDetailsType = 'columns' | 'queries' | 'terms';

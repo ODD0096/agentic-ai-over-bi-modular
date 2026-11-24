@@ -6,7 +6,7 @@ import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth/auth';
 import { withPermission } from '@/auth/with-auth';
-import { apiTokenErrorResponse, requireSessionCaller } from '@/lib/apiTokens';
+import { apiTokenErrorResponse, requireSessionCaller } from '@lib/apiTokens';
 
 type Ctx = { params: Promise<{ id: string }> };
 

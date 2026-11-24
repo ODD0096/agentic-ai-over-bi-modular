@@ -8,9 +8,9 @@
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Dialog } from '@/components/fpa/ui';
-import { DotOrText } from '@/components/home/DotNumber';
-import { api } from '@/lib/predict/api';
+import { Dialog } from '@components/fpa/ui';
+import { DotOrText } from '@components/home/DotNumber';
+import { api } from '@lib/predict/api';
 import s from './dataOperations.module.css';
 
 type Cell = {

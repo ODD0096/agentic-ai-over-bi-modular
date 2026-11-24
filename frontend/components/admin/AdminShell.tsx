@@ -4,13 +4,13 @@
    slightly lighter sheet). No dashboards here: the organisation's settings, its people, who sees which dashboard, how
    the platform is used and what people said about it. The app itself is one click away ("Open Frontier Finance"). */
 
-import { useTenant } from '@/lib/tenant/context';
-import { legacyFpaOn } from '@/lib/tenant/types';
+import { useTenant } from '@lib/tenant/context';
+import { legacyFpaOn } from '@lib/tenant/types';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { signOut } from '@/auth/auth-client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FrontierLogo } from '@/components/brand/FrontierLogo';
+import { FrontierLogo } from '@components/brand/FrontierLogo';
 import { adminNavActiveGroup, adminNavGroups, adminNavItemOn } from './adminNav';
 import styles from './admin.module.css';
 

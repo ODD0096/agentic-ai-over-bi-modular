@@ -15,8 +15,8 @@
 
 import type { QueryClient } from '@tanstack/react-query';
 
-import { tagsApi } from '@/api/tags';
-import { tagQueries } from '@/lib/queries/tags';
+import { tagQueries, tagService } from '@core/services/tags';
+import { plainError } from '@lib/failText';
 import { PII_TAG_NAME } from '@/constants/tags';
 import { ComposerSectionKind } from '@/enums/datasources';
 import type { TagItemType } from '@/enums/tags';
@@ -126,19 +126,19 @@ export const syncTags = async ({
 	const writes = [
 		...nextIds
 			.filter((id) => !held.has(id))
-			.map((id) => () => tagsApi.attach(id, { type, id: itemId })),
+			.map((id) => () => tagService.attach(id, { type, id: itemId })),
 		...[...held]
 			.filter((id) => !wanted.has(id))
-			.map((id) => () => tagsApi.detach(id, type, itemId)),
+			.map((id) => () => tagService.detach(id, type, itemId)),
 	];
 
 	let tags = current;
 	for (const write of writes) {
-		const res = await write();
-		if (res.error) {
-			return { error: res.message ?? 'Failed to update tags', tags };
+		try {
+			tags = (await write()).data ?? tags;
+		} catch (error) {
+			return { error: plainError(error) || 'Failed to update tags', tags };
 		}
-		tags = res.data ?? tags;
 	}
 	return { error: null, tags };
 };

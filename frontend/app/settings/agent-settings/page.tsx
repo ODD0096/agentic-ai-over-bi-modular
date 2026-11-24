@@ -15,7 +15,7 @@ import {
 	MAX_SQL_QUERY_TIMEOUT_SECONDS,
 	MIN_SQL_QUERY_TIMEOUT_SECONDS,
 	isValidSqlQueryTimeout,
-} from '@/lib/sqlQueryTimeout';
+} from '@lib/sqlQueryTimeout';
 
 export default function AgentSettingsPage() {
 	// Defaults to on (matches a missing `visualization_enabled` configuration)

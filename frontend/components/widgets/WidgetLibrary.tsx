@@ -8,7 +8,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getJson, sendJson } from '@/components/packs/tiles';
+import { getJson, sendJson } from '@components/packs/tiles';
 import type {
 	Library,
 	ScopeOptions,
@@ -17,11 +17,11 @@ import type {
 	WidgetSummary,
 } from '@/types/widgets';
 import { WidgetInspector } from './WidgetInspector';
-import { InspectorExtra, hasInspectorExtra } from '@/components/optimization/InspectorExtra';
+import { InspectorExtra, hasInspectorExtra } from '@components/optimization/InspectorExtra';
 import { WidgetRenderer } from './WidgetRenderer';
 import { VALUE_CLASS_TEXT, WidgetBasis } from './WidgetStatus';
 import styles from './widgets.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 const API = '/api/widgets';
 

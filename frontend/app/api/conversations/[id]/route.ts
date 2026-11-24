@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import { withPermission } from '@/auth/with-auth';
-import { conversationSelect, messageSelect } from '@/lib/apiSelects';
+import { conversationSelect, messageSelect } from '@lib/apiSelects';
 
 type Ctx = { params: Promise<{ id: string }> };
 

@@ -4,7 +4,7 @@
 
 import type { Catalog, Filters, Person, Schedule, TaskStatus } from './types';
 import styles from './automation.module.css';
-import { failText } from '@/lib/failText';
+import { failText } from '@lib/failText';
 
 export async function api<T = unknown>(path: string, method = 'GET', body?: unknown): Promise<T> {
 	const res = await fetch(`/api/automations/${path}`, {

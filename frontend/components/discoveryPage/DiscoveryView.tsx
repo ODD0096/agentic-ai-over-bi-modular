@@ -36,7 +36,7 @@ import {
 import { ButtonTheme, Size } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { TextMatchOption } from '@/enums/search';
-import { notifyRulesChanged } from '@/hooks/useRulesChanged';
+import { notifyRulesChanged } from '@hooks/useRulesChanged';
 import type { DiscoveryFilters, DiscoverySearch } from '@/types/discovery';
 import type { RuleTagDraft } from '@/types/rules';
 import type { GlobalSearchItem, GlobalSearchRequest } from '@/types/search';

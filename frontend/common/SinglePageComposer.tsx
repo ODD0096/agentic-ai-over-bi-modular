@@ -21,7 +21,7 @@ import {
 	type ComposerCertification,
 } from '@/types/composer-section';
 import { CertificationStatus } from '@/enums/certification';
-import { fieldStatus } from '@/lib/certification';
+import { fieldStatus } from '@lib/certification';
 import { CertificationBadge } from '@/common/CertificationBadge';
 import { CertificationSelect } from '@/common/CertificationSelect';
 import { EmptyState } from '@/common/EmptyState';
@@ -30,14 +30,14 @@ import { TagInput } from '@/common/TagInput';
 import { Table } from '@/common/Table';
 import { Text } from '@/common/Text';
 import { SqlBlock } from '@/common/SqlBlock';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
 import { datasources } from '@/api/datasources';
 import type { NodePatch } from '@/api/types';
 import type { TermZone } from '@/types/terms';
 import { OwnerLabel } from '@/common/OwnerLabel';
 import { OwnersSelect } from '@/common/OwnersSelect';
-import { ownerChoices } from '@/lib/owners';
-import { ownerQueries } from '@/lib/queries/owners';
+import { ownerChoices } from '@lib/owners';
+import { ownerQueries } from '@core/services/owners';
 import type { Owner } from '@/types/owners';
 import { SidePanel, type SidePanelBulk } from '@/common/SidePanel';
 import { Toast } from '@/common/Toast';

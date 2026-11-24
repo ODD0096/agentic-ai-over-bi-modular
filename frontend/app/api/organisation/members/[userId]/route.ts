@@ -7,8 +7,8 @@
 // end so they are signed out at once. The account itself stays (unassigned: no data).
 import { NextResponse } from 'next/server';
 import { withPermission } from '@/auth/with-auth';
-import { getPrisma } from '@/lib/prisma';
-import { organisationCall } from '@/lib/server/organisationBackend';
+import { getPrisma } from '@lib/prisma';
+import { organisationCall } from '@lib/server/organisationBackend';
 
 export const dynamic = 'force-dynamic';
 

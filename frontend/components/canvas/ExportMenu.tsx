@@ -5,7 +5,7 @@
    first time; the workbook needs no writing and comes at once. */
 
 import { useEffect, useRef, useState } from 'react';
-import { uiLang } from '@/lib/i18n/lang';
+import { uiLang } from '@lib/i18n/lang';
 import styles from './ExportMenu.module.css';
 
 type Format = 'docx' | 'pptx' | 'xlsx';

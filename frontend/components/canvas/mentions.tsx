@@ -6,9 +6,9 @@
 import { useImperativeHandle, useState, type Ref } from 'react';
 import { ReactRenderer } from '@tiptap/react';
 import type { SuggestionOptions, SuggestionProps, SuggestionKeyDownProps } from '@tiptap/suggestion';
-import { AgentAvatar } from '@/components/personal/agents';
-import type { AgentInfo, Person } from '@/lib/canvas/api';
-import { colourOf, initials } from '@/lib/canvas/api';
+import { AgentAvatar } from '@components/personal/agents';
+import type { AgentInfo, Person } from '@lib/canvas/api';
+import { colourOf, initials } from '@lib/canvas/api';
 import styles from './canvas.module.css';
 
 export type MentionOption = { id: string; label: string; kind: 'agent' | 'person' | 'date'; sub?: string };

@@ -13,10 +13,10 @@ import {
 	FpaKpiTile,
 	FpaOpenVariances,
 	HeadQueueTile,
-} from '@/components/fpa/HomeBlocks';
-import h$ from '@/components/home/home.module.css';
-import { DotNumber } from '@/components/home/DotNumber';
-import { itemLine } from '@/components/home/titles';
+} from '@components/fpa/HomeBlocks';
+import h$ from '@components/home/home.module.css';
+import { DotNumber } from '@components/home/DotNumber';
+import { itemLine } from '@components/home/titles';
 import { DashboardTileWidget } from './DashboardTileWidget';
 import { ForecastCockpitCard } from './ForecastCockpitCard';
 import { StageBar } from './Stages';

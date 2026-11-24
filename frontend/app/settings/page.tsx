@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { redirect } from 'next/navigation';
-import { readConnectionsEnvSource } from '@/lib/server/connections';
+import { readConnectionsEnvSource } from '@lib/server/connections';
 
 // Settings is admin-only (enforced by layout.tsx). Land on the first section
 // the nav actually offers: SettingsNav drops Connections when they come from

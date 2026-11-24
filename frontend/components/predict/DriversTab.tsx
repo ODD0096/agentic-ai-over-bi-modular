@@ -16,10 +16,10 @@
    adjustment, labelled as such. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { fmt, monthYear } from '@/components/packs/charts';
-import { api } from '@/lib/predict/api';
+import { fmt, monthYear } from '@components/packs/charts';
+import { api } from '@lib/predict/api';
 import s from './drivers.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Kind = 'business' | 'history' | 'component';
 type Driver = {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'server-only';
-import { pythonApiUrl } from '@/config/env';
+import { pythonApiUrl } from '@config/env';
 import { createHttpClient } from './client';
 import { identityInterceptor } from './interceptors/identity';
 import { requestIdInterceptor } from './interceptors/requestId';

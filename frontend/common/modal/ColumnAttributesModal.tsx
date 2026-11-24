@@ -17,7 +17,7 @@ import { SkeletonTable } from '@/common/Skeleton';
 import { Table } from '@/common/Table';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
-import { usePagination } from '@/hooks/usePagination';
+import { usePagination } from '@hooks/usePagination';
 import { Modal } from './Modal';
 
 /** Minimal Term reference — decoupled from any specific page's node/row shape. */

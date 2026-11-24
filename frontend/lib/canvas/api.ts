@@ -1,6 +1,6 @@
 /* Client calls for Canvas, Pages and Spaces (relayed to the API with the caller's identity). */
 
-import type { AgentLook } from '@/components/personal/agents';
+import type { AgentLook } from '@components/personal/agents';
 
 export type Role = 'owner' | 'editor' | 'viewer';
 export type AgentInfo = { name: string; look: AgentLook | null };

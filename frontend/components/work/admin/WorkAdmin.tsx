@@ -6,7 +6,7 @@
    shows process health, failed agent runs, incidents and whether the audit ledger's chain is intact. */
 
 import { useState } from 'react';
-import { workApi } from '../api';
+import { workApi } from '@components/work/api';
 import {
 	ErrorBox,
 	PageHeader,
@@ -16,7 +16,7 @@ import {
 	moduleName,
 	useLoad,
 	when,
-} from '../ui';
+} from '@components/work/ui';
 import styles from '../work.module.css';
 
 export function WorkRoles() {

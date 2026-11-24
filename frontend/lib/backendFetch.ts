@@ -2,7 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { BACKEND_RETRY, fetchWithRetry } from '@/core/http/retry';
+import { BACKEND_RETRY, fetchWithRetry } from '@core/http/retry';
 
 /**
  * One hop to the Python API that never turns a dropped connection into a bare 500 (screen audit 20 Nov 2026: the

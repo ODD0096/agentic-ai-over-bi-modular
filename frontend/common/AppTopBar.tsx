@@ -5,10 +5,10 @@
 'use client';
 
 import { Breadcrumbs } from '@/common/Breadcrumbs';
-import { FrontierLogo } from '@/components/brand/FrontierLogo';
+import { FrontierLogo } from '@components/brand/FrontierLogo';
 import { UserMenu } from '@/common/UserMenu';
 import { useBreadcrumbs } from '@/contexts/BreadcrumbContext';
-import { useAppName, useDashboardHome, useTenant } from '@/lib/tenant/context';
+import { useAppName, useDashboardHome, useTenant } from '@lib/tenant/context';
 
 export const AppTopBar = ({ version, lang = 'en' }: { version?: string; lang?: 'en' | 'ar' }) => {
 	const { items, rightSlot } = useBreadcrumbs();

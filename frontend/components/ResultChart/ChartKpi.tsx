@@ -3,7 +3,7 @@
 
 import type { FC } from 'react';
 import type { ChartKpi } from './types';
-import { deltaColor, isChange } from '@/lib/deltaTone';
+import { deltaColor, isChange } from '@lib/deltaTone';
 
 /** Headline KPI tiles, shared by the full chart (above the plot) and the standalone card. */
 export const KpiTiles: FC<{ kpis: (ChartKpi & { color?: string })[] }> = ({ kpis }) =>

@@ -16,7 +16,7 @@
 // deleting its owner therefore revokes the script's access immediately.
 
 import { auth } from '@/auth/auth';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 
 /** Prefix every Auto Ontology-minted token carries (see the apiKey plugin config). */
 export const API_TOKEN_PREFIX = 'auto_ontology_';

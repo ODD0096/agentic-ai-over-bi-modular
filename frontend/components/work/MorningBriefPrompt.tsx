@@ -15,7 +15,7 @@ import {
 	type PromptVersion,
 } from './morningBriefApi';
 import s from './morningBrief.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 const when = (iso: string) =>
 	new Date(iso).toLocaleString(undefined, {

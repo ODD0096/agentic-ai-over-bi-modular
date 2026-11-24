@@ -6,11 +6,11 @@
    checks again that the caller administers this organisation. */
 
 import { useEffect, useState } from 'react';
-import { PageHeader } from '@/components/work/ui';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
-import { workApi, type HomeWidgetsView } from '@/components/work/api';
+import { PageHeader } from '@components/work/ui';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
+import { workApi, type HomeWidgetsView } from '@components/work/api';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 export function AdminCockpit() {
 	const [v, setV] = useState<HomeWidgetsView | null>(null);

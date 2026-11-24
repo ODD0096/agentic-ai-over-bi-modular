@@ -6,7 +6,7 @@
 
 import { type ReactNode } from 'react';
 import { BackPanelLayout } from '@/common/BackPanelLayout';
-import { SettingsNav } from '@/components/settings/SettingsNav';
+import { SettingsNav } from '@components/settings/SettingsNav';
 
 type SettingsPanelLayoutProps = {
 	children: ReactNode;

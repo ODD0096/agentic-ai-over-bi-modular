@@ -6,9 +6,9 @@
 
 import { useMemo, useState } from 'react';
 import { NodeViewWrapper, type ReactNodeViewProps } from '@tiptap/react';
-import { decodeAnswer } from '@/lib/canvas/answer';
-import { fmtCell, human, toNumber } from '@/lib/canvas/format';
-import { deltaColor, isChange } from '@/lib/deltaTone';
+import { decodeAnswer } from '@lib/canvas/answer';
+import { fmtCell, human, toNumber } from '@lib/canvas/format';
+import { deltaColor, isChange } from '@lib/deltaTone';
 import styles from './canvas.module.css';
 
 const MAX_BARS = 12;

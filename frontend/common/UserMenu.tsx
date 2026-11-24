@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signOut, useSession } from '@/auth/auth-client';
 import { userCan } from '@/auth/permissions';
-import { personName } from '@/lib/personName';
+import { personName } from '@lib/personName';
 
 const setLang = (lang: 'en' | 'ar') => {
 	document.cookie = `ecl_lang=${lang}; path=/; max-age=31536000; samesite=lax`;

@@ -4,11 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { mergeStatements } from '@openuidev/react-lang';
-import { OpenUIPage, type ToolMap } from '@/components/openui/OpenUIPage';
-import { streamOpenUI, type StreamEvent } from '@/lib/openui/stream';
+import { OpenUIPage, type ToolMap } from '@components/openui/OpenUIPage';
+import { streamOpenUI, type StreamEvent } from '@lib/openui/stream';
 import styles from './eclRisk.module.css';
 import { History, Proposal, versionsApi, type Version } from './DashboardVersions';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 export type CustomDash = {
 	id: number;

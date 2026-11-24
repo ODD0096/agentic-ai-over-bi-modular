@@ -6,14 +6,14 @@
    reason and are in the audit trail. */
 
 import { useEffect, useState } from 'react';
-import { fmtDate } from '@/components/packs/charts';
-import shared from '@/components/packs/packs.module.css';
-import { api } from '@/lib/predict/api';
+import { fmtDate } from '@components/packs/charts';
+import shared from '@components/packs/packs.module.css';
+import { api } from '@lib/predict/api';
 import { ForecastWidget, type Kind, type WidgetData } from './ForecastWidget';
 import styles from './insights.module.css';
 import job from './publishJob.module.css';
 import base from './predict.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Admin = {
 	widgets: {

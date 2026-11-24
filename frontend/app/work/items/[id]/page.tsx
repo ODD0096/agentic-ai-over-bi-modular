@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { requireUser } from '@/auth/auth-guards';
-import { ItemPage } from '@/components/work/ItemPage';
+import { ItemPage } from '@components/work/ItemPage';
 
 export const metadata: Metadata = { title: 'Work item' };
 

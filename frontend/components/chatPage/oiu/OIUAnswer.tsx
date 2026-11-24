@@ -8,8 +8,8 @@
    widget, autosized from inside the frame, with a validated follow-up bridge. */
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AnswerSentence } from '../OpenUIAnswer';
-import { uiLang } from '@/lib/i18n/lang';
+import { AnswerSentence } from '@components/chatPage/OpenUIAnswer';
+import { uiLang } from '@lib/i18n/lang';
 import {
 	buildFinalDocument,
 	buildPreviewDocument,
@@ -22,7 +22,7 @@ import {
 import { SandboxFrame } from './SandboxFrame';
 import { streamOIU } from './stream';
 import styles from './oiu.module.css';
-import { usePersonal } from '@/lib/personal/usePersonal';
+import { usePersonal } from '@lib/personal/usePersonal';
 
 type Props = {
 	messageId: string;

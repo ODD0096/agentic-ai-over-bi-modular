@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Suspense } from 'react';
-import { AnalysisView } from '@/components/analysisPage';
+import { AnalysisView } from '@components/analysisPage';
 import { SkeletonCard } from '@/common/Skeleton';
 
 export default function AnalysisPage() {

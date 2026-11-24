@@ -5,13 +5,13 @@
 'use client';
 
 import { useMemo } from 'react';
-import type { ParsedTable, TableRow } from '@/lib/parseSqlResponse';
+import type { ParsedTable, TableRow } from '@lib/parseSqlResponse';
 import { EmptyState } from '@/common/EmptyState';
 import { Table, TABLE_THEAD_CLASSNAME } from '@/common/Table';
 import { EmptyStateVariant } from '@/enums/emptyState';
-import { usePagination } from '@/hooks/usePagination';
+import { usePagination } from '@hooks/usePagination';
 import type { TableColumn } from '@/types/table';
-import { columnLabel, formatValue, isFigure, isShareColumn, shareScale } from '@/lib/chat/formatValue';
+import { columnLabel, formatValue, isFigure, isShareColumn, shareScale } from '@lib/chat/formatValue';
 
 type DynamicTableProps = {
 	table: ParsedTable;

@@ -12,13 +12,13 @@ import Image from 'next/image';
 import { datasources } from '@/api/datasources';
 import { explorationApi } from '@/api/exploration';
 import { termsApi } from '@/api/terms';
-import { catalogNodeInfo } from '@/components/dataPage/catalog-node-utils';
+import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
 import { SelectButton } from '@/common/Button';
 import { EmptyState } from '@/common/EmptyState';
 import { SelectButtonTheme } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { Icon, IconName } from '@/common/icons';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
 import { SearchInput } from '@/common/SearchInput';
 import { Text } from '@/common/Text';
 import {

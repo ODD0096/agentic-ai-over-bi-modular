@@ -5,12 +5,12 @@
 'use client';
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { AgentAvatar, DEFAULT_AGENT_LOOK } from '@/components/personal/agents';
+import { AgentAvatar, DEFAULT_AGENT_LOOK } from '@components/personal/agents';
 import type { AnswerJudgement, SidekickInfo, TeamAgent, TeamSubtask, ToolStepEvent } from '@/types/chat';
 import S from './agentWorkspace.module.css';
 import { GLASS, INK_PILL } from './glass';
 import { StepIcon } from './SidekickSteps';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 /* The AI workspace beside the chat (product owner, 19 Nov 2026): the Chief of Staff on top, the team agents it chose
    below, each with its task, state, tokens and tools, and its sub-tasks one under the other — never more than four

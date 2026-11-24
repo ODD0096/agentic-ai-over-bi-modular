@@ -4,9 +4,9 @@ Settings that say where and how the app reaches things. Nothing here renders and
 
 ## Structure
 
-| File | What it is |
-| --- | --- |
-| `api.ts` | `API` (version, whether paths carry it, the browser base), `apiPath()` and `apiBaseUrl()` |
+| File     | What it is                                                                                 |
+| -------- | ------------------------------------------------------------------------------------------ |
+| `api.ts` | `API` (version, whether paths carry it, the browser base), `apiPath()` and `apiBaseUrl()`  |
 | `env.ts` | validated environment values (`pythonApiUrl()`); a bad value fails with a readable message |
 
 ## Rules

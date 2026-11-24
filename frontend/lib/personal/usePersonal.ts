@@ -5,8 +5,8 @@
    the chat renderer. Saving it calls `refreshPersonal()`. */
 
 import { useEffect, useState } from 'react';
-import type { AgentLook } from '@/components/personal/agents';
-import type { Money } from '@/lib/money';
+import type { AgentLook } from '@components/personal/agents';
+import type { Money } from '@lib/money';
 
 export type Agent = { name: string; look: AgentLook | null; instructions: string; memory_allowed: boolean };
 export type Skill = {

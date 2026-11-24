@@ -6,10 +6,10 @@
    plugged. Every popup is a formal dialog: Budget Line Inspector, Spread, Submission Review, Reconciliation. */
 
 import { useMemo, useState } from 'react';
-import w from '@/components/work/work.module.css';
-import { FpaError, post } from '../api';
+import w from '@components/work/work.module.css';
+import { FpaError, post } from '@components/fpa/api';
 import s from '../fpa.module.css';
-import { useEmbedded } from '../embed';
+import { useEmbedded } from '@components/fpa/embed';
 import {
 	kInput,
 	kUnit,
@@ -20,8 +20,8 @@ import {
 	parseK,
 	pct,
 	type Money,
-} from '../format';
-import type { Context, Tile } from '../types';
+} from '@components/fpa/format';
+import type { Context, Tile } from '@components/fpa/types';
 import {
 	Card,
 	Dialog,
@@ -33,7 +33,7 @@ import {
 	Status,
 	useFpa,
 	WorkspaceLink,
-} from '../ui';
+} from '@components/fpa/ui';
 
 type Line = {
 	entity_id: string;

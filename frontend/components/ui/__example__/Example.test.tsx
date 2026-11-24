@@ -5,7 +5,7 @@
 import userEvent from '@testing-library/user-event';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { renderWithProviders } from '@/test/renderWithProviders';
+import { renderWithProviders } from '@test/renderWithProviders';
 import { Example } from './Example';
 
 describe('Example', () => {

@@ -13,7 +13,7 @@ import { Icon, IconName } from '@/common/icons';
 import { Popover } from '@/common/Popover';
 import { ButtonTheme, SelectButtonTheme, Size } from '@/enums/button';
 import { PopoverAlign } from '@/enums/popover';
-import { mergeSchemasIntoDatabase } from '@/lib/data/datasource-tree-merge';
+import { mergeSchemasIntoDatabase } from '@lib/data/datasource-tree-merge';
 import type { Database } from '@/types/datasources';
 
 export type DataFilterProps = {

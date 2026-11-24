@@ -3,7 +3,7 @@
 // response gets the gateway's public address (server-side VOICE_PUBLIC_WS_BASE, never an internal one; the speech
 // server's address stays in the API) and the browser connects there with its one-use grant.
 import { withPermission } from '@/auth/with-auth';
-import { relayWork } from '@/lib/work/relay';
+import { relayWork } from '@lib/work/relay';
 
 export const dynamic = 'force-dynamic';
 

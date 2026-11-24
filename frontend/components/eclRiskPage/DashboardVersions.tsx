@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import styles from './eclRisk.module.css';
 import type { CustomDash } from './CustomDashboards';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 export type Part = { name: string; type: string; title: string };
 export type Changes = { added: Part[]; changed: Part[]; removed: Part[] };

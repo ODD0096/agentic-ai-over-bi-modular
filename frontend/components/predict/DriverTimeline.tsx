@@ -6,10 +6,10 @@
    that month: the bars of a month add up to its value minus the starting point. */
 
 import { useEffect, useState } from 'react';
-import { fmt, monthYear } from '@/components/packs/charts';
-import { api } from '@/lib/predict/api';
+import { fmt, monthYear } from '@components/packs/charts';
+import { api } from '@lib/predict/api';
 import styles from './insights.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Point = {
 	period: string;

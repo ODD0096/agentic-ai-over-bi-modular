@@ -5,7 +5,7 @@
    may decide; governance.state). Decisions are recorded in the existing approval center, opened from the item due. */
 
 import { useEffect, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import styles from './queue.module.css';
 
 type Item = { item: string; ok: boolean; detail?: string | null };

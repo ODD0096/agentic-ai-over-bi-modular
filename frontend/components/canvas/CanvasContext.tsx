@@ -10,10 +10,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Editor } from '@tiptap/react';
 import type { ChatMessage } from '@/types/chat';
-import { ANSWER_NODE, encodeAnswer, type SavedAnswer } from '@/lib/canvas/answer';
-import { canvasApi } from '@/lib/canvas/api';
-import { parseSqlResponse } from '@/lib/parseSqlResponse';
-import { chartRows } from '@/components/chatPage/OpenUIAnswer';
+import { ANSWER_NODE, encodeAnswer, type SavedAnswer } from '@lib/canvas/answer';
+import { canvasApi } from '@lib/canvas/api';
+import { parseSqlResponse } from '@lib/parseSqlResponse';
+import { chartRows } from '@components/chatPage/OpenUIAnswer';
 import styles from './canvas.module.css';
 
 type Ctx = {

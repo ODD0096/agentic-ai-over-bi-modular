@@ -2,7 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { API } from '@/config/api';
+import { API } from '@config/api';
 import { createHttpClient } from './client';
 import { requestIdInterceptor } from './interceptors/requestId';
 import { unauthorizedInterceptor } from './interceptors/unauthorized';

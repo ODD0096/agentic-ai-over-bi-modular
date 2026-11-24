@@ -7,20 +7,20 @@
    each figure its change against a year ago and against the forecast, one under the other, green when it is good
    news and red when not — only where the KPI row carries that value (`prev`, `fcst`), never guessed. */
 
-import { DotOrText } from '@/components/home/DotNumber';
+import { DotOrText } from '@components/home/DotNumber';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import f from '@/components/fpa/fpa.module.css';
+import f from '@components/fpa/fpa.module.css';
 import { fmt, setMoneySymbol, type Fmt } from './charts';
 import { DashboardSwitcher } from './DashboardSwitcher';
 import { NameDialog, type CustomSummary } from './CustomDashboard';
 import { ComposeDialog } from './PackAnalysis';
-import { CockpitAll } from '@/components/fpaCockpit/CockpitAll';
+import { CockpitAll } from '@components/fpaCockpit/CockpitAll';
 import { getJson, sendJson, type Catalog, type Tile } from './tiles';
 import styles from './packs.module.css';
-import w from '@/components/widgets/widgets.module.css';
-import { plainError } from '@/lib/failText';
+import w from '@components/widgets/widgets.module.css';
+import { plainError } from '@lib/failText';
 
 type Dash = {
 	id: string;

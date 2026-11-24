@@ -14,7 +14,7 @@ import type { SidekickReply } from '@/api/chat';
 import { GLASS, INK_PILL } from './glass';
 import { SidekickPendingCard, SidekickStepsSummary } from './SidekickSteps';
 import { ExecutiveAnswer, splitExecutive } from './ExecutiveAnswer';
-import { compose } from '@/lib/chat/compose';
+import { compose } from '@lib/chat/compose';
 
 type MessageListProps = {
 	messages: ChatMessage[];

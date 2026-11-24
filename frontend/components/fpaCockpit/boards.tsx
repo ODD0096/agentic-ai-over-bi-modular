@@ -5,8 +5,8 @@
    or arithmetic on rows stated on the widget. */
 
 import { Fragment, useState, type ReactNode } from 'react';
-import { Columns, Waterfall, fmt, type Fmt, type Row } from '@/components/packs/charts';
-import type { Tile } from '@/components/packs/tiles';
+import { Columns, Waterfall, fmt, type Fmt, type Row } from '@components/packs/charts';
+import type { Tile } from '@components/packs/tiles';
 import { ScenarioPanel } from './ScenarioPanel';
 import {
 	BarRows,

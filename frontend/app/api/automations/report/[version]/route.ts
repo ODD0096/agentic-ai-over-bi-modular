@@ -4,7 +4,7 @@
 // see the version; this route only relays the file.
 import { withPermission } from '@/auth/with-auth';
 import { userCan } from '@/auth/permissions';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';

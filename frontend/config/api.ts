@@ -27,3 +27,34 @@ const isServer = typeof window === 'undefined';
 
 /** Base URL for the current runtime: the Python API from a server, the BFF from a browser. */
 export const apiBaseUrl = (): string => (isServer ? `${pythonApiUrl()}/api` : API.browserBase);
+
+const enc = encodeURIComponent;
+
+/**
+ * Every endpoint a service calls, written once. A service never spells a URL; it asks for one here, so a path change (or the
+ * move to a versioned API) is an edit to this map. Paths have no leading slash: the client joins them to its base URL.
+ */
+export const endpoints = {
+	tags: {
+		list: () => apiPath('tags'),
+		byId: (tagId: string) => apiPath(`tags/${tagId}`),
+		targets: (tagId: string) => apiPath(`tags/${tagId}/targets`),
+		target: (tagId: string, type: string, itemId: string) =>
+			apiPath(`tags/${tagId}/targets/${type}/${itemId}`),
+	},
+	zones: {
+		list: () => apiPath('zones'),
+		byId: (zoneId: string) => apiPath(`zones/${zoneId}`),
+		status: (zoneId: string) => apiPath(`zones/${zoneId}/status`),
+	},
+	owners: {
+		list: () => apiPath('owners'),
+	},
+	connections: {
+		list: () => apiPath('connections'),
+		source: () => apiPath('connections/source'),
+		test: () => apiPath('connections/test'),
+		byName: (database: string) => apiPath(`connections/${enc(database)}`),
+		ssoFederation: (database: string) => apiPath(`connections/${enc(database)}/sso-federation`),
+	},
+} as const;

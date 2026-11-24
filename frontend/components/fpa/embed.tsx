@@ -5,7 +5,7 @@
    keeps its tools: tables, builders, dialogs. */
 
 import { createContext, useContext, type ReactNode } from 'react';
-import w from '@/components/work/work.module.css';
+import w from '@components/work/work.module.css';
 
 export const Embedded = createContext(false);
 

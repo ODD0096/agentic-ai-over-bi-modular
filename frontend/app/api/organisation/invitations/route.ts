@@ -13,8 +13,8 @@ import {
 	InviteConflictError,
 	listInvitations,
 	parseInviteRole,
-} from '@/lib/invitations';
-import { organisationCall } from '@/lib/server/organisationBackend';
+} from '@lib/invitations';
+import { organisationCall } from '@lib/server/organisationBackend';
 
 export const dynamic = 'force-dynamic';
 

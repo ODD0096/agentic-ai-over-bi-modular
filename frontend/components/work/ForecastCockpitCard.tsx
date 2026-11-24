@@ -7,12 +7,12 @@
    registry widget (`FCST-…`, `/api/widgets/preview`), so nothing is drawn from a second source. */
 
 import { useEffect, useState } from 'react';
-import { InsightModal } from '@/components/insight/InsightModal';
-import { DotOrText } from '@/components/home/DotNumber';
-import h$ from '@/components/home/home.module.css';
-import { fmt, fmtDate, monthYear } from '@/components/packs/charts';
-import { sendJson } from '@/components/packs/tiles';
-import { WidgetRenderer } from '@/components/widgets/WidgetRenderer';
+import { InsightModal } from '@components/insight/InsightModal';
+import { DotOrText } from '@components/home/DotNumber';
+import h$ from '@components/home/home.module.css';
+import { fmt, fmtDate, monthYear } from '@components/packs/charts';
+import { sendJson } from '@components/packs/tiles';
+import { WidgetRenderer } from '@components/widgets/WidgetRenderer';
 import type { WidgetResult } from '@/types/widgets';
 import { Info } from './InsightCards';
 import type { ForecastCard } from './types';

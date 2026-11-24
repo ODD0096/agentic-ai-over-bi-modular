@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { requireUser } from '@/auth/auth-guards';
-import { ProjectPage } from '@/components/work/Projects';
+import { ProjectPage } from '@components/work/Projects';
 
 export const metadata: Metadata = { title: 'Workspace' };
 

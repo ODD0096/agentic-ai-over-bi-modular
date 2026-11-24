@@ -4,7 +4,7 @@
 
 'use client';
 
-import { OptionCard } from '@/components/connectionsPage/steps/OptionCard';
+import { OptionCard } from '@components/connectionsPage/steps/OptionCard';
 import { Icon, IconName } from '@/common/icons';
 import { ConnectionType, connectionDisplayName } from '@/enums/connection';
 

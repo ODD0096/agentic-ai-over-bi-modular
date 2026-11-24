@@ -5,8 +5,8 @@
 import { entitySidePanel } from '@/common/SidePanel';
 import type { SinglePageFormat } from '@/common/SinglePageView';
 import { IconName } from '@/common/icons';
-import { catalogNodeInfo } from '@/components/dataPage/catalog-node-utils';
-import { getTableType } from '@/components/dataPage/get-table-type';
+import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
+import { getTableType } from '@components/dataPage/get-table-type';
 import {
 	ComposerColumnType,
 	ComposerSectionKind,
@@ -16,12 +16,12 @@ import {
 import type { Column, Database, DocumentSource, Schema, Table } from '@/types/datasources';
 import type { ComposerCertification, ComposerSection } from '@/types/composer-section';
 import type { TagChip } from '@/types/tags';
-import { isCatalogBranchLoadedForFocus } from '@/lib/data/catalog-branch-loaded';
-import { fieldStatus } from '@/lib/certification';
-import { entityOwnerSection } from '@/lib/owners';
-import { entityTagsSection } from '@/lib/tags';
+import { isCatalogBranchLoadedForFocus } from '@lib/data/catalog-branch-loaded';
+import { fieldStatus } from '@lib/certification';
+import { entityOwnerSection } from '@lib/owners';
+import { entityTagsSection } from '@lib/tags';
 import { OwnerPermission, type Owner } from '@/types/owners';
-import { sampleValuesEditable, sampleValuesReadOnlyHint } from '@/lib/column-types';
+import { sampleValuesEditable, sampleValuesReadOnlyHint } from '@lib/column-types';
 
 export type TreeResolved =
 	| { type: TreeFocusState.NONE }

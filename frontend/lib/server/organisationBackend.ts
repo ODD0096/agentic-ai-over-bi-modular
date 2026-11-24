@@ -5,8 +5,8 @@
 // The organisation-scoped people routes of the Python API (tenancy.py, "an organisation's own people"), called with
 // the caller's signed identity. The API decides whether the caller administers an organisation and which one; this
 // file never takes an organisation from the browser.
-import { fetchBackend } from '@/lib/backendFetch';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { fetchBackend } from '@lib/backendFetch';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';
 

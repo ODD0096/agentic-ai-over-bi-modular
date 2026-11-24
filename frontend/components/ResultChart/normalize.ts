@@ -4,7 +4,7 @@
 import { toNumber } from './parse';
 import { formatValue } from './scale';
 import type { ChartKpi, ChartSpec, ChartType } from './types';
-import { columnLabel } from '@/lib/chat/formatValue';
+import { columnLabel } from '@lib/chat/formatValue';
 
 /** Below this relative spread a single-series chart's bars are visually identical. */
 const FLAT_SPREAD = 0.005;

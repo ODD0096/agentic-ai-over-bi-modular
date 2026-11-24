@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Database, Schema, Table } from '@/types/datasources';
 import { DataModels, TableType } from '@/enums/datasources';
 import { Icon } from '@/common/icons';
-import { catalogNodeInfo } from '@/components/dataPage/catalog-node-utils';
-import { getTableType } from '@/components/dataPage/get-table-type';
+import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
+import { getTableType } from '@components/dataPage/get-table-type';
 import { Text } from '@/common/Text';
 
 const treeRowClassName =

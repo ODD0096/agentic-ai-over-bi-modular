@@ -3,7 +3,7 @@
    write into the page. */
 
 import { Extension, Mark, Node, ReactNodeViewRenderer, mergeAttributes } from '@tiptap/react';
-import { ANSWER_NODE } from '@/lib/canvas/answer';
+import { ANSWER_NODE } from '@lib/canvas/answer';
 import { AnswerView } from './AnswerView';
 
 /** A chat answer saved to the page: one atom block; its content is attrs.data (lib/canvas/answer.ts). */

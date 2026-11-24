@@ -4,7 +4,7 @@
 
 import { Suspense } from 'react';
 import { Icon, IconName } from '@/common/icons';
-import { TermsLoadingSkeleton, TermsView } from '@/components/termsPage';
+import { TermsLoadingSkeleton, TermsView } from '@components/termsPage';
 
 export default function TermsPage() {
 	return (

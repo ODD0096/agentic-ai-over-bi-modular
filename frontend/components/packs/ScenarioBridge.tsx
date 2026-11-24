@@ -8,10 +8,10 @@
    plan version. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import { fmt, LineChart, monthYear, WaterfallColumns, type Row } from './charts';
 import styles from './packs.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Preset = {
 	id: string;

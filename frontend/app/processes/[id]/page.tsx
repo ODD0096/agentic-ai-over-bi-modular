@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { requireUser } from '@/auth/auth-guards';
-import { ProcessPage } from '@/components/work/Projects';
+import { ProcessPage } from '@components/work/Projects';
 
 export const metadata: Metadata = { title: 'Process' };
 

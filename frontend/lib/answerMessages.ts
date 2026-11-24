@@ -15,7 +15,7 @@
 // equivalent to keep in sync anymore), so history always matches the live view
 // regardless of whether any browser tab stuck around to watch.
 
-import { stringifySqlResponse } from '@/lib/sqlResponse';
+import { stringifySqlResponse } from '@lib/sqlResponse';
 
 export const GENERIC_ANSWER_ERROR =
 	'Something went wrong. Please try again, and if the issue persists, contact our support';

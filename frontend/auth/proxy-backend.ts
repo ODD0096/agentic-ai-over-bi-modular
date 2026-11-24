@@ -13,8 +13,8 @@
 // authorization boundary, so the backend's own `zone_ids` default (unscoped)
 // is what every proxied call gets.
 
-import { backendUnavailable, fetchBackend } from '@/lib/backendFetch';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { backendUnavailable, fetchBackend } from '@lib/backendFetch';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';
 

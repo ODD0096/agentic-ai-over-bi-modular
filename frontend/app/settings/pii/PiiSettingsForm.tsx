@@ -9,8 +9,8 @@
 
 import { useState } from 'react';
 import { piiDetectionApi } from '@/api/settings';
-import { PageHeader } from '@/components/work/ui';
-import styles from '@/components/admin/admin.module.css';
+import { PageHeader } from '@components/work/ui';
+import styles from '@components/admin/admin.module.css';
 
 export const PiiSettingsForm = ({ initialEnabled }: { initialEnabled: boolean }) => {
 	// Seeded from the server (see page.tsx) so the correct state renders on first paint.

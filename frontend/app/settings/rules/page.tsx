@@ -20,9 +20,9 @@ import { SearchInput } from '@/common/SearchInput';
 import { SkeletonRows } from '@/common/Skeleton';
 import { ButtonTheme, Size } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { useInfiniteList } from '@/hooks/useInfiniteList';
-import { useRulesChanged } from '@/hooks/useRulesChanged';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
+import { useInfiniteList } from '@hooks/useInfiniteList';
+import { useRulesChanged } from '@hooks/useRulesChanged';
 import type { Rule } from '@/types/rules';
 
 import { RuleInformationModal } from './RuleInformationModal';

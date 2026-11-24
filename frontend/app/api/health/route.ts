@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import { withPublic } from '@/auth/with-auth';
 
 export const dynamic = 'force-dynamic';

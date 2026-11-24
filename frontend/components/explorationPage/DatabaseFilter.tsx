@@ -13,7 +13,7 @@ import { Icon, IconName } from '@/common/icons';
 import { Popover } from '@/common/Popover';
 import { ButtonTheme, SelectButtonTheme, Size } from '@/enums/button';
 import { PopoverAlign } from '@/enums/popover';
-import { useTenant } from '@/lib/tenant/context';
+import { useTenant } from '@lib/tenant/context';
 import type { Database } from '@/types/datasources';
 
 const DATABASE_SELECTION_NAME = 'exploration-database';

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Icon, IconName } from '@/common/icons';
-import { getOpenInvitation } from '@/lib/invitations';
+import { getOpenInvitation } from '@lib/invitations';
 import { InviteSetPassword } from './InviteSetPassword';
 
 const InviteInvalid = () => (

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { requireUser } from '@/auth/auth-guards';
-import { LegacyOrRedirect } from '@/components/packs/LegacyOrRedirect';
-import { PackDashboard } from '@/components/packs/PackDashboard';
+import { LegacyOrRedirect } from '@components/packs/LegacyOrRedirect';
+import { PackDashboard } from '@components/packs/PackDashboard';
 
 export const metadata: Metadata = { title: 'Budget Control' };
 

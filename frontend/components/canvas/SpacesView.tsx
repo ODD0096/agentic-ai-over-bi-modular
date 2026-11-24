@@ -6,15 +6,15 @@
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { PageHeader } from '@/components/work/ui';
-import { AgentAvatar } from '@/components/personal/agents';
+import { PageHeader } from '@components/work/ui';
+import { AgentAvatar } from '@components/personal/agents';
 import {
 	canvasApi,
 	timeAgo,
 	type AgentInfo,
 	type MentionItem,
 	type SpaceSummary,
-} from '@/lib/canvas/api';
+} from '@lib/canvas/api';
 import styles from './canvas.module.css';
 import { ExportsList } from './ExportsList';
 

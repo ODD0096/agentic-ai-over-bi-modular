@@ -6,9 +6,9 @@
    published to a place (chat home, dashboards, forecasts) for the signed-in person. */
 
 import { useEffect, useState } from 'react';
-import { fmt, monthYear } from '@/components/packs/charts';
-import shared from '@/components/packs/packs.module.css';
-import { api } from '@/lib/predict/api';
+import { fmt, monthYear } from '@components/packs/charts';
+import shared from '@components/packs/packs.module.css';
+import { api } from '@lib/predict/api';
 import { ForecastChart } from './ForecastChart';
 import styles from './insights.module.css';
 

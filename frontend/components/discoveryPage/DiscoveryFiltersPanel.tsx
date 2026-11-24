@@ -22,7 +22,7 @@ import { UNTAGGED_TAG_FILTER } from '@/constants/search';
 import { ButtonTheme, SelectButtonTheme, Size } from '@/enums/button';
 import { PopoverAlign } from '@/enums/popover';
 import type { SearchObjectType } from '@/enums/search';
-import { tagQueries } from '@/lib/queries/tags';
+import { tagQueries } from '@core/services/tags';
 import type { DiscoveryFilters } from '@/types/discovery';
 import { DataFilter } from './DataFilter';
 

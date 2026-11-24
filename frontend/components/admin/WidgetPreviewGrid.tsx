@@ -9,8 +9,8 @@
    organisation's approved forecasts (scope-options); without a choice it shows the first and says so. */
 
 import { useEffect, useRef, useState } from 'react';
-import { getJson, sendJson } from '@/components/packs/tiles';
-import { WidgetRenderer } from '@/components/widgets/WidgetRenderer';
+import { getJson, sendJson } from '@components/packs/tiles';
+import { WidgetRenderer } from '@components/widgets/WidgetRenderer';
 import type { AdminDefinition, ScopeOptions, WidgetResult } from '@/types/widgets';
 import styles from './admin.module.css';
 

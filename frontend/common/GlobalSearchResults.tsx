@@ -21,8 +21,8 @@ import { SearchObjectType } from '@/enums/search';
 // again here — it is a leaf of plain constants, so importing it pulls in no
 // page.
 import { tagPath } from '@/app/settings/tags/tags-path';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
-import { searchTokens, synonymWordTokens } from '@/lib/searchTokens';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
+import { searchTokens, synonymWordTokens } from '@lib/searchTokens';
 import type { GlobalSearchItem } from '@/types/search';
 
 const parentTermName = (item: GlobalSearchItem): string | null => {

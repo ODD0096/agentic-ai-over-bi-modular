@@ -7,8 +7,8 @@
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 import { Icon, IconName } from '@/common/icons';
-import { catalogNodeInfo } from '@/components/dataPage/catalog-node-utils';
-import { getTableType } from '@/components/dataPage/get-table-type';
+import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
+import { getTableType } from '@components/dataPage/get-table-type';
 import { ExplorationLayer } from '@/enums/exploration';
 import { DetailLinkButton } from '@/common/DetailLinkButton';
 import { PropertyRow } from '@/common/PropertyRow';

@@ -4,8 +4,8 @@
    the same chart code as the interactive answers, so it looks the same whichever visuals the reader uses. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { uiLang } from '@/lib/i18n/lang';
-import { usePersonal } from '@/lib/personal/usePersonal';
+import { uiLang } from '@lib/i18n/lang';
+import { usePersonal } from '@lib/personal/usePersonal';
 import { buildFinalDocument, clampHeight, MSG, type OIUData, type OIUWidget } from './frame';
 import { SandboxFrame } from './SandboxFrame';
 import styles from './oiu.module.css';

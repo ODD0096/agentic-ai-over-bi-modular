@@ -5,11 +5,11 @@
    happens in the Widget Library. */
 
 import { useEffect, useState } from 'react';
-import { getJson, type Tile } from '@/components/packs/tiles';
+import { getJson, type Tile } from '@components/packs/tiles';
 import type { WidgetResult, WidgetSummary } from '@/types/widgets';
 import { WidgetInspector } from './WidgetInspector';
-import { InspectorExtra, hasInspectorExtra } from '@/components/optimization/InspectorExtra';
-import { plainError } from '@/lib/failText';
+import { InspectorExtra, hasInspectorExtra } from '@components/optimization/InspectorExtra';
+import { plainError } from '@lib/failText';
 
 export function WidgetTileInspector({ tile, onClose }: { tile: Tile; onClose: () => void }) {
 	const [def, setDef] = useState<WidgetSummary | null>(null);

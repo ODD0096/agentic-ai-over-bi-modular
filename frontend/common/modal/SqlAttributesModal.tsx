@@ -13,7 +13,7 @@ import { EmptyState } from '@/common/EmptyState';
 import { InfiniteScroll } from '@/common/InfiniteScroll';
 import { Size, ButtonTheme } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
-import { useInfiniteList } from '@/hooks/useInfiniteList';
+import { useInfiniteList } from '@hooks/useInfiniteList';
 import { SkeletonSqlBlocks } from '@/common/Skeleton';
 import { SqlBlock } from '@/common/SqlBlock';
 import { Text } from '@/common/Text';

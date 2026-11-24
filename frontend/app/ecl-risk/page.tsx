@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getCurrentSession } from '@/auth/auth-guards';
-import { getTenant } from '@/lib/tenant/server';
+import { getTenant } from '@lib/tenant/server';
 
 // The credit-risk dashboard is now the Credit risk module on the shared dashboard engine (8 Nov 2026). Old links,
 // such as /ecl-risk?tile=countries from saved answers, open the same tile there. The former page

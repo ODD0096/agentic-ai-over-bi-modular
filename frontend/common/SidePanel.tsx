@@ -16,8 +16,8 @@ import { PopoverMenu } from '@/common/PopoverMenu';
 import { formatDate } from '@/common/date';
 import { AUTO_GENERATED_LABEL } from '@/constants/tags';
 import { Size, ButtonTheme } from '@/enums/button';
-import { ownerChoices } from '@/lib/owners';
-import { ownerQueries } from '@/lib/queries/owners';
+import { ownerChoices } from '@lib/owners';
+import { ownerQueries } from '@core/services/owners';
 import type {
 	ComposerEntityTagsSection,
 	ComposerOwnerOption,

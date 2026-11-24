@@ -18,7 +18,7 @@ import { Toggle } from '@/common/Toggle';
 import { ButtonTheme, Size } from '@/enums/button';
 import { ModelFormat } from '@/enums/modelInterchange';
 import { ToastVariant } from '@/enums/toast';
-import { useSmoothProgress } from '@/lib/useSmoothProgress';
+import { useSmoothProgress } from '@lib/useSmoothProgress';
 import type { Database } from '@/types/datasources';
 import type { ImportEntityCounts, ImportSummary } from '@/types/modelInterchange';
 

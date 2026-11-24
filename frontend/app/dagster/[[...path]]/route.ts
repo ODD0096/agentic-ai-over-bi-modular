@@ -3,7 +3,7 @@
 // behind the app's sign-in, for platform administrators only (the API decides: GET /api/data-operations/dagster/access).
 // The web server runs with --path-prefix /dagster, so paths pass through unchanged.
 import { withPermission } from '@/auth/with-auth';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 export const dynamic = 'force-dynamic';
 

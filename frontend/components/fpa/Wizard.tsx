@@ -8,7 +8,7 @@
    process and the workspace in one transaction; a retry with the same key returns the first result. */
 
 import { useMemo, useState } from 'react';
-import w from '@/components/work/work.module.css';
+import w from '@components/work/work.module.css';
 import { FpaError, actionKey, post } from './api';
 import s from './fpa.module.css';
 import { month } from './format';

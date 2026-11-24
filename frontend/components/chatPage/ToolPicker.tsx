@@ -5,8 +5,8 @@
    shown disabled with the reason. The choice is kept per person on the server; the chosen tools show as chips. */
 
 import { useEffect, useRef, useState } from 'react';
-import { loadTools, saveTools, useTools } from '@/lib/chat/toolPick';
-import { plainError } from '@/lib/failText';
+import { loadTools, saveTools, useTools } from '@lib/chat/toolPick';
+import { plainError } from '@lib/failText';
 
 export function ToolPicker() {
 	const { tools, selected, loaded } = useTools();

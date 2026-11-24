@@ -6,11 +6,11 @@
    reason and your name. A released outlook is never edited: recording starts a new draft. */
 
 import { useState } from 'react';
-import w from '@/components/work/work.module.css';
-import { FpaError, post } from '../api';
+import w from '@components/work/work.module.css';
+import { FpaError, post } from '@components/fpa/api';
 import s from '../fpa.module.css';
-import { lineLabel, money as fmtMoney, month, num, type Money } from '../format';
-import type { Context, Driver, Preview, Tile } from '../types';
+import { lineLabel, money as fmtMoney, month, num, type Money } from '@components/fpa/format';
+import type { Context, Driver, Preview, Tile } from '@components/fpa/types';
 import {
 	Card,
 	Dialog,
@@ -21,7 +21,7 @@ import {
 	Section,
 	Status,
 	useFpa,
-} from '../ui';
+} from '@components/fpa/ui';
 
 type View = {
 	plan: { id: string; name: string; status: string } | null;

@@ -6,8 +6,8 @@
    In Arabic the Arabic layer does the same while it writes the figures in Arabic. */
 
 import { useEffect } from 'react';
-import { convertDollars, type Money } from '@/lib/money';
-import { loadPersonal } from '@/lib/personal/usePersonal';
+import { convertDollars, type Money } from '@lib/money';
+import { loadPersonal } from '@lib/personal/usePersonal';
 
 const SKIP = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'NOSCRIPT']);
 const ATTRS = ['title', 'aria-label'] as const;

@@ -7,9 +7,9 @@
    the outlook is released at gate G4 of the forecast cycle. */
 
 import { useState } from 'react';
-import { DriversTab as ModelDrivers } from '@/components/predict/DriversTab';
-import { ForecastWidget, type WidgetData } from '@/components/predict/ForecastWidget';
-import w from '@/components/work/work.module.css';
+import { DriversTab as ModelDrivers } from '@components/predict/DriversTab';
+import { ForecastWidget, type WidgetData } from '@components/predict/ForecastWidget';
+import w from '@components/work/work.module.css';
 import s from '../fpa.module.css';
 import {
 	isFteLine,
@@ -23,8 +23,8 @@ import {
 	num,
 	pct,
 	type Money,
-} from '../format';
-import type { Context, Kpis, StatementRow, Statements, Tile } from '../types';
+} from '@components/fpa/format';
+import type { Context, Kpis, StatementRow, Statements, Tile } from '@components/fpa/types';
 import {
 	Card,
 	checkName,
@@ -37,7 +37,7 @@ import {
 	Status,
 	useFpa,
 	WorkspaceLink,
-} from '../ui';
+} from '@components/fpa/ui';
 
 type Run = {
 	run_id: number;

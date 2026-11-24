@@ -6,7 +6,7 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { safeNext } from '@/lib/safeNext';
+import { safeNext } from '@lib/safeNext';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 import { SkeletonBlock } from '@/common/Skeleton';
@@ -14,7 +14,7 @@ import { authApi, type SsoProvider } from '@/api/auth';
 import { useSession } from '@/auth/auth-client';
 import { resumeAuthorizeFromApp } from '@/auth/oauth-loopback';
 import { SkeletonVariant } from '@/enums/skeleton';
-import { FrontierLogo } from '@/components/brand/FrontierLogo';
+import { FrontierLogo } from '@components/brand/FrontierLogo';
 
 const inputClass = 'ff-login-input';
 

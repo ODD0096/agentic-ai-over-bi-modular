@@ -10,7 +10,7 @@ import {
 	CannotResetSelfError,
 	createPasswordResetInvitation,
 	ResetUserNotFoundError,
-} from '@/lib/invitations';
+} from '@lib/invitations';
 
 const publicAppUrl = (request: Request): string =>
 	process.env.APP_URL?.replace(/\/+$/, '') || new URL(request.url).origin;

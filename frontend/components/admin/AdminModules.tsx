@@ -9,7 +9,7 @@
    module and every section in it is folded shut by default with a one-line summary (Fold, modules.module.css). */
 
 import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
 import { AgentTable, type Agent } from './AgentTable';
 import { DashboardPreview } from './DashboardPreview';
 import { ModuleAgentsTable, ModuleRoster, type Roster } from './ModuleRoster';
@@ -18,7 +18,7 @@ import { type Catalogue } from './ProductCatalogue';
 import styles from './admin.module.css';
 import fx from './flow/flow.module.css';
 import m$ from './modules.module.css';
-import { failText, plainError } from '@/lib/failText';
+import { failText, plainError } from '@lib/failText';
 
 type Mod = {
 	id: string;

@@ -5,10 +5,10 @@
    with a reason as a new version), which function each person works in, and the audit trail. */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useReasonDialog } from '@/components/predict/ReasonDialog';
+import { useReasonDialog } from '@components/predict/ReasonDialog';
 import { getJson, sendJson } from './tiles';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Fn = { id: string; label: string };
 type Module = {

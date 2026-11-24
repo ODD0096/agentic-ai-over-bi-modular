@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: Copyright (c) 2025-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import type { PlotBox } from '../geometry';
-import type { ChartSpec, ValueFormat } from '../types';
+import type { PlotBox } from '@components/ResultChart/geometry';
+import type { ChartSpec, ValueFormat } from '@components/ResultChart/types';
 
 /** A single primitive drawing instruction. Renderers emit these; the shell maps them to SVG. */
 export type Mark =

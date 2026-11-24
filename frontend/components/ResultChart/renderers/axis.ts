@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2025-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import type { PlotBox } from '../geometry';
-import { formatTick, ticks } from '../scale';
-import type { ValueFormat } from '../types';
+import type { PlotBox } from '@components/ResultChart/geometry';
+import { formatTick, ticks } from '@components/ResultChart/scale';
+import type { ValueFormat } from '@components/ResultChart/types';
 import type { Mark } from './types';
 
 /** Truncate a label to `max` characters with an ellipsis. */

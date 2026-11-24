@@ -7,9 +7,9 @@
    holds the trained value is marked; nothing is filled in here. */
 
 import { useEffect, useState } from 'react';
-import { engineName as readableEngine } from '@/components/packs/charts';
-import { api } from '@/lib/predict/api';
-import { plainError } from '@/lib/failText';
+import { engineName as readableEngine } from '@components/packs/charts';
+import { api } from '@lib/predict/api';
+import { plainError } from '@lib/failText';
 
 type Value = {
 	period: string;

@@ -11,10 +11,10 @@ import type { Column, Database, Schema, Table } from '@/types/datasources';
 import { DataModels } from '@/enums/datasources';
 import { Icon, IconName } from '@/common/icons';
 import { datasources } from '@/api/datasources';
-import { catalogNodeInfo } from '@/components/dataPage/catalog-node-utils';
-import { getTableType } from '@/components/dataPage/get-table-type';
-import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
-import { splitId } from '@/lib/data/catalog-ids';
+import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
+import { getTableType } from '@components/dataPage/get-table-type';
+import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
+import { splitId } from '@lib/data/catalog-ids';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
 import {
@@ -23,7 +23,7 @@ import {
 	mergeDatabaseCatalog,
 	mergeSchemasIntoDatabase,
 	mergeTablesIntoSchema,
-} from '@/lib/data/datasource-tree-merge';
+} from '@lib/data/datasource-tree-merge';
 
 function scheduleTreeDataNotify(
 	onTreeDataUpdated: ((dbs: Database[]) => void) | undefined,

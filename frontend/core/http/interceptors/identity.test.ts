@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
-import type { HttpRequest } from '../types';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
+import type { HttpRequest } from '@core/http/types';
 
 // `server-only` throws outside a server build by design; the module under test is only ever imported on the server.
 vi.mock('server-only', () => ({}));

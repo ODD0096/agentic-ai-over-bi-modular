@@ -9,10 +9,10 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Dialog } from '@/components/fpa/ui';
-import { WorkError } from '@/components/work/api';
-import { Info } from '@/components/work/InsightCards';
-import { ErrorBox, humanize, useLoad } from '@/components/work/ui';
+import { Dialog } from '@components/fpa/ui';
+import { WorkError } from '@components/work/api';
+import { Info } from '@components/work/InsightCards';
+import { ErrorBox, humanize, useLoad } from '@components/work/ui';
 import { projectsApi, type Plan, type PlanInput, type ReadinessState } from './api';
 import s from './projects.module.css';
 

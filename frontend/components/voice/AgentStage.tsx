@@ -11,9 +11,9 @@ import {
 	AgentAvatar,
 	DEFAULT_AGENT_LOOK,
 	type AgentLook,
-} from '@/components/personal/agents';
-import type { MouthStore } from '@/lib/voice/mouth';
-import type { Viseme } from '@/lib/voice/visemes';
+} from '@components/personal/agents';
+import type { MouthStore } from '@lib/voice/mouth';
+import type { Viseme } from '@lib/voice/visemes';
 import { ANCHORS, mix, type Anchor } from './anchors';
 import styles from './voice.module.css';
 

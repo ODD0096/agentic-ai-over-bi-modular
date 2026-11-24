@@ -5,10 +5,10 @@
 // The organisation's acronyms (the SQL agent's glossary): read and written for the caller's organisation only
 // (roadmap spec 0.3).
 import { NextResponse } from 'next/server';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import { withPermission } from '@/auth/with-auth';
 import { callerTenantId, noOrganisation } from '@/auth/tenant-scope';
-import { acronymSelect } from '@/lib/apiSelects';
+import { acronymSelect } from '@lib/apiSelects';
 
 export const GET = withPermission({ acronym: ['read'] })(async (req, { user }) => {
 	const tenantId = await callerTenantId(user.id);

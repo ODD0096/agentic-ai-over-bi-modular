@@ -12,13 +12,13 @@ import {
 	type PageDetail,
 	type PageSummary,
 	type Person,
-} from '@/lib/canvas/api';
+} from '@lib/canvas/api';
 import { CanvasEditor, type Collab, type PresenceEntry, type SaveState } from './CanvasEditor';
 import { CommentsPanel, type PendingThread } from './CommentsPanel';
 import { useCanvas } from './CanvasContext';
 import { Presence, SaveBadge } from './PageBits';
 import styles from './canvas.module.css';
-import { ExportMenu } from '@/components/canvas/ExportMenu';
+import { ExportMenu } from '@components/canvas/ExportMenu';
 
 const WIDTH_KEY = 'ecl.canvas.width';
 const readWidth = () => {

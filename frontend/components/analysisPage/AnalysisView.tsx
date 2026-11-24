@@ -22,8 +22,8 @@ import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
 import { analyses } from '@/api/analyses';
 import { pqlAnalyses } from '@/api/pqlAnalyses';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
-import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@/hooks/useInfiniteList';
+import { useDebouncedValue } from '@hooks/useDebouncedValue';
+import { DEFAULT_PAGE_SIZE, useInfiniteList } from '@hooks/useInfiniteList';
 
 export type AnalysisViewProps = Record<string, never>;
 

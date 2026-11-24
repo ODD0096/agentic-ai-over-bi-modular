@@ -7,11 +7,10 @@
 import { useCallback, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Database } from '@/types/datasources';
-import { zonesApi } from '@/api/zones';
 import { datasources } from '@/api/datasources';
 import { ModalWithSteps, ConfirmModal } from '@/common/modal';
-import { ColorPicker } from '@/components/settings/ColorPicker';
-import type { ColorOption } from '@/components/settings/ColorPicker';
+import { ColorPicker } from '@components/settings/ColorPicker';
+import type { ColorOption } from '@components/settings/ColorPicker';
 import { Button } from '@/common/Button';
 import { EmptyState } from '@/common/EmptyState';
 import { Toggle } from '@/common/Toggle';
@@ -23,9 +22,10 @@ import { PopoverMenu } from '@/common/PopoverMenu';
 import { Text } from '@/common/Text';
 import { TextVariant } from '@/enums/text';
 import { DataTreeSelect } from '@/common/DataTreeSelect';
-import { mergeSchemasIntoDatabase, mergeTablesIntoSchema } from '@/lib/data/datasource-tree-merge';
-import { invalidateZoneList, patchZoneList, zoneQueries } from '@/lib/queries/zones';
-import type { Zone, ZoneCreated, ZoneUpdateInput } from '@/types/zones';
+import { mergeSchemasIntoDatabase, mergeTablesIntoSchema } from '@lib/data/datasource-tree-merge';
+import { invalidateZoneList, patchZoneList, zoneQueries, zoneService } from '@core/services/zones';
+import { plainError } from '@lib/failText';
+import type { Zone, ZoneCreated, ZoneDetail, ZoneUpdateInput } from '@/types/zones';
 import { useSession } from '@/auth/auth-client';
 import { Role } from '@/enums/auth';
 
@@ -454,14 +454,14 @@ export default function ZonesSettingsPage() {
 		let effectiveSelectedItems = selectedItems;
 
 		if (modalMode === 'edit' && editingZoneId != null && !editItemsHydrated) {
-			const detailResponse = await zonesApi.getById(editingZoneId, currentUserId);
-			if (detailResponse.error) {
-				setSubmitError(detailResponse.message ?? 'Failed to load zone items.');
-			} else {
+			try {
+				const detailResponse = await zoneService.get(editingZoneId, currentUserId);
 				const itemIds = detailResponse.data?.items.map((item) => item.id) ?? [];
 				effectiveSelectedItems = new Set(itemIds);
 				setSelectedItems(effectiveSelectedItems);
 				setInitialEditSelectedItems(new Set(itemIds));
+			} catch (failure) {
+				setSubmitError(plainError(failure) || 'Failed to load zone items.');
 			}
 			setEditItemsHydrated(true);
 		}
@@ -491,21 +491,23 @@ export default function ZonesSettingsPage() {
 				setSubmitting(false);
 				return;
 			}
-			const response = await zonesApi.create({
-				name: normalizedName,
-				description: normalizedDescription ?? undefined,
-				color,
-				items: Array.from(normalizedSelectedItems),
-				created_by: currentUserId,
-			});
-
-			if (response.error) {
+			let created: ZoneCreated | undefined;
+			try {
+				created = (
+					await zoneService.create({
+						name: normalizedName,
+						description: normalizedDescription ?? undefined,
+						color,
+						items: Array.from(normalizedSelectedItems),
+						created_by: currentUserId,
+					})
+				).data;
+			} catch (failure) {
 				setSubmitting(false);
-				setSubmitError(response.message ?? 'Failed to create zone.');
+				setSubmitError(plainError(failure) || 'Failed to create zone.');
 				return;
 			}
 
-			const created: ZoneCreated | undefined = response.data;
 			if (created != null) {
 				const { id, name: n, label, description: d, color: c, enabled: en } = created;
 				await patchZones((prev) => {
@@ -550,16 +552,19 @@ export default function ZonesSettingsPage() {
 		}
 
 		const hasFieldChanges = Object.keys(patch).length > 0;
-		const response = hasFieldChanges ? await zonesApi.update(editingZoneId, patch) : null;
-
-		setSubmitting(false);
-
-		if (response && response.error) {
-			setSubmitError(response.message ?? 'Failed to update zone.');
+		let updated: ZoneDetail | undefined;
+		try {
+			const response = hasFieldChanges
+				? await zoneService.update(editingZoneId, patch)
+				: null;
+			updated = response?.data;
+		} catch (failure) {
+			setSubmitting(false);
+			setSubmitError(plainError(failure) || 'Failed to update zone.');
 			return;
 		}
+		setSubmitting(false);
 
-		const updated = response?.data;
 		if (updated != null) {
 			await patchZones((prev) =>
 				prev.map((zone) =>
@@ -594,13 +599,14 @@ export default function ZonesSettingsPage() {
 		if (!confirmDeleteZone) return;
 		setDeletingZone(true);
 		setDeleteError(null);
-		const response = await zonesApi.delete(confirmDeleteZone.id);
-		setDeletingZone(false);
-
-		if (response.error) {
-			setDeleteError(response.message ?? 'Failed to delete zone.');
+		try {
+			await zoneService.delete(confirmDeleteZone.id);
+		} catch (failure) {
+			setDeletingZone(false);
+			setDeleteError(plainError(failure) || 'Failed to delete zone.');
 			return;
 		}
+		setDeletingZone(false);
 
 		await patchZones((prev) => prev.filter((zone) => zone.id !== confirmDeleteZone.id));
 		setConfirmDeleteZone(null);
@@ -615,14 +621,15 @@ export default function ZonesSettingsPage() {
 			prev.map((z) => (z.id === zone.id ? { ...z, enabled: nextEnabled } : z)),
 		);
 
-		const response = await zonesApi.setEnabled(zone.id, nextEnabled, currentUserId);
-		setTogglingZoneId(null);
-
-		if (response.error) {
+		try {
+			await zoneService.setEnabled(zone.id, nextEnabled, currentUserId);
+			setTogglingZoneId(null);
+		} catch (failure) {
+			setTogglingZoneId(null);
 			await patchZones((prev) =>
 				prev.map((z) => (z.id === zone.id ? { ...z, enabled: zone.enabled } : z)),
 			);
-			setToggleError(response.message ?? 'Failed to update zone status.');
+			setToggleError(plainError(failure) || 'Failed to update zone status.');
 		}
 	};
 

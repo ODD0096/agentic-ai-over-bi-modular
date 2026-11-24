@@ -6,10 +6,10 @@
    configured or approved keep the criteria they were made with. */
 
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '@/lib/predict/api';
+import { api } from '@lib/predict/api';
 import { showTerm, termKeys } from './Studio';
 import styles from './policy.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Field = {
 	key: string;

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'server-only';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
-import type { Interceptor } from '../types';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
+import type { Interceptor } from '@core/http/types';
 
 /**
  * Names the caller to the Python API on the private Next.js to FastAPI hop, signed so the backend can tell it came from

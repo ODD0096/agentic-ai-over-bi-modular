@@ -2,7 +2,7 @@
 // space membership on every read and write. (token/ and export/ have routes of their own.)
 import { withPermission } from '@/auth/with-auth';
 import type { ResolvedUser } from '@/auth/resolve-user';
-import { buildInternalIdentityHeaders } from '@/lib/internalIdentity';
+import { buildInternalIdentityHeaders } from '@lib/internalIdentity';
 
 export const dynamic = 'force-dynamic';
 const PYTHON_API_URL = process.env.PYTHON_API_URL ?? 'http://127.0.0.1:3001';

@@ -1,7 +1,7 @@
 /* Calls to /api/agent-tasks (relayed to the Python API with the caller's identity). */
 
 import type { NewTask, Task, TaskDetail, TaskList } from './types';
-import { failText } from '@/lib/failText';
+import { failText } from '@lib/failText';
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
 	const res = await fetch(`/api/agent-tasks${path}`, {

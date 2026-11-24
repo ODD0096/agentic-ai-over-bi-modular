@@ -5,10 +5,10 @@
    cards, the chat's starter questions and everyone's dashboard suggestions — so it is ready before anyone opens it.
    This page shows the last check, the data date, each run and what it wrote; "Refresh now" starts a run. */
 
-import { PageHeader } from '@/components/work/ui';
+import { PageHeader } from '@components/work/ui';
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
-import { plainError } from '@/lib/failText';
+import { plainError } from '@lib/failText';
 
 type Run = {
 	id: number;

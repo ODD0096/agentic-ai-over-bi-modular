@@ -5,7 +5,7 @@
    before Create: then the project (when a new one was chosen), then the process in it (POST /processes, where the
    server checks the setup again). Nobody is assigned here: the runtime assigns each step when it starts. */
 
-import { fpaLedgerOn } from '@/lib/tenant/types';
+import { fpaLedgerOn } from '@lib/tenant/types';
 import Form from '@rjsf/core';
 import type { RJSFSchema, UiSchema } from '@rjsf/utils';
 import { useRouter } from 'next/navigation';
@@ -18,7 +18,7 @@ import {
 	type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { useTenant } from '@/lib/tenant/context';
+import { useTenant } from '@lib/tenant/context';
 import { workApi, type PlanStep, type StartablePlan } from './api';
 import { subsetValidator } from './formValidator';
 import { ErrorBox, humanize, moduleName, useLoad } from './ui';

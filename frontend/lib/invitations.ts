@@ -7,7 +7,7 @@ import { hashPassword } from 'better-auth/crypto';
 import type { Prisma } from '@/generated/prisma/client';
 import { Role } from '@/enums/auth';
 import { InvitationKind, InvitationStatus } from '@/enums/invitation';
-import { getPrisma } from '@/lib/prisma';
+import { getPrisma } from '@lib/prisma';
 import type { Invitation } from '@/types/invitation';
 
 export const INVITE_TTL_MS = 48 * 60 * 60 * 1000;
