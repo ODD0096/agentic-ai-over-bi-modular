@@ -2,4 +2,9 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export { EmptyState, type EmptyStateProps, type EmptyStateAction } from './EmptyState';
+export {
+	EmptyState,
+	EmptyStateVariant,
+	type EmptyStateProps,
+	type EmptyStateAction,
+} from '@/components/ui/EmptyState';

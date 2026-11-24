@@ -1,0 +1,27 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.
+ * All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+.wrapper {
+	position: relative;
+	width: 100%;
+	min-height: 200px;
+	direction: ltr; /* Arabic rule: RTL pages keep left-to-right chart geometry */
+}
+
+.svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.point {
+	transition: r 0.15s ease;
+}
+
+.point:hover {
+	r: 5px;
+}

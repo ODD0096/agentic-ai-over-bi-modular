@@ -1,0 +1,23 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.
+ * All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+.wrapper {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	border-radius: 0.5rem;
+	border: 1px solid var(--border, var(--ff-border));
+	background-color: var(--ff-input, var(--background));
+	padding: 0.5rem 0.75rem;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.wrapper:focus-within {
+	border-color: var(--ff-accent);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--ff-accent) 30%, transparent);
+}

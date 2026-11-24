@@ -8,7 +8,15 @@
    clips it; it is moved on every animation frame without a React render, kept inside the window, and
    its pointer always points at the mouse — also when the label is pushed back from an edge. */
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+	type MouseEvent,
+	type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 export type TipRow = { label: string; value: string; color?: string; strong?: boolean };
@@ -36,7 +44,10 @@ export function useHoverTip<T extends HTMLElement = HTMLDivElement>() {
 		const below = y - h - GAP < EDGE; // no room above the pointer: show the label under it
 		const top = below ? y + GAP + 4 : y - h - GAP;
 		el.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
-		el.style.setProperty('--ff-tip-arrow', `${Math.round(Math.min(Math.max(x - left, 12), w - 12))}px`);
+		el.style.setProperty(
+			'--ff-tip-arrow',
+			`${Math.round(Math.min(Math.max(x - left, 12), w - 12))}px`,
+		);
 		el.dataset.below = below ? '1' : '0';
 		el.style.visibility = 'visible';
 	}, []);
@@ -49,7 +60,14 @@ export function useHoverTip<T extends HTMLElement = HTMLDivElement>() {
 		(e: MouseEvent, next: TipContent) => {
 			at.current = { x: e.clientX, y: e.clientY };
 			// a new mark: new content (one render); the same mark: only move the label
-			setContent((cur) => (cur && cur.title === next.title && cur.rows.length === next.rows.length && cur.rows[0]?.value === next.rows[0]?.value ? cur : next));
+			setContent((cur) =>
+				cur &&
+				cur.title === next.title &&
+				cur.rows.length === next.rows.length &&
+				cur.rows[0]?.value === next.rows[0]?.value
+					? cur
+					: next,
+			);
 			schedule();
 		},
 		[schedule],
@@ -80,10 +98,18 @@ export function useHoverTip<T extends HTMLElement = HTMLDivElement>() {
 	const node: ReactNode =
 		content && typeof document !== 'undefined'
 			? createPortal(
-					<div ref={box} role="tooltip" className="ff-tip" style={{ visibility: 'hidden' }}>
+					<div
+						ref={box}
+						role="tooltip"
+						className="ff-tip"
+						style={{ visibility: 'hidden' }}
+					>
 						<b className="ff-tip-title">{content.title}</b>
 						{content.rows.map((r, i) => (
-							<span key={i} className={`ff-tip-row ${r.strong ? 'ff-tip-strong' : ''}`}>
+							<span
+								key={i}
+								className={`ff-tip-row ${r.strong ? 'ff-tip-strong' : ''}`}
+							>
 								{r.color && <i style={{ background: r.color }} />}
 								<span>{r.label}</span>
 								<em>{r.value}</em>

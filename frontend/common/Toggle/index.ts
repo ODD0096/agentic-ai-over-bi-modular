@@ -2,4 +2,4 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export { Toggle, type ToggleProps } from './Toggle';
+export { Switch as Toggle, type SwitchProps as ToggleProps } from '@/components/ui/Switch';

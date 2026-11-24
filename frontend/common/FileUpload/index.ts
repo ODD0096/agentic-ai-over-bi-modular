@@ -2,4 +2,4 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export { FileUpload, type FileUploadProps } from './FileUpload';
+export { FileUpload, type FileUploadProps } from '@/components/ui/FileUpload';
