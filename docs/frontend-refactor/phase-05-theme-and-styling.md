@@ -87,3 +87,14 @@ Owner's "have a second look" at Tailwind: done per slice in Phase 8 for the file
       components they replace (checked against the existing CSS in a component test asserting the resolved class/variable usage, not a screenshot).
 - [ ] No generator, no TypeScript theme object, no `@mui/*`, no `shadcn init`.
 - [ ] `.claude/skills/frontier-design-system/SKILL.md` is not edited except to add a line pointing at `shadcn.css`.
+
+## Known collisions (found when merging Phase 5, 24 Nov 2026)
+
+Three Tailwind colour names are defined **both** by the original `@theme` in `globals.css` and by `core/theme/shadcn.css`: `--color-secondary`,
+`--color-foreground` and `--color-brand`. Because the original `@theme` comes later, **the original definition wins** (verified in the built CSS:
+`.text-secondary{color:var(--color-secondary)}`), so the 230 existing `text-secondary` usages are unchanged. The consequence for new code:
+
+- In a shadcn component, **do not use `bg-secondary`, `text-secondary` or `text-foreground`/`bg-brand` expecting the shadcn meaning.** Today `secondary` is the
+  *grey text colour* of the existing UI (`#8a8f98` / `#6b6f76`), not a surface. Use `bg-muted`, `bg-card`, `bg-primary` and the other non-colliding aliases,
+  or add a new, non-colliding alias name in `shadcn.css` rather than touching the existing token.
+- Never "fix" this by editing the original `--color-*` values.

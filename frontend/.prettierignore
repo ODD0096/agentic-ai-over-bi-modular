@@ -22,3 +22,6 @@ yarn.lock
 # Copies of the repo-root notice files, kept byte-identical (dev_tools/tests/test_licensing.py)
 THIRD_PARTY_NOTICES.md
 CONTAINER_THIRD_PARTY_NOTICES.md
+
+# a byte-exact copy of the original stylesheet, used by the token guard test: never reformat it
+core/theme/__fixtures__/
