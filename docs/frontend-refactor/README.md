@@ -115,7 +115,8 @@ Phases 3, 4, 5, 7 only depend on Phase 0 and can run in parallel with 1–2 if w
 - Smoke suite (Phase 0) passes: every listed route renders, signs in, loads data.
 - The repo's screenshot rule (root `CLAUDE.md`, "Screenshots of every screen change") is followed for the touched
   routes: `docs/verification/<date>-frontend-refactor-<phase-or-slice>/` with `before/` (taken **before** the first
-  edit) and `after/` from `e2e/shots.mjs`, then `uv run python -m dev_tools.screen_compare <folder>`. A refactor
+  edit) and `after/` from `e2e/shots.mjs` (these folders are **git-ignored**: owner decision, 24 Nov 2026, screenshots stay local and are
+  not committed; a short result goes in the commit message or PR description instead), then `uv run python -m dev_tools.screen_compare <folder>`. A refactor
   targets **0% changed pixels**; any non-zero screen is explained in that folder's README or fixed. Also run with
   `THEME=dark` and in Arabic for the slice's main routes.
 - The existing Playwright suite (`e2e/tests/*.spec.ts`) passes for the touched area.

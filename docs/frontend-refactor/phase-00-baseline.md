@@ -36,7 +36,7 @@
 - [ ] Branch exists; baseline commit contains only `docs/frontend-refactor/*`, test config and the new specs.
 - [ ] `baseline.md` filled with real numbers and the commands that produced them.
 - [ ] Smoke + contract specs pass against the unchanged app.
-- [ ] `before/` screenshots committed.
+- [ ] `before/` screenshots taken (local only: git-ignored, not committed).
 - [ ] A sample `components/ui/__example__/Example.test.tsx` renders with `renderWithProviders` and passes (deleted
       in Phase 6 once real component tests exist).
 

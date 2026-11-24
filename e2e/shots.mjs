@@ -31,9 +31,11 @@ for (const route of routes)
 	for (const [size, width, height] of SIZES) {
 		await page.setViewportSize({ width, height });
 		await page.goto(base + route);
-		await page.waitForLoadState('networkidle');
+		// the app polls and prefetches, so the network may never go idle: wait a little, then take the picture
+		await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
 		await page.evaluate(() => document.fonts.ready);
 		await page.mouse.move(0, 0);
+		await page.waitForTimeout(800);
 		const file = `${dir}/${label}/${slug(route)}-${size}.png`;
 		await page.screenshot({ path: file });
 		console.log(file);
