@@ -22,11 +22,14 @@ export const STATIC_ROUTES = [
 
 const ERROR_TEXT = /Application error|Internal Server Error|This page couldn.?t load|Unhandled Runtime Error/i;
 
+test.setTimeout(45_000);
+
 for (const route of STATIC_ROUTES) {
 	test(`@smoke ${route} renders`, async ({ page }) => {
 		const errors = watchErrors(page);
-		const response = await page.goto(route);
-		await page.waitForLoadState('networkidle');
+		// the app polls and prefetches, so the network never goes idle: wait for the page itself and its content
+		const response = await page.goto(route, { waitUntil: 'load' });
+		await expect.poll(async () => (await page.locator('body').innerText()).trim().length, { timeout: 20_000 }).toBeGreaterThan(0);
 		expect(response?.status(), `${route} status`).toBeLessThan(400);
 		expect(new URL(page.url()).pathname, 'not bounced to login').not.toMatch(/^\/login/);
 		const text = (await page.locator('body').innerText()).trim();

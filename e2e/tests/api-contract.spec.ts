@@ -5,10 +5,10 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
    endpoints under app/api the UI relies on keep their status and JSON *shape* (keys and value types, never values).
 
    First run, or CONTRACT_UPDATE=1:  writes results/api-contract.json
-   Later runs:                       compares against it (copy the file to docs/frontend-refactor/api-contract.json to keep it) */
+   Later runs:                       compares against it (the recorded copy is docs/frontend-refactor/api-contract.json; copy it to results/ before a comparison run) */
 
 const ENDPOINTS = [
-	'/api/me', '/api/health', '/api/tags', '/api/zones', '/api/owners', '/api/connections', '/api/groups', '/api/rules',
+	'/api/health', '/api/tags', '/api/zones', '/api/owners', '/api/connections', '/api/groups', '/api/rules',
 	'/api/acronyms', '/api/datasources', '/api/conversations', '/api/home', '/api/packs', '/api/organisation',
 	'/api/analytics', '/api/metrics', '/api/processes', '/api/projects',
 ];

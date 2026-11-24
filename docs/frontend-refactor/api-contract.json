@@ -1,0 +1,147 @@
+{
+  "/api/health": {
+    "status": 200,
+    "shape": {
+      "postgres": {
+        "status": "string"
+      },
+      "status": "string"
+    }
+  },
+  "/api/tags": {
+    "status": 200,
+    "shape": {
+      "count": "number",
+      "data": [],
+      "total": "number"
+    }
+  },
+  "/api/zones": {
+    "status": 200,
+    "shape": {
+      "count": "number",
+      "data": []
+    }
+  },
+  "/api/owners": {
+    "status": 200,
+    "shape": {
+      "count": "number",
+      "data": [
+        {
+          "color": "null",
+          "id": "string",
+          "kind": "string",
+          "member_ids": [],
+          "name": "string",
+          "permissions": [
+            "string"
+          ]
+        }
+      ]
+    }
+  },
+  "/api/connections": {
+    "status": 200,
+    "shape": {
+      "count": "number",
+      "data": []
+    }
+  },
+  "/api/groups": {
+    "status": 200,
+    "shape": {
+      "count": "number",
+      "data": []
+    }
+  },
+  "/api/rules": {
+    "status": 200,
+    "shape": {
+      "count": "number",
+      "data": [],
+      "total": "number"
+    }
+  },
+  "/api/acronyms": {
+    "status": 200,
+    "shape": []
+  },
+  "/api/datasources": {
+    "status": 404,
+    "shape": "text/html"
+  },
+  "/api/conversations": {
+    "status": 200,
+    "shape": []
+  },
+  "/api/home": {
+    "status": 404,
+    "shape": {
+      "detail": "string"
+    }
+  },
+  "/api/packs": {
+    "status": 404,
+    "shape": "text/html"
+  },
+  "/api/organisation": {
+    "status": 404,
+    "shape": "text/html"
+  },
+  "/api/analytics": {
+    "status": 200,
+    "shape": {
+      "data": [],
+      "total": "number"
+    }
+  },
+  "/api/metrics": {
+    "status": 200,
+    "shape": {
+      "approval_mode": "string",
+      "conflicts": [],
+      "metrics": [
+        {
+          "currency": "null",
+          "definition": "string",
+          "dimensions": [
+            "string"
+          ],
+          "grain": "string",
+          "id": "string",
+          "in_force": "boolean",
+          "module": "string",
+          "name": "string",
+          "owner": "null",
+          "pending": "null",
+          "shown_on": [],
+          "source_tables": [
+            "string"
+          ],
+          "status": "string",
+          "synonyms": [
+            "string"
+          ],
+          "unit": "string",
+          "unit_label": "null",
+          "version": "number"
+        }
+      ],
+      "store": "string"
+    }
+  },
+  "/api/processes": {
+    "status": 200,
+    "shape": {
+      "processes": [],
+      "startable": []
+    }
+  },
+  "/api/projects": {
+    "status": 200,
+    "shape": {
+      "projects": []
+    }
+  }
+}
