@@ -7,7 +7,7 @@
 import { useCallback, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Database } from '@/types/datasources';
-import { datasources } from '@/api/datasources';
+import { datasourcesSettled } from '@core/services/datasources';
 import { ModalWithSteps, ConfirmModal } from '@/common/modal';
 import { ColorPicker } from '@components/settings/ColorPicker';
 import type { ColorOption } from '@components/settings/ColorPicker';
@@ -376,7 +376,7 @@ export default function ZonesSettingsPage() {
 	// it refuses to preserve.
 	const loadTreeDatabases = useCallback(async (): Promise<Database[]> => {
 		setTreeLoading(true);
-		const response = await datasources.getDBs();
+		const response = await datasourcesSettled.getDBs();
 		if (response.error) {
 			setTreeError(response.message ?? 'Failed to load catalog data.');
 			setTreeDatabases([]);
@@ -398,7 +398,7 @@ export default function ZonesSettingsPage() {
 			const schemaResponses = await Promise.all(
 				baseDatabases.map(async (database) => ({
 					databaseId: database.id,
-					response: await datasources.getSchemasForDatabase(database.id),
+					response: await datasourcesSettled.getSchemasForDatabase(database.id),
 				})),
 			);
 			schemaResponses.forEach(({ databaseId, response }) => {
@@ -415,7 +415,7 @@ export default function ZonesSettingsPage() {
 			const tableResponses = await Promise.all(
 				schemaNodes.map(async (schemaNode) => ({
 					schemaId: schemaNode.schemaId,
-					response: await datasources.getTablesForSchema(schemaNode.schemaId, {
+					response: await datasourcesSettled.getTablesForSchema(schemaNode.schemaId, {
 						databaseName: schemaNode.databaseName,
 					}),
 				})),
@@ -432,7 +432,7 @@ export default function ZonesSettingsPage() {
 
 	const loadSchemasForDatabase = useCallback(
 		async (dbId: string) => {
-			const response = await datasources.getSchemasForDatabase(dbId);
+			const response = await datasourcesSettled.getSchemasForDatabase(dbId);
 			if (response.error || !response.data) return [];
 			setTreeDatabases((prev) => mergeSchemasIntoDatabase(prev, dbId, response.data ?? []));
 			return response.data ?? [];
@@ -442,7 +442,7 @@ export default function ZonesSettingsPage() {
 
 	const loadTablesForSchema = useCallback(
 		async (schemaId: string) => {
-			const response = await datasources.getTablesForSchema(schemaId);
+			const response = await datasourcesSettled.getTablesForSchema(schemaId);
 			if (response.error || !response.data) return;
 			setTreeDatabases((prev) => mergeTablesIntoSchema(prev, schemaId, response.data ?? []));
 		},

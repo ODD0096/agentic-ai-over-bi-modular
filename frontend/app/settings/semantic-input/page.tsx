@@ -14,7 +14,7 @@ import { Size, ButtonTheme } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { ModalCreateNewItem, ConfirmModal } from '@/common/modal';
 import { PopoverMenu } from '@/common/PopoverMenu';
-import { acronymsApi, promptsApi, type Acronym, type Prompt } from '@/api/settings';
+import { acronymService, promptService, type Acronym, type Prompt } from '@core/services/settings';
 import { SkeletonVariant } from '@/enums/skeleton';
 
 type SettingsSectionProps = {
@@ -144,7 +144,7 @@ const AcronymsSection = () => {
 	const fetchAcronyms = useCallback(async () => {
 		setLoading(true);
 		try {
-			const data = await acronymsApi.get();
+			const data = await acronymService.get();
 			setAcronyms(data);
 		} catch {
 			setAcronyms([]);
@@ -170,7 +170,7 @@ const AcronymsSection = () => {
 
 		debounceRef.current = setTimeout(async () => {
 			try {
-				const { exists } = await acronymsApi.checkName(trimmed);
+				const { exists } = await acronymService.checkName(trimmed);
 				setNameExists(exists);
 			} catch {
 				setNameExists(false);
@@ -213,12 +213,12 @@ const AcronymsSection = () => {
 	const handleSubmit = async () => {
 		if (!canSubmit) return;
 		if (isEditing) {
-			await acronymsApi.update(editingAcronym.id, {
+			await acronymService.update(editingAcronym.id, {
 				name: name.trim(),
 				description: description.trim(),
 			});
 		} else {
-			await acronymsApi.create({ name: name.trim(), description: description.trim() });
+			await acronymService.create({ name: name.trim(), description: description.trim() });
 		}
 		handleClose();
 		await fetchAcronyms();
@@ -226,7 +226,11 @@ const AcronymsSection = () => {
 
 	const handleDelete = async () => {
 		if (!confirmDelete) return;
-		await acronymsApi.delete(confirmDelete.id);
+		try {
+			await acronymService.delete(confirmDelete.id);
+		} catch {
+			// as before, a refused delete just leaves the row in place: the list read below shows what is left
+		}
 		setConfirmDelete(null);
 		await fetchAcronyms();
 	};
@@ -453,7 +457,7 @@ export default function SemanticInputSettingsPage() {
 	const fetchPrompts = useCallback(async () => {
 		try {
 			setError(null);
-			const data = await promptsApi.get();
+			const data = await promptService.get();
 			setPrompts(data);
 		} catch {
 			setError('Failed to load custom prompts.');
@@ -469,7 +473,7 @@ export default function SemanticInputSettingsPage() {
 	const handleCreate = async (content: string) => {
 		try {
 			setError(null);
-			const created = await promptsApi.create({ content });
+			const created = await promptService.create({ content });
 			setPrompts((prev) => [created, ...prev]);
 		} catch {
 			setError('Failed to create custom prompt.');
@@ -479,7 +483,7 @@ export default function SemanticInputSettingsPage() {
 	const handleUpdate = async (id: string, content: string) => {
 		try {
 			setError(null);
-			const updated = await promptsApi.update(id, { content });
+			const updated = await promptService.update(id, { content });
 			setPrompts((prev) => prev.map((p) => (p.id === id ? updated : p)));
 		} catch {
 			setError('Failed to save custom prompt.');
@@ -489,7 +493,7 @@ export default function SemanticInputSettingsPage() {
 	const handleDelete = async (id: string) => {
 		try {
 			setError(null);
-			await promptsApi.delete(id);
+			await promptService.delete(id);
 			setPrompts((prev) => prev.filter((p) => p.id !== id));
 		} catch {
 			setError('Failed to delete custom prompt.');

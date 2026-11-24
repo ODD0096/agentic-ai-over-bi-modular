@@ -31,8 +31,8 @@ import { Table } from '@/common/Table';
 import { Text } from '@/common/Text';
 import { SqlBlock } from '@/common/SqlBlock';
 import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
-import { datasources } from '@/api/datasources';
-import type { NodePatch } from '@/api/types';
+import { datasourcesSettled } from '@core/services/datasources';
+import type { NodePatch } from '@core/services/datasources';
 import type { TermZone } from '@/types/terms';
 import { OwnerLabel } from '@/common/OwnerLabel';
 import { OwnersSelect } from '@/common/OwnersSelect';
@@ -111,7 +111,7 @@ export type SinglePageComposerProps = {
 	};
 	entityUpdatingProperties?: Record<string, string | string[]>;
 	isEditingMode?: boolean;
-	/** Saves pending field edits. Overrides the default `datasources.updateNode` path used for catalog nodes. */
+	/** Saves pending field edits. Overrides the default `datasourcesSettled.updateNode` path used for catalog nodes. */
 	onPatchEdits?: (
 		edits: Record<string, ComposerEditValue>,
 	) => Promise<{ error?: boolean; message?: string }>;
@@ -1044,7 +1044,7 @@ export const SinglePageComposer = forwardRef<HTMLDivElement, SinglePageComposerP
 			setSaveError(null);
 			const res = onPatchEdits
 				? await onPatchEdits(edits)
-				: await datasources.updateNode(entityId, edits as NodePatch);
+				: await datasourcesSettled.updateNode(entityId, edits as NodePatch);
 			setSaving(false);
 
 			if (res.error) {

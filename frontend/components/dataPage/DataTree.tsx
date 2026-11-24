@@ -10,7 +10,7 @@ import { useRouter } from 'next/navigation';
 import type { Column, Database, Schema, Table } from '@/types/datasources';
 import { DataModels } from '@/enums/datasources';
 import { Icon, IconName } from '@/common/icons';
-import { datasources } from '@/api/datasources';
+import { datasourcesSettled } from '@core/services/datasources';
 import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
 import { getTableType } from '@components/dataPage/get-table-type';
 import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
@@ -545,7 +545,7 @@ export function DataTree({
 
 	const loadSchemasForDatabase = useCallback(
 		async (dbId: string) => {
-			const res = await datasources.getSchemasForDatabase(dbId);
+			const res = await datasourcesSettled.getSchemasForDatabase(dbId);
 			if (res.error || !res.data) return;
 			setDatabases((prev) => {
 				const next = mergeSchemasIntoDatabase(prev, dbId, res.data);
@@ -559,7 +559,7 @@ export function DataTree({
 	const loadTablesForSchema = useCallback(
 		async (schemaCompoundId: string) => {
 			const [, schemaElemId] = splitId(schemaCompoundId, 2);
-			const res = await datasources.getTablesForSchema(schemaElemId);
+			const res = await datasourcesSettled.getTablesForSchema(schemaElemId);
 			if (res.error || !res.data) return;
 			setDatabases((prev) => {
 				const next = mergeTablesIntoSchema(prev, schemaElemId, res.data);
@@ -573,7 +573,7 @@ export function DataTree({
 	const loadTableColumns = useCallback(
 		async (tableCompoundId: string) => {
 			const [, , tableElemId] = splitId(tableCompoundId, 3);
-			const res = await datasources.getColumnsForTable(tableElemId);
+			const res = await datasourcesSettled.getColumnsForTable(tableElemId);
 			if (res.error || !res.data) return;
 			setDatabases((prev) => {
 				const next = mergeColumnsIntoTable(prev, tableElemId, res.data);

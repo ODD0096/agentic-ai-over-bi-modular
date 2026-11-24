@@ -7,8 +7,8 @@
 import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 
-import { datasources } from '@/api/datasources';
-import { explorationApi } from '@/api/exploration';
+import { datasourcesSettled } from '@core/services/datasources';
+import { explorationSettled } from '@core/services/exploration';
 import { Icon, IconName } from '@/common/icons';
 import { Button } from '@/common/Button';
 import { EmptyState } from '@/common/EmptyState';
@@ -72,7 +72,7 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 		const load = async () => {
 			setLoading(true);
 			setError(null);
-			const response = await datasources.getColumnsForTable(target.id, {
+			const response = await datasourcesSettled.getColumnsForTable(target.id, {
 				skip: columnsSkip,
 				limit: columnsPageSize,
 			});
@@ -99,7 +99,7 @@ export const DataDetailsModal = ({ target, type, onClose }: DataDetailsModalProp
 		const load = async () => {
 			setLoading(true);
 			setError(null);
-			const response = await explorationApi.getTableExplorationDetails(target.id, {
+			const response = await explorationSettled.getTableExplorationDetails(target.id, {
 				skip: termsPage.skip,
 				limit: termsPage.pageSize,
 			});

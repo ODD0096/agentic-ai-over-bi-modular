@@ -5,8 +5,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { apiTokensApi, type ApiToken } from '@/api/apiTokens';
-import type { ResponseWithError } from '@/api/types';
+import { apiTokenService, type ApiToken } from '@core/services/apiTokens';
+import { plainError } from '@lib/failText';
 import { Button, CopyButton } from '@/common/Button';
 import { formatDate } from '@/common/date';
 import { EmptyState } from '@/common/EmptyState';
@@ -54,28 +54,38 @@ export const ApiTokensView = () => {
 	const [revokeBusy, setRevokeBusy] = useState(false);
 	const [revokeError, setRevokeError] = useState<string | null>(null);
 
-	const applyList = useCallback((res: ResponseWithError<ApiToken[]>) => {
-		if (res.error) {
-			setError(res.message ?? 'Failed to load API tokens.');
-			return;
-		}
+	const showList = useCallback((list: ApiToken[]) => {
 		setError(null);
-		setTokens(res);
+		setTokens(list);
 	}, []);
 
-	const refresh = useCallback(async () => applyList(await apiTokensApi.list()), [applyList]);
+	const showListError = useCallback((failure: unknown) => {
+		setError(plainError(failure) || 'Failed to load API tokens.');
+	}, []);
+
+	const refresh = useCallback(
+		() => apiTokenService.list().then(showList, showListError),
+		[showList, showListError],
+	);
 
 	useEffect(() => {
 		let cancelled = false;
-		void apiTokensApi.list().then((res) => {
-			if (cancelled) return;
-			applyList(res);
-			setLoading(false);
-		});
+		void apiTokenService.list().then(
+			(list) => {
+				if (cancelled) return;
+				showList(list);
+				setLoading(false);
+			},
+			(failure) => {
+				if (cancelled) return;
+				showListError(failure);
+				setLoading(false);
+			},
+		);
 		return () => {
 			cancelled = true;
 		};
-	}, [applyList]);
+	}, [showList, showListError]);
 
 	const openCreate = () => {
 		setName('');
@@ -93,16 +103,18 @@ export const ApiTokensView = () => {
 
 		setCreating(true);
 		setCreateError(null);
-		const res = await apiTokensApi.create(trimmed, EXPIRY_OPTIONS[expiryIndex].days);
-		setCreating(false);
-
-		if (res.error) {
-			setCreateError(res.message ?? 'Failed to create the token.');
+		let created;
+		try {
+			created = await apiTokenService.create(trimmed, EXPIRY_OPTIONS[expiryIndex].days);
+		} catch (failure) {
+			setCreating(false);
+			setCreateError(plainError(failure) || 'Failed to create the token.');
 			return;
 		}
+		setCreating(false);
 
 		setCreateOpen(false);
-		setFreshToken(res.token);
+		setFreshToken(created.token);
 		await refresh();
 	};
 
@@ -110,13 +122,14 @@ export const ApiTokensView = () => {
 		if (!revoking) return;
 		setRevokeBusy(true);
 		setRevokeError(null);
-		const res = await apiTokensApi.revoke(revoking.id);
-		setRevokeBusy(false);
-
-		if (res.error) {
-			setRevokeError(res.message ?? 'Failed to revoke the token.');
+		try {
+			await apiTokenService.revoke(revoking.id);
+		} catch (failure) {
+			setRevokeBusy(false);
+			setRevokeError(plainError(failure) || 'Failed to revoke the token.');
 			return;
 		}
+		setRevokeBusy(false);
 
 		setRevoking(null);
 		await refresh();
@@ -205,8 +218,8 @@ export const ApiTokensView = () => {
 							API Tokens
 						</h1>
 						<p className="mt-1 text-xs text-secondary dark:text-zinc-400">
-							Call the platform API from scripts without signing in. A token acts
-							as you — it can do exactly what your account can, and nothing more.
+							Call the platform API from scripts without signing in. A token acts as
+							you — it can do exactly what your account can, and nothing more.
 						</p>
 					</div>
 					<Button theme={ButtonTheme.Primary} size={Size.SMALL} onClick={openCreate}>

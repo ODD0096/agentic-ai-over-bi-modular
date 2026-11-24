@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 
-import { explorationApi } from '@/api/exploration';
+import { explorationSettled } from '@core/services/exploration';
 import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
 import { ExplorationLayer } from '@/enums/exploration';
 import { catalogPathFromFocusId } from '@lib/data/data-catalog-path';
@@ -71,7 +71,7 @@ export const RelationshipsModal = ({
 		const load = async () => {
 			setLoading(true);
 			setError(null);
-			const response = await explorationApi.getRelatedNodes(node.id, node.layer, {
+			const response = await explorationSettled.getRelatedNodes(node.id, node.layer, {
 				skip,
 				limit: pageSize,
 			});

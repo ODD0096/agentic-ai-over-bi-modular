@@ -10,7 +10,7 @@ import type { ChatMessage, GraphStep } from '@/types/chat';
 import { SkeletonBlock } from '@/common/Skeleton';
 import { MessageBubble } from './MessageBubble';
 import { ThinkingMessage } from './ThinkingMessage';
-import type { SidekickReply } from '@/api/chat';
+import type { SidekickReply } from '@core/services/chat';
 import { GLASS, INK_PILL } from './glass';
 import { SidekickPendingCard, SidekickStepsSummary } from './SidekickSteps';
 import { ExecutiveAnswer, splitExecutive } from './ExecutiveAnswer';

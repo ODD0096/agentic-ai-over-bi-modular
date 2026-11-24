@@ -13,7 +13,7 @@ core/services/types.ts       shared response envelopes (ListResponse, PagedRespo
 core/services/pagination.ts  pageQuery()
 ```
 
-Done so far: `tags`, `zones`, `owners`, `connections`. The remaining `api/*.ts` modules move here domain by domain (Phase 2).
+Domains: `analyses`, `analytics`, `apiTokens`, `auth`, `chat`, `connections`, `conversations`, `datasources`, `exploration`, `groups`, `invitations`, `modelInterchange`, `owners`, `pqlAnalyses`, `rules`, `search`, `settings`, `sqlAttributes`, `tags`, `terms`, `users`, `zones`. `legacy.ts` holds the transitional `settled()` wrapper (see Rules).
 
 ## Rules
 
@@ -24,6 +24,9 @@ Done so far: `tags`, `zones`, `owners`, `connections`. The remaining `api/*.ts` 
 - Cache helpers that splice into a list (`patchZoneList`, `addTagToVocabulary`) cancel a read in flight first and only splice into a list that is held. Their comments say why; keep them.
 - Show an error with `plainError(error)` from `@lib/failText`; the service message is already a plain sentence.
 - Never cache anything user-specific under a tenant-wide key. Zones are keyed by account for that reason.
+
+- **`settled(service)` / the `*Settled` facades are transitional.** They let a large legacy screen keep its `if (res.error)` flow while it calls a service. Do not use them in new code; each is removed when its feature moves to `try/catch` or a hook.
+- Streaming (`chat`) returns an `AbortController` and reports through callbacks; it never rejects.
 
 ## Why
 

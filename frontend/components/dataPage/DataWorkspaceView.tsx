@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { BackPanelLayout } from '@/common/BackPanelLayout';
-import type { NodePatch } from '@/api/types';
+import type { NodePatch } from '@core/services/datasources';
 import type { BreadcrumbItem } from '@/common/Breadcrumbs';
 import { EmptyState } from '@/common/EmptyState';
 import { IconName } from '@/common/icons';
@@ -36,7 +36,7 @@ import {
 	mergeTablesIntoSchema,
 	patchNodeInTree,
 } from '@lib/data/datasource-tree-merge';
-import { datasources } from '@/api/datasources';
+import { datasourcesSettled } from '@core/services/datasources';
 
 export type DataWorkspaceViewProps = Record<string, never>;
 
@@ -129,7 +129,7 @@ export function DataWorkspaceView() {
 		inFlightRef.current = true;
 		setLoading(true);
 		try {
-			const res = await datasources.getDBs();
+			const res = await datasourcesSettled.getDBs();
 			if (res.error) {
 				setLoadError(res.message ?? 'Failed to load databases');
 				return;
@@ -203,7 +203,7 @@ export function DataWorkspaceView() {
 		let next = databasesRef.current;
 		const db = next.find((d) => d.id === dbId);
 		if (db && db.schemas.length === 0) {
-			const r = await datasources.getSchemasForDatabase(dbId);
+			const r = await datasourcesSettled.getSchemasForDatabase(dbId);
 			if (r.error || !r.data) return;
 			next = mergeSchemasIntoDatabase(next, dbId, r.data);
 		}
@@ -211,7 +211,7 @@ export function DataWorkspaceView() {
 		if (schemaId !== undefined && schemaId !== '') {
 			const sch = next.find((d) => d.id === dbId)?.schemas.find((s) => s.id === schemaId);
 			if (sch && sch.tables.length === 0 && (sch.tables_count ?? 0) > 0) {
-				const r = await datasources.getTablesForSchema(schemaId);
+				const r = await datasourcesSettled.getTablesForSchema(schemaId);
 				if (r.error || !r.data) return;
 				next = mergeTablesIntoSchema(next, schemaId, r.data);
 			}
@@ -221,7 +221,7 @@ export function DataWorkspaceView() {
 			const sch2 = next.find((d) => d.id === dbId)?.schemas.find((s) => s.id === schemaId);
 			const tbl = sch2?.tables.find((t) => t.id === tableId);
 			if (tbl && tbl.columns.length === 0 && tbl.columns_count > 0) {
-				const r = await datasources.getColumnsForTable(tableId);
+				const r = await datasourcesSettled.getColumnsForTable(tableId);
 				if (r.error || !r.data) return;
 				next = mergeColumnsIntoTable(next, tableId, r.data);
 			}
@@ -239,7 +239,7 @@ export function DataWorkspaceView() {
 				focusedTagType(treeFocus) == null ? [] : fetchTagOptions(queryClient),
 				fetchOwnerDirectory(queryClient),
 				// the document repositories only on the catalog's first page (no node chosen)
-				treeFocus ? null : datasources.getDocuments(),
+				treeFocus ? null : datasourcesSettled.getDocuments(),
 			]);
 			return buildTreeFocusPageFormat(
 				treeFocus,
@@ -321,7 +321,7 @@ export function DataWorkspaceView() {
 			if (Object.keys(nodeEdits).length > 0) {
 				const nodePatch = { ...nodeEdits } as NodePatch;
 				if (nodePatch.owner_id === '') nodePatch.owner_id = null;
-				const res = await datasources.updateNode(focusedEntityId, nodePatch);
+				const res = await datasourcesSettled.updateNode(focusedEntityId, nodePatch);
 				if (res.error) {
 					return { error: true, message: res.message ?? 'Failed to save changes' };
 				}
@@ -363,7 +363,7 @@ export function DataWorkspaceView() {
 	const handleCertificationChange = useCallback(
 		async (_id: string, certified: boolean) => {
 			if (focusedEntityId == null) return;
-			const res = await datasources.updateNode(focusedEntityId, {
+			const res = await datasourcesSettled.updateNode(focusedEntityId, {
 				description_certified: certified,
 			});
 			if (res.error) {
@@ -378,7 +378,7 @@ export function DataWorkspaceView() {
 
 	const handleChildCertificationChange = useCallback(
 		async (_sectionId: string, rowId: string, certified: boolean) => {
-			const res = await datasources.updateNode(rowId, {
+			const res = await datasourcesSettled.updateNode(rowId, {
 				description_certified: certified,
 			});
 			if (res.error) {

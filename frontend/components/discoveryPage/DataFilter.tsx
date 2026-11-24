@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { datasources } from '@/api/datasources';
+import { datasourcesSettled } from '@core/services/datasources';
 import { Button, SelectButton } from '@/common/Button';
 import { DataTreeSelect } from '@/common/DataTreeSelect';
 import { Icon, IconName } from '@/common/icons';
@@ -89,7 +89,7 @@ export const DataFilter = ({ selected, onChange }: DataFilterProps) => {
 
 	useEffect(() => {
 		let cancelled = false;
-		void datasources.getDBs().then((response) => {
+		void datasourcesSettled.getDBs().then((response) => {
 			if (cancelled) return;
 			setFailed(response.error === true);
 			setDatabases(response.data ?? []);
@@ -101,7 +101,7 @@ export const DataFilter = ({ selected, onChange }: DataFilterProps) => {
 	}, []);
 
 	const loadSchemas = useCallback(async (dbId: string) => {
-		const response = await datasources.getSchemasForDatabase(dbId);
+		const response = await datasourcesSettled.getSchemasForDatabase(dbId);
 		if (response.error || !response.data) return [];
 		setDatabases((prev) => mergeSchemasIntoDatabase(prev, dbId, response.data ?? []));
 		return response.data;

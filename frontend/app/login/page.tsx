@@ -10,7 +10,7 @@ import { safeNext } from '@lib/safeNext';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
 import { SkeletonBlock } from '@/common/Skeleton';
-import { authApi, type SsoProvider } from '@/api/auth';
+import { authService, type SsoProvider } from '@core/services/auth';
 import { useSession } from '@/auth/auth-client';
 import { resumeAuthorizeFromApp } from '@/auth/oauth-loopback';
 import { SkeletonVariant } from '@/enums/skeleton';
@@ -91,7 +91,7 @@ const LoginForm = () => {
 	const { data: session, isPending: sessionPending } = useSession();
 
 	useEffect(() => {
-		authApi
+		authService
 			.listProviders()
 			.then(setProviders)
 			.finally(() => setProvidersLoaded(true));
@@ -221,7 +221,7 @@ const LoginForm = () => {
 		event.preventDefault();
 		setSubmitting(true);
 		setError(null);
-		const result = await authApi.signInWithPassword(email, password);
+		const result = await authService.signInWithPassword(email, password);
 		if (result.error) {
 			setError(result.error.message ?? 'Invalid email or password.');
 			setSubmitting(false);
@@ -231,7 +231,7 @@ const LoginForm = () => {
 	};
 
 	const handleSso = (providerId: string) => {
-		authApi.signInWithProvider(providerId, next);
+		authService.signInWithProvider(providerId, next);
 	};
 
 	// The password "backdoor" — reachable via /login?password (or the link

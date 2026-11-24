@@ -5,8 +5,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { answerSidekick, cancelChat, streamChat, watchChat, type SidekickReply } from '@/api/chat';
-import { conversationsApi, toConversation } from '@/api/conversations';
+import { chatService, type SidekickReply } from '@core/services/chat';
+import { conversationService, toConversation } from '@core/services/conversations';
 import { GENERIC_ANSWER_ERROR, buildSqlAnswerMessage, isResultMessage } from '@lib/answerMessages';
 import { foldTeam } from '@lib/chat/team';
 import type {
@@ -205,7 +205,7 @@ export const useChat = () => {
 				if (watchController.signal.aborted || controllerRef.current) return;
 
 				try {
-					const detail = await conversationsApi.get(conversationId);
+					const detail = await conversationService.get(conversationId);
 					const conv = toConversation(detail);
 					const last = conv.messages[conv.messages.length - 1];
 					if (last?.role !== 'assistant') continue;
@@ -244,7 +244,7 @@ export const useChat = () => {
 		const conversationId = activeRunConvIdRef.current;
 		activeRunConvIdRef.current = null;
 		if (cancel && conversationId) {
-			const pending = cancelChat(conversationId).catch(() => {});
+			const pending = chatService.cancelChat(conversationId).catch(() => {});
 			cancelInFlightRef.current = pending;
 			void pending.finally(() => {
 				if (cancelInFlightRef.current === pending) {
@@ -277,7 +277,7 @@ export const useChat = () => {
 			const requestId = (requestIdRef.current += 1);
 			let sawActivity = false;
 
-			const controller = watchChat(conversationId, {
+			const controller = chatService.watchChat(conversationId, {
 				onStep(event) {
 					sawActivity = true;
 					activeRunConvIdRef.current = conversationId;
@@ -470,7 +470,7 @@ export const useChat = () => {
 				settle = resolve;
 			});
 
-			const controller = streamChat(
+			const controller = chatService.streamChat(
 				{ question: text, conversationId },
 				{
 					onStart() {
@@ -587,7 +587,7 @@ export const useChat = () => {
 				setIsLoading(false);
 				controllerRef.current = null;
 			};
-			controllerRef.current = answerSidekick(threadId, reply, conversationId, {
+			controllerRef.current = chatService.answerSidekick(threadId, reply, conversationId, {
 				onStep() {},
 				onToolStep(event) {
 					setSteps((prev) => applyToolStep(prev, event));

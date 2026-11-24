@@ -7,7 +7,7 @@
 import { type KeyboardEvent, type RefObject, useEffect, useRef, useState } from 'react';
 import { Button } from '@/common/Button';
 import { ButtonTheme, Size } from '@/enums/button';
-import type { SidekickReply } from '@/api/chat';
+import type { SidekickReply } from '@core/services/chat';
 import type { SidekickPending, ToolStepEvent } from '@/types/chat';
 import C from './sidekickSteps.module.css';
 

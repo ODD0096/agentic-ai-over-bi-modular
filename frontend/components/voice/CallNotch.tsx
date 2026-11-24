@@ -10,8 +10,8 @@
    with the microphone's own sound. */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { streamChat } from '@/api/chat';
-import { conversationsApi } from '@/api/conversations';
+import { chatService } from '@core/services/chat';
+import { conversationService } from '@core/services/conversations';
 import { createVoiceEngines } from '@lib/voice/engines';
 import { primeVoiceAudio } from '@lib/voice/realtime/audio';
 import { createVoiceSession } from '@lib/voice/realtime/session';
@@ -309,7 +309,7 @@ export const CallNotch = () => {
 							timeStyle: 'short',
 						});
 						convId.current = (
-							await conversationsApi.create(`Call with Chief of Staff · ${at}`)
+							await conversationService.create(`Call with Chief of Staff · ${at}`)
 						).id;
 					} catch {
 						setNote('The call could not be saved to Chat.');
@@ -318,7 +318,7 @@ export const CallNotch = () => {
 				}
 				if (!live.current) return;
 				let answer = '';
-				run.current = streamChat(
+				run.current = chatService.streamChat(
 					{ question, conversationId: convId.current, evidence: screenContext() },
 					{
 						onStep: () => {},
@@ -366,7 +366,9 @@ export const CallNotch = () => {
 			timeStyle: 'short',
 		});
 		try {
-			convId.current = (await conversationsApi.create(`Call with Chief of Staff · ${at}`)).id;
+			convId.current = (
+				await conversationService.create(`Call with Chief of Staff · ${at}`)
+			).id;
 		} catch {
 			setNote('The call could not be saved to Chat.');
 			setPhase('idle');

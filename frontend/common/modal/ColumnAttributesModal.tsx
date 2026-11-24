@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { termsApi } from '@/api/terms';
+import { termsSettled } from '@core/services/terms';
 import { Icon, IconName } from '@/common/icons';
 import { Button } from '@/common/Button';
 import { Size, ButtonTheme } from '@/enums/button';
@@ -50,7 +50,7 @@ export const ColumnAttributesModal = ({ term, onClose }: ColumnAttributesModalPr
 		const load = async () => {
 			setLoading(true);
 			setError(null);
-			const response = await termsApi.getColumnAttributes(termId, {
+			const response = await termsSettled.getColumnAttributes(termId, {
 				skip,
 				limit: pageSize,
 			});

@@ -9,9 +9,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 
-import { datasources } from '@/api/datasources';
-import { explorationApi } from '@/api/exploration';
-import { termsApi } from '@/api/terms';
+import { datasourcesSettled } from '@core/services/datasources';
+import { explorationSettled } from '@core/services/exploration';
+import { termsSettled } from '@core/services/terms';
 import { catalogNodeInfo } from '@components/dataPage/catalog-node-utils';
 import { SelectButton } from '@/common/Button';
 import { EmptyState } from '@/common/EmptyState';
@@ -120,7 +120,7 @@ const TERM_COLUMN_ATTRIBUTE_EXPAND_LIMIT = 40;
 // nodes (also `PROPERTY_OF` it, just computed rather than Column-backed).
 const TERM_SQL_ATTRIBUTE_EXPAND_LIMIT = 40;
 // Caps how many of a Schema's own Tables (see `expandSchemaNode`) get
-// grafted on — `datasources.getTablesForSchema` has no pagination of its
+// grafted on — `datasourcesSettled.getTablesForSchema` has no pagination of its
 // own (unlike the caps above, which trim an already-paged request), so this
 // slices the full response instead, same rationale as the other caps.
 const SCHEMA_TABLE_EXPAND_LIMIT = 80;
@@ -210,7 +210,7 @@ export const ExplorationView = () => {
 	const [selectedSemanticEdgeId, setSelectedSemanticEdgeId] = useState<string | null>(null);
 	// The real hop chain behind each currently-expanded connection (see
 	// `expandSemanticConnection`), keyed by edge id — fetched from
-	// `explorationApi.getSemanticLinkPath`. A missing key means that edge's
+	// `explorationSettled.getSemanticLinkPath`. A missing key means that edge's
 	// request is still in flight (`ConnectionDetails` in
 	// `ActiveExpansionCard.tsx` treats `undefined` the same as `null`,
 	// distinct from `[]`, an edge whose two terms genuinely share no path),
@@ -336,7 +336,7 @@ export const ExplorationView = () => {
 		const loadGraph = async () => {
 			setSemanticLoading(true);
 			setSemanticError(null);
-			const response = await explorationApi.getSemanticExplorationGraph(
+			const response = await explorationSettled.getSemanticExplorationGraph(
 				selectedDatabaseId ?? undefined,
 			);
 			if (cancelled) return;
@@ -376,7 +376,7 @@ export const ExplorationView = () => {
 			setDataLoading(true);
 			setDataError(null);
 			try {
-				const response = await explorationApi.getDataExplorationGraph(
+				const response = await explorationSettled.getDataExplorationGraph(
 					selectedDatabaseId ?? undefined,
 				);
 				if (cancelled) return;
@@ -533,11 +533,11 @@ export const ExplorationView = () => {
 			});
 
 			const [columnsResponse, detailsResponse] = await Promise.all([
-				datasources.getColumnsForTable(tableNode.id, {
+				datasourcesSettled.getColumnsForTable(tableNode.id, {
 					skip: 0,
 					limit: COLUMN_EXPAND_LIMIT,
 				}),
-				explorationApi.getTableExplorationDetails(tableNode.id, {
+				explorationSettled.getTableExplorationDetails(tableNode.id, {
 					skip: 0,
 					limit: TERM_EXPAND_LIMIT,
 				}),
@@ -657,15 +657,15 @@ export const ExplorationView = () => {
 
 			const [detailsResponse, columnAttributesResponse, sqlAttributesResponse] =
 				await Promise.all([
-					explorationApi.getTermExplorationDetails(termEntity.id, {
+					explorationSettled.getTermExplorationDetails(termEntity.id, {
 						skip: 0,
 						limit: TERM_TABLE_EXPAND_LIMIT,
 					}),
-					termsApi.getColumnAttributes(termEntity.id, {
+					termsSettled.getColumnAttributes(termEntity.id, {
 						skip: 0,
 						limit: TERM_COLUMN_ATTRIBUTE_EXPAND_LIMIT,
 					}),
-					termsApi.getSqlAttributes(termEntity.id, {
+					termsSettled.getSqlAttributes(termEntity.id, {
 						skip: 0,
 						limit: TERM_SQL_ATTRIBUTE_EXPAND_LIMIT,
 					}),
@@ -835,9 +835,12 @@ export const ExplorationView = () => {
 			}
 			expandedSchemaIdsRef.current.add(schemaEntity.id);
 
-			const tablesResponse = await datasources.getTablesForSchema(schemaEntity.schemaId, {
-				databaseName: schemaEntity.databaseName,
-			});
+			const tablesResponse = await datasourcesSettled.getTablesForSchema(
+				schemaEntity.schemaId,
+				{
+					databaseName: schemaEntity.databaseName,
+				},
+			);
 
 			const expansionNodes: ExpansionNodeInput[] = [];
 			const expansionEdges: ExpansionEdgeInput[] = [];
@@ -919,7 +922,7 @@ export const ExplorationView = () => {
 			// give this node's id back down to the raw ColumnAttribute id the
 			// details endpoint expects.
 			const rawAttrId = attributeEntity.id.replace(/^attribute:/, '');
-			const detailsResponse = await explorationApi.getColumnAttributeExplorationDetails(
+			const detailsResponse = await explorationSettled.getColumnAttributeExplorationDetails(
 				rawAttrId,
 				{ skip: 0, limit: COLUMN_ATTRIBUTE_COLUMN_EXPAND_LIMIT },
 			);
@@ -1066,7 +1069,8 @@ export const ExplorationView = () => {
 				schemaName: columnEntity.schemaName,
 			});
 
-			const detailsResponse = await explorationApi.getColumnExplorationDetails(rawColumnId);
+			const detailsResponse =
+				await explorationSettled.getColumnExplorationDetails(rawColumnId);
 			const attribute = detailsResponse.error
 				? null
 				: (detailsResponse.data?.column_attribute ?? null);
@@ -1249,7 +1253,7 @@ export const ExplorationView = () => {
 			// id back down to the raw SqlAttribute id the details endpoint expects.
 			const rawAttrId = attributeEntity.id.replace(/^attribute:/, '');
 			const detailsResponse =
-				await explorationApi.getSqlAttributeExplorationDetails(rawAttrId);
+				await explorationSettled.getSqlAttributeExplorationDetails(rawAttrId);
 			const details = detailsResponse.error ? null : detailsResponse.data;
 
 			const expansionNodes: ExpansionNodeInput[] = [];
@@ -1339,7 +1343,7 @@ export const ExplorationView = () => {
 			// Strips the `sql:` prefix `expandSqlAttributeNode` gives this
 			// node's id back down to the raw Sql id the details endpoint expects.
 			const rawSqlId = sqlEntity.id.replace(/^sql:/, '');
-			const detailsResponse = await explorationApi.getSqlExplorationDetails(rawSqlId);
+			const detailsResponse = await explorationSettled.getSqlExplorationDetails(rawSqlId);
 
 			const expansionNodes: ExpansionNodeInput[] = [];
 			const expansionEdges: ExpansionEdgeInput[] = [];
@@ -1716,7 +1720,10 @@ export const ExplorationView = () => {
 			expandedConnectionIdsRef.current.add(edgeId);
 
 			const originId = linkPathOriginId(edgeId);
-			const response = await explorationApi.getSemanticLinkPath(sourceTermId, targetTermId);
+			const response = await explorationSettled.getSemanticLinkPath(
+				sourceTermId,
+				targetTermId,
+			);
 			const hops = response.error ? [] : (response.data?.hops ?? []);
 
 			const expansionNodes: ExpansionNodeInput[] = [];

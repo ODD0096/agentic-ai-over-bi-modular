@@ -65,16 +65,27 @@ keys. `keys.ts` has a type test (no string keys outside the factory).
 
 ## Progress (24 Nov 2026)
 
-**Done**
-- `core/http/app.ts` (the isomorphic client the services use), `core/query/` (`queryClient`, `QueryProvider`, `keys`), `core/services/{types,pagination}`.
-- Domains migrated end to end (service, queries and mutations, callers moved off `api/*` and `lib/queries/*`, old modules deleted): **tags, zones, owners, connections**.
-  `tagService`, `zoneService`, `ownerService`, `connectionService` throw an `ApiError`; callers use `try/catch` with `plainError`.
-- Endpoints for these four live in `endpoints` in `config/api.ts`; their keys in `queryKeys`.
-- Import aliases (`@core`, `@config`, `@components`, `@features`, `@lib`, `@hooks`, `@test`, `@/`) set up and applied across the frontend; ESLint forbids `../`.
-- Verified: `tsc`, 124 unit tests, production build, 72 smoke routes, API contract, and `e2e/tests/tags-flow.spec.ts` (create, duplicate-name message, rename, delete).
+**Done — the shared `api/` layer is gone**
+- `core/http/app.ts`, `core/query/` (`queryClient`, `QueryProvider`, `keys`), `core/services/{types,pagination,legacy}`, and a typed `endpoints` map in `config/api.ts`.
+- Every module of the old top-level `api/` folder is now a service in `core/services/<domain>`: tags, zones, owners, connections, analytics, groups, apiTokens, invitations,
+  analyses (custom), pqlAnalyses, modelInterchange, auth, users, rules, search, sqlAttributes, terms, datasources, settings (prompts, acronyms, semantic compilation,
+  distinct-value probing, PII detection, visualization, SQL timeout), conversations, chat (streaming) and exploration. The `api/` folder, `requests.ts` and axios are deleted.
+- Services throw an `ApiError`. Two documented exceptions keep a result shape because it is their contract: the Better Auth SDK calls (`authService`, `userService.update/remove`)
+  and `userService.list`, which returns a view-model with its error inside it.
+- `legacy.ts` provides `settled(service)`, a **transitional** wrapper for the big legacy screens (`TermsView`, `ExplorationView`, `DataWorkspaceView`, `DataTree`, `SinglePageComposer`, the modals
+  and zone/filters screens: 53 call sites) so they keep their `if (res.error)` flow while they call a service. Facades: `datasourcesSettled`, `termsSettled`, `sqlAttributesSettled`,
+  `explorationSettled`. Each is removed when its feature slice moves to `try/catch` or hooks in Phase 8 (`grep -rn "Settled"` lists what is left).
+- Tests: service URL/method/body tests, `queryKeys`, `settled`, the chat stream consumer (`consumeSseStream`), and browser flows `tags-flow` and `service-flows`
+  (API token, group, glossary, chat status).
+- `fetch-inventory.md` lists the 128 raw `fetch()` calls still outside `core/http` (33 areas) for Phase 8.
 
-**Remaining `api/*.ts` modules** (each becomes `core/services/<domain>` the same way): analyses, analytics, apiTokens, auth, chat, conversations,
-datasources, exploration, groups, invitations, modelInterchange, pqlAnalyses, rules, search, settings, sqlAttributes, terms, users.
-Then the ~80 files with a raw `fetch()` (see `fetch-inventory.md`, still to write), and the other TanStack Query files that build their own keys.
+**Not done (moved to Phase 8, per slice)**
+- The feature-local API layers `components/fpa/api.ts`, `components/work/api.ts`, `components/projects/api.ts`, `components/tasks/api.ts`, `components/work/morningBriefApi.ts` and the many
+  inline `fetch` calls in `components/admin`, `chatPage`, `packs`, `eclRiskPage`, `lib/voice`, `testsPage`, `personal`: they belong to their feature slices.
+- Query hooks for the new domains beyond tags/zones/owners/connections (reads that today live in component state) and mutation hooks: added as each slice needs them.
 
-**Note:** `retry` is now "one retry, never for a 4xx" (it was a flat one retry). This is the only behavioural change of the batch.
+**Behaviour changes in this phase (all intentional)**
+- React Query retries once but never a 4xx (was: always once).
+- A failed conversation delete no longer clears the sidebar as if it had succeeded.
+- Error text: where the backend sends no message, the person now reads the plain sentence ("The service is not answering right now...") and no longer `API 500: Internal Server Error`.
+- Acronym name checks are URL-encoded (a name containing `&` used to break the query).

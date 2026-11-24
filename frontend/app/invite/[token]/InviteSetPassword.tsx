@@ -6,8 +6,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { invitationsApi } from '@/api/invitations';
-import { authApi } from '@/api/auth';
+import { authService } from '@core/services/auth';
+import { invitationService } from '@core/services/invitations';
+import { plainError } from '@lib/failText';
 import { Button } from '@/common/Button';
 import { Icon, IconName } from '@/common/icons';
 import { Size, ButtonTheme } from '@/enums/button';
@@ -50,14 +51,15 @@ export const InviteSetPassword = ({ token, email, kind }: InviteSetPasswordProps
 
 		setSubmitting(true);
 		setError(null);
-		const accepted = await invitationsApi.accept(token, password);
-		if (accepted.error) {
-			setError(accepted.message ?? 'Could not accept the invitation.');
+		try {
+			await invitationService.accept(token, password);
+		} catch (failure) {
+			setError(plainError(failure) || 'Could not accept the invitation.');
 			setSubmitting(false);
 			return;
 		}
 
-		const signedIn = await authApi.signInWithPassword(email, password);
+		const signedIn = await authService.signInWithPassword(email, password);
 		if (signedIn.error) {
 			setSavedWithoutSession(true);
 			setSubmitting(false);

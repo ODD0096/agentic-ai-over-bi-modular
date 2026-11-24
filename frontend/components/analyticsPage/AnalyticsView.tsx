@@ -14,7 +14,8 @@ import { Icon, IconName } from '@/common/icons';
 import { SkeletonTable } from '@/common/Skeleton';
 import { Table } from '@/common/Table';
 import { Toast } from '@/common/Toast';
-import { analyticsApi } from '@/api/analytics';
+import { analyticsService } from '@core/services/analytics';
+import { plainError } from '@lib/failText';
 import { formatDate } from '@/common/date';
 import { usePagination } from '@hooks/usePagination';
 import type { ConversationAnalytics } from '@/types/analytics';
@@ -92,17 +93,18 @@ export const AnalyticsView = () => {
 
 		(async () => {
 			setLoading(true);
-			const res = await analyticsApi.list({ skip, limit: pageSize });
-			if (cancelled) return;
-			if (res.error) {
-				// The page already on screen is left alone: dropping the total
-				// would collapse the pager to page one and send the request for
-				// it, so a single failed request would cost two.
-				setError(res.message ?? 'Failed to load analytics');
-			} else {
+			try {
+				const res = await analyticsService.list({ skip, limit: pageSize });
+				if (cancelled) return;
 				setError(null);
 				setRows(res.data ?? []);
 				setTotal(res.total);
+			} catch (failure) {
+				if (cancelled) return;
+				// The page already on screen is left alone: dropping the total
+				// would collapse the pager to page one and send the request for
+				// it, so a single failed request would cost two.
+				setError(plainError(failure) || 'Failed to load analytics');
 			}
 			setLoading(false);
 		})();
@@ -145,13 +147,14 @@ export const AnalyticsView = () => {
 	const handleDownload = async () => {
 		setDownloading(true);
 		setDownloadError(null);
-		const res = await analyticsApi.list();
-		setDownloading(false);
-		if (res.error) {
-			setDownloadError(res.message ?? 'Failed to download analytics');
-			return;
+		try {
+			const res = await analyticsService.list();
+			setDownloading(false);
+			downloadRows(res.data ?? []);
+		} catch (failure) {
+			setDownloading(false);
+			setDownloadError(plainError(failure) || 'Failed to download analytics');
 		}
-		downloadRows(res.data ?? []);
 	};
 
 	return (

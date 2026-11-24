@@ -21,7 +21,7 @@ The one way the frontend calls a backend. Built on native `fetch`; works in the 
 - Paths and the API version live in `config/api.ts`, not here and not in a service.
 - Headers are the client's business. A service passes none; the interceptors add the request id and the identity.
 - The server client is created per request (the identity carries a timestamp that ages out) and is imported from `core/http/server`, never from the barrel.
-- `api/requests.ts` is the old wrapper. It runs on this client and keeps its old call shape until every caller has moved to a service (Phase 2). Do not use it in new code.
+- The old `api/requests.ts` wrapper and axios are gone: every shared call goes through a service. Feature-local fetch wrappers (`components/fpa/api.ts`, `work`, `projects`, `tasks`) move onto services in Phase 8.
 
 ## Why
 
