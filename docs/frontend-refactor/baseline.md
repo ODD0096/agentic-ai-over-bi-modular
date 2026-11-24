@@ -72,3 +72,14 @@ Corrections to the first inspection: `'use client'` files are 336 across the who
 - The production build logs Prisma "authentication failed for `build`" errors while collecting page data; the build still
   succeeds. Not caused by the refactor.
 - No `error.tsx`, `not-found.tsx` or `global-error.tsx` exists anywhere in `app/` (Phase 9 adds them).
+
+## Test stack state (24 Nov 2026)
+
+- Smoke suite: **72 of 72 static routes pass** as the test administrator against the `fpa-refactor` stack (frontend :3100).
+- API contract: 17 GET endpoints recorded in `api-contract.json` (status + JSON shape). Left out because they are not usable
+  baselines on this stack: `/api/home` (catch-all route, needs a sub-path) and `/api/packs/dashboards` (**500**, the Corvane
+  catalogue and organisation setup is incomplete: `scripts/corvane_app_setup.py` finds no app connection to copy and
+  `scripts/corvane_cockpit_setup.py` fails on the missing `fpa_scope` table).
+- Seeded: the Corvane warehouse (53 tables, ~34k rows), eight Corvane accounts, the admin. Not seeded: catalogue ingest, ontology
+  terms, Home work, peer documents (the peer step needs an embedding model; the Claude CLI bridge has none).
+- The app never reaches network-idle (polling, prefetch): wait for `load` plus visible content, never `networkidle`.

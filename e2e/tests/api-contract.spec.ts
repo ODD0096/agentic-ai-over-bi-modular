@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const ENDPOINTS = [
 	'/api/health', '/api/tags', '/api/zones', '/api/owners', '/api/connections', '/api/groups', '/api/rules',
-	'/api/acronyms', '/api/datasources', '/api/conversations', '/api/home', '/api/packs', '/api/organisation',
+	'/api/acronyms', '/api/conversations', '/api/datasources/dbs', '/api/datasources/documents', '/api/organisation/invitations',
 	'/api/analytics', '/api/metrics', '/api/processes', '/api/projects',
 ];
 
