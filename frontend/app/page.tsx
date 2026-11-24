@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { redirect } from 'next/navigation';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import { getCurrentSession } from '@/auth/auth-guards';
 import { dashboardHome, getTenant } from '@lib/tenant/server';
 

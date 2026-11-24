@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
+import { Role } from '@core/migration/access';
 
 type Person = {
 	user_id: string;
@@ -176,7 +177,7 @@ export function OrgAccounts({ selfId }: { selfId: string }) {
 							{invites.map((i) => (
 								<tr key={i.id}>
 									<td>{i.email}</td>
-									<td>{i.role === 'admin' ? 'Administrator' : 'Member'}</td>
+									<td>{i.role === Role.Admin ? 'Administrator' : 'Member'}</td>
 									<td>
 										{i.url
 											? `Open until ${new Date(i.expires_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`

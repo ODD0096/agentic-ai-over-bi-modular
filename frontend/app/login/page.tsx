@@ -15,6 +15,7 @@ import { useSession } from '@/auth/auth-client';
 import { resumeAuthorizeFromApp } from '@/auth/oauth-loopback';
 import { SkeletonVariant } from '@/enums/skeleton';
 import { FrontierLogo } from '@components/brand/FrontierLogo';
+import { Role } from '@core/migration/access';
 
 const inputClass = 'ff-login-input';
 
@@ -62,7 +63,7 @@ const LoginForm = () => {
 			const session = await fetch('/api/auth/get-session', { cache: 'no-store' })
 				.then((r) => (r.ok ? r.json() : null))
 				.catch(() => null);
-			if (session?.user?.role === 'admin') destination = '/admin';
+			if (session?.user?.role === Role.Admin) destination = '/admin';
 		}
 		if (destination.startsWith('/api/')) {
 			void resumeAuthorizeFromApp(destination);

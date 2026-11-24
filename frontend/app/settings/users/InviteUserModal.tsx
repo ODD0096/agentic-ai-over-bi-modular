@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { Button } from '@/common/Button';
 import { Modal } from '@/common/modal';
 import { Size, ButtonTheme } from '@/enums/button';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 
 const inputClass =
 	'w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-heading outline-none focus:border-[var(--ff-accent)] focus:ring-1 focus:ring-[var(--ff-accent)] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100';

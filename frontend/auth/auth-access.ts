@@ -4,64 +4,13 @@
 
 import { createAccessControl } from 'better-auth/plugins/access';
 import { adminAc, defaultStatements } from 'better-auth/plugins/admin/access';
-import { Role } from '@/enums/auth';
-import access from './access.json';
+import { staticPolicy } from '@core/migration/access/policy';
+import { applicationStatements } from '@core/migration/access/resources';
+import { Role } from '@core/migration/access/roles';
 
-/**
- * The application's permission vocabulary. Keep the literal tuples here so
- * Better Auth can reject misspelled actions at compile time; JSON imports widen
- * their arrays to `string[]`.
- */
-const applicationStatements = {
-	analytics: ['read'],
-	acronym: ['read', 'create', 'update', 'delete'],
-	prompt: ['read', 'create', 'update', 'delete'],
-	sso: ['read', 'manage'],
-	conversation: ['read', 'write', 'delete'],
-	chat: ['use'],
-	analysis: ['read', 'manage'],
-	catalog: ['read', 'edit'],
-	connection: ['read', 'manage'],
-	zone: ['read', 'manage'],
-	group: ['read', 'manage'],
-	tag: ['read', 'manage'],
-	semanticCompilation: ['read', 'manage'],
-	visualization: ['read', 'manage'],
-	pii: ['read', 'manage'],
-	modelInterchange: ['export', 'import'],
-	apiToken: ['manage'],
-} as const satisfies Record<string, readonly string[]>;
-
-type ApplicationStatements = typeof applicationStatements;
-type ApplicationRole = {
-	[Resource in keyof ApplicationStatements]?: Array<ApplicationStatements[Resource][number]>;
-};
-
-/**
- * Check the shared JSON before narrowing its widened `string[]` values back to
- * the literal permission vocabulary.
- */
-const validateRoleAccess = (role: Role, roleAccess: Record<string, string[]>): ApplicationRole => {
-	for (const [resource, actions] of Object.entries(roleAccess)) {
-		const allowedActions = applicationStatements[resource as keyof ApplicationStatements];
-		if (!allowedActions) {
-			throw new Error(`Unknown permission resource "${resource}" for role "${role}"`);
-		}
-		for (const action of actions) {
-			if (!(allowedActions as readonly string[]).includes(action)) {
-				throw new Error(
-					`Unknown action "${action}" for resource "${resource}" and role "${role}"`,
-				);
-			}
-		}
-	}
-	return roleAccess as ApplicationRole;
-};
-
-const roleAccess = {
-	[Role.Admin]: validateRoleAccess(Role.Admin, access.admin),
-	[Role.Viewer]: validateRoleAccess(Role.Viewer, access.viewer),
-} satisfies Record<Role, ApplicationRole>;
+// The permission vocabulary, the role enum and the checked policy live in core/migration/access (the policy file itself stays at
+// auth/access.json, which the Python API's generator reads). The grants of each role:
+const roleAccess = staticPolicy;
 
 /**
  * Access-control statements + roles shared by the Better Auth server and client.

@@ -27,7 +27,7 @@ import { invalidateZoneList, patchZoneList, zoneQueries, zoneService } from '@co
 import { plainError } from '@lib/failText';
 import type { Zone, ZoneCreated, ZoneDetail, ZoneUpdateInput } from '@/types/zones';
 import { useSession } from '@/auth/auth-client';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 
 const ZONE_COLORS: readonly ColorOption[] = [
 	{ value: '#0ea5e9', label: 'Sky', colorClass: 'bg-sky-500' },

@@ -5,7 +5,7 @@
 import { randomUUID } from 'node:crypto';
 import { hashPassword } from 'better-auth/crypto';
 import { getPrisma } from '@lib/prisma';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import { personName } from '@lib/personName';
 
 /**

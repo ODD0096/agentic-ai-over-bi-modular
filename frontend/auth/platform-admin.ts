@@ -4,7 +4,7 @@
 // (comma-separated Better Auth user ids; ids, not emails, because an email can be changed by its owner) AND their
 // role is exactly `admin`. Unset or empty: nobody (fail closed). An organisation's own administrator is not a
 // platform administrator: they manage their people through the backend's organisation-scoped routes.
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 
 export const platformAdminIds = (): ReadonlySet<string> =>
 	new Set(

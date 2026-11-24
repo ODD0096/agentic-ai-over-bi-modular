@@ -6,7 +6,7 @@ import { endpoints } from '@config/api';
 import { authClient } from '@/auth/auth-client';
 import { appHttp } from '@core/http/app';
 import type { HttpClient } from '@core/http/client';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import type { UpdateUserInput, User } from '@/types/auth';
 import { plainError } from '@lib/failText';
 

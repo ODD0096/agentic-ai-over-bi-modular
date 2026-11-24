@@ -5,7 +5,7 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { hashPassword } from 'better-auth/crypto';
 import type { Prisma } from '@/generated/prisma/client';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import { InvitationKind, InvitationStatus } from '@/enums/invitation';
 import { getPrisma } from '@lib/prisma';
 import type { Invitation } from '@/types/invitation';

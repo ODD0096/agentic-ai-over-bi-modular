@@ -2,7 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Role } from '@/enums/auth';
+import type { Role } from '@core/migration/access';
 import type { InvitationKind, InvitationStatus } from '@/enums/invitation';
 
 export type Invitation = {

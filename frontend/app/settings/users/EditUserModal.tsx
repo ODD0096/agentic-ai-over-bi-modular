@@ -7,7 +7,7 @@
 import { useState } from 'react';
 import { Button } from '@/common/Button';
 import { Modal } from '@/common/modal';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import { Size, ButtonTheme } from '@/enums/button';
 import type { UpdateUserInput, User } from '@/types/auth';
 

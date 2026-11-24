@@ -7,3 +7,6 @@ export enum Role {
 	Admin = 'admin',
 	Viewer = 'viewer',
 }
+
+export const isRole = (value: unknown): value is Role =>
+	value === Role.Admin || value === Role.Viewer;

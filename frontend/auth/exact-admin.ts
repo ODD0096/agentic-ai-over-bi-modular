@@ -2,7 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 
 /**
  * The role string Better Auth persists. A list is joined with commas, so

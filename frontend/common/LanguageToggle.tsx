@@ -1,11 +1,10 @@
 'use client';
 
+import { usePreferences } from '@core/store';
+
 /** EN | عربي: switches the whole app between English and Arabic (right to left). */
 export const LanguageToggle = ({ current }: { current: 'en' | 'ar' }) => {
-	const set = (lang: 'en' | 'ar') => {
-		document.cookie = `ecl_lang=${lang}; path=/; max-age=31536000; samesite=lax`;
-		window.location.reload();
-	};
+	const set = usePreferences((s) => s.setLanguage);
 	return (
 		<div className="ff-lang" role="group" aria-label="Language" data-no-translate>
 			<button

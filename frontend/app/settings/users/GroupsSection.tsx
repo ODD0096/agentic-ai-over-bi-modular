@@ -17,7 +17,7 @@ import { Table } from '@/common/Table';
 import { ColorPicker } from '@components/settings/ColorPicker';
 import type { ColorOption } from '@components/settings/ColorPicker';
 import { Size, ButtonTheme } from '@/enums/button';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import type { User } from '@/types/auth';
 import { MAX_GROUP_NAME_LENGTH, type Group } from '@/types/groups';
 import type { TableColumn } from '@/types/table';

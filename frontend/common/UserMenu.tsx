@@ -8,24 +8,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signOut, useSession } from '@/auth/auth-client';
 import { userCan } from '@/auth/permissions';
+import { usePreferences } from '@core/store';
 import { personName } from '@lib/personName';
 
-const setLang = (lang: 'en' | 'ar') => {
-	document.cookie = `ecl_lang=${lang}; path=/; max-age=31536000; samesite=lax`;
-	window.location.reload();
-};
-
-/** Dark (default) or light, in Linear's palette: kept in a cookie so the server renders the right one. */
-const setTheme = (theme: 'dark' | 'light') => {
-	document.cookie = `ff_theme=${theme}; path=/; max-age=31536000; samesite=lax`;
-	document.documentElement.dataset.theme = theme;
-};
-
-/** The scale (desktop) and text size, kept in cookies so the server renders them (app/layout.tsx). */
-const setLook = (name: 'zoom' | 'text', value: string) => {
-	document.cookie = `ff_${name}=${value}; path=/; max-age=31536000; samesite=lax`;
-	document.documentElement.dataset[name] = value;
-};
 const ZOOMS = [
 	['80', '80%'],
 	['90', '90%'],
@@ -40,17 +25,14 @@ const TEXTS = [
 /** The profile menu: a glass panel with who you are, your account, tools and (for administrators) administration,
     the theme as a Light/Dark switch, the language, and signing out. */
 export const UserMenu = ({ version, lang = 'en' }: { version?: string; lang?: 'en' | 'ar' }) => {
-	const [theme, setThemeState] = useState<'dark' | 'light'>(() =>
-		typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
-			? 'light'
-			: 'dark',
-	);
-	const [zoom, setZoom] = useState<string>(() =>
-		typeof document !== 'undefined' ? (document.documentElement.dataset.zoom ?? '90') : '90',
-	);
-	const [text, setText] = useState<string>(() =>
-		typeof document !== 'undefined' ? (document.documentElement.dataset.text ?? 'm') : 'm',
-	);
+	// the theme, scale, text size and language live in the preferences store (core/store), which keeps their cookies
+	const theme = usePreferences((s) => s.theme);
+	const setTheme = usePreferences((s) => s.setTheme);
+	const zoom = usePreferences((s) => s.zoom);
+	const setZoom = usePreferences((s) => s.setZoom);
+	const text = usePreferences((s) => s.text);
+	const setText = usePreferences((s) => s.setText);
+	const setLanguage = usePreferences((s) => s.setLanguage);
 	const { data } = useSession();
 	const router = useRouter();
 	const [signingOut, setSigningOut] = useState(false);
@@ -200,7 +182,6 @@ export const UserMenu = ({ version, lang = 'en' }: { version?: string; lang?: 'e
 									className={theme === t ? 'ff-umenu-segOn' : ''}
 									onClick={() => {
 										setTheme(t);
-										setThemeState(t);
 									}}
 								>
 									{t === 'light' ? 'Light' : 'Dark'}
@@ -216,7 +197,6 @@ export const UserMenu = ({ version, lang = 'en' }: { version?: string; lang?: 'e
 									aria-checked={zoom === v}
 									className={zoom === v ? 'ff-umenu-segOn' : ''}
 									onClick={() => {
-										setLook('zoom', v);
 										setZoom(v);
 									}}
 								>
@@ -233,7 +213,6 @@ export const UserMenu = ({ version, lang = 'en' }: { version?: string; lang?: 'e
 									aria-checked={text === v}
 									className={text === v ? 'ff-umenu-segOn' : ''}
 									onClick={() => {
-										setLook('text', v);
 										setText(v);
 									}}
 								>
@@ -245,7 +224,7 @@ export const UserMenu = ({ version, lang = 'en' }: { version?: string; lang?: 'e
 							type="button"
 							role="menuitem"
 							className="ff-umenu-item"
-							onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
+							onClick={() => setLanguage(lang === 'ar' ? 'en' : 'ar')}
 						>
 							{lang === 'ar' ? 'English' : 'العربية'}
 						</button>

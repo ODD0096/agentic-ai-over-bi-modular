@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from '@/auth/auth-client';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import { invitationService } from '@core/services/invitations';
 import {
 	userService,

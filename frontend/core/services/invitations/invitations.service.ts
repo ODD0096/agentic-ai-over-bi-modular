@@ -5,7 +5,7 @@
 import { endpoints } from '@config/api';
 import { appHttp } from '@core/http/app';
 import type { HttpClient } from '@core/http/client';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import type { Invitation } from '@/types/invitation';
 
 export type CreatedInvitation = {

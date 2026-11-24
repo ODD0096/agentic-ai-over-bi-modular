@@ -6,7 +6,7 @@ import { isPlatformAdmin } from '@/auth/platform-admin';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { auth } from '@/auth/auth';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 
 /** Authoritative session lookup for server components and route handlers. */
 export const getCurrentSession = async () => auth.api.getSession({ headers: await headers() });

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { roles, type PermissionRequest } from '@/auth/auth-access';
-import { Role } from '@/enums/auth';
+import { Role } from '@core/migration/access';
 import type { ResolvedUser } from '@/auth/resolve-user';
 
 export type { PermissionRequest };
