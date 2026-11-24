@@ -5,12 +5,16 @@
 import type { ReactElement, ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, type RenderOptions } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { englishMessages } from './messages';
 
 const createTestQueryClient = () =>
 	new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
 
 const Providers = ({ children, client }: { children: ReactNode; client: QueryClient }) => (
-	<QueryClientProvider client={client}>{children}</QueryClientProvider>
+	<NextIntlClientProvider locale="en" messages={englishMessages}>
+		<QueryClientProvider client={client}>{children}</QueryClientProvider>
+	</NextIntlClientProvider>
 );
 
 /**

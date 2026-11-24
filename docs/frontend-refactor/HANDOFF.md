@@ -29,17 +29,12 @@ Unify and clean `frontend/` (Next.js 16) without touching the backend or the loo
 | 4 Access | done: `core/migration/access` (+ `MIGRATION.md`) |
 | 5 Theme | done (Gemini): `core/theme/shadcn.css` + token guard test |
 | 6 UI/icons/charts | **Gemini, in progress**: ~264 uncommitted files in `components/ui|icons|charts|layout|motion`, **no page uses them yet** |
-| 7 i18n | **started, uncommitted** (see below) |
-| 8 Feature slices | **started with `features/tags`, uncommitted** |
+| 7 i18n | started: `core/i18n` committed with the tags slice (namespaces `common`, `tags`) |
+| 8 Feature slices | slice 1 `features/tags` done and verified (24 Nov); next: other Settings screens |
 | 9 Next.js platform, 10 cleanup | not started |
 
-## In progress, uncommitted in `refactor/frontend` (verify with `git status`)
-Slice 1, Settings → Tags, rebuilt in the target structure, plus the i18n infrastructure it needs.
-- `frontend/features/tags/`: `index.ts`, `paths.ts`, `utils/tagItemPath.ts`, `hooks/{useTagsList,useTagActions,useTagDetail}.ts`, `components/{TagsScreen,TagsList,TagsTable,TagNameDialog,DeleteTagDialog,TagDetail,TaggedItemsTable,TaggedByCell,TagAuthorCell}/`, `README.md`. `app/settings/tags/page.tsx` is now thin; the old `TagsSettingsView.tsx`/`TagDetailView.tsx` are deleted.
-- `frontend/core/i18n/`: `config.ts`, `request.ts` (cookie `ecl_lang`, no locale in URLs), `messages.ts` (NAMESPACES `common`, `tags`), `messages/{en,ar}/{common,tags}.json`, `global.d.ts` (typed keys), `messages.test.ts` (parity). `next-intl` is installed.
-- Wiring: `next.config.ts` uses `createNextIntlPlugin('./core/i18n/request.ts')`; `app/layout.tsx` wraps in `NextIntlClientProvider`; `test/renderWithProviders.tsx` and `test/messages.ts` provide English messages to tests; `common/GlobalSearchResults.tsx` imports `tagPath` from `@features/tags/paths`.
-- At the last check `tsc` was clean and the message parity test passed. **Not yet done:** the slice's own tests may be incomplete (`tagItemPath.test.ts`, `TagAuthorCell.test.tsx`), a `core/i18n/README.md`, then **build and run the browser checks** (`tags-flow` is the key one: it clicks "Create New Tag", "Type Tag Name", "Create", `Actions for <name>`, "Rename Tag", "Save", "Delete Tag"; the English text must stay identical). Note the Create/Rename/Delete controls are now under `<Can>`, so viewers no longer see them (intentional); the controls appear once the session loads.
-- Then update the phase files (3, 4 done; 7 and 8 progress), commit, check Gemini overlap, push.
+## Slice 1 (Settings → Tags) is done
+`features/tags` (thin `app/settings/tags/page.tsx`, hooks, components, README) and `core/i18n` (README, en+ar parity test) are committed. Verified 24 Nov: `tsc` clean, unit tests pass, `build` ok, Playwright 79 of 80; the one failure, `api-contract`, compares against a recorded baseline and the test stack's datasource list now has an entry (data drift, not a frontend change; re-record `api-contract.json` when convenient). Create/Rename/Delete are under `<Can>`, so viewers no longer see them (intentional).
 
 ## Next steps
 1. Finish and verify the tags slice (above), commit, push.

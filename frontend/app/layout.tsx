@@ -23,6 +23,7 @@ import { AppTopBar } from '@/common/AppTopBar';
 import { BreadcrumbProvider } from '@/contexts/BreadcrumbContext';
 import { QueryProvider } from '@core/query/QueryProvider';
 import { PreferencesProvider } from '@core/store';
+import { NextIntlClientProvider } from 'next-intl';
 import { ArabicLayer } from '@components/i18n/ArabicLayer';
 import { CurrencyLayer } from '@components/i18n/CurrencyLayer';
 import { getCurrentSession } from '@/auth/auth-guards';
@@ -184,54 +185,58 @@ export default async function RootLayout({
 			className={`${geistSans.variable} ${geistMono.variable} ${interTight.variable} ${plexArabic.variable} h-full antialiased ${arabic || converting ? 'i18n-pending' : ''}`}
 		>
 			<body className="flex h-full flex-col bg-white text-heading dark:bg-zinc-950 dark:text-zinc-100">
-				<PreferencesProvider
-					initial={{ theme, zoom, text: textSize, language: arabic ? 'ar' : 'en' }}
-				>
-					<QueryProvider>
-						<TooltipProvider openDelayDuration={400} skipDelayDuration={0}>
-							{showAppChrome ? (
-								// Only the signed-in app reads the shared lists; the login
-								// and consent screens have no picker to fill and no session
-								// to read them with.
-								<HydrationBoundary state={prefetchSharedData()}>
-									<TenantProvider tenant={tenant}>
-										<BreadcrumbProvider>
-											{adminConsole ? (
-												<AdminShell
-													organisation={tenant?.display_name ?? ''}
-													label={tenant?.display_name ?? null}
-													email={session?.user.email ?? ''}
-													connectionsEnvManaged={await readConnectionsEnvSource()}
-													platformAdmin={isPlatformAdmin(session?.user)}
-												>
-													{children}
-												</AdminShell>
-											) : (
-												<>
-													<AppTopBar
-														version={appVersion}
-														lang={arabic ? 'ar' : 'en'}
-													/>
-													<div className="flex min-h-0 flex-1">
-														<NavRail isAdmin={isAdmin} />
-														{/* phones: room for the bottom tab bar (NavRail, audit M1) */}
-														<div className="min-w-0 flex-1 max-md:pb-[calc(76px+env(safe-area-inset-bottom))]">
-															<PageTransition>
-																{children}
-															</PageTransition>
+				<NextIntlClientProvider>
+					<PreferencesProvider
+						initial={{ theme, zoom, text: textSize, language: arabic ? 'ar' : 'en' }}
+					>
+						<QueryProvider>
+							<TooltipProvider openDelayDuration={400} skipDelayDuration={0}>
+								{showAppChrome ? (
+									// Only the signed-in app reads the shared lists; the login
+									// and consent screens have no picker to fill and no session
+									// to read them with.
+									<HydrationBoundary state={prefetchSharedData()}>
+										<TenantProvider tenant={tenant}>
+											<BreadcrumbProvider>
+												{adminConsole ? (
+													<AdminShell
+														organisation={tenant?.display_name ?? ''}
+														label={tenant?.display_name ?? null}
+														email={session?.user.email ?? ''}
+														connectionsEnvManaged={await readConnectionsEnvSource()}
+														platformAdmin={isPlatformAdmin(
+															session?.user,
+														)}
+													>
+														{children}
+													</AdminShell>
+												) : (
+													<>
+														<AppTopBar
+															version={appVersion}
+															lang={arabic ? 'ar' : 'en'}
+														/>
+														<div className="flex min-h-0 flex-1">
+															<NavRail isAdmin={isAdmin} />
+															{/* phones: room for the bottom tab bar (NavRail, audit M1) */}
+															<div className="min-w-0 flex-1 max-md:pb-[calc(76px+env(safe-area-inset-bottom))]">
+																<PageTransition>
+																	{children}
+																</PageTransition>
+															</div>
 														</div>
-													</div>
-												</>
-											)}
-										</BreadcrumbProvider>
-									</TenantProvider>
-								</HydrationBoundary>
-							) : (
-								children
-							)}
-						</TooltipProvider>
-					</QueryProvider>
-				</PreferencesProvider>
+													</>
+												)}
+											</BreadcrumbProvider>
+										</TenantProvider>
+									</HydrationBoundary>
+								) : (
+									children
+								)}
+							</TooltipProvider>
+						</QueryProvider>
+					</PreferencesProvider>
+				</NextIntlClientProvider>
 				{arabic && <ArabicLayer />}
 				{showAppChrome && !arabic && <CurrencyLayer />}
 				{showAppChrome && <CallNotch />}

@@ -5,7 +5,7 @@
 /**
  * Where a tagged object's own page lives, per kind.
  *
- * Its own module rather than part of `tags-path.ts`: that file is the Tags
+ * Its own module rather than part of `paths.ts`: that file is the Tags
  * screen's own URL, which the list and the detail view both need, while this
  * one points *away* from it into Terms and the data catalog.
  */

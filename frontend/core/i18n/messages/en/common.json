@@ -1,0 +1,17 @@
+{
+	"actions": {
+		"create": "Create",
+		"save": "Save",
+		"cancel": "Cancel",
+		"close": "Close",
+		"delete": "Delete",
+		"rename": "Rename",
+		"retry": "Try again",
+		"search": "Search"
+	},
+	"states": {
+		"loading": "Loading…",
+		"empty": "Nothing here yet",
+		"error": "Something went wrong. Try again."
+	}
+}
