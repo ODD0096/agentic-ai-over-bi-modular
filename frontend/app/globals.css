@@ -6,6 +6,7 @@
 
 /* Load Tailwind. @nvidia/foundations-react-core ships no standalone base.css. */
 @import 'tailwindcss';
+@import '../core/theme/shadcn.css';
 
 /* Frontier Finance follows Linear's palette in two themes, dark by default; the profile menu switches them
    (cookie ff_theme → <html data-theme>). `dark:` utilities apply in the dark theme. */

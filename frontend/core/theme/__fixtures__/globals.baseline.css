@@ -1,0 +1,4040 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.
+ * All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Load Tailwind. @nvidia/foundations-react-core ships no standalone base.css. */
+@import 'tailwindcss';
+
+/* Frontier Finance follows Linear's palette in two themes, dark by default; the profile menu switches them
+   (cookie ff_theme → <html data-theme>). `dark:` utilities apply in the dark theme. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+	--color-foreground: #f7f8f8;
+
+	/*
+	 * Design-system text tones (text-heading / text-body / text-secondary /
+	 * text-disabled). The palette only defines light-mode values, so dark mode
+	 * keeps its per-component `dark:text-zinc-*` overrides.
+	 */
+	--color-heading: #f7f8f8;
+	--color-body: #d0d6e0;
+	--color-secondary: #8a8f98;
+	--color-disabled: #62666d;
+
+	/* zinc's darkest steps tuned to the Linear-like dark surfaces */
+	--color-zinc-950: #08090a;
+	--color-zinc-900: #111214;
+	--color-zinc-800: #1c1d21;
+
+	--animate-progress-indeterminate: progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes progress-indeterminate {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(400%);
+	}
+}
+
+/*
+ * Tailwind's preflight leaves <button> at the browser default cursor
+ * (arrow, not pointer) instead of resetting it — so every clickable button
+ * app-wide gets a pointer cursor here instead of needing a manual
+ * `cursor-pointer` class on each one. Disabled buttons are excluded so
+ * per-component `disabled:cursor-*` utilities keep working as expected.
+ */
+@layer base {
+	button:not(:disabled),
+	[role='button']:not([aria-disabled='true']) {
+		cursor: pointer;
+	}
+}
+
+/*
+ * The dark palette (Linear-like). Dark is the only mode: every user screen reads these tokens.
+ * Accents stay the house violet #5e6ad2 and lime #4cb782; violet used as TEXT on dark is lifted to
+ * --ff-accent-text so it keeps AA contrast.
+ */
+:root {
+	color-scheme: dark;
+	--ff-bg: #08090a;
+	--ff-bg-2: #0b0c0e;
+	--ff-surface: #111214;
+	--ff-surface-2: #16171a;
+	--ff-surface-3: #1c1d21;
+	--ff-input: #141518;
+	--ff-track: #2a2b31;
+	--ff-hover-bg: rgba(255, 255, 255, 0.04);
+	--ff-hover-strong: rgba(255, 255, 255, 0.07);
+	--ff-border-subtle: rgba(255, 255, 255, 0.06);
+	--ff-border: rgba(255, 255, 255, 0.08);
+	--ff-border-strong: rgba(255, 255, 255, 0.14);
+	--ff-fg: #f7f8f8;
+	--ff-fg-2: #d0d6e0;
+	--ff-fg-muted: #8a8f98;
+	--ff-fg-faint: #62666d;
+	/* what was a black pill/button on white becomes a light one on dark */
+	--ff-solid: #f7f8f8;
+	--ff-on-solid: #08090a;
+	--ff-tooltip-bg: #1c1d21;
+	--ff-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+	--ff-accent: #5e6ad2;
+	--ff-accent-deep: #4c55b8;
+	--ff-accent-hi: #6e79d6;
+	--ff-accent-pale: #c4c9f2;
+	--ff-lime: #4cb782;
+	--ff-accent-text: #8b95f5;
+	--ff-accent-soft: rgba(94, 106, 210, 0.16);
+	--ff-accent-soft-2: rgba(94, 106, 210, 0.28);
+	--ff-accent-border: rgba(113, 124, 230, 0.38);
+	/* a series once drawn in ink (#0b0b0f) */
+	--ff-ink-series: #d0d5dd;
+	--ff-ok-text: #4cb782;
+	--ff-ok-fill: #2f9e6a;
+	--ff-ok-soft: rgba(76, 183, 130, 0.1);
+	--ff-ok-border: rgba(76, 183, 130, 0.28);
+	--ff-bad-text: #eb5757;
+	--ff-bad-fill: #c53b3b;
+	--ff-bad-soft: rgba(229, 72, 77, 0.14);
+	--ff-bad-border: rgba(229, 72, 77, 0.38);
+	--ff-warn-text: #f2c94c;
+	--ff-warn-soft: rgba(232, 163, 61, 0.14);
+	--ff-warn-border: rgba(232, 163, 61, 0.35);
+	--ff-info-text: #8fb8ff;
+	--ff-info-soft: rgba(95, 120, 212, 0.16);
+	/* chart chrome (axes, grid, labels) for SVG drawn in TSX */
+	--ff-chart-axis: rgba(255, 255, 255, 0.16);
+	--ff-chart-grid: rgba(255, 255, 255, 0.07);
+	--ff-chart-label: #8a8f98;
+	/* frosted floating bars (the dashboard switcher) */
+	--ff-glass: rgba(17, 18, 20, 0.82);
+}
+
+/* Linear's light theme: the same tokens, light. */
+:root[data-theme='light'] {
+	color-scheme: light;
+	--ff-bg: #f8f8f9;
+	--ff-bg-2: #f3f3f5;
+	--ff-surface: #ffffff;
+	--ff-surface-2: #f7f7f8;
+	--ff-surface-3: #efeff1;
+	--ff-input: #ffffff;
+	--ff-track: #e4e4e8;
+	--ff-hover-bg: rgba(0, 0, 0, 0.035);
+	--ff-hover-strong: rgba(0, 0, 0, 0.06);
+	--ff-border-subtle: rgba(0, 0, 0, 0.06);
+	--ff-border: rgba(0, 0, 0, 0.09);
+	--ff-border-strong: rgba(0, 0, 0, 0.15);
+	--ff-fg: #1f2023;
+	--ff-fg-2: #3c4149;
+	--ff-fg-muted: #6b6f76;
+	--ff-fg-faint: #8a8f98;
+	--ff-solid: #1f2023;
+	--ff-on-solid: #ffffff;
+	--ff-tooltip-bg: #ffffff;
+	--ff-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	--ff-accent: #5e6ad2;
+	--ff-accent-text: #4f5ac0;
+	--ff-accent-soft: rgba(94, 106, 210, 0.1);
+	--ff-accent-soft-2: rgba(94, 106, 210, 0.18);
+	--ff-accent-border: rgba(94, 106, 210, 0.35);
+	--ff-ink-series: #1f2023;
+	--ff-ok-text: #2a8a5c;
+	--ff-ok-fill: #2f9e6a;
+	--ff-ok-soft: rgba(76, 183, 130, 0.12);
+	--ff-ok-border: rgba(76, 183, 130, 0.35);
+	--ff-bad-text: #c53b3b;
+	--ff-bad-fill: #c53b3b;
+	--ff-bad-soft: rgba(235, 87, 87, 0.1);
+	--ff-bad-border: rgba(235, 87, 87, 0.35);
+	--ff-warn-text: #a8700f;
+	--ff-warn-soft: rgba(242, 201, 76, 0.18);
+	--ff-warn-border: rgba(242, 201, 76, 0.45);
+	--ff-info-text: #3b6fd4;
+	--ff-info-soft: rgba(59, 111, 212, 0.1);
+	--ff-chart-axis: rgba(0, 0, 0, 0.18);
+	--ff-chart-grid: rgba(0, 0, 0, 0.06);
+	--ff-chart-label: #6b6f76;
+	--ff-glass: rgba(255, 255, 255, 0.82);
+	--result-chart-border: rgba(0, 0, 0, 0.08);
+	--result-chart-surface: #ffffff;
+	--result-chart-tooltip-bg: #ffffff;
+	--result-chart-tooltip-fg: #1f2023;
+	--color-heading: #1f2023;
+	--color-body: #3c4149;
+	--color-secondary: #6b6f76;
+}
+:root[data-theme='light'] .ff-chat {
+	--chart-c2: #3c4149;
+	--result-chart-fg: #1f2023;
+	--result-chart-muted: #6b6f76;
+	--result-chart-border: rgba(0, 0, 0, 0.08);
+	--result-chart-surface: #ffffff;
+	--result-chart-tooltip-bg: #ffffff;
+	--result-chart-tooltip-fg: #1f2023;
+	--color-heading: #1f2023;
+	--color-body: #3c4149;
+	--color-secondary: #6b6f76;
+	color-scheme: light;
+}
+html,
+body {
+	background: var(--ff-bg);
+	color: var(--ff-fg);
+}
+::selection {
+	background: var(--ff-accent-soft-2);
+	color: #fff;
+}
+
+/* Spinner layout tweaks (@nvidia/foundations-react-core Spinner). */
+.nv-spinner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+}
+.nv-spinner--size-medium > div:first-child {
+	height: 4rem;
+}
+.nv-spinner-arrow {
+	fill: var(--color-foreground);
+	animation: single-page-spinner-arrow 1s infinite;
+}
+@keyframes single-page-spinner-arrow {
+	0%,
+	100% {
+		opacity: 0.1;
+	}
+	30% {
+		opacity: 1;
+	}
+}
+
+/*
+ * Pagination (@nvidia/foundations-react-core Pagination, kind="tabs").
+ * The package ships no base styles and renders its chevrons as an icon font
+ * that isn't loaded here, so the green design language — including the arrow
+ * glyphs — lives in this stylesheet.
+ */
+.nv-pagination-root {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.875rem;
+	color: var(--color-body);
+}
+
+.nv-pagination-navigation-group {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.nv-pagination-arrow-button,
+.nv-pagination-page-list .nv-tabs-trigger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 2rem;
+	width: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 9999px;
+	background: transparent;
+	color: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.nv-pagination-arrow-button:hover:not(:disabled),
+.nv-pagination-page-list .nv-tabs-trigger:hover {
+	background-color: var(--ff-hover-bg); /* zinc-100 */
+}
+
+.nv-pagination-arrow-button:disabled {
+	cursor: not-allowed;
+	opacity: 0.3;
+}
+
+/* The arrow chevron is an empty icon-font <i>; paint it with a mask instead. */
+.nv-pagination-arrow-button .nv-icon {
+	display: inline-block;
+	height: 1rem;
+	width: 1rem;
+	background-color: currentColor;
+	-webkit-mask: center / contain no-repeat;
+	mask: center / contain no-repeat;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M6.22%204.22a.75.75%200%20011.06%200l3.25%203.25a.75.75%200%20010%201.06l-3.25%203.25a.75.75%200%2001-1.06-1.06L8.94%208%206.22%205.28a.75.75%200%20010-1.06z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='M6.22%204.22a.75.75%200%20011.06%200l3.25%203.25a.75.75%200%20010%201.06l-3.25%203.25a.75.75%200%2001-1.06-1.06L8.94%208%206.22%205.28a.75.75%200%20010-1.06z'/%3E%3C/svg%3E");
+}
+
+.nv-pagination-arrow-button .nv-icon-chevron-left {
+	transform: rotate(180deg);
+}
+
+/* Tabs-based page numbers: keep them on a single unclipped row. */
+.nv-pagination-page-list,
+.nv-pagination-page-list .nv-tabs-scroll-container {
+	overflow: visible;
+}
+
+.nv-pagination-page-list .nv-tabs-list {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.nv-pagination-page-list .nv-tabs-content {
+	display: none;
+}
+
+/* Each trigger renders a hidden width-reservation copy of its label; without
+ * the design system's base CSS it shows as a duplicate digit (e.g. "11"). */
+.nv-pagination-page-list .nv-tabs-trigger [data-preserve-spacing] {
+	display: none;
+}
+
+.nv-pagination-page-list .nv-tabs-trigger[data-state='active'] {
+	background-color: rgba(118, 185, 0, 0.15);
+	color: var(--ff-accent-text); /* brand violet */
+}
+
+.nv-pagination-item-range-text {
+	white-space: nowrap;
+}
+
+@media not all {
+	/* dark mode disabled: ECL Narrator is light-only */
+	.nv-pagination-root {
+		color: var(--ff-fg-faint); /* zinc-400 */
+	}
+	.nv-pagination-arrow-button,
+	.nv-pagination-page-list .nv-tabs-trigger {
+		color: #d4d4d8; /* zinc-300 */
+	}
+	.nv-pagination-arrow-button:hover:not(:disabled),
+	.nv-pagination-page-list .nv-tabs-trigger:hover {
+		background-color: #27272a; /* zinc-800 */
+	}
+}
+
+/*
+ * Explicit box-sizing so content never sits flush to the viewport.
+ */
+body {
+	box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+	/* body {
+		padding-left: max(2rem, env(safe-area-inset-left, 0px));
+		padding-right: max(2rem, env(safe-area-inset-right, 0px));
+	} */
+}
+
+@media (min-width: 768px) {
+	/* body {
+		padding-left: max(3rem, env(safe-area-inset-left, 0px));
+		padding-right: max(3rem, env(safe-area-inset-right, 0px));
+	} */
+}
+
+@media (min-width: 1024px) {
+	/* body {
+		padding-left: max(4rem, env(safe-area-inset-left, 0px));
+		padding-right: max(4rem, env(safe-area-inset-right, 0px));
+	} */
+}
+
+/* ── ResultChart (agent-authored ```chart fences) ─────────────────────── */
+:root {
+	--color-brand: var(--ff-accent);
+	--result-chart-neutral: #8a8f98;
+	--result-chart-fg: var(--color-heading);
+	--result-chart-muted: var(--color-secondary);
+	--result-chart-border: rgba(255, 255, 255, 0.08);
+	--result-chart-surface: #111214;
+	--result-chart-tooltip-bg: #1c1d21;
+	--result-chart-tooltip-fg: #f7f8f8;
+}
+
+@media not all {
+	/* dark mode disabled: ECL Narrator is light-only */
+	:root {
+		--result-chart-fg: #fafafa;
+		--result-chart-muted: #a1a1aa;
+		--result-chart-border: #3f3f46;
+		--result-chart-surface: #18181b;
+		--result-chart-tooltip-bg: #fafafa;
+		--result-chart-tooltip-fg: #18181b;
+	}
+}
+
+.result-chart {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0.75rem 0;
+	color: var(--result-chart-fg);
+}
+
+.result-chart-head {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+}
+
+.result-chart-title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.result-chart-sub {
+	font-size: 0.8125rem;
+	color: var(--result-chart-muted);
+}
+
+.result-chart-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1rem;
+	font-size: 0.75rem;
+	color: var(--result-chart-muted);
+}
+
+.result-chart-legend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+.result-chart-legend i {
+	display: inline-block;
+	width: 0.625rem;
+	height: 0.625rem;
+	border-radius: 2px;
+}
+
+.result-chart-svg {
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.result-chart-gridline {
+	stroke: var(--result-chart-border);
+	stroke-width: 1;
+	stroke-dasharray: 2 3;
+}
+
+.result-chart-bar {
+	rx: 2;
+}
+
+.result-chart-area {
+	opacity: 0.25;
+}
+
+.result-chart-line {
+	fill: none;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.result-chart-dot {
+	stroke: none;
+}
+
+.result-chart-tick,
+.result-chart-vallabel,
+.result-chart-catlabel {
+	fill: var(--result-chart-muted);
+	font-size: 10px;
+}
+
+.result-chart-note {
+	margin: 0;
+	font-size: 0.75rem;
+	color: var(--result-chart-muted);
+}
+
+.result-chart-tooltip {
+	padding: 0.375rem 0.5rem;
+	border-radius: 0.375rem;
+	background: var(--result-chart-tooltip-bg);
+	color: var(--result-chart-tooltip-fg);
+	font-size: 0.75rem;
+	line-height: 1.3;
+	white-space: nowrap;
+	box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+	transform: translate(-50%, -120%);
+}
+
+.result-chart-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.result-chart-tool {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.25rem 0.5rem;
+	border: 1px solid var(--result-chart-border);
+	border-radius: 0.375rem;
+	background: transparent;
+	color: var(--result-chart-muted);
+	font-size: 0.75rem;
+	line-height: 1;
+}
+
+.result-chart-tool:hover {
+	color: var(--result-chart-fg);
+	border-color: var(--result-chart-muted);
+}
+
+.result-chart-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+	gap: 0.75rem;
+}
+
+.result-chart-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	min-width: 0;
+	padding: 0.75rem;
+	border: 1px solid var(--result-chart-border);
+	border-radius: 0.5rem;
+	background: var(--result-chart-surface);
+}
+
+.result-chart-kpi-k {
+	min-width: 0;
+	width: 100%;
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--result-chart-muted);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.result-chart-kpi-v {
+	min-width: 0;
+	width: 100%;
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.result-chart-kpi-s {
+	min-width: 0;
+	width: 100%;
+	font-size: 0.75rem;
+	color: var(--result-chart-muted);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.result-chart-kpi.tone-accent .result-chart-kpi-v {
+	color: var(--color-brand);
+}
+
+.result-chart-kpi.tone-warn .result-chart-kpi-v {
+	color: #e8b500;
+}
+
+.result-chart-kpi.tone-alarm .result-chart-kpi-v {
+	color: #e5484d;
+}
+
+.result-chart-carousel {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.result-chart-carousel-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.result-chart-carousel-title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.result-chart-carousel-controls {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+.result-chart-carousel-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border: 1px solid var(--result-chart-border);
+	border-radius: 0.375rem;
+	background: transparent;
+	color: var(--result-chart-muted);
+}
+
+.result-chart-carousel-button:hover {
+	color: var(--result-chart-fg);
+}
+
+.result-chart-carousel-count {
+	min-width: 2.5rem;
+	text-align: center;
+	font-size: 0.75rem;
+	color: var(--result-chart-muted);
+}
+
+/* Suggested questions above the chat input (violet/lime house style). */
+.ff-suggest {
+	font-family: var(--font-ff), 'Inter Tight', sans-serif;
+}
+.ff-chip {
+	font: inherit;
+	font-size: 0.8rem;
+	text-align: left;
+	padding: 6px 14px;
+	max-width: 100%;
+	border-radius: 999px;
+	border: 1px solid var(--ff-accent-border);
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		color 0.15s,
+		border-color 0.15s;
+}
+.ff-chip:hover {
+	background: var(--ff-accent);
+	border-color: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+}
+.ff-chip:focus-visible {
+	outline: 2px solid var(--ff-lime);
+	outline-offset: 2px;
+}
+.ff-chip-skel {
+	display: inline-block;
+	background: var(--ff-accent-soft);
+	animation: ff-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes ff-pulse {
+	to {
+		opacity: 0.45;
+	}
+}
+
+/* ── Chat in the house style (violet / lime / Inter Tight), always light ── */
+.ff-chat {
+	--chart-c1: var(--ff-accent);
+	--chart-c2: #d0d5dd;
+	--chart-c3: var(--ff-lime);
+	--chart-c4: #b89cf5;
+	--chart-c5: #8a8f98;
+	--color-brand: var(--ff-accent);
+	--result-chart-fg: #f7f8f8;
+	--result-chart-muted: #8a8f98;
+	--result-chart-border: rgba(255, 255, 255, 0.08);
+	--result-chart-surface: #111214;
+	--result-chart-tooltip-bg: #1c1d21;
+	--result-chart-tooltip-fg: #f7f8f8;
+	--color-heading: #f7f8f8;
+	--color-body: #d0d6e0;
+	--color-secondary: #8a8f98;
+	color-scheme: dark;
+	background: var(--ff-bg);
+	color: var(--ff-fg);
+	font-family: var(--font-ff), 'Inter Tight', sans-serif;
+}
+.ff-chat aside,
+.ff-chat nav {
+	background: var(--ff-surface) !important;
+	color: var(--ff-fg);
+	border-color: var(--ff-border) !important;
+}
+.ff-chat main {
+	background: var(--ff-bg);
+}
+.ff-chat-empty h1 {
+	margin: 18px 0 8px;
+	font-size: clamp(2rem, 4vw, 3.2rem);
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	text-transform: uppercase;
+	line-height: 1;
+}
+.ff-chat-empty p {
+	max-width: 46ch;
+	color: var(--ff-fg-muted);
+	font-size: 1rem;
+	line-height: 1.5;
+	margin: 0;
+}
+.ff-chat-empty-mark,
+.ff-agent-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	background: var(--ff-accent);
+	color: var(--ff-lime);
+}
+.ff-chat-empty-mark {
+	width: 64px;
+	height: 64px;
+	font-size: 28px;
+}
+.ff-agent-mark {
+	width: 22px;
+	height: 22px;
+	font-size: 11px;
+}
+.ff-user-bubble {
+	/* as in ChatGPT: a soft grey bubble for what you asked */
+	background: var(--ff-surface-2);
+	color: var(--ff-fg);
+}
+.ff-agent-card {
+	/* as in ChatGPT: the answer is plain text on the page, no card */
+	background: transparent;
+	color: var(--ff-fg);
+	padding: 2px 0 0;
+}
+.ff-agent-card .ff-answer {
+	font-size: 15.5px;
+	line-height: 1.7;
+}
+.ff-agent-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+.ff-agent-head time {
+	margin-inline-start: 4px;
+	font-weight: 400;
+	color: var(--ff-fg-muted);
+	font-size: 0.72rem;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+.ff-agent-card:hover .ff-agent-head time {
+	opacity: 1;
+}
+.ff-answer strong {
+	font-weight: 600;
+}
+.ff-single {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 14px 18px;
+	border-radius: 18px;
+	background: var(--ff-surface);
+}
+.ff-single span {
+	font-size: 0.78rem;
+	color: var(--ff-fg-muted);
+	text-transform: capitalize;
+}
+.ff-single b {
+	font-size: 2rem;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+.ff-sql > summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	list-style: none;
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-accent-border);
+	user-select: none;
+}
+.ff-sql > summary::-webkit-details-marker {
+	display: none;
+}
+.ff-sql > summary::before {
+	content: '▸';
+	transition: transform 0.15s;
+}
+.ff-sql[open] > summary::before {
+	transform: rotate(90deg);
+}
+.ff-sql > summary:hover {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+	border-color: var(--ff-accent);
+}
+.ff-chat pre code {
+	color: #c4c9f2;
+}
+.ff-chat-input {
+	border-top: 0;
+}
+.ff-chat-inputbox {
+	padding: 6px 6px 6px 14px;
+	border-radius: 28px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-input);
+	box-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+	align-items: center;
+}
+.ff-chat-inputbox:focus-within {
+	border-color: var(--ff-border-strong);
+}
+.ff-chat-inputbox > button:not(.ff-dictate),
+.ff-chat-inputbox .ff-voice-btn {
+	border-radius: 999px !important;
+	background: var(--ff-solid) !important;
+	border-color: var(--ff-solid) !important;
+	color: var(--ff-on-solid) !important;
+	width: 40px;
+	height: 40px;
+	flex: none;
+}
+.ff-chat-inputbox > button:not(.ff-dictate):disabled {
+	background: var(--ff-surface-3) !important;
+	border-color: var(--ff-border) !important;
+	color: var(--ff-fg-faint) !important;
+}
+.ff-voice-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	cursor: pointer;
+}
+.ff-voice-btn:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+/* result charts inside the chat: white card, larger type */
+.ff-chat .result-chart {
+	background: var(--ff-surface);
+	border-radius: 20px;
+	padding: 16px 18px;
+	margin-top: 12px;
+}
+.ff-chat .result-chart-title {
+	font-size: 1.05rem;
+	font-weight: 500;
+}
+.ff-chat .result-chart-tick,
+.ff-chat .result-chart-vallabel,
+.ff-chat .result-chart-catlabel {
+	font-size: 11px;
+}
+.ff-chat .result-chart-vallabel {
+	fill: var(--ff-fg);
+	font-weight: 600;
+}
+.ff-chat .result-chart-gridline {
+	stroke-dasharray: none;
+}
+.ff-chat .result-chart-tooltip {
+	border-radius: 10px;
+	padding: 6px 10px;
+	font-size: 12px;
+}
+.ff-chat .result-chart-bar:hover {
+	opacity: 0.85;
+}
+/* tables inside the chat */
+.ff-chat table {
+	background: var(--ff-surface) !important;
+	color: var(--ff-fg-2) !important;
+}
+.ff-chat thead,
+.ff-chat thead th {
+	background: var(--ff-surface) !important;
+	color: var(--ff-fg-muted) !important;
+}
+.ff-chat td,
+.ff-chat th {
+	border-color: var(--ff-border) !important;
+}
+.ff-chat .ff-suggest p {
+	color: var(--ff-fg-muted);
+}
+
+/* House font for the whole app */
+body {
+	font-family: var(--font-ff), 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (max-width: 640px) {
+	.ff-suggest .flex-wrap {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-bottom: 2px;
+	}
+	.ff-chip {
+		white-space: nowrap;
+		flex: none;
+	}
+}
+
+/* Empty chat: proactive insights on top, starter prompts in the middle; fades out on the first question */
+.ff-home {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	/* compact so the Agents section is in view above the composer at 1440x900 (audit 20 Nov 2026) */
+	gap: clamp(14px, 2.2vh, 24px);
+	max-width: 960px;
+	width: 100%;
+	margin: 0 auto;
+	padding: clamp(10px, 1.6vh, 20px) 16px 24px;
+	transition:
+		opacity 0.42s ease,
+		transform 0.42s ease;
+}
+.ff-home-leaving {
+	opacity: 0;
+	transform: translateY(-10px);
+	pointer-events: none;
+}
+.ff-home-eyebrow {
+	margin: 0 0 10px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+}
+.ff-home-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 12px;
+}
+.ff-home-card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px 18px;
+	border-radius: 20px;
+	background: var(--ff-accent);
+	/* the palette's violet: a lighter corner fading into the deep shade */
+	background: linear-gradient(
+		135deg,
+		var(--ff-accent-hi) 0%,
+		var(--ff-accent) 45%,
+		var(--ff-accent-deep) 100%
+	);
+	color: #fff;
+	text-decoration: none;
+	min-height: 0;
+	transition:
+		transform 0.15s,
+		box-shadow 0.15s;
+}
+.ff-home-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px var(--ff-accent-soft-2);
+}
+.ff-home-card b {
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: #fff;
+}
+.ff-home-card span:not(.ff-sev) {
+	font-size: 0.86rem;
+	line-height: 1.4;
+	color: #e9e1ff;
+}
+.ff-home-card em {
+	margin-top: auto;
+	font-style: normal;
+	font-size: 0.76rem;
+	font-weight: 600;
+	color: var(--ff-lime);
+}
+.ff-home-skel {
+	background: var(--ff-accent-soft);
+	animation: ff-pulse 1.2s ease-in-out infinite alternate;
+}
+.ff-sev {
+	align-self: flex-start;
+	font-size: 0.7rem;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+}
+.ff-sev-high {
+	/* the original pill: lime on near-black, in every theme */
+	background: #0b0b0f;
+	color: var(--ff-lime);
+}
+.ff-sev-medium {
+	background: var(--ff-lime);
+	color: #0b0b0f;
+}
+.ff-sev-low {
+	background: rgba(255, 255, 255, 0.2);
+	color: #fff;
+}
+.ff-home-center {
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 10px;
+}
+.ff-home:has(.ff-home-center-cos) {
+	justify-content: center;
+	gap: 14px;
+	padding-top: 8px;
+}
+.ff-home-center-cos {
+	flex: 0 0 auto;
+	gap: 4px;
+}
+.ff-cos-label {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	line-height: 1.1;
+}
+.ff-cos-label span {
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: #6b6c72;
+}
+[data-theme='dark'] .ff-cos-label span {
+	color: #868a93;
+}
+/* the sunset (the AI colour of the Agentic AI over BI system): orange, coral, magenta */
+.ff-cos-label b {
+	font-size: 34px;
+	line-height: 1.1;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+	background: linear-gradient(90deg, #ff8a3d, #ff5e62 50%, #e750cf);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.ff-home-center h1 {
+	margin: 6px 0 0;
+	font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	text-transform: uppercase;
+	line-height: 1;
+}
+.ff-home-center p {
+	margin: 0;
+	max-width: 52ch;
+	color: var(--ff-fg-muted);
+}
+.ff-home-prompts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 6px;
+	max-width: 900px;
+}
+.ff-openui-loading {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 0.8rem;
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+.ff-openui-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ff-accent);
+	margin-right: 6px;
+	animation: ff-pulse 0.8s ease-in-out infinite alternate;
+}
+.ff-openui-fallback {
+	opacity: 0.45;
+	font-weight: 400;
+	color: var(--ff-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.ff-home {
+		transition: none;
+	}
+}
+.ff-openui-note {
+	margin: 0 0 6px;
+	font-size: 0.75rem;
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+
+/* Hover labels on every chart (components/charts/HoverTip.tsx) */
+.ff-tip {
+	/* placed at the pointer by components/charts/HoverTip.tsx (transform), in the page layer */
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 200;
+	will-change: transform;
+	pointer-events: none;
+	min-width: 120px;
+	max-width: 240px;
+	padding: 6px 9px;
+	border-radius: 9px;
+	/* the original hover card: white on near-black, readable on light and dark pages */
+	background: #0b0b0f;
+	color: #fff;
+	font-family: var(--font-ff), 'Inter Tight', sans-serif;
+	font-size: 11.5px;
+	line-height: 1.35;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	animation: ff-tip-in 0.12s ease-out;
+}
+.ff-tip::after {
+	content: '';
+	position: absolute;
+	left: var(--ff-tip-arrow, 50%);
+	bottom: -5px;
+	width: 10px;
+	height: 10px;
+	background: #0b0b0f;
+	transform: translateX(-50%) rotate(45deg);
+}
+.ff-tip-title {
+	font-weight: 600;
+	color: var(--ff-lime);
+	margin-bottom: 1px;
+}
+.ff-tip-row {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 8px;
+}
+.ff-tip-row i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+.ff-tip-row:not(:has(i)) {
+	grid-template-columns: 1fr auto;
+}
+.ff-tip-row span {
+	color: #d4d4dc;
+}
+.ff-tip-row em {
+	font-style: normal;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.ff-tip-strong span,
+.ff-tip-strong em {
+	color: #fff;
+	font-weight: 700;
+}
+.ff-tip-note {
+	color: var(--ff-fg-faint);
+	font-size: 11px;
+	margin-top: 2px;
+}
+/* under the pointer when there is no room above it: the arrow points up */
+.ff-tip[data-below='1']::after {
+	bottom: auto;
+	top: -5px;
+}
+@keyframes ff-tip-in {
+	from {
+		opacity: 0;
+	}
+}
+/* one-row answers: a sentence with its figure */
+.ff-sentence {
+	font-size: 1.05rem;
+	line-height: 1.5;
+	padding: 14px 18px;
+	border-radius: 18px;
+	background: var(--ff-surface);
+}
+.ff-sentence p {
+	margin: 0;
+}
+.ff-sentence b {
+	font-size: 1.35rem;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+}
+.ff-sentence-is {
+	color: var(--ff-fg-muted);
+}
+.ff-sentence-ctx {
+	color: var(--ff-fg-muted);
+	font-size: 0.9rem;
+}
+.ff-sentence ul {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 8px 16px;
+}
+.ff-sentence li {
+	display: flex;
+	flex-direction: column;
+}
+.ff-sentence li span {
+	font-size: 0.75rem;
+	color: var(--ff-fg-muted);
+	text-transform: capitalize;
+}
+
+/* ── Arabic (ECL Narrator language toggle): right to left, Arabic type, no letter-spacing ── */
+html.i18n-pending body {
+	opacity: 0;
+}
+html[data-lang='ar'] body,
+html[data-lang='ar'] body *:not(code):not(pre):not(pre *):not(kbd):not(samp) {
+	font-family: var(--font-ar), var(--font-ff), 'Inter Tight', sans-serif !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+/* charts keep their left-to-right geometry (time runs left to right); their words stay Arabic */
+html[dir='rtl'] svg {
+	direction: ltr;
+}
+html[dir='rtl'] .ff-tip {
+	direction: rtl;
+	text-align: right;
+}
+.ff-lang {
+	display: inline-flex;
+	padding: 3px;
+	gap: 2px;
+	border-radius: 999px;
+	background: var(--ff-surface-2);
+}
+.ff-lang button {
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 600;
+	border: 0;
+	border-radius: 999px;
+	padding: 4px 11px;
+	cursor: pointer;
+	background: transparent;
+	color: var(--ff-fg-muted);
+}
+.ff-lang button.on {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+}
+.ff-lang button[lang='ar'] {
+	font-family: var(--font-ar), sans-serif !important;
+}
+
+/* Personalisation: the speaking dot, what memory did, what it learned (components/personal) */
+.ff-dot-avatar {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+}
+.ff-applied {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 8px 2px 0;
+	font-size: 0.74rem;
+	color: var(--ff-fg-muted);
+}
+.ff-applied > span {
+	color: var(--ff-ok-text);
+	font-weight: 700;
+}
+.ff-applied a {
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+.ff-memo {
+	position: relative;
+	margin: 0 auto 6px;
+	width: min(760px, calc(100% - 32px));
+	padding: 8px 36px 8px 12px;
+	border-radius: 14px;
+	background: var(--ff-accent-soft);
+	color: var(--ff-fg);
+	font-size: 0.8rem;
+	display: grid;
+	gap: 4px;
+	animation: ff-tip-in 0.2s ease-out;
+}
+.ff-memo p {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+.ff-memo b {
+	font-weight: 600;
+}
+.ff-memo button,
+.ff-memo a {
+	font: inherit;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+	background: none;
+	border: 0;
+	padding: 2px 4px;
+	cursor: pointer;
+}
+.ff-memo .ff-memo-yes {
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+	border-radius: 999px;
+	padding: 2px 12px;
+}
+.ff-memo-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ff-lime);
+	box-shadow: 0 0 0 2px var(--ff-accent);
+	flex: none;
+}
+.ff-memo-ask {
+	background: var(--ff-surface);
+}
+.ff-memo .ff-memo-close {
+	position: absolute;
+	inset-inline-end: 6px;
+	top: 4px;
+	font-size: 1.1rem;
+	color: var(--ff-fg-muted);
+}
+
+.ff-home-dot {
+	display: inline-flex;
+	border-radius: 50%;
+	transition: transform 0.2s ease;
+}
+.ff-home-dot:hover {
+	transform: translateY(-2px) scale(1.04);
+}
+.ff-home-dot:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.ff-home-dot {
+		transition: none;
+	}
+}
+
+/* ChatGPT-style actions under an answer (components/chatPage/AnswerActions.tsx) */
+.ff-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 4px;
+	margin-top: 8px;
+	margin-inline-start: -6px;
+	color: var(--ff-fg-muted);
+}
+.ff-act {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 9px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+.ff-act:hover,
+.ff-act[aria-expanded='true'] {
+	background: var(--ff-hover-bg);
+	color: var(--ff-fg);
+}
+.ff-act:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+.ff-rate-slot > div {
+	margin-top: 0;
+}
+.ff-rate-slot:has([aria-expanded='true']) {
+	flex-basis: 100%;
+	order: 10;
+}
+.ff-more {
+	position: relative;
+}
+.ff-menu {
+	position: absolute;
+	top: 36px;
+	inset-inline-start: 0;
+	z-index: 30;
+	min-width: 190px;
+	padding: 6px;
+	border-radius: 14px;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-border);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+	display: grid;
+	gap: 2px;
+}
+.ff-menu > button,
+.ff-menu > div > button {
+	all: unset;
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	padding: 8px 10px;
+	border-radius: 9px;
+	font-size: 0.86rem;
+	color: var(--ff-fg);
+	cursor: pointer;
+}
+.ff-menu > button:hover,
+.ff-menu > div > button:hover {
+	background: var(--ff-hover-bg);
+}
+.ff-sql-open {
+	margin-top: 6px;
+}
+
+/* dictation in the chat box (components/voice/Dictation.tsx) */
+.ff-dictate {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	flex: none;
+	border-radius: 999px;
+	border: 0;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+}
+.ff-dictate:hover {
+	background: var(--ff-hover-bg);
+	color: var(--ff-fg);
+}
+.ff-dictate-on {
+	color: #fff;
+	background: #c4113a;
+	animation: ff-tip-in 0.6s ease-in-out infinite alternate;
+}
+.ff-dictate:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+
+/* The sidebar in four areas: Ask, Analyse, Work, Settings (common/NavRail.tsx) */
+.ff-nav {
+	--nav-w: 232px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: var(--nav-w);
+	height: 100%;
+	flex: none;
+	border-inline-end: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	transition: width 0.18s ease;
+}
+.ff-nav-collapsed {
+	--nav-w: 56px;
+}
+.ff-nav-top {
+	display: flex;
+	justify-content: flex-end;
+	padding: 8px 8px 0;
+}
+.ff-nav-collapsed .ff-nav-top {
+	justify-content: center;
+}
+.ff-nav-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border: 0;
+	border-radius: 9px;
+	background: transparent;
+	color: var(--ff-fg-muted);
+	cursor: pointer;
+}
+.ff-nav-toggle:hover {
+	background: var(--ff-hover-bg);
+	color: var(--ff-fg);
+}
+.ff-nav-scroll {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 6px 8px 12px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.ff-nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.ff-nav-bottom {
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1px solid var(--ff-border);
+}
+.ff-nav-head {
+	margin: 0 0 4px;
+	padding: 0 10px;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ff-fg-muted);
+	white-space: nowrap;
+}
+html[dir='rtl'] .ff-nav-head {
+	letter-spacing: 0;
+	text-transform: none;
+}
+.ff-nav-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: 34px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 9px;
+	background: transparent;
+	color: var(--ff-fg-2);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.ff-nav-item:hover {
+	background: var(--ff-hover-bg);
+	color: var(--ff-fg);
+}
+.ff-nav-item:focus-visible,
+.ff-nav-toggle:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+.ff-nav-on,
+.ff-nav-on:hover {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+.ff-nav-label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.ff-nav-chevron {
+	margin-inline-start: auto;
+	color: var(--ff-fg-muted);
+	transition: transform 0.15s ease;
+}
+.ff-nav-chevron-open {
+	transform: rotate(90deg);
+}
+html[dir='rtl'] .ff-nav-chevron:not(.ff-nav-chevron-open) {
+	transform: rotate(180deg);
+}
+.ff-nav-children {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 2px 0 4px;
+	padding-inline-start: 18px;
+	border-inline-start: 1px solid var(--ff-border);
+	margin-inline-start: 18px;
+}
+.ff-nav-nested {
+	height: 30px;
+	font-size: 0.84rem;
+}
+/* collapsed: icons only, the areas kept apart by a line */
+.ff-nav-collapsed .ff-nav-scroll {
+	padding-inline: 8px;
+	align-items: center;
+}
+.ff-nav-collapsed .ff-nav-group {
+	align-items: center;
+}
+.ff-nav-collapsed .ff-nav-group + .ff-nav-group:not(.ff-nav-bottom) {
+	padding-top: 10px;
+	border-top: 1px solid var(--ff-border);
+}
+.ff-nav-collapsed .ff-nav-head,
+.ff-nav-collapsed .ff-nav-label,
+.ff-nav-collapsed .ff-nav-chevron {
+	display: none;
+}
+.ff-nav-collapsed .ff-nav-item {
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	justify-content: center;
+}
+.ff-nav-phone {
+	display: none !important;
+}
+/* phones: always icons */
+@media (max-width: 767px) {
+	.ff-nav-phone {
+		display: flex !important;
+	}
+	.ff-nav-desk {
+		display: none !important;
+	}
+	.ff-nav {
+		--nav-w: 52px;
+	}
+	.ff-nav-top {
+		display: none;
+	}
+	.ff-nav-scroll {
+		padding-inline: 6px;
+		align-items: center;
+		gap: 10px;
+	}
+	.ff-nav-group {
+		align-items: center;
+	}
+	.ff-nav-head,
+	.ff-nav-label,
+	.ff-nav-chevron,
+	.ff-nav-children {
+		display: none;
+	}
+	.ff-nav-item {
+		width: 38px;
+		height: 38px;
+		padding: 0;
+		justify-content: center;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ff-nav,
+	.ff-nav-chevron {
+		transition: none;
+	}
+}
+
+/* Chat: the working line and the chart placeholder */
+.ff-working {
+	padding: 10px 14px;
+	border-radius: 18px;
+	background: var(--ff-surface-2);
+}
+.ff-working-line {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	min-width: 0;
+	text-align: start;
+	font-size: 14px;
+	color: var(--ff-fg);
+}
+.ff-working-label {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	/* the text colour with a faint band passing over it, in either theme */
+	background: linear-gradient(
+		90deg,
+		var(--ff-fg) 0%,
+		var(--ff-fg) 40%,
+		var(--ff-fg-faint) 50%,
+		var(--ff-fg) 60%,
+		var(--ff-fg) 100%
+	);
+	background-size: 250% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: ff-shimmer 2.2s linear infinite;
+}
+.ff-working-meta {
+	flex-shrink: 0;
+	font-size: 12px;
+	color: var(--ff-fg-muted);
+	font-variant-numeric: tabular-nums;
+}
+.ff-working-pulse {
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: var(--ff-accent);
+	flex-shrink: 0;
+	animation: ff-pulse 1.4s ease-in-out infinite;
+}
+.ff-working-steps {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--ff-border);
+}
+.ff-chart-skel {
+	display: flex;
+	align-items: flex-end;
+	gap: 10px;
+	height: 160px;
+	padding: 16px;
+	border-radius: 14px;
+	background: var(--ff-surface-2);
+}
+.ff-chart-skel span {
+	flex: 1;
+	border-radius: 6px 6px 2px 2px;
+	background: var(--ff-surface-3);
+	animation: ff-pulse 1.4s ease-in-out infinite;
+}
+@keyframes ff-shimmer {
+	from {
+		background-position: 100% 0;
+	}
+	to {
+		background-position: -150% 0;
+	}
+}
+@keyframes ff-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ff-working-label,
+	.ff-working-pulse,
+	.ff-chart-skel span {
+		animation: none;
+	}
+	.ff-working-label {
+		color: var(--ff-fg);
+		background: none;
+	}
+}
+
+/* Chat home: pick another agent */
+.ff-picker {
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+}
+.ff-picker > .ff-home-dot {
+	cursor: pointer;
+	border-radius: 24px;
+}
+.ff-picker > .ff-home-dot:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 4px;
+}
+.ff-picker-pop {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 30;
+	width: min(360px, calc(100vw - 32px));
+	padding: 14px;
+	border-radius: 18px;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-border);
+	box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+	text-align: start;
+}
+.ff-picker-title {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ff-fg);
+}
+.ff-picker-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 6px;
+}
+.ff-picker-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 6px 2px;
+	border-radius: 12px;
+	font-size: 11.5px;
+	color: var(--ff-fg-2);
+	border: 1px solid transparent;
+}
+.ff-picker-item:hover {
+	background: var(--ff-hover-bg);
+}
+.ff-picker-item:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+.ff-picker-on {
+	background: var(--ff-accent-soft);
+	border-color: var(--ff-accent-border);
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+.ff-picker-item:disabled {
+	opacity: 0.6;
+}
+.ff-picker-error {
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: var(--ff-bad-text);
+}
+.ff-picker-more {
+	display: block;
+	margin-top: 10px;
+	font-size: 12.5px;
+	color: var(--ff-accent-text);
+	font-weight: 500;
+}
+
+/* Chat: a one-row result as key figures */
+.ff-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+	gap: 8px;
+	margin-top: 6px;
+}
+.ff-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 14px;
+	border-radius: 16px;
+	background: var(--ff-surface-2);
+	min-width: 0;
+}
+.ff-stat span {
+	font-size: 12px;
+	color: var(--ff-fg-muted);
+	overflow-wrap: anywhere;
+}
+.ff-stat b {
+	font-size: 20px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+	color: var(--ff-fg);
+}
+
+/* Chat box: model and reasoning picker (side menus open to the right, level with their row) */
+.ff-model {
+	position: relative;
+	align-self: center;
+	flex-shrink: 0;
+}
+.ff-model-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 12px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ff-fg-2);
+	background: transparent;
+	white-space: nowrap;
+}
+.ff-model-pill:hover,
+.ff-model-pill[aria-expanded='true'] {
+	background: var(--ff-hover-bg);
+	color: var(--ff-fg);
+}
+.ff-model-pill:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+.ff-model-pop {
+	position: absolute;
+	bottom: calc(100% + 10px);
+	z-index: 40;
+	text-align: start;
+}
+.ff-model-list,
+.ff-model-side {
+	padding: 8px;
+	border-radius: 18px;
+	background: var(--ff-surface);
+	border: 1px solid var(--ff-border);
+	box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+}
+.ff-model-list {
+	max-height: min(70vh, 560px);
+	overflow-y: auto;
+}
+.ff-model-side {
+	position: absolute;
+	max-height: min(70vh, 520px);
+	overflow-y: auto;
+}
+.ff-model-group {
+	padding: 4px 0;
+}
+.ff-model-group + .ff-model-group {
+	border-top: 1px solid var(--ff-border);
+	margin-top: 4px;
+	padding-top: 8px;
+}
+.ff-model-group > p {
+	margin: 2px 10px 4px;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--ff-fg-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.ff-model-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding: 8px 10px;
+	border-radius: 10px;
+	font-size: 14px;
+	color: var(--ff-fg);
+	text-align: start;
+}
+.ff-model-item:hover,
+.ff-model-hover {
+	background: var(--ff-hover-bg);
+}
+.ff-model-on {
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+.ff-model-right {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ff-fg-muted);
+}
+.ff-model-right em {
+	font-style: normal;
+	font-size: 12px;
+	font-weight: 500;
+}
+.ff-model-sub-note {
+	margin: 4px 10px 8px;
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: var(--ff-fg-muted);
+}
+.ff-model-level {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding: 9px 10px;
+	border-radius: 10px;
+	font-size: 14px;
+	color: var(--ff-fg);
+	text-align: start;
+}
+.ff-model-level > span {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.ff-model-level:hover {
+	background: var(--ff-hover-bg);
+}
+.ff-model-level-on {
+	color: var(--ff-accent-text);
+	font-weight: 600;
+}
+.ff-model-tag {
+	font-style: normal;
+	font-size: 11px;
+	font-weight: 500;
+	padding: 1px 8px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border-strong);
+	color: var(--ff-fg-muted);
+}
+.ff-model-warn {
+	font-style: normal;
+	font-size: 11px;
+	font-weight: 500;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--ff-warn-soft);
+	color: var(--ff-warn-text);
+}
+.ff-model-item:focus-visible,
+.ff-model-level:focus-visible,
+.ff-model-reset:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+.ff-model-note {
+	margin: 2px 10px 6px;
+	font-size: 12px;
+	color: var(--ff-fg-muted);
+}
+.ff-model-reset {
+	display: block;
+	width: 100%;
+	margin-top: 6px;
+	padding: 8px 10px;
+	border-top: 1px solid var(--ff-border);
+	font-size: 12.5px;
+	color: var(--ff-accent-text);
+	text-align: start;
+}
+@media (max-width: 640px) {
+	.ff-model-pill {
+		max-width: 130px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+/* Chat: follow-up questions in one compact row */
+.ff-suggest-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	padding-bottom: 2px;
+}
+.ff-suggest-row::-webkit-scrollbar {
+	display: none;
+}
+.ff-suggest-mark {
+	flex-shrink: 0;
+	font-size: 14px;
+	color: var(--ff-fg-muted);
+	padding: 0 2px;
+}
+.ff-chip.ff-chip-sm {
+	flex-shrink: 0;
+	max-width: 340px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 12.5px;
+	padding: 5px 12px;
+	line-height: 1.3;
+}
+.ff-chip-sm-skel {
+	flex-shrink: 0;
+	height: 28px;
+	border-radius: 999px;
+}
+
+/* sidebar: a count beside an item (tasks waiting for your review); a dot when the sidebar is collapsed */
+.ff-nav-badge {
+	margin-inline-start: auto;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+	font-size: 11.5px;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-variant-numeric: tabular-nums;
+}
+.ff-nav-collapsed .ff-nav-item {
+	position: relative;
+}
+.ff-nav-collapsed .ff-nav-badge {
+	position: absolute;
+	top: 3px;
+	right: 6px;
+	min-width: 9px;
+	width: 9px;
+	height: 9px;
+	padding: 0;
+	font-size: 0;
+	border: 2px solid var(--ff-surface);
+}
+@media (max-width: 767px) {
+	.ff-nav-item {
+		position: relative;
+	}
+	.ff-nav-badge {
+		position: absolute;
+		top: 3px;
+		right: 6px;
+		min-width: 9px;
+		width: 9px;
+		height: 9px;
+		padding: 0;
+		font-size: 0;
+		border: 2px solid var(--ff-surface);
+	}
+}
+
+/* Sidebar as a floating card (pill when collapsed), in the house colours: white card, soft line and shadow,
+   the current item a filled rounded block in violet tint */
+.ff-nav {
+	--nav-w: 244px;
+	margin: 12px 0 12px 12px;
+	height: calc(100% - 24px);
+	border: 1px solid var(--ff-border);
+	border-radius: 24px;
+	background: var(--ff-surface);
+	box-shadow:
+		0 10px 30px rgba(0, 0, 0, 0.3),
+		0 1px 2px rgba(0, 0, 0, 0.3);
+	overflow: hidden;
+}
+html[dir='rtl'] .ff-nav {
+	margin: 12px 12px 12px 0;
+}
+.ff-nav-collapsed {
+	--nav-w: 68px;
+	border-radius: 34px;
+}
+.ff-nav-top {
+	padding: 12px 12px 0;
+}
+.ff-nav-scroll {
+	padding: 8px 12px 14px;
+	gap: 16px;
+}
+.ff-nav-head {
+	padding: 0 12px;
+}
+.ff-nav-item {
+	height: 42px;
+	padding: 0 12px;
+	gap: 12px;
+	border-radius: 14px;
+	font-size: 0.9rem;
+	color: var(--ff-fg-muted);
+}
+.ff-nav-item:hover {
+	background: var(--ff-hover-bg);
+	color: var(--ff-fg);
+}
+.ff-nav-on,
+.ff-nav-on:hover {
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+}
+.ff-nav-toggle {
+	border-radius: 12px;
+}
+.ff-nav-bottom {
+	border-top-color: var(--ff-border);
+	margin-inline: 4px;
+	padding-top: 12px;
+}
+.ff-nav-collapsed .ff-nav-scroll {
+	padding-inline: 10px;
+}
+.ff-nav-collapsed .ff-nav-item {
+	width: 46px;
+	height: 46px;
+	border-radius: 16px;
+}
+.ff-nav-collapsed .ff-nav-group + .ff-nav-group:not(.ff-nav-bottom) {
+	border-top-color: var(--ff-border);
+	width: 36px;
+	align-self: center;
+}
+.ff-nav-collapsed .ff-nav-group + .ff-nav-group:not(.ff-nav-bottom) > * {
+	margin-inline: -5px;
+}
+.ff-nav-collapsed .ff-nav-badge {
+	border-color: var(--ff-surface);
+}
+@media (max-width: 767px) {
+	.ff-nav {
+		--nav-w: 60px;
+		margin: 8px 0 8px 8px;
+		height: calc(100% - 16px);
+		border-radius: 30px;
+	}
+	html[dir='rtl'] .ff-nav {
+		margin: 8px 8px 8px 0;
+	}
+	.ff-nav-scroll {
+		padding: 10px 7px;
+	}
+	.ff-nav-item {
+		width: 44px;
+		height: 44px;
+		border-radius: 15px;
+	}
+	.ff-nav-badge {
+		border-color: var(--ff-surface);
+	}
+}
+
+/* login: quick sign-in for local demos */
+.ff-quick-login {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--ff-accent-soft);
+	border: 1px solid var(--ff-accent-border);
+}
+.ff-quick-login label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--ff-accent-text);
+}
+.ff-quick-login select {
+	width: 100%;
+	height: 38px;
+	padding: 0 10px;
+	border-radius: 10px;
+	border: 1px solid var(--ff-accent-border);
+	background: var(--ff-input);
+	font: inherit;
+	font-size: 13px;
+	color: var(--ff-fg);
+}
+.ff-quick-login select:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+
+/* chat box in two rows; side menus of the model picker bridge the gap to the list */
+.ff-chat-inputbox {
+	flex-direction: column;
+	align-items: stretch;
+	padding: 8px 8px 8px 12px;
+	border-radius: 24px;
+	gap: 2px;
+}
+.ff-compose-tools {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.ff-compose-tools > button:not(.ff-dictate),
+.ff-compose-tools .ff-voice-btn {
+	border-radius: 999px !important;
+	background: var(--ff-solid) !important;
+	border-color: var(--ff-solid) !important;
+	color: var(--ff-on-solid) !important;
+	width: 38px;
+	height: 38px;
+	flex: none;
+}
+.ff-compose-tools > button:not(.ff-dictate):disabled {
+	background: var(--ff-surface-3) !important;
+	border-color: var(--ff-border) !important;
+	color: var(--ff-fg-faint) !important;
+}
+.ff-model-pop {
+	left: 0;
+}
+.ff-model-side::before {
+	content: '';
+	position: absolute;
+	top: -10px;
+	bottom: -10px;
+	left: -14px;
+	width: 14px;
+}
+
+/* Collapsed sidebar: a pill only as tall as its icons (no empty stretch), held in a fixed slot; on hover it
+   opens over the page with its labels and closes again when the pointer leaves */
+@media (min-width: 768px) {
+	.ff-nav-slot {
+		position: relative;
+		flex: none;
+		width: calc(68px + 12px);
+		height: 100%;
+		z-index: 40;
+	}
+	.ff-nav-slot > .ff-nav {
+		position: absolute;
+		top: 0;
+		inset-inline-start: 0;
+		height: auto;
+		max-height: calc(100% - 24px);
+	}
+	.ff-nav-float .ff-nav-bottom {
+		margin-top: 0;
+	}
+	.ff-nav-float .ff-nav-scroll {
+		flex: none;
+	}
+	.ff-nav-peek {
+		--nav-w: 244px;
+		border-radius: 24px;
+		box-shadow:
+			0 18px 48px rgba(0, 0, 0, 0.4),
+			0 2px 6px rgba(0, 0, 0, 0.3);
+	}
+}
+
+/* Chat: follow-up questions wrap onto at most two rows and show their whole text */
+.ff-suggest-row {
+	flex-wrap: wrap;
+	overflow: visible;
+	align-items: flex-start;
+	row-gap: 6px;
+}
+.ff-suggest-mark {
+	padding-top: 5px;
+}
+.ff-chip.ff-chip-sm {
+	flex-shrink: 1;
+	max-width: calc(100% - 24px);
+	white-space: normal;
+	text-overflow: clip;
+	text-align: start;
+}
+
+/* Chat header: show the history again (same quiet pill as the Canvas button) */
+.ff-history-btn {
+	display: none;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--ff-border);
+	background: var(--ff-surface);
+	color: var(--ff-fg);
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.ff-history-btn:hover {
+	border-color: var(--ff-accent);
+	color: var(--ff-accent-text);
+}
+.ff-history-btn:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 2px;
+}
+@media (min-width: 1024px) {
+	.ff-history-btn {
+		display: inline-flex;
+	}
+}
+
+/* The sidebar pill sits centred on the left */
+@media (min-width: 768px) {
+	.ff-nav-slot > .ff-nav {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+	.ff-nav-float .ff-nav-scroll {
+		padding-top: 12px;
+	}
+}
+@media (max-width: 767px) {
+	.ff-nav-slot {
+		display: contents;
+	}
+}
+@media (min-width: 768px) {
+	.ff-nav-slot > .ff-nav {
+		margin-block: 0;
+	}
+}
+/* two columns, so three questions always take two rows; a long question wraps inside its chip */
+.ff-suggest-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+	position: relative;
+}
+.ff-suggest-mark {
+	position: absolute;
+	inset-inline-end: 100%;
+	top: 0;
+	margin-inline-end: 4px;
+}
+.ff-chip.ff-chip-sm {
+	justify-self: start;
+	width: max-content;
+	max-width: 100%;
+}
+
+/* Organisation chrome: a demo tenant's short label in the top bar and its data banner */
+.ff-tenant-label {
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: #0b0b0f;
+	color: var(--ff-lime);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+.ff-data-banner {
+	flex: none;
+	padding: 4px 16px;
+	background: var(--ff-accent-soft);
+	border-bottom: 1px solid var(--ff-accent-border);
+	color: var(--ff-accent-text);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+/* a quiet label on chat answers that use an AI forecast */
+.ff-ai-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin-top: 8px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--ff-accent-soft);
+	color: var(--ff-accent-text);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+.ff-ai-tag i {
+	font-style: normal;
+	font-size: 10px;
+}
+
+/* ── Colour palettes per organisation (Admin → Brand): <html data-palette>. "linear" is the default above. ── */
+/* Frontier classic: the original violet and lime of the first Frontier Finance screens. */
+:root[data-palette='classic'] {
+	--ff-accent: #5a00db;
+	--ff-accent-deep: #4300a6;
+	--ff-accent-hi: #6d14f2;
+	--ff-accent-pale: #d9cbfb;
+	--ff-lime: #b6f23a;
+	--ff-accent-text: #a98bff;
+	--color-brand: #5a00db;
+}
+:root[data-palette='classic'][data-theme='light'] {
+	/* the whole original look, not only its accent: a white page, soft grey rounded tiles, ink-black text and
+	   series, violet lead, lime accent, the original green and red */
+	--ff-bg: #ffffff;
+	--ff-bg-2: #fafafa;
+	--ff-surface: #ffffff;
+	--ff-surface-2: #f4f4f5;
+	--ff-surface-3: #ececef;
+	--ff-input: #ffffff;
+	--ff-track: #e3e3e8;
+	--ff-hover-bg: rgba(11, 11, 15, 0.04);
+	--ff-hover-strong: rgba(11, 11, 15, 0.07);
+	--ff-border-subtle: #ececef;
+	--ff-border: #e3e3e8;
+	--ff-border-strong: #d4d4da;
+	--ff-fg: #0b0b0f;
+	--ff-fg-2: #2b2b33;
+	--ff-fg-muted: #6c6c76;
+	--ff-fg-faint: #9a9aa3;
+	--ff-solid: #0b0b0f;
+	--ff-on-solid: #ffffff;
+	--ff-tooltip-bg: #ffffff;
+	--ff-shadow: 0 10px 30px rgba(11, 11, 15, 0.08);
+	--ff-accent-text: #4300a6;
+	--ff-accent-soft: #f6f2ff;
+	--ff-accent-soft-2: #ebe2ff;
+	--ff-accent-border: #d9cbfb;
+	--ff-ink-series: #0b0b0f;
+	--ff-ok-text: #2f8a00;
+	--ff-ok-fill: #2f8a00;
+	--ff-ok-soft: #eaf7dc;
+	--ff-ok-border: #c8e9a8;
+	--ff-bad-text: #c4113a;
+	--ff-bad-fill: #c4113a;
+	--ff-bad-soft: #fde8ec;
+	--ff-bad-border: #f6c2cd;
+	--ff-chart-axis: #d4d4da;
+	--ff-chart-grid: #ececef;
+	--ff-chart-label: #6c6c76;
+	--ff-glass: rgba(255, 255, 255, 0.86);
+}
+
+/* the time an answer took, at the end of its action row */
+.ff-act-time {
+	margin-inline-start: 6px;
+	font-size: 12px;
+	color: var(--ff-fg-faint);
+	font-variant-numeric: tabular-nums;
+}
+/* an organisation's own palette (Admin → Brand): the colour variables come inline on <html>; the accent used as
+   text takes its dark- or light-theme shade */
+:root[data-palette='custom'] {
+	--ff-accent-text: var(--brand-text-dark, #8b95f5);
+}
+:root[data-palette='custom'][data-theme='light'] {
+	--ff-accent-text: var(--brand-text-light, #4f5ac0);
+}
+
+/* Chat composer: the Tools menu and the chosen tools as chips (ADR-20) */
+.ff-tools-list {
+	width: 320px;
+	max-width: calc(100vw - 32px);
+}
+.ff-tools-item {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+}
+.ff-tools-item .ff-model-sub-note {
+	margin: 0;
+	font-weight: 400;
+}
+.ff-tools-item:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.ff-tools-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.ff-tools-box {
+	display: inline-grid;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	border-radius: 4px;
+	border: 1.5px solid var(--ff-border-strong, var(--ff-fg-muted));
+	font-size: 11px;
+	line-height: 1;
+	color: var(--ff-accent-text);
+}
+.ff-model-on .ff-tools-box {
+	border-color: var(--ff-accent);
+	background: var(--ff-accent-bg, transparent);
+}
+.ff-tool-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 0 6px 6px;
+}
+.ff-tool-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 26px;
+	padding: 0 4px 0 10px;
+	border-radius: 999px;
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--ff-accent-text);
+	background: var(--ff-accent-bg, var(--ff-hover-bg));
+	border: 1px solid var(--ff-border);
+}
+.ff-tool-chip button {
+	display: inline-grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 999px;
+	color: inherit;
+	font-size: 14px;
+	line-height: 1;
+}
+.ff-tool-chip button:hover,
+.ff-tool-auto:hover {
+	background: var(--ff-hover-bg);
+}
+.ff-tool-chip button:focus-visible,
+.ff-tool-auto:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 1px;
+}
+.ff-tool-auto {
+	height: 26px;
+	padding: 0 10px;
+	border-radius: 999px;
+	font-size: 12.5px;
+	color: var(--ff-fg-2);
+}
+@media (max-width: 640px) {
+	.ff-compose-tools {
+		flex-wrap: wrap;
+		row-gap: 4px;
+	}
+	.ff-model-pill {
+		padding: 0 9px;
+		font-size: 12.5px;
+	}
+	/* the pill sits at the left of the composer on a phone: the menu opens from its left edge (right-aligned, a
+	   320px menu fell off the screen to the left), and is never wider than the screen minus the gutters */
+	.ff-tools-pop {
+		left: 0;
+		right: auto;
+	}
+}
+
+/* Home's top bar (AppTopBar on /home): the page's own grey ground, no line, the avatar in a round glass button */
+.ff-topbar-glass {
+	background: #e9e9ec;
+	border-bottom: 0;
+}
+[data-theme='dark'] .ff-topbar-glass {
+	background: #111215;
+}
+.ff-topbar-glass .ff-glass-round {
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.78);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 10px 22px -12px rgba(20, 20, 30, 0.25);
+}
+[data-theme='dark'] .ff-topbar-glass .ff-glass-round {
+	background: rgba(58, 60, 67, 0.6);
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Home: one ground for the whole screen (top bar, navbar strip and page share it, no seams) and the navbar as the
+   same frosted glass as Home's cards */
+body:has(.ff-topbar-glass) {
+	background:
+		radial-gradient(1200px 700px at 18% -8%, #f1f1f3, transparent 70%),
+		radial-gradient(900px 600px at 100% 0%, #ebebee, transparent 70%), #e3e3e6;
+	background-attachment: fixed;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) {
+	background: radial-gradient(1200px 700px at 18% -8%, #18191d, transparent 70%), #0d0e10;
+	background-attachment: fixed;
+}
+/* a page taller than the screen scrolls the document past the body's box: the canvas keeps the same ground (no white
+   band under the page) */
+html:has(.ff-topbar-glass) {
+	background: #e3e3e6;
+}
+html[data-theme='dark']:has(.ff-topbar-glass) {
+	background: #0d0e10;
+}
+body:has(.ff-topbar-glass) .ff-topbar-glass,
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-topbar-glass {
+	background: transparent;
+}
+body:has(.ff-topbar-glass) .ff-nav {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid rgba(255, 255, 255, 0.85);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.85),
+		0 1px 2px rgba(20, 20, 30, 0.04),
+		0 22px 44px -22px rgba(20, 20, 30, 0.22);
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-nav {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.62), rgba(30, 32, 36, 0.5));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.09),
+		0 24px 48px -24px rgba(0, 0, 0, 0.6);
+}
+/* The navbar opened over the page reads like the profile menu: frosted, near-solid glass, so the page beneath
+   never shows through the labels (owner, 12 Nov 2026: "too transparent, the profile is better") */
+body:has(.ff-topbar-glass) .ff-nav-peek,
+body:has(.ff-topbar-glass) .ff-nav:not(.ff-nav-collapsed) {
+	background: linear-gradient(180deg, #ffffff, #f6f6f8);
+	backdrop-filter: blur(26px) saturate(1.6);
+	-webkit-backdrop-filter: blur(26px) saturate(1.6);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 2px 6px rgba(20, 20, 30, 0.05),
+		0 30px 60px -24px rgba(20, 20, 30, 0.35);
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-nav-peek,
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-nav:not(.ff-nav-collapsed) {
+	background: linear-gradient(180deg, #282a30, #1a1c20);
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 30px 60px -24px rgba(0, 0, 0, 0.7);
+}
+@supports (corner-shape: squircle) {
+	body:has(.ff-topbar-glass) .ff-nav-collapsed {
+		corner-shape: squircle;
+		border-radius: 46px;
+	}
+}
+
+/* Home and the dashboards have one accent, the owner yellow (#F2DC3B), for everything on the page and its pop-ups — logo,
+   avatar, active nav item, progress, chips, the lead series; no other accent colour */
+body:has(.ff-accent-pink) {
+	/* colour logic (CLAUDE.md): ink carries the data; the one accent is the owner's yellow (#F2DC3B) and marks one
+	   thing (the current item, ✦, the lead column, the donut highlight, the second line series); calm distinct hues
+	   follow; good and bad stay green and red; text on the accent is ink */
+	--ff-series-1: #1c1c1f;
+	--ff-series-2: #e2c524;
+	--ff-series-3: #7d8da3;
+	--ff-series-4: #8fb08a;
+	--ff-series-5: #d6ab7c;
+	--ff-series-6: #b7b9c0;
+	--ff-series-7: #5f8fa8;
+	--ff-series-8: #c99a3c;
+	--ff-stage-1: #d4d7de;
+	--ff-stage-2: #f2dc3b;
+	--ff-stage-3: #1c1c1f;
+	--ff-bar: #3b3c43;
+	--ff-col: #d4d7de;
+	--ff-col-lead: #f2dc3b;
+	--ff-accent: #f2dc3b;
+	--ff-accent-deep: #d9c225;
+	--ff-accent-hi: #f7e66a;
+	--ff-accent-text: #1c1c1f;
+	--ff-accent-pale: #f8efb0;
+	--ff-accent-soft: rgba(242, 220, 59, 0.22);
+	--ff-accent-border: rgba(200, 175, 20, 0.45);
+	--ff-on-accent: #1c1c1f;
+	--ff-lime: #f2dc3b;
+}
+[data-theme='dark'] body:has(.ff-accent-pink) {
+	--ff-series-1: #f1f2f4;
+	--ff-series-2: #f2dc3b;
+	--ff-series-3: #9aaac0;
+	--ff-series-4: #a7c7a1;
+	--ff-series-5: #e2bb8f;
+	--ff-series-6: #6e717a;
+	--ff-series-7: #7fb0c9;
+	--ff-series-8: #dcb35c;
+	--ff-stage-1: #4a4d55;
+	--ff-stage-2: #f2dc3b;
+	--ff-stage-3: #f1f2f4;
+	--ff-bar: #c9ccd3;
+	--ff-col: #4a4d55;
+	--ff-col-lead: #f2dc3b;
+	--ff-accent: #f2dc3b;
+	--ff-accent-deep: #d9c225;
+	--ff-accent-hi: #f7e66a;
+	--ff-accent-text: #f2dc3b;
+	--ff-accent-pale: #5a5320;
+	--ff-accent-soft: rgba(242, 220, 59, 0.16);
+	--ff-accent-border: rgba(242, 220, 59, 0.4);
+	--ff-on-accent: #1c1c1f;
+	--ff-lime: #f2dc3b;
+}
+
+/* the profile menu: a frosted glass panel under the avatar */
+.ff-umenu {
+	position: relative;
+}
+.ff-umenu-trigger {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 0;
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.ff-umenu-trigger:focus-visible {
+	outline: 2px solid var(--ff-accent);
+	outline-offset: 3px;
+}
+.ff-umenu-panel {
+	position: absolute;
+	top: calc(100% + 10px);
+	right: 0;
+	z-index: 120;
+	width: 268px;
+	padding: 8px;
+	border-radius: 26px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(246, 246, 248, 0.95));
+	backdrop-filter: blur(26px) saturate(1.6);
+	-webkit-backdrop-filter: blur(26px) saturate(1.6);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 2px 6px rgba(20, 20, 30, 0.05),
+		0 30px 60px -24px rgba(20, 20, 30, 0.35);
+	color: #1c1c1f;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	animation: ff-umenu-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[dir='rtl'] .ff-umenu-panel {
+	right: auto;
+	left: 0;
+}
+@keyframes ff-umenu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px) scale(0.98);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ff-umenu-panel {
+		animation: none;
+	}
+}
+.ff-umenu-who {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 10px 12px;
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.85);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow: 0 10px 22px -14px rgba(20, 20, 30, 0.25);
+}
+.ff-umenu-avatar {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: var(--ff-accent);
+	color: var(--ff-on-accent, #fff);
+	font-weight: 600;
+}
+.ff-umenu-id {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.ff-umenu-id b {
+	font-size: 0.86rem;
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ff-umenu-id span {
+	font-size: 0.72rem;
+	color: #9b9ca2;
+}
+.ff-umenu-group {
+	display: flex;
+	flex-direction: column;
+}
+.ff-umenu-head {
+	margin: 6px 10px 2px;
+	font-size: 0.68rem;
+	color: #9b9ca2;
+}
+.ff-umenu-item {
+	text-align: start;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 12px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+.ff-umenu-item:hover,
+.ff-umenu-item:focus-visible {
+	background: rgba(127, 127, 140, 0.12);
+	outline: none;
+}
+.ff-umenu-out {
+	margin-top: 2px;
+	border-top: 1px solid rgba(127, 127, 140, 0.15);
+	border-radius: 0 0 16px 16px;
+	padding-top: 10px;
+}
+.ff-umenu-seg {
+	display: flex;
+	gap: 2px;
+	margin: 2px 6px 4px;
+	padding: 3px;
+	border-radius: 999px;
+	background: rgba(127, 127, 140, 0.12);
+}
+.ff-umenu-seg button {
+	flex: 1;
+	padding: 6px 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: #6b6c72;
+	font: inherit;
+	font-size: 0.8rem;
+	cursor: pointer;
+}
+.ff-umenu-seg .ff-umenu-segOn {
+	background: #fff;
+	color: #1c1c1f;
+	box-shadow: 0 2px 8px -3px rgba(20, 20, 30, 0.25);
+}
+[data-theme='dark'] .ff-umenu-panel {
+	background: linear-gradient(180deg, rgba(40, 42, 48, 0.98), rgba(26, 28, 32, 0.97));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 30px 60px -24px rgba(0, 0, 0, 0.7);
+	color: #f1f2f4;
+}
+[data-theme='dark'] .ff-umenu-who {
+	background: rgba(58, 60, 67, 0.6);
+	border-color: rgba(255, 255, 255, 0.09);
+}
+[data-theme='dark'] .ff-umenu-seg .ff-umenu-segOn {
+	background: rgba(90, 93, 102, 0.9);
+	color: #f1f2f4;
+}
+
+/* the main action on Home and the dashboards is ink, not the accent (the accent marks; it does not shout) */
+body:has(.ff-accent-pink)
+	:is([class*='work-module__'][class*='__primary'], [class*='work-module__'][class*='__solid']) {
+	background: #1c1c1f;
+	border-color: #1c1c1f;
+	color: #fff;
+}
+[data-theme='dark']
+	body:has(.ff-accent-pink)
+	:is([class*='work-module__'][class*='__primary'], [class*='work-module__'][class*='__solid']) {
+	background: #f1f2f4;
+	border-color: #f1f2f4;
+	color: #1c1c1f;
+}
+
+/* ======================================================================================================================
+   The glass look on every screen (owner, 12 Nov 2026: "apply the UI/UX to all the other screens including Admin").
+   AppTopBar marks every page with .ff-topbar-glass (Admin: its shell); the shared tokens below turn every screen's
+   surfaces into frosted white on the one grey ground. Rule "fit and scroll" (CLAUDE.md): every screen shows
+   everything in view; whatever is longer scrolls inside its own box; generous space to the edges, as on Home.
+   ==================================================================================================================== */
+body:has(.ff-topbar-glass) {
+	--ff-bg: transparent;
+	--ff-bg-2: rgba(255, 255, 255, 0.4);
+	--ff-surface: rgba(255, 255, 255, 0.82);
+	--ff-surface-2: rgba(255, 255, 255, 0.6);
+	--ff-surface-3: rgba(255, 255, 255, 0.45);
+	--ff-input: rgba(255, 255, 255, 0.92);
+	--ff-border: rgba(20, 20, 30, 0.07);
+	--ff-border-subtle: rgba(255, 255, 255, 0.85);
+	--ff-shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 22px 44px -22px rgba(20, 20, 30, 0.22);
+	--ff-solid: #1c1c1f;
+	--ff-on-solid: #ffffff;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) {
+	--ff-bg: transparent;
+	--ff-bg-2: rgba(40, 42, 48, 0.4);
+	--ff-surface: rgba(46, 48, 54, 0.78);
+	--ff-surface-2: rgba(40, 42, 48, 0.6);
+	--ff-surface-3: rgba(58, 60, 67, 0.5);
+	--ff-input: rgba(46, 48, 54, 0.92);
+	--ff-border: rgba(255, 255, 255, 0.07);
+	--ff-border-subtle: rgba(255, 255, 255, 0.09);
+	--ff-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+	--ff-solid: #f1f2f4;
+	--ff-on-solid: #1c1c1f;
+}
+/* the main surfaces of every screen: frosted, white edge, long soft shadow, large continuous corners */
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='work-module__'][class*='__card2'],
+		[class*='work-module__'][class*='__tile'],
+		[class*='work-module__'][class*='__section'],
+		[class*='work-module__'][class*='__column'],
+		[class*='admin-module__'][class*='__panel'],
+		[class*='admin-module__'][class*='__stat'],
+		[class*='admin-module__'][class*='__sheet'],
+		[class*='canvas-module__'][class*='__panel'],
+		[class*='plugins-module__'][class*='__panel'],
+		[class*='personal-module__'][class*='__settingGroup'],
+		[class*='candidates-module__'][class*='__card'],
+		[class*='openui-module__'][class*='__card']
+	):not([class*='Head']):not([class*='Title']):not([class*='Body']):not([class*='List']) {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid rgba(255, 255, 255, 0.88);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.88),
+		0 1px 2px rgba(20, 20, 30, 0.04),
+		0 22px 44px -22px rgba(20, 20, 30, 0.22);
+	border-radius: 26px;
+}
+[data-theme='dark']
+	body:has(.ff-topbar-glass)
+	:is(
+		[class*='work-module__'][class*='__card2'],
+		[class*='work-module__'][class*='__tile'],
+		[class*='work-module__'][class*='__section'],
+		[class*='work-module__'][class*='__column'],
+		[class*='admin-module__'][class*='__panel'],
+		[class*='admin-module__'][class*='__stat'],
+		[class*='admin-module__'][class*='__sheet'],
+		[class*='canvas-module__'][class*='__panel'],
+		[class*='plugins-module__'][class*='__panel'],
+		[class*='personal-module__'][class*='__settingGroup'],
+		[class*='candidates-module__'][class*='__card'],
+		[class*='openui-module__'][class*='__card']
+	):not([class*='Head']):not([class*='Title']):not([class*='Body']):not([class*='List']) {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.62), rgba(30, 32, 36, 0.5));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 24px 48px -24px rgba(0, 0, 0, 0.6);
+}
+/* the Cockpit's queue: one row that scrolls sideways, fading at the edge so it reads as more */
+body:has(.ff-topbar-glass) [class*='work-module__'][class*='__thumbs'] {
+	flex-wrap: nowrap;
+	scrollbar-width: thin;
+	-webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+	mask-image: linear-gradient(90deg, #000 92%, transparent);
+	border-top: 0;
+	padding-bottom: 12px;
+}
+body:has(.ff-topbar-glass)
+	:is([class*='work-module__'][class*='__thumb'], [class*='work-module__'][class*='__thumbOn']) {
+	flex: none;
+	border-radius: 999px;
+}
+
+/* chat's proactive cards: glass with ink text (the accent marks only the severity chip) */
+body:has(.ff-topbar-glass) .ff-home-card {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 22px 44px -22px rgba(20, 20, 30, 0.22);
+	color: #1c1c1f;
+	border-radius: 26px;
+}
+body:has(.ff-topbar-glass) .ff-home-card b {
+	color: #1c1c1f;
+	font-weight: 500;
+}
+body:has(.ff-topbar-glass) .ff-home-card span:not(.ff-sev),
+body:has(.ff-topbar-glass) .ff-home-card em {
+	color: #5c5d63;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-home-card {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.7), rgba(30, 32, 36, 0.55));
+	border-color: rgba(255, 255, 255, 0.09);
+	color: #f1f2f4;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-home-card b {
+	color: #f1f2f4;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-home-card span:not(.ff-sev),
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-home-card em {
+	color: #b5b8bf;
+}
+/* Admin: the one accent, and its frame transparent on the shared ground */
+.ff-topbar-glass[class*='admin-module__'] {
+	--a-accent: #1c1c1f;
+	--a-accent-bg: rgba(242, 220, 59, 0.35);
+	--a-bg: transparent;
+	--a-side: transparent;
+	--a-sheet: rgba(255, 255, 255, 0.5);
+	--a-card: rgba(255, 255, 255, 0.82);
+	--a-card-2: rgba(255, 255, 255, 0.6);
+	background: transparent;
+}
+[data-theme='dark'] .ff-topbar-glass[class*='admin-module__'] {
+	--a-accent: #f2dc3b;
+	--a-accent-bg: rgba(242, 220, 59, 0.16);
+	--a-sheet: rgba(30, 32, 36, 0.5);
+	--a-card: rgba(46, 48, 54, 0.78);
+	--a-card-2: rgba(40, 42, 48, 0.6);
+}
+/* fit and scroll: the Work board fills the screen; its columns scroll inside */
+body:has(.ff-topbar-glass) [class*='work-module__'][class*='__board'] {
+	height: calc(var(--ff-dvh) - 250px);
+	min-height: 360px;
+	align-items: stretch;
+}
+body:has(.ff-topbar-glass) [class*='work-module__'][class*='__board'] > [class*='__column'] {
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+/* the main action of every screen is ink, never the accent (CLAUDE.md colour logic) */
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='-module__'][class*='__primary'],
+		[class*='-module__'][class*='__newBtn'],
+		[class*='-module__'][class*='__save'],
+		[class*='ExportMenu-module__'][class*='__trigger']
+	):not([class*='Text']):not([class*='Row']):not([class*='Note']):not(:disabled) {
+	background: var(--ff-solid);
+	border-color: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+/* fit and scroll: the agent task list and board fill the screen and scroll inside */
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='tasks-module__'][class*='__list'],
+		[class*='tasks-module__'][class*='__board']
+	):not([class*='Item']):not([class*='Row']) {
+	max-height: calc(var(--ff-dvh) - 330px);
+	min-height: 280px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+/* the Frontier Finance logo: its black is the theme ink */
+.ff-logo {
+	display: inline-flex;
+	align-items: center;
+	color: #090909;
+	--ff-logo-ink: #070707;
+	line-height: 0;
+}
+[data-theme='dark'] .ff-logo {
+	color: #f1f2f4;
+	--ff-logo-ink: #2a2b30;
+}
+
+/* ======================================================================================================================
+   Motion in the manner of iOS 18: springy, short, calm. Sheets and pop-ups rise from 96% with a fade and a blur that
+   clears; presses give a little; cards lift a touch. Nothing moves for people who ask for reduced motion.
+   ==================================================================================================================== */
+:root {
+	/* the native scale (owner decision, 18 Nov 2026: "like the ratios when Chrome is at 90%, but native"): on a
+	   desktop the whole app is drawn at 90%, except the dashboard toggle bar and the profile picture, which keep their
+	   size. CSS zoom does not change what 100dvh means, so full-height layouts use --ff-dvh (the screen's height in
+	   the zoomed page) instead of var(--ff-dvh) / var(--ff-dvh). */
+	--ff-zoom: 1;
+	--ff-dvh: calc(100dvh / var(--ff-zoom));
+}
+@media (min-width: 1024px) {
+	:root {
+		--ff-zoom: 0.9;
+	}
+	html {
+		zoom: var(--ff-zoom);
+	}
+	.ff-topbar-center,
+	.ff-unzoom {
+		zoom: calc(1 / var(--ff-zoom));
+	}
+}
+.h-screen {
+	height: var(--ff-dvh);
+}
+/* the person's own choice in the profile menu (Appearance): the scale on a desktop and the text size */
+@media (min-width: 1024px) {
+	:root[data-zoom='80'] {
+		--ff-zoom: 0.8;
+	}
+	:root[data-zoom='100'] {
+		--ff-zoom: 1;
+	}
+}
+:root[data-text='s'] {
+	font-size: 93.75%;
+}
+:root[data-text='l'] {
+	font-size: 112.5%;
+}
+:root {
+	/* the page frame (owner decision, 18 Nov 2026): every screen keeps the same distance to the top bar
+	   (--ff-page-top) and to the screen's edges (--ff-page-x), inside the same maximum width; pages read these
+	   tokens and never set their own gutters. A page whose content reads better narrower keeps that width
+	   left-aligned inside the frame, so its left edge still lines up with every other screen. */
+	--ff-page-top: clamp(14px, 2.4vh, 32px);
+	--ff-page-x: clamp(16px, 3vw, 72px);
+	--ff-page-max: 2100px;
+}
+:root {
+	--ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+	--ios-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+@keyframes ff-sheet-in {
+	from {
+		opacity: 0;
+		transform: translateY(16px) scale(0.96);
+		filter: blur(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+@keyframes ff-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes ff-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.94);
+		filter: blur(4px);
+	}
+}
+@keyframes ff-rise-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+body:has(.ff-topbar-glass) :is(button, a, [role='button'], select) {
+	transition:
+		transform 0.35s var(--ios-spring),
+		background-color 0.25s var(--ios-ease),
+		box-shadow 0.35s var(--ios-spring),
+		color 0.2s var(--ios-ease),
+		opacity 0.2s var(--ios-ease);
+}
+body:has(.ff-topbar-glass) :is(button, a[class], [role='button']):not(:disabled):active {
+	transform: scale(0.97);
+	transition-duration: 0.12s;
+}
+.ff-umenu-panel {
+	animation: ff-pop-in 0.38s var(--ios-spring);
+	transform-origin: top right;
+}
+/* every page's content settles in once */
+body:has(.ff-topbar-glass) main > *,
+body:has(.ff-topbar-glass) [class*='home-module__'][class*='__inner'] {
+	animation: ff-rise-in 0.5s var(--ios-spring) both;
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* ===================================================================================== login: the glass look, centred */
+.ff-login {
+	min-height: 100%;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	padding: 32px 16px;
+	background:
+		radial-gradient(900px 600px at 20% 0%, #f2f2f4, transparent 70%),
+		radial-gradient(700px 500px at 100% 100%, #f4efd0, transparent 70%), #e3e3e6;
+	font-family: 'Helvetica Neue', var(--font-ff), 'Inter Tight', Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	color: #1c1c1f;
+}
+[data-theme='dark'] .ff-login {
+	background:
+		radial-gradient(900px 600px at 20% 0%, #18191d, transparent 70%),
+		radial-gradient(700px 500px at 100% 100%, #2a2610, transparent 70%), #0d0e10;
+	color: #f1f2f4;
+}
+.ff-login-card {
+	width: min(420px, 100%);
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	padding: 34px 30px 30px;
+	border-radius: 34px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+	backdrop-filter: blur(28px) saturate(1.6);
+	-webkit-backdrop-filter: blur(28px) saturate(1.6);
+	border: 1px solid rgba(255, 255, 255, 0.92);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 2px 6px rgba(20, 20, 30, 0.05),
+		0 44px 90px -34px rgba(20, 20, 30, 0.35);
+	animation: ff-sheet-in 0.6s var(--ios-spring) both;
+}
+@supports (corner-shape: squircle) {
+	.ff-login-card {
+		border-radius: 60px;
+		corner-shape: squircle;
+	}
+}
+[data-theme='dark'] .ff-login-card {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.78), rgba(30, 32, 36, 0.66));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 44px 90px -34px rgba(0, 0, 0, 0.7);
+}
+.ff-login-head h1 {
+	margin: 0;
+	font-size: 2rem;
+	font-weight: 400;
+	letter-spacing: -0.04em;
+}
+.ff-login-head p,
+.ff-login-hint,
+.ff-login-foot {
+	margin: 4px 0 0;
+	font-size: 0.86rem;
+	color: #8a8c93;
+}
+.ff-login-label,
+.ff-quick-login > label {
+	font-size: 0.78rem;
+	font-weight: 500;
+	color: #5c5d63;
+}
+[data-theme='dark'] .ff-login-label,
+[data-theme='dark'] .ff-quick-login > label {
+	color: #b5b8bf;
+}
+.ff-login-input,
+.ff-login .ff-quick-login select {
+	width: 100%;
+	height: 46px;
+	padding: 0 16px;
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow:
+		inset 0 1px 0 #fff,
+		0 6px 16px -10px rgba(20, 20, 30, 0.25);
+	color: #1c1c1f;
+	font: inherit;
+	font-size: 0.92rem;
+	outline: none;
+	transition:
+		box-shadow 0.3s var(--ios-spring),
+		border-color 0.2s;
+}
+.ff-login-input:focus,
+.ff-login .ff-quick-login select:focus {
+	border-color: #f2dc3b;
+	box-shadow:
+		0 0 0 4px rgba(242, 220, 59, 0.35),
+		0 6px 16px -10px rgba(20, 20, 30, 0.25);
+}
+[data-theme='dark'] .ff-login-input,
+[data-theme='dark'] .ff-login .ff-quick-login select {
+	background: rgba(58, 60, 67, 0.7);
+	border-color: rgba(255, 255, 255, 0.09);
+	color: #f1f2f4;
+	box-shadow: none;
+}
+.ff-login .ff-quick-login {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px;
+	border-radius: 24px;
+	background: rgba(242, 220, 59, 0.16);
+	border: 1px solid rgba(242, 220, 59, 0.45);
+}
+.ff-login .ff-quick-login .ff-login-hint {
+	margin: -4px 0 4px;
+	font-size: 0.78rem;
+}
+.ff-login-submit {
+	height: 48px;
+	border: 0;
+	border-radius: 999px;
+	background: #1c1c1f;
+	color: #fff;
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		transform 0.35s var(--ios-spring),
+		opacity 0.2s;
+}
+.ff-login-submit:active:not(:disabled) {
+	transform: scale(0.97);
+}
+.ff-login-submit:disabled {
+	opacity: 0.6;
+}
+[data-theme='dark'] .ff-login-submit {
+	background: #f1f2f4;
+	color: #1c1c1f;
+}
+.ff-login-error {
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 14px;
+	background: rgba(229, 72, 77, 0.1);
+	color: #b42318;
+	font-size: 0.82rem;
+}
+.ff-login-foot {
+	font-size: 0.78rem;
+}
+/* no visible scrollbars inside cards and strips on any screen: content scrolls, the bar stays out of sight */
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='-module__'][class*='__line'],
+		[class*='-module__'][class*='__thumbs'],
+		[class*='-module__'][class*='__tabs'],
+		[class*='-module__'][class*='__kpis']
+	) {
+	scrollbar-width: none;
+}
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='-module__'][class*='__line'],
+		[class*='-module__'][class*='__thumbs'],
+		[class*='-module__'][class*='__tabs'],
+		[class*='-module__'][class*='__kpis']
+	)::-webkit-scrollbar {
+	display: none;
+}
+
+/* the top bar: the logo large enough to read, the page name on the same centre line */
+.ff-topbar-glass {
+	align-items: center;
+}
+.ff-topbar-glass nav[aria-label='Breadcrumb'] {
+	align-self: center;
+	padding-top: 2px;
+	font-size: 0.95rem;
+	color: #5c5d63;
+	border-left: 1px solid rgba(20, 20, 30, 0.12);
+	padding-left: 14px;
+	margin-left: 4px;
+	line-height: 1;
+}
+[data-theme='dark'] .ff-topbar-glass nav[aria-label='Breadcrumb'] {
+	color: #b5b8bf;
+	border-left-color: rgba(255, 255, 255, 0.14);
+}
+/* the chat's history: a glass card with space around it, as tall as the screen allows (fit and scroll) */
+body:has(.ff-topbar-glass) .ff-chat-side {
+	margin: 12px 0 12px 12px;
+	height: calc(100% - 24px);
+	border: 1px solid rgba(255, 255, 255, 0.88);
+	border-radius: 26px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.88),
+		0 22px 44px -22px rgba(20, 20, 30, 0.22);
+	overflow: hidden;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) .ff-chat-side {
+	border-color: rgba(255, 255, 255, 0.09);
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.62), rgba(30, 32, 36, 0.5));
+}
+
+/* Titles in the accent (owner, 12 Nov 2026: "all these titles in the same yellow"): card and tile titles, pop-up
+   titles and pop-up section heads, the AI Cockpit column titles. Dark theme: the accent itself (12.9:1). Light theme:
+   the same yellow deepened to a readable gold (4.3:1; the pure accent is 1.3:1 on the light ground). One token. */
+:root {
+	--ff-title: #1c1c1f;
+}
+[data-theme='dark'] {
+	--ff-title: #f1f2f4;
+}
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='packs-module__'][class*='__cardTitle'],
+		[class*='home-module__'][class*='__cardTitle'],
+		[class*='home-module__'][class*='__colTitle'],
+		[class*='insightCards-module__'][class*='__title'],
+		[class*='eclRisk-module__'][class*='__modalTitle'],
+		[class*='eclRisk-module__'][class*='__modalH'],
+		[class*='fpa-module__'][class*='__workbenchTitle'],
+		[class*='fpa-module__'][class*='__tileTitle'],
+		[class*='fpa-module__'][class*='__dTitle'],
+		[class*='work-module__'][class*='__cpTitle']
+	) {
+	color: var(--ff-title);
+	/* bold ink titles (owner, 12 Nov 2026: back to black) */
+	font-weight: 650;
+}
+
+/* Typeface (owner, 12 Nov 2026): NB International Pro (Neubau) for titles, cards, labels, buttons and navigation;
+   the large figures keep the dot-matrix treatment (components/home/DotNumber.tsx). NB International Pro is a
+   licensed font: it is used when installed, or once its licensed .woff2 files are added under public/fonts with
+   an @font-face url() here; until then the stack falls back to Inter Tight, the closest face the app already loads. */
+@font-face {
+	font-family: 'NB International Pro';
+	src:
+		local('NB International Pro'), local('NBInternationalPro-Regular'),
+		local('NB International Pro Regular');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'NB International Pro';
+	src: local('NB International Pro Light'), local('NBInternationalPro-Light');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'NB International Pro';
+	src: local('NB International Pro Medium'), local('NBInternationalPro-Medium');
+	font-weight: 500 700;
+	font-style: normal;
+	font-display: swap;
+}
+body {
+	--font-ff:
+		'NB International Pro', 'Inter Tight', 'Inter Tight Fallback', 'Helvetica Neue', Arial,
+		sans-serif;
+}
+
+/* Ontology explorer (owner, 12 Nov 2026): the dot grid is the page's ground and runs on under the navbar and the
+   top bar, instead of starting beside the navbar */
+body:has(.ff-dot-canvas),
+body:has(.ff-topbar-glass):has(.ff-dot-canvas) {
+	background:
+		radial-gradient(circle, #e4e4e7 1px, transparent 1px) 0 0 / 8px 8px fixed,
+		#fafafa;
+}
+[data-theme='dark'] body:has(.ff-dot-canvas),
+[data-theme='dark'] body:has(.ff-topbar-glass):has(.ff-dot-canvas) {
+	background:
+		radial-gradient(circle, #3f3f46 1px, transparent 1px) 0 0 / 8px 8px fixed,
+		#09090b;
+}
+
+/* Accent buttons and hover (owner, 12 Nov 2026): the ✦ Analyse and Export buttons are yellow, and whatever is
+   solid black turns yellow under the pointer — ink buttons and the dark data bars (text on yellow stays ink) */
+body:has(.ff-topbar-glass) [class*='reports-module__'][class*='__exportBtn'] {
+	background: var(--ff-accent, #f2dc3b) !important;
+	color: var(--ff-on-accent, #1c1c1f) !important;
+	border-color: transparent !important;
+}
+/* ✦ Analyse is the original yellow (owner, 20 Nov 2026: "keep the original yellow") */
+body:has(.ff-topbar-glass) [class*='packs-module__'][class*='__analyse'] {
+	background: var(--ff-accent, #f2dc3b) !important;
+	color: var(--ff-on-accent, #1c1c1f) !important;
+	border-color: transparent !important;
+}
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='packs-module__'][class*='__analyse'],
+		[class*='reports-module__'][class*='__exportBtn']
+	):hover {
+	filter: brightness(0.96);
+}
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='__solidBtn'],
+		[class*='__solid']:is(button, a),
+		[class*='__primary']:is(button, a),
+		[class*='__primaryBtn'],
+		[class*='__pillOn']:is(button, a)
+	):not(:disabled):hover {
+	background: var(--ff-accent, #f2dc3b) !important;
+	color: var(--ff-on-accent, #1c1c1f) !important;
+	border-color: transparent !important;
+}
+body:has(.ff-topbar-glass)
+	[class*='packs-module__'][class$='__row']:hover
+	> *
+	[class*='packs-module__'][class*='__bar']:not([class*='__barPrev']),
+body:has(.ff-topbar-glass)
+	[class*='packs-module__'][class$='__row']:hover
+	[class*='packs-module__'][class*='__bar']:not([class*='__barPrev']) {
+	background: var(--ff-accent, #f2dc3b);
+}
+body:has(.ff-topbar-glass) svg :is(rect, path)[fill*='ink-series']:hover,
+body:has(.ff-topbar-glass) svg :is(rect, path)[fill*='--ff-series-1']:hover,
+body:has(.ff-topbar-glass) svg :is(rect, path)[fill*='--ff-bar']:hover {
+	fill: var(--ff-accent, #f2dc3b);
+}
+
+/* the dashboards' own pop-ups (Add a widget, Add from library, AI): solid frosted glass, so the dashboard behind
+   never shows through their text */
+body:has(.ff-topbar-glass)
+	[class*='packs-module__'][class*='__dialog']:not([class*='__dialogForm']):not(
+		[class*='__dialogEyebrow']
+	):not([class*='__dialogTitle']) {
+	background: linear-gradient(180deg, #ffffff, #f6f6f8) !important;
+	backdrop-filter: blur(26px) saturate(1.6);
+	-webkit-backdrop-filter: blur(26px) saturate(1.6);
+}
+[data-theme='dark']
+	body:has(.ff-topbar-glass)
+	[class*='packs-module__'][class*='__dialog']:not([class*='__dialogForm']):not(
+		[class*='__dialogEyebrow']
+	):not([class*='__dialogTitle']) {
+	background: linear-gradient(180deg, #282a30, #1a1c20) !important;
+}
+
+/* The dashboard toggle bar in the top bar's row, centred whatever the logo and the avatar take (owner, 18 Nov 2026);
+   empty on pages without dashboards; below 1024 px (phones, tablets) the toggle bar stays below the bar, where it
+   cannot run into the logo */
+.ff-topbar-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	display: flex;
+	pointer-events: none;
+}
+.ff-topbar-center > * {
+	pointer-events: auto;
+}
+@media (max-width: 1023px) {
+	.ff-topbar-center {
+		display: none;
+	}
+}
+
+/* ====================================================================================================================
+   Screen transitions (owner, 19 Nov 2026: "smooth, like Apple iOS 27"; components/common/PageTransition.tsx). The
+   page under the top bar exits and enters as a view transition; the rest of the window (top bar, nav rail, the call
+   notch) does not move, so the root's own cross-fade is switched off.
+   ==================================================================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+}
+::view-transition-group(.ios-screen),
+::view-transition-group(.ios-push),
+::view-transition-group(.ios-pop) {
+	animation-duration: 460ms;
+	animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* any screen to any screen: the old one sinks back and blurs away, the new one rises in */
+::view-transition-old(.ios-screen) {
+	animation: ff-screen-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.ios-screen) {
+	animation:
+		ff-screen-in 620ms var(--ff-liquid-soft, cubic-bezier(0.32, 0.72, 0, 1)) 40ms both,
+		ff-liquid-clear 320ms ease-out 40ms both;
+}
+/* along the dashboard toggle bar: the screens slide the way the arrow points */
+::view-transition-old(.ios-push) {
+	animation: ff-slide-out-left 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+::view-transition-new(.ios-push) {
+	animation:
+		ff-slide-in-right 620ms var(--ff-liquid-soft, cubic-bezier(0.32, 0.72, 0, 1)) both,
+		ff-liquid-clear 300ms ease-out both;
+}
+::view-transition-old(.ios-pop) {
+	animation: ff-slide-out-right 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+::view-transition-new(.ios-pop) {
+	animation:
+		ff-slide-in-left 620ms var(--ff-liquid-soft, cubic-bezier(0.32, 0.72, 0, 1)) both,
+		ff-liquid-clear 300ms ease-out both;
+}
+@keyframes ff-screen-out {
+	to {
+		opacity: 0;
+		transform: scale(0.96);
+		filter: blur(10px) saturate(1.4);
+	}
+}
+@keyframes ff-screen-in {
+	from {
+		transform: translateY(18px) scale(1.035);
+	}
+}
+@keyframes ff-slide-out-left {
+	to {
+		opacity: 0;
+		transform: translateX(-6%);
+		filter: blur(4px);
+	}
+}
+@keyframes ff-slide-in-right {
+	from {
+		transform: translateX(9%) scale(0.98);
+	}
+}
+@keyframes ff-slide-out-right {
+	to {
+		opacity: 0;
+		transform: translateX(6%);
+		filter: blur(4px);
+	}
+}
+@keyframes ff-slide-in-left {
+	from {
+		transform: translateX(-9%) scale(0.98);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
+/* ====================================================================================================================
+   Liquid motion (owner, 19 Nov 2026: "more liquid — pop-ups and everything", after iOS's liquid glass). Two springs as
+   linear() curves sampled from a damped spring: --ff-liquid overshoots about 8% and settles (pop-ups, presses),
+   --ff-liquid-soft about 1.5% (whole screens). components/common/PopupMotion.tsx marks each pop-up with where it was
+   opened from; components/common/PageTransition.tsx runs the screens.
+   ==================================================================================================================== */
+:root {
+	--ff-liquid: linear(
+		0,
+		0.064,
+		0.2144,
+		0.4004,
+		0.5862,
+		0.75,
+		0.8808,
+		0.9756,
+		1.0371,
+		1.0706,
+		1.083,
+		1.0807,
+		1.0698,
+		1.0548,
+		1.039,
+		1.0247,
+		1.0129,
+		1.0041,
+		0.9982,
+		0.9947,
+		0.9932,
+		0.9931,
+		0.9938,
+		0.995,
+		0.9964,
+		0.9976,
+		0.9987,
+		0.9995,
+		1,
+		1.0004,
+		1.0005,
+		1.0006,
+		1.0005,
+		1.0004,
+		1.0003,
+		1.0002,
+		1
+	);
+	--ff-liquid-soft: linear(
+		0,
+		0.1096,
+		0.3262,
+		0.5463,
+		0.7257,
+		0.8537,
+		0.9355,
+		0.9822,
+		1.0053,
+		1.014,
+		1.0149,
+		1.0125,
+		1.0091,
+		1.0059,
+		1.0034,
+		1.0017,
+		1.0007,
+		1.0001,
+		0.9999,
+		0.9998,
+		0.9998,
+		0.9998,
+		0.9999,
+		0.9999,
+		1
+	);
+}
+
+/* pop-ups grow out of the press that opened them and settle with an overshoot; the backdrop fades in */
+html [role='dialog'][data-ff-liquid] {
+	animation:
+		ff-liquid-in 640ms var(--ff-liquid) both,
+		ff-liquid-clear 300ms ease-out both;
+}
+:where(:has(> [role='dialog']):not(body)) {
+	animation: ff-backdrop-in 260ms ease-out both;
+}
+/* closing: a still copy shrinks back into where it came from while the backdrop fades */
+.ff-pop-leaving,
+.ff-pop-leaving * {
+	pointer-events: none !important;
+	animation: none !important;
+}
+.ff-pop-leaving,
+.ff-pop-leaving :not([role='dialog'], [role='dialog'] *) {
+	animation: ff-backdrop-clear 240ms cubic-bezier(0.2, 0, 0, 1) both !important;
+}
+.ff-pop-leaving[role='dialog'],
+.ff-pop-leaving [role='dialog'] {
+	animation: ff-liquid-out 300ms cubic-bezier(0.4, 0, 0.2, 1) both !important;
+}
+@keyframes ff-liquid-in {
+	from {
+		transform: translate(calc(var(--ff-ox, 0px) * 0.85), calc(var(--ff-oy, 0px) * 0.85))
+			scale(0.28);
+		border-radius: 999px;
+	}
+}
+@keyframes ff-liquid-clear {
+	from {
+		opacity: 0;
+		filter: blur(14px) saturate(1.6);
+	}
+}
+@keyframes ff-liquid-out {
+	to {
+		opacity: 0;
+		filter: blur(10px);
+		transform: translate(calc(var(--ff-ox, 0px) * 0.85), calc(var(--ff-oy, 0px) * 0.85))
+			scale(0.3);
+	}
+}
+@keyframes ff-backdrop-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes ff-backdrop-clear {
+	to {
+		background-color: transparent;
+		backdrop-filter: blur(0) saturate(1);
+		-webkit-backdrop-filter: blur(0) saturate(1);
+		box-shadow: none;
+	}
+}
+
+/* every press: buttons, pills and links give a little and spring back (the independent `scale` property, so a
+   component's own transform is left alone) */
+:where(button, [role='button'], a[href]) {
+	transition: scale 420ms var(--ff-liquid);
+}
+:where(button, [role='button'], a[href]):where(:active:not(:disabled)) {
+	scale: 0.96;
+	transition-duration: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html [role='dialog'][data-ff-liquid],
+	:where(:has(> [role='dialog'])) {
+		animation: none;
+	}
+	:where(button, [role='button'], a[href]) {
+		transition: none;
+		scale: none;
+	}
+}
+
+/* ====================================================================================================================
+   Tables (design system "Agentic AI over BI", phase 2, owner decision 20 Nov 2026): one table look on every screen,
+   Admin included. Quiet sentence-case heads, hairline rows, a faint wash on hover, figures in tabular numerals;
+   no boxes per row, no uppercase labels.
+   ==================================================================================================================== */
+body:has(.ff-topbar-glass) table:not(.ff-chat table) {
+	font-variant-numeric: tabular-nums;
+}
+body:has(.ff-topbar-glass) table:not(.ff-chat table) th {
+	text-transform: none;
+	letter-spacing: 0.04em;
+	font-size: 10.5px;
+	font-weight: 400;
+	color: var(--ff-fg-muted);
+	border-bottom: 0;
+	padding-bottom: 8px;
+}
+body:has(.ff-topbar-glass) table:not(.ff-chat table) td {
+	border-top: 1px solid color-mix(in srgb, var(--ff-fg) 7%, transparent);
+	border-bottom: 0;
+	padding-top: 9px;
+	padding-bottom: 9px;
+	transition: background-color 0.2s var(--ios-ease);
+}
+body:has(.ff-topbar-glass) table:not(.ff-chat table) tbody tr:hover td {
+	background: color-mix(in srgb, var(--ff-fg) 3%, transparent);
+}
+
+/* Admin and Settings (design system phase 4, owner decision 20 Nov 2026): the same rules as every other screen —
+   sentence case only (no uppercase eyebrows or labels), quiet text toggles instead of rows of pills. */
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='admin-module__'],
+		[class*='agentStudio-module__'],
+		[class*='flow-module__'],
+		[class*='settings']
+	)
+	* {
+	text-transform: none !important;
+}
+
+/* Error round (design system, 20 Nov 2026): no small uppercase labels anywhere (page titles keep theirs), and titles
+   and row labels wrap to a second line instead of being cut off with an ellipsis. */
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='__label'],
+		[class*='heatHead'],
+		[class*='__eyebrow'],
+		[class*='__kind'],
+		[class*='__badge'],
+		[class*='__sectionLabel']
+	):not(h1) {
+	text-transform: none;
+	letter-spacing: 0.02em;
+}
+/* the title only, not its row (`__cardTitleRow` also contains "__cardTitle"): clamped as a block the row put the ⓘ
+   under the title (owner, 22 Nov 2026: "the i always beside the title") */
+body:has(.ff-topbar-glass)
+	[class*='packs-module__'][class*='__cardTitle']:not([class*='__cardTitleRow']) {
+	white-space: normal;
+	overflow: hidden;
+	text-overflow: clip;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	line-height: 1.15;
+}
+body:has(.ff-topbar-glass)
+	:is(
+		[class*='packs-module__'][class*='__rowLabel'],
+		[class*='packs-module__'][class*='__heatRow'],
+		[class*='packs-module__'][class*='__changeSub'],
+		[class*='home-module__'][class*='__taskTitle'],
+		[class*='dataOperations-module__'][class*='__rowTitle']
+	) {
+	white-space: normal;
+	text-overflow: clip;
+	overflow-wrap: anywhere;
+	line-height: 1.2;
+}
+
+/* The page ground carries a faint dot grid (owner, 20 Nov 2026: "dots on the background"), not the cards */
+body:has(.ff-topbar-glass) {
+	background-image:
+		radial-gradient(circle, rgba(28, 28, 31, 0.13) 1px, transparent 1.3px),
+		radial-gradient(1200px 700px at 18% -8%, #f1f1f3, transparent 70%),
+		radial-gradient(900px 600px at 100% 0%, #ebebee, transparent 70%);
+	background-size:
+		18px 18px,
+		auto,
+		auto;
+	background-attachment: fixed;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) {
+	background-image:
+		radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1.3px),
+		radial-gradient(1200px 700px at 18% -8%, #18191d, transparent 70%);
+	background-size:
+		18px 18px,
+		auto;
+	background-attachment: fixed;
+}
+
+/* the settings and data pages' cards (Tailwind "rounded border bg-white/90" panels) in the design system's glass
+   (owner, 22 Nov 2026: "the whole app uses the design system"; the review's group 2: Settings and Data were still the
+   old solid white) */
+body:has(.ff-topbar-glass) :is(.rounded-lg, .rounded-xl).border:is([class*='bg-white/'], [class*='bg-white '], [class$='bg-white']) {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	border-color: rgba(255, 255, 255, 0.88);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.88),
+		0 1px 2px rgba(20, 20, 30, 0.04),
+		0 22px 44px -22px rgba(20, 20, 30, 0.22);
+	border-radius: 20px;
+}
+[data-theme='dark'] body:has(.ff-topbar-glass) :is(.rounded-lg, .rounded-xl).border:is([class*='bg-white/'], [class*='bg-white '], [class$='bg-white']) {
+	background: linear-gradient(180deg, rgba(46, 48, 54, 0.72), rgba(40, 42, 48, 0.55));
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.06),
+		0 24px 48px -24px rgba(0, 0, 0, 0.6);
+}
