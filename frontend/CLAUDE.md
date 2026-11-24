@@ -25,7 +25,7 @@ a violation, and is moved when its slice runs (Phase 8). Do not mix: a file is e
   `Name.module.css`, `Name.test.tsx`. Import from the folder (`@/components/ui/Button`); no catch-all barrel. **Until
   migrated**: `common/` holds the shared components.
 - **Styling (target)**: Tailwind utilities for layout and composition only; a component's own design (surfaces, states, variants,
-  animation) goes in its `.module.css`; every colour, radius, shadow, font and motion value is a CSS variable defined in `core/theme/theme.css` (shadcn-style semantic variables). No hex colours, no arbitrary Tailwind values, no inline `style` except a runtime value passed through a CSS
+  animation) goes in its `.module.css`; every colour, radius, shadow, font and motion value comes from the existing design tokens in `app/globals.css` (`--ff-*`), which must **not be changed, renamed or moved**; new shadcn components reach them through the alias variables in `core/theme/shadcn.css`. No hex colours, no arbitrary Tailwind values, no inline `style` except a runtime value passed through a CSS
   variable. **Until migrated**: Tailwind and the existing `.module.css` files, with values from `app/globals.css` variables.
 - **Pages (target)**: `page.tsx` is thin and a server component by default; data comes from a service; `'use client'` only on the
   leaf that needs state or browser APIs.

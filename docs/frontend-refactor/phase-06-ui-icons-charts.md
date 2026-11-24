@@ -1,7 +1,8 @@
 # Phase 6 — Generic UI components, icons, charts
 
 **Goal:** one design-system library that every feature composes, in a fixed folder convention. **The components are shadcn/ui** (Radix + Tailwind + `cva`),
-copied into `components/ui/<Name>/`, owned by us and restyled to today's look through the variables in `core/theme/theme.css` (Phase 5). Start each generic component
+copied into `components/ui/<Name>/`, owned by us and restyled to match today's components exactly, through the alias variables in `core/theme/shadcn.css` (Phase 5). The existing design is not changed: a shadcn
+component adapts to the old look, never the reverse. Start each generic component
 from its shadcn equivalent (Button, Input, Select, Dialog, Popover, Tooltip, Tabs, Table, Badge, Skeleton, Toast, Switch, Checkbox, Card, DropdownMenu …)
 and only build one from scratch when shadcn has none (DotNumber, EmptyState, InfiniteScroll, SqlBlock, DataTreeSelect).
 

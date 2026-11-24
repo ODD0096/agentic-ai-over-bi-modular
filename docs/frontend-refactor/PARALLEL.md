@@ -37,9 +37,12 @@ Read, in order: `docs/frontend-refactor/README.md`, `phase-05-theme-and-styling.
 conflict), the Python backend.
 
 **Rules**
-- The look must not change. Theming is **shadcn-style CSS variables in `core/theme/theme.css`** (read `phase-05` first): no `@mui/*`, no `createTheme`, no generator
-  script, no TypeScript theme object. Keep the old `--ff-*` names as aliases so existing `.module.css` keep working. Reuse the token extraction you already did; drop
-  `build-tokens.ts` and the per-token `.ts` files.
+- **The design must stay exactly as it is, literally.** Do not change, rename, re-value, move or split any existing token or CSS: not `--ff-*`, not the `@theme`/`[data-theme]`/`[data-palette]`
+  blocks, not any part of `app/globals.css`, not the `.module.css` files. Read `phase-05` first: the only theme work is one new additive file, `core/theme/shadcn.css`, whose
+  variables are **aliases of existing tokens**. No `@mui/*`, no `createTheme`, no generator, no TypeScript theme object, no `shadcn init`.
+- **If your branch already rewrote `globals.css` or the tokens (commit `42dc7c6`), undo it**: restore `frontend/app/globals.css`, `frontend/app/layout.tsx`,
+  `.claude/skills/frontier-design-system/SKILL.md` from `refactor/frontend`, delete `core/theme/build-tokens.ts`, `tokens.css`, `tokens/*.ts`, `theme.ts`, and the `build-tokens` scripts and
+  `tsconfig` exclude it added. Keep nothing that changes a value.
 - shadcn dependencies (`class-variance-authority`, `clsx`, `tailwind-merge`, `radix-ui`, `tw-animate-css`), `components.json` and `core/utils/cn.ts` are added by Claude;
   merge `refactor/frontend` to get them. `npx shadcn@latest add <name>` is fine afterwards; if it needs another package, add only that (separate commit, `package.json` + lockfile only).
 - Component folder: `Name.tsx`, `index.ts`, `Name.module.css`, `Name.test.tsx`; no catch-all barrel.

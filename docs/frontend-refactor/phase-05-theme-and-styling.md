@@ -1,101 +1,89 @@
-# Phase 5 — Theming and styling (shadcn/ui approach)
+# Phase 5 — Theming and styling (shadcn/ui on the existing design, untouched)
 
-**Goal:** keep today's look exactly, but make restyling a one-file job: every colour, radius, font and shadow is a CSS variable in
-**one theme file**, and the UI components (shadcn/ui, restyled to this look) read only those variables. No theme framework, no generator,
-no TypeScript theme object. (Owner decision, 24 Nov 2026: *no MUI-style `createTheme`; a simple mechanism; use shadcn and style it properly.*)
+> **Hard constraint (owner decision, 24 Nov 2026): the current design stays exactly as it is, literally.**
+> Do **not** change, rename, re-value, move, split or "clean up" any existing design token or any existing CSS. Not `--ff-*`, not the `@theme` block, not the
+> `[data-theme]` / `[data-palette]` blocks, not the feature sections of `app/globals.css`, not the 61 `.module.css` files. Everything below is **additive**.
+> If a step would change an existing token value or an existing rule, do not do it; ask.
 
-## Today
+**Goal:** make the shadcn/ui components look exactly like today's components by pointing them at the tokens that already exist, and make
+restyling possible through variables, without altering any existing styling. No theme framework, no generator, no TypeScript theme object, no MUI.
+
+## Today (stays as is)
 - `app/globals.css`, 4,040 lines: Tailwind import, `@theme`, `@layer base`, dark/light (`data-theme`), palettes (`data-palette`, incl. `custom`
   set from the organisation's brand in `app/layout.tsx` `brandOf()`), ~296 custom properties (`--ff-*`, `--ff-series-1…8`, `--ff-page-*`,
-  `--ios-spring`, `--ff-liquid*` …), and **feature styles** (chat, nav rail, ResultChart, Arabic layer, personalisation, voice, sidebar, login …).
-- 61 `.module.css` files, Tailwind classes in ~100 files, 558 inline `style={{}}`, 310 hex colours in TSX.
-- `@nvidia/foundations-react-core` components (8 files) restyled from `globals.css`.
+  `--ios-spring`, `--ff-liquid*` …), and the feature styles (chat, nav rail, ResultChart, Arabic layer, personalisation, voice, sidebar, login …).
+- 61 `.module.css` files, Tailwind classes in ~100 files, `@nvidia/foundations-react-core` components restyled from `globals.css`.
+- These remain the single source of truth for the look. They are **not** extracted, regenerated or relocated in this refactor.
 
-## The mechanism: shadcn's CSS-variable theme
+## The mechanism: shadcn's semantic variables as aliases of the existing tokens
 
-shadcn/ui themes with **semantic CSS variables** that Tailwind 4 maps to utilities, so a component says `bg-card text-card-foreground` and the
-look comes from the variables. To restyle the app, change the variables; no component or CSS module is edited.
+shadcn components use semantic variables (`--background`, `--primary`, `--card`, `--border`, `--ring`, `--radius` …) through Tailwind utilities
+(`bg-card`, `text-muted-foreground`). We add **one new file** that defines those variables **as aliases of existing tokens**, so a shadcn component
+resolves to exactly today's colours, radii, shadows and fonts:
 
 ```css
-/* core/theme/theme.css: the one file a designer edits */
-:root {                                   /* light */
-  --radius: 0.875rem;
-  --background: …;  --foreground: …;      /* page surface and text            (today: --ff-bg / ink) */
-  --card: …;        --card-foreground: …;
-  --popover: …;     --popover-foreground: …;
-  --primary: …;     --primary-foreground: …;   /* the main action: ink          */
-  --secondary: …;   --secondary-foreground: …;
-  --muted: …;       --muted-foreground: …;
-  --accent: …;      --accent-foreground: …;    /* shadcn's hover surface, NOT our yellow */
-  --brand: …;       --brand-foreground: …;     /* our one accent colour (#F2DC3B), kept as its own token */
-  --destructive: …; --good: …;
-  --border: …;      --input: …;       --ring: …;
-  --chart-1: …; … --chart-8: …;         /* today's --ff-series-1…8 */
-  --font-sans: …;   --font-mono: …;     --font-arabic: …;
-  --shadow-card: …; --shadow-pop: …;
+/* core/theme/shadcn.css (new, additive; imported once from app/globals.css; defines NO new design value) */
+:root, [data-theme='dark'], [data-theme='light'] {
+  --background: var(--ff-bg);          /* each name points at the token the current UI already uses */
+  --foreground: var(--ff-ink);
+  --card: var(--ff-card);
+  --primary: var(--ff-ink);            /* "the main action button is ink" (root CLAUDE.md) */
+  --brand: var(--ff-accent);           /* our one accent colour; shadcn's own --accent is a hover surface and maps to a neutral token */
+  --border: var(--ff-line);
+  --radius: var(--ff-radius);
+  --chart-1: var(--ff-series-1); …
 }
-[data-theme='dark'] { /* same variables */ }
-[data-palette='…']  { /* organisation palettes override a few of them */ }
+@theme inline { --color-background: var(--background); --color-card: var(--card); … }   /* maps the aliases to Tailwind utilities */
 ```
 
-and in `app/globals.css` (small): `@import 'tailwindcss'; @import 'tw-animate-css'; @import '../core/theme/theme.css';`,
-`@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));` (already there) and an `@theme inline { --color-background: var(--background); … }`
-block mapping every variable to a Tailwind colour, radius, shadow and font. Existing `--ff-*` names stay as aliases of the new variables
-(`--ff-accent: var(--brand)`), so the 61 module files and every `var(--ff-…)` keep working until Phase 8 rewrites them.
-
-- **Per-organisation brand** keeps working as today: `brandOf()` sets a few variables on `<html style>`; they override the defaults.
-- **Charts** read variables with a tiny helper `cssVar('--chart-1')` (no theme object).
-- **Dark/light/palette switching** only swaps the variable set.
+- The right-hand sides must be **existing tokens** (look them up in `globals.css`; if the current UI uses a literal value with no token, reference the same
+  literal in the alias, still without editing the original). Dark mode, palettes and the organisation's `custom` brand then work automatically, because the
+  aliases follow the tokens they point at.
+- `brandOf()` and its inline `<html style>` overrides stay unchanged.
+- Charts keep reading their palette as they do today; a `cssVar('--ff-series-1')` helper may be added for new code only.
+- To restyle later, change the **existing tokens** (or the alias target); no component edit is needed. That is the whole "theming mechanism".
 
 ## Styling policy
 
 | Use | When |
 | --- | --- |
-| **Tailwind utilities** with the semantic colours (`bg-card`, `text-muted-foreground`, `rounded-lg`) | layout, composition and most component styling, as shadcn does. No raw palette classes, no arbitrary values (`bg-[#fff]`, `p-[13px]`) |
-| **`cva` variants** | a component's variants and sizes (shadcn convention: `buttonVariants`) |
-| **`<Name>.module.css`** | only a component's bespoke design that utilities express badly: glass surfaces, liquid-motion springs, pseudo-elements, keyframes. Values still come from the variables |
-| **`globals.css`** | Tailwind import, theme import, `@theme inline` mapping, reset/base, `html` attributes. Target < 300 lines |
-| **inline `style`** | only a runtime value passed as a CSS variable (`style={{ '--w': pct }}`) |
+| **Existing Tailwind usage and existing CSS** | untouched. Do not rewrite working screens to "tidy" them |
+| **Tailwind utilities with the alias colours** (`bg-card`, `rounded-lg`) | in **new** shadcn components and in files a Phase 8 slice migrates anyway. No raw palette classes, no arbitrary values (`bg-[#fff]`) |
+| **`cva` variants** | a shadcn component's variants and sizes (`buttonVariants`) |
+| **`<Name>.module.css`** | a new component's bespoke design that utilities express badly (glass surface, liquid-motion spring), taking its values from the existing tokens |
+| **inline `style`** | only a runtime value passed as a CSS variable |
 
-Review of existing Tailwind usage ("have a second look", owner): long utility strings that describe a component's look move into that component
-(a shadcn-style `cva` or its module); duplicated class strings become a component.
+Owner's "have a second look" at Tailwind: done per slice in Phase 8 for the files that slice migrates, never as a sweep, and only toward the same rendered result.
 
 ## shadcn setup
 
-- Tooling files (**Claude adds these**; Gemini does not touch `package.json` for them): `components.json` (aliases: `ui` → `@/components/ui`,
-  `utils` → `@/core/utils/cn`, css → `app/globals.css`, empty `tailwind.config` for Tailwind 4, `rsc: true`), `core/utils/cn.ts`
-  (`clsx` + `tailwind-merge`), dependencies `class-variance-authority`, `clsx`, `tailwind-merge`, `radix-ui`, `tw-animate-css`.
-  Not added: `lucide-react` (icons stay in our own `components/icons`).
-- Components are **copied into the repo** (`npx shadcn@latest add button …`, or copy the source), then **owned and restyled by us**. The CLI writes flat
-  files (`components/ui/button.tsx`); move each into its folder (Phase 6 convention) and fix its imports.
-- A shadcn component is only "done" when its variables, radii, shadows, focus ring, sizes and motion reproduce the current component's look.
+- Tooling files (**Claude adds these**; Gemini does not touch `package.json` for them): `components.json`, `core/utils/cn.ts`, dependencies
+  `class-variance-authority`, `clsx`, `tailwind-merge`, `radix-ui`, `tw-animate-css`. Not added: `lucide-react` (icons stay in our own set).
+- Components are **copied into the repo** (`npx shadcn@latest add button …`), then moved into their folder (Phase 6 convention) and **restyled so they render
+  exactly like the component they replace**: same sizes, padding, radii, colours, focus ring, hover and motion. The shadcn defaults are a starting point, never the
+  target. Compare against the existing component's CSS (and its states) in the code, not by eye.
+- `npx shadcn@latest init` must **not** be run: it rewrites `globals.css`. Add the alias import by hand.
 
 ## Deliverables — `frontend/core/theme/`
 
 | File | Contents |
 | --- | --- |
-| `theme.css` | all variables above, light + dark + palettes; the single source of every design value |
-| `brand.ts` | `brandOf()` moved from `app/layout.tsx`, mapping the organisation's stored palette onto the variables |
-| `cssVar.ts` | `cssVar('--chart-1')` for the few TypeScript readers (charts) |
-| `theme.parity.test.ts` | the look-preservation test (below) |
-| `README.md` | how to change a colour, radius, font; the styling policy table |
+| `shadcn.css` | the alias variables and the `@theme inline` mapping above; no new design value |
+| `cssVar.ts` | optional helper for new TypeScript readers |
+| `tokens.guard.test.ts` | the look-preservation guard (below) |
+| `README.md` | how the aliases map to the existing tokens, the hard constraint, how to restyle |
 
-### Preserving the look without screenshots
-1. Extract the current `:root`, `@theme`, `[data-theme]`, `[data-palette]` blocks from `globals.css` into `theme.css` with the same values; add the
-   shadcn semantic variables as new names defined *from* those values (`--primary: var(--ff-ink)`), and keep every old `--ff-*` name.
-2. **Parity test** (`core/theme/theme.parity.test.ts`): keep the original blocks as `core/theme/__fixtures__/globals.original.css` (from the baseline commit),
-   parse both, and assert every original custom property exists in the new theme with the identical resolved value (light, dark and each palette).
-3. Move each **feature section** of `globals.css` (chat, nav rail, ResultChart, Arabic, voice, sidebar, login …) into the module CSS of the component
-   that owns it, one section per commit; run the smoke suite after each. Global classes used by many components (`.ff-topbar-glass`,
-   `.ff-accent-pink` …) become a component or a small `core/theme/utilities.css`, justified in the README.
-4. Hex colours in TSX (310) and inline styles (558) are replaced per slice in Phase 8; a lint rule blocks new ones now (error in Phase 10).
+### Guarding the look without screenshots
+1. Keep the **baseline** `app/globals.css` as `core/theme/__fixtures__/globals.baseline.css` (from the baseline commit `f292574`).
+2. `tokens.guard.test.ts` parses the current `app/globals.css` and the fixture and asserts: every custom property declared in the baseline is still declared with the
+   identical value, in the same selector context (`:root`, `[data-theme=…]`, `[data-palette=…]`, `@theme`). The only permitted difference is the added `@import` of `shadcn.css`.
+3. A second assertion: every alias in `shadcn.css` points at a variable (or literal) that exists in the baseline.
+4. Phase 8 slices that move a component's CSS out of `globals.css` do so one section at a time, and extend the guard's allow-list explicitly for that section.
 
 ## Acceptance
-- [ ] `theme.css` is the only place a design value is defined; changing `--primary` or `--radius` there restyles every shadcn component (a test renders a component
-      under two variable sets and asserts the resolved style differs).
-- [ ] The parity test passes: every original custom property is present with the same value, for light, dark and each palette, including the `custom` brand keys.
-- [ ] `globals.css` < 300 lines.
-- [ ] shadcn tooling in place (`components.json`, `cn`, dependencies) and at least Button, Card, Input, Dialog, Popover, Tooltip, Tabs, Select, Table, Badge,
-      Skeleton and Toast restyled to the current look (Phase 6 finishes the rest).
-- [ ] No generator script, no TypeScript theme object, no `@mui/*`.
-- [ ] `.claude/skills/frontier-design-system/SKILL.md` updated where it points at `globals.css` for tokens.
+- [ ] `git diff f292574 -- frontend/app/globals.css` shows only the `@import` of `shadcn.css` (plus any section a Phase 8 slice is explicitly migrating).
+- [ ] The guard test passes: no existing token changed, renamed or removed.
+- [ ] A shadcn Button, Card, Input, Dialog, Popover, Tooltip, Tabs, Select, Table, Badge, Skeleton and Toast render with the same tokens, sizes and states as the
+      components they replace (checked against the existing CSS in a component test asserting the resolved class/variable usage, not a screenshot).
+- [ ] No generator, no TypeScript theme object, no `@mui/*`, no `shadcn init`.
+- [ ] `.claude/skills/frontier-design-system/SKILL.md` is not edited except to add a line pointing at `shadcn.css`.
