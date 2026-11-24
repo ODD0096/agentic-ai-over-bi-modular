@@ -44,7 +44,7 @@ Every screen and pop-up shows everything in view with Home's space to the edges.
 The navbar opened over the page is solid frosted glass like the profile menu (never see-through). Anything longer scrolls inside its own box (list, table, queue strip, pop-up body, board
 column); pop-ups are at most `100dvh - 40px`; wide content scrolls sideways inside its card with a fade. Never a long
 page scroll, never a page-level sideways scroll. The glass look applies to every screen, Admin included
-(`.ff-topbar-glass` from `AppTopBar` / the Admin shell; tokens at the end of `app/globals.css`).
+(`.ff-topbar-glass` from `AppTopBar` / the Admin shell; tokens at the end of `app/globals.css`; shadcn aliases in `frontend/core/theme/shadcn.css`).
 
 **One page frame** (owner decision, 18 Nov 2026: "every screen, as a user, has the same distances to the top bar and
 the edge of the screen"): every screen under the top bar puts its first heading `--ff-page-top` below the top bar and

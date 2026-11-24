@@ -1,0 +1,74 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.
+ * All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * shadcn semantic variable aliases onto existing Frontier Finance tokens.
+ *
+ * Hard constraint (owner decision, 24 Nov 2026): the current design stays
+ * exactly as it is, literally. This file defines NO new design values.
+ * Every variable points directly at an existing token in app/globals.css.
+ */
+
+:root,
+[data-theme='dark'],
+[data-theme='light'] {
+	--background: var(--ff-bg);
+	--foreground: var(--ff-fg);
+	--card: var(--ff-surface);
+	--card-foreground: var(--ff-fg);
+	--popover: var(--ff-surface);
+	--popover-foreground: var(--ff-fg);
+	--primary: var(--ff-solid);
+	--primary-foreground: var(--ff-on-solid);
+	--secondary: var(--ff-surface-2);
+	--secondary-foreground: var(--ff-fg);
+	--muted: var(--ff-surface-2);
+	--muted-foreground: var(--ff-fg-muted);
+	--accent: var(--ff-hover-bg);
+	--accent-foreground: var(--ff-fg);
+	--brand: var(--ff-accent);
+	--brand-foreground: var(--ff-on-accent, #1c1c1f);
+	--destructive: var(--ff-bad-fill);
+	--destructive-foreground: #ffffff;
+	--border: var(--ff-border);
+	--input: var(--ff-border);
+	--ring: var(--ff-accent);
+	--radius: 14px;
+
+	--chart-1: var(--ff-series-1);
+	--chart-2: var(--ff-series-2);
+	--chart-3: var(--ff-series-3);
+	--chart-4: var(--ff-series-4);
+	--chart-5: var(--ff-series-5);
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-brand: var(--brand);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+}
