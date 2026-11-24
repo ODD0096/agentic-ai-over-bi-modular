@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { Icon } from '@/components/icons';
+import { useModulePortal } from '@/core/theme/ModuleTheme';
 import { cn } from '@/core/utils/cn';
 import styles from './Toast.module.css';
 
@@ -111,6 +112,7 @@ export const Toast = ({
 	onClose,
 	className,
 }: ToastProps) => {
+	const container = useModulePortal();
 	const mounted = useSyncExternalStore(
 		subscribeHydration,
 		getHydratedSnapshot,
@@ -146,6 +148,6 @@ export const Toast = ({
 				</Button>
 			</div>
 		</div>,
-		document.body,
+		container ?? document.body,
 	);
 };

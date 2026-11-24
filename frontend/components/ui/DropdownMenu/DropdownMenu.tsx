@@ -6,13 +6,19 @@
 
 import { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from 'react';
 import { DropdownMenu as RadixDropdownMenu } from 'radix-ui';
+import { useModulePortal } from '@/core/theme/ModuleTheme';
 import { cn } from '@/core/utils/cn';
 import styles from './DropdownMenu.module.css';
 
 export const DropdownMenu = RadixDropdownMenu.Root;
 export const DropdownMenuTrigger = RadixDropdownMenu.Trigger;
 export const DropdownMenuGroup = RadixDropdownMenu.Group;
-export const DropdownMenuPortal = RadixDropdownMenu.Portal;
+export const DropdownMenuPortal = (
+	props: React.ComponentProps<typeof RadixDropdownMenu.Portal>,
+) => {
+	const container = useModulePortal();
+	return <RadixDropdownMenu.Portal container={container} {...props} />;
+};
 export const DropdownMenuSub = RadixDropdownMenu.Sub;
 export const DropdownMenuRadioGroup = RadixDropdownMenu.RadioGroup;
 
@@ -20,14 +26,14 @@ export const DropdownMenuContent = forwardRef<
 	ElementRef<typeof RadixDropdownMenu.Content>,
 	ComponentPropsWithoutRef<typeof RadixDropdownMenu.Content>
 >(({ className, sideOffset = 4, ...props }, ref) => (
-	<RadixDropdownMenu.Portal>
+	<DropdownMenuPortal>
 		<RadixDropdownMenu.Content
 			ref={ref}
 			sideOffset={sideOffset}
 			className={cn(styles.content, className)}
 			{...props}
 		/>
-	</RadixDropdownMenu.Portal>
+	</DropdownMenuPortal>
 ));
 DropdownMenuContent.displayName = RadixDropdownMenu.Content.displayName;
 

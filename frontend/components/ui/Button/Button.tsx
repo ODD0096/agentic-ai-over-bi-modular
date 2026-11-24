@@ -11,9 +11,9 @@ export const buttonVariants = cva(styles.root, {
 	variants: {
 		variant: {
 			default:
-				'border border-transparent bg-[var(--ff-solid)] text-[var(--ff-on-solid)] hover:opacity-90 disabled:bg-zinc-100 disabled:text-disabled dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500',
+				'border border-transparent bg-primary text-primary-foreground hover:opacity-90 disabled:bg-zinc-100 disabled:text-disabled dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500',
 			primary:
-				'border border-transparent bg-[var(--ff-solid)] text-[var(--ff-on-solid)] hover:opacity-90 disabled:bg-zinc-100 disabled:text-disabled dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500',
+				'border border-transparent bg-primary text-primary-foreground hover:opacity-90 disabled:bg-zinc-100 disabled:text-disabled dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500',
 			secondary:
 				'border border-zinc-300 bg-white text-body hover:border-[var(--ff-accent)] hover:bg-[var(--ff-accent)]/10 hover:text-[#5e9400] dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-[var(--ff-accent)]/20 dark:hover:text-[#a3d63a] disabled:border-transparent disabled:bg-zinc-100 disabled:text-disabled dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500',
 			outline:

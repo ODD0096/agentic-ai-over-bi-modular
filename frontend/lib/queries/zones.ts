@@ -20,12 +20,7 @@ import type { Zone } from '@/types/zones';
 const listKey = (userId: string) => ['zones', 'list', userId] as const;
 
 export const zoneQueries = {
-	/**
-	 * Works from both sides of the render: `requests` reaches the backend
-	 * directly on the server and the permission-gated `/api/zones` route in the
-	 * browser, and `uid` is sent either way — so the layout can prefetch
-	 * exactly what the page then subscribes to.
-	 */
+	/** The server prefetch uses this account key with its signed reader. The browser refetches through the BFF. */
 	list: (userId: string) =>
 		queryOptions({
 			queryKey: listKey(userId),

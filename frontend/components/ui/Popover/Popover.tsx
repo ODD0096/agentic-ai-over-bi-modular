@@ -16,10 +16,16 @@ import {
 import { createPortal } from 'react-dom';
 import { Popover as RadixPopover } from 'radix-ui';
 import { SelectButton } from '@/components/ui/Button';
+import { useModulePortal } from '@/core/theme/ModuleTheme';
 import { cn } from '@/core/utils/cn';
 import styles from './Popover.module.css';
 
 /* ---------------- Primitive Radix Popover ---------------- */
+
+const PopoverPortal = (props: React.ComponentProps<typeof RadixPopover.Portal>) => {
+	const container = useModulePortal();
+	return <RadixPopover.Portal container={container} {...props} />;
+};
 
 export const PopoverPrimitive = RadixPopover.Root;
 export const PopoverTrigger = RadixPopover.Trigger;
@@ -29,7 +35,7 @@ export const PopoverContent = forwardRef<
 	ElementRef<typeof RadixPopover.Content>,
 	ComponentPropsWithoutRef<typeof RadixPopover.Content>
 >(({ className, align = 'center', sideOffset = 4, ...props }, ref) => (
-	<RadixPopover.Portal>
+	<PopoverPortal>
 		<RadixPopover.Content
 			ref={ref}
 			align={align}
@@ -37,7 +43,7 @@ export const PopoverContent = forwardRef<
 			className={cn(styles.content, className)}
 			{...props}
 		/>
-	</RadixPopover.Portal>
+	</PopoverPortal>
 ));
 PopoverContent.displayName = RadixPopover.Content.displayName;
 
@@ -70,6 +76,7 @@ export const Popover = ({
 	className = '',
 	onOpenChange,
 }: RenderPropPopoverProps) => {
+	const container = useModulePortal();
 	const [position, setPosition] = useState<PanelPosition | null>(null);
 	const anchorRef = useRef<HTMLDivElement>(null);
 	const panelRef = useRef<HTMLDivElement>(null);
@@ -150,7 +157,7 @@ export const Popover = ({
 					>
 						{children({ close })}
 					</div>,
-					document.body,
+					container ?? document.body,
 				)}
 		</div>
 	);

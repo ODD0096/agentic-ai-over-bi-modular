@@ -20,7 +20,7 @@ import { SearchObjectType } from '@/enums/search';
 // The Tags screen's own URL, from the module that owns it rather than spelled
 // again here — it is a leaf of plain constants, so importing it pulls in no
 // page.
-import { tagPath } from '@/app/settings/tags/tags-path';
+import { tagPath } from '@/lib/tags-path';
 import { catalogPathFromFocusId } from '@/lib/data/data-catalog-path';
 import { searchTokens, synonymWordTokens } from '@/lib/searchTokens';
 import type { GlobalSearchItem } from '@/types/search';

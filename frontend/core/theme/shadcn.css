@@ -14,7 +14,8 @@
 
 :root,
 [data-theme='dark'],
-[data-theme='light'] {
+[data-theme='light'],
+[data-module] {
 	--background: var(--ff-bg);
 	--foreground: var(--ff-fg);
 	--card: var(--ff-surface);
@@ -43,9 +44,20 @@
 	--chart-3: var(--ff-series-3);
 	--chart-4: var(--ff-series-4);
 	--chart-5: var(--ff-series-5);
+	--chart-6: var(--ff-series-6);
+	--chart-7: var(--ff-series-7);
+	--chart-8: var(--ff-series-8);
 }
 
 @theme inline {
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-chart-6: var(--chart-6);
+	--color-chart-7: var(--chart-7);
+	--color-chart-8: var(--chart-8);
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);

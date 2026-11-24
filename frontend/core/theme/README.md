@@ -28,7 +28,7 @@
 | `--input`              | `var(--ff-border)`     | Input border                           |
 | `--ring`               | `var(--ff-accent)`     | Focus ring                             |
 | `--radius`             | `14px`                 | Base radius                            |
-| `--chart-1…5`          | `var(--ff-series-1…5)` | Data series colors                     |
+| `--chart-1` to `--chart-8` | `--ff-series-1` to `--ff-series-8` | Data series colors |
 
 Because the aliases point to `var(--ff-*)`, they automatically adapt when:
 
@@ -36,12 +36,14 @@ Because the aliases point to `var(--ff-*)`, they automatically adapt when:
 - The active palette changes (`[data-palette='classic']`)
 - An organisation uses a custom brand palette (`brandOf()` on `<html data-palette="custom">`)
 
+Module dashboards use the module ID from the tenant dashboard catalog as their `data-module` attribute. Scope module-specific semantic overrides to that selector in `shadcn.css`. Dialogs, dropdowns, popovers and toasts from `components/ui` use the same scope when portaled.
+
 ## How to Restyle
 
 To restyle components:
 
 - Change the **existing tokens** in `globals.css` (or the alias target in `shadcn.css`).
-- No component-level code edits are required.
+- Components that already consume a semantic alias inherit its new value. Legacy components with literal colors still need a separate parity check before migration.
 
 ## Guarding the Look
 

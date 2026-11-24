@@ -4,7 +4,7 @@
 
 import { Icon, IconName } from '@/common/icons';
 import { getOpenInvitation } from '@/lib/invitations';
-import { InviteSetPassword } from './InviteSetPassword';
+import { InviteSetPassword } from '@/features/authentication/components/InviteSetPassword';
 
 const InviteInvalid = () => (
 	<div className="flex h-full w-full items-center justify-center bg-white p-6 dark:bg-zinc-950">

@@ -6,6 +6,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from './Button';
+import { SelectButton } from './SelectButton';
 
 describe('components/ui/Button', () => {
 	it('renders with children and responds to click', async () => {
@@ -62,4 +63,17 @@ describe('components/ui/Button', () => {
 		render(<Button theme="danger">Danger Action</Button>);
 		expect(screen.getByRole('button', { name: 'Danger Action' })).toBeInTheDocument();
 	});
+});
+
+it('keeps the selected two-line row layout and accessible pressed state', () => {
+	render(
+		<SelectButton theme="list-item-two-line" selected>
+			Budget
+		</SelectButton>,
+	);
+	expect(screen.getByRole('button', { name: 'Budget', pressed: true })).toHaveClass(
+		'flex-col',
+		'items-stretch',
+		'pr-8',
+	);
 });

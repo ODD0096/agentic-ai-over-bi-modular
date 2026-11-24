@@ -13,12 +13,16 @@ import {
 } from 'react';
 import { Dialog as RadixDialog } from 'radix-ui';
 import { Icon } from '@/components/icons';
+import { useModulePortal } from '@/core/theme/ModuleTheme';
 import { cn } from '@/core/utils/cn';
 import styles from './Dialog.module.css';
 
 export const Dialog = RadixDialog.Root;
 export const DialogTrigger = RadixDialog.Trigger;
-export const DialogPortal = RadixDialog.Portal;
+export const DialogPortal = (props: React.ComponentProps<typeof RadixDialog.Portal>) => {
+	const container = useModulePortal();
+	return <RadixDialog.Portal container={container} {...props} />;
+};
 export const DialogClose = RadixDialog.Close;
 
 export const DialogOverlay = forwardRef<

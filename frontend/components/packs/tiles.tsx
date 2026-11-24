@@ -61,9 +61,15 @@ import {
 } from './charts';
 import type { WidgetResult } from '@/types/widgets';
 import { OpenUITile } from './OpenUITile';
-import { ScenarioPanel } from '@/components/fpaCockpit/ScenarioPanel';
+import dynamic from 'next/dynamic';
 import styles from './packs.module.css';
 import { failText } from '@/lib/failText';
+
+const ScenarioPanel = dynamic(() =>
+	import('@/features/budgeting-fpa/components/cockpit/ScenarioPanel').then(
+		(module) => module.ScenarioPanel,
+	),
+);
 
 export type Option = { value: string; label: string };
 export type Catalog = {
@@ -346,7 +352,8 @@ export function Kpis({
 									tabIndex: 0,
 									'aria-label': `Open ${String(r.label)} by month`,
 									// the figure clicked travels as a KPI focus: only a pop-up that shows several measures uses it
-									onClick: () => open(opens[String(r.label)]!, `kpi:${String(r.label)}`),
+									onClick: () =>
+										open(opens[String(r.label)]!, `kpi:${String(r.label)}`),
 									onKeyDown: (e: React.KeyboardEvent) => {
 										if (e.key === 'Enter' || e.key === ' ') {
 											e.preventDefault();
@@ -580,11 +587,19 @@ function TileChart({
 			);
 		case 'heatmap':
 			// rows that carry both sides per period (the peers) also draw as a slope chart (design system batch 2)
-			return tile.rows.some((r) => (r.evidence as { sides?: unknown[] } | undefined)?.sides?.length) ? (
+			return tile.rows.some(
+				(r) => (r.evidence as { sides?: unknown[] } | undefined)?.sides?.length,
+			) ? (
 				<ChartToggle
 					views={[
-						{ label: 'Heat map', render: () => <Heatmap rows={tile.rows} f={f} better={tile.better} /> },
-						{ label: 'Slope', render: () => <PeerSlope rows={tile.rows} f={f} better={tile.better} /> },
+						{
+							label: 'Heat map',
+							render: () => <Heatmap rows={tile.rows} f={f} better={tile.better} />,
+						},
+						{
+							label: 'Slope',
+							render: () => <PeerSlope rows={tile.rows} f={f} better={tile.better} />,
+						},
 					]}
 				/>
 			) : (

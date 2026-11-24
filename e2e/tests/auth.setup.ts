@@ -5,8 +5,10 @@ setup('sign in as the test administrator', async ({ page }) => {
 	const { email, password } = adminCredentials();
 	await page.goto('/login');
 	const withPassword = page.getByRole('button', { name: /Sign In with Password/i });
-	if (await withPassword.isVisible().catch(() => false)) await withPassword.click();
-	await page.locator('input[type="email"]').fill(email);
+	const emailInput = page.locator('input[type="email"]');
+	await withPassword.or(emailInput).first().waitFor({ state: 'visible' });
+	if (await withPassword.isVisible()) await withPassword.click();
+	await emailInput.fill(email);
 	await page.locator('input[type="password"]').fill(password);
 	await page.getByRole('button', { name: /^Sign in$/i }).click();
 	await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 });

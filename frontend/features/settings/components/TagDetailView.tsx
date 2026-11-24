@@ -22,8 +22,8 @@ import { useInfiniteList } from '@/hooks/useInfiniteList';
 import type { TableColumn } from '@/types/table';
 import type { Tag, TagItem } from '@/types/tags';
 
-import { tagItemPath } from './tag-item-path';
-import { TAGS_PANEL_PADDING, TAGS_PATH } from './tags-path';
+import { tagItemPath } from '@/lib/tag-item-path';
+import { TAGS_PANEL_PADDING, TAGS_PATH } from '@/lib/tags-path';
 
 const TYPE_LABELS: Record<TagItemType, string> = {
 	[TagItemType.Term]: 'Term',

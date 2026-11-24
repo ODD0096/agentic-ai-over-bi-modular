@@ -9,14 +9,14 @@ import { cssVar } from '@/core/theme/cssVar';
  * Ink carries the data; accent marks lead series; followed by calm, distinct hues.
  */
 export const PALETTE = [
-	cssVar('--ff-series-1', 'var(--ff-accent)'),
-	cssVar('--ff-series-2', 'var(--ff-ink-series, #1c1c1f)'),
-	cssVar('--ff-series-3', '#f08fb0'),
-	cssVar('--ff-series-4', '#6f9e14'),
-	cssVar('--ff-series-5', '#a1a1aa'),
-	cssVar('--ff-series-6', '#a9abb2'),
-	cssVar('--ff-series-7', '#0e7490'),
-	cssVar('--ff-series-8', '#d97706'),
+	cssVar('--chart-1', cssVar('--ff-series-1', 'var(--ff-accent)')),
+	cssVar('--chart-2', cssVar('--ff-series-2', 'var(--ff-ink-series, #1c1c1f)')),
+	cssVar('--chart-3', cssVar('--ff-series-3', '#f08fb0')),
+	cssVar('--chart-4', cssVar('--ff-series-4', '#6f9e14')),
+	cssVar('--chart-5', cssVar('--ff-series-5', '#a1a1aa')),
+	cssVar('--chart-6', cssVar('--ff-series-6', '#a9abb2')),
+	cssVar('--chart-7', cssVar('--ff-series-7', '#0e7490')),
+	cssVar('--chart-8', cssVar('--ff-series-8', '#d97706')),
 ];
 
 export const NEGATIVE_COLOR = cssVar('--ff-bad-fill', '#ef4444');

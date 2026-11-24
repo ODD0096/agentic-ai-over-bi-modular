@@ -4,7 +4,7 @@
 
 import { Suspense } from 'react';
 
-import { TagsSettingsSkeleton, TagsSettingsView } from './TagsSettingsView';
+import { TagsSettingsSkeleton, TagsSettingsView } from '@/features/settings/components/TagsSettingsView';
 
 /**
  * The view reads the open tag from `?focus=`, and `useSearchParams` has to sit

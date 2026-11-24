@@ -4,7 +4,7 @@
 
 import { requireAdmin } from '@/auth/auth-guards';
 import { isPiiDetectionEnabled } from '@/lib/configurations';
-import { PiiSettingsForm } from './PiiSettingsForm';
+import { PiiSettingsForm } from '@/features/settings/components/PiiSettingsForm';
 
 const PiiSettingsPage = async () => {
 	await requireAdmin();
