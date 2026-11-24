@@ -1,0 +1,23 @@
+# Test stack for the frontend refactor (docs/frontend-refactor): the same services under their own project name
+# (COMPOSE_PROJECT_NAME=fpa-refactor in .env), container names and host ports, so it runs beside the main stack
+# (fpa-* on 3000-3002) and any older stopped stacks without touching them.
+#   docker compose -f docker-compose.yml -f docker-compose.refactor.yml up -d auto-ontology auto-ontology-frontend
+services:
+  postgres:
+    container_name: fpar-postgres
+  auto-ontology-migrate:
+    container_name: fpar-migrate
+  frontend-migrate:
+    container_name: fpar-frontend-migrate
+  auto-ontology:
+    container_name: fpar-backend
+    ports: !override
+      - "127.0.0.1:3101:3001"
+  ingestion-service:
+    container_name: fpar-ingestion
+    ports: !override
+      - "127.0.0.1:3102:3002"
+  auto-ontology-frontend:
+    container_name: fpar-frontend
+    ports: !override
+      - "127.0.0.1:3100:3000"

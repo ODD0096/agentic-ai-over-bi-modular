@@ -1,0 +1,39 @@
+# Working in parallel (Claude and Gemini)
+
+One branch and worktree per track. Never edit the other track's folders. Merge into `refactor/frontend` one branch at a time,
+rebasing first; the track that merges second resolves conflicts.
+
+| Track | Agent | Branch | Worktree | Phases |
+| --- | --- | --- | --- | --- |
+| A | Claude | `refactor/frontend` (+ sub-branches) | `projects/Agentic-FP&A` | 0, 1, 2, 4 |
+| C | Gemini | `refactor/ui-theme` | `projects/Agentic-FPA-gemini` | 5, then 6 |
+
+## Gemini's brief (Track C)
+
+Read, in order: `docs/frontend-refactor/README.md`, `phase-05-theme-and-styling.md`, `phase-06-ui-icons-charts.md`,
+`frontend/CLAUDE.md`, the root `CLAUDE.md` hard rules (dashboard layout, page frame, motion, one accent colour) and
+`.claude/skills/frontier-design-system/SKILL.md`.
+
+**You own:** `frontend/core/theme/**`, `frontend/components/ui/**`, `frontend/components/icons/**`,
+`frontend/components/charts/**`, `frontend/components/layout/**`, and the CSS you move out of `frontend/app/globals.css`.
+
+**Do not touch:** `frontend/core/http`, `core/services`, `core/query`, `core/store`, `core/migration`, `config/`, `app/api/**`,
+`auth/**`, `proxy.ts`, `package.json` dependency lists (ask Claude to add a dependency; two agents editing the lockfile
+conflict), the Python backend.
+
+**Rules**
+- The look must not change: 0% changed pixels (light, dark, Arabic). Same token names (`--ff-*`) so existing `.module.css` keep working.
+- Component folder: `Name.tsx`, `index.ts`, `Name.module.css`, `Name.test.tsx`; no catch-all barrel.
+- Keep the SPDX header on every file; run `corepack pnpm exec prettier --write <files>`.
+- Use `corepack pnpm`, not `pnpm`; run npm/Playwright from the junction `C:\Users\basil\fpa` (the `&` in the folder name breaks cmd).
+- Each commit passes `tsc --noEmit`, `test:unit`, `build`, with no new lint errors (baseline: 2 errors, 4 warnings, see `baseline.md`).
+- Move components with a temporary re-export left at the old path, so Claude's service work never breaks on a missing import;
+  the old path is deleted in Phase 10.
+- Screenshots: stack at http://localhost:3100 (see below), `e2e/shots.mjs`, folder under `docs/verification/`.
+- Commit messages: concise, imperative, no `Co-Authored-By` trailer (repo rule).
+
+## Shared test stack
+Docker project `fpa-refactor` (containers `fpar-*`): frontend :3100, backend :3101, Postgres :5433, Claude CLI bridge :8787.
+The frontend container is the **old** build. To see a branch's changes run your own `next start`/`next dev` on another port
+(Claude 3200, Gemini 3300) with `PYTHON_API_URL=http://127.0.0.1:3101`, and set `ECL_URL` for the e2e scripts. Only one agent
+restarts or rebuilds the Docker stack at a time.
