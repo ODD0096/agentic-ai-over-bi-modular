@@ -82,3 +82,9 @@ Corrections to the first inspection: `'use client'` files are 336 across the who
 - Seeded: the Corvane warehouse (53 tables, ~34k rows), eight Corvane accounts, the admin. Not seeded: catalogue ingest, ontology
   terms, Home work, peer documents (the peer step needs an embedding model; the Claude CLI bridge has none).
 - The app never reaches network-idle (polling, prefetch): wait for `load` plus visible content, never `networkidle`.
+
+## After Phase 1 (24 Nov 2026)
+
+- `axios` removed; `server-only` added. 20 unit-test files, 109 tests, plus the identity test (8 in `core/http/interceptors`).
+- Production build passes; the 72 smoke routes and the API contract pass against the rebuilt app on :3200.
+- Lint on the files Phase 1 touched is clean (0 warnings); the repo-wide baseline (2 errors, 4 warnings) is unchanged.
