@@ -2,11 +2,11 @@
 
 ## Which folder to work in (read this first)
 
-- **Gemini works only in** `C:UsersasilprojectsAgentic-FPA-gemini` (a git worktree on branch `refactor/ui-theme`).
+- **Gemini works only in** `C:/Users/basil/projects/Agentic-FPA-gemini` (a git worktree on branch `refactor/ui-theme`).
   Open the CLI there, run every command there, and never edit, commit or switch branches in
-  `C:UsersasilprojectsAgentic-FP&A` (Claude's checkout, branch `refactor/frontend`) or in
-  `C:Usersasilprojectslatest-fpa-and-budgeting` (the user's separate, running repo: never touch it).
-- **Claude works only in** `C:UsersasilprojectsAgentic-FP&A`.
+  `C:/Users/basil/projects/Agentic-FP&A` (Claude's checkout, branch `refactor/frontend`) or in
+  `C:/Users/basil/projects/latest-fpa-and-budgeting` (the user's separate, running repo: never touch it).
+- **Claude works only in** `C:/Users/basil/projects/Agentic-FP&A`.
 - Check before the first edit: `git branch --show-current` must print `refactor/ui-theme` for Gemini.
 - Never run `git checkout`/`git switch` to another branch inside your worktree, never `git stash` (the stash is shared between worktrees),
   and never push or merge: the user or Claude merges.
