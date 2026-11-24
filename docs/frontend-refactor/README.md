@@ -29,7 +29,7 @@ The frontend (`frontend/`, Next.js 16, React 19) works but is not unified:
    (e.g. enums moved into `core/migration`) and swapping their outbound call to the shared server HTTP primitive
    **with identical behaviour** (Phase 1).
 3. **The look and feel.** Same Linear-style palettes (dark default, light, `custom` brand palette), Inter Tight /
-   Geist / IBM Plex Sans Arabic, same layouts. Verified by screenshot comparison (Phase 0).
+   Geist / IBM Plex Sans Arabic, same layouts. Verified without screenshots (owner decision, 24 Nov 2026): the generated token CSS must equal the original custom properties (Phase 5 parity test), and component CSS only changes where a phase says so.
 4. **The dashboard hard rule** in the root `CLAUDE.md`: every default dashboard renders through
    `components/packs/PackDashboard.tsx` (ECL Narrator layout).
 5. **Arabic / RTL** and the reader's display currency keep working at every step.
@@ -113,12 +113,8 @@ Phases 3, 4, 5, 7 only depend on Phase 0 and can run in parallel with 1–2 if w
 
 - `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test:unit`, `pnpm build`, `pnpm format:check` all pass.
 - Smoke suite (Phase 0) passes: every listed route renders, signs in, loads data.
-- The repo's screenshot rule (root `CLAUDE.md`, "Screenshots of every screen change") is followed for the touched
-  routes: `docs/verification/<date>-frontend-refactor-<phase-or-slice>/` with `before/` (taken **before** the first
-  edit) and `after/` from `e2e/shots.mjs` (these folders are **git-ignored**: owner decision, 24 Nov 2026, screenshots stay local and are
-  not committed; a short result goes in the commit message or PR description instead), then `uv run python -m dev_tools.screen_compare <folder>`. A refactor
-  targets **0% changed pixels**; any non-zero screen is explained in that folder's README or fixed. Also run with
-  `THEME=dark` and in Arabic for the slice's main routes.
+- **No screenshots** (owner decision, 24 Nov 2026: too slow and too many tokens). Do not run `e2e/shots.mjs` or `screen_compare`, and do not create
+  `docs/verification/` folders for this refactor. The look is protected by the token-parity test (Phase 5), the unchanged module CSS, and the smoke suite.
 - The existing Playwright suite (`e2e/tests/*.spec.ts`) passes for the touched area.
 - No change in `app/api/**` behaviour (the API contract tests from Phase 0 pass).
 - The phase's own acceptance checklist is ticked in its file.

@@ -60,4 +60,4 @@ components/ui/Button/
 - [ ] Every component in `components/ui` follows the 4-file convention with a passing test.
 - [ ] No inline `<svg>` outside `components/icons`, `components/charts`, `components/illustrations`.
 - [ ] `common/` and `adapters/` deleted (or only re-exports with a removal date in Phase 10).
-- [ ] Dashboards, chat result charts, FP&A screens: 0% screenshot change.
+- [ ] Dashboards, chat result charts and FP&A screens render in the smoke suite; chart tests assert marks, empty state, negative values and RTL geometry.

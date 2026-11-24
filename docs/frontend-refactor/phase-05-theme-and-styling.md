@@ -41,17 +41,16 @@ need variants — otherwise a small local `variants` object).
 1. Parse the current `:root`, `@theme`, `[data-theme]`, `[data-palette]` blocks into `tokens/*` — same names, same
    values (keep `--ff-*` names so the 61 module files keep working).
 2. Generate `tokens.css`; replace those blocks in `globals.css` with `@import './tokens.css'` (path under `core/theme`).
-   Screenshot diff must be 0%.
+   **Token parity test** (`core/theme/tokens.parity.test.ts`): parse the original `:root`, `[data-theme]` and `[data-palette]` blocks (kept as `core/theme/__fixtures__/globals.original.css` from the baseline commit) and assert every custom property exists in the generated `tokens.css` with the identical value.
 3. Move each **feature section** of `globals.css` (the commented blocks: chat, nav rail, ResultChart, Arabic, voice,
    sidebar, login, personalisation …) into the module CSS of the component that owns it. Global class names used by
    many components (`.ff-topbar-glass`, `.ff-accent-pink`, …) become either a `components/ui` component or a small
-   `core/theme/utilities.css` — listed and justified in the README. One section per commit, screenshot per commit.
+   `core/theme/utilities.css` — listed and justified in the README. One section per commit, smoke suite per commit.
 4. Hex colours in TSX (310) and inline styles (558) are replaced in Phase 8 per slice; add a lint rule now that
    blocks new ones (Phase 10 makes it an error).
 
 ## Acceptance
 - [ ] `theme.ts` is the only place a design value is defined; `tokens.css` is generated and drift-checked in CI.
 - [ ] `globals.css` < 300 lines.
-- [ ] 0% screenshot change across the baseline routes, light and dark, en and ar, and with a `custom` brand palette
-      (pick a tenant with one).
+- [ ] The token parity test passes (every original custom property present with the same value, for the light, dark and each palette block, including the `custom` brand keys). No screenshots.
 - [ ] `.claude/skills/frontier-design-system/SKILL.md` updated where it points at `globals.css` for tokens.

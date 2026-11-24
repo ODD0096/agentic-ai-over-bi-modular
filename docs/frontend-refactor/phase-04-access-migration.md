@@ -43,4 +43,4 @@ that later the facade fetches the policy from the backend and nothing else chang
 ## Acceptance
 - [ ] No string literal role/resource/action in `components/`, `features/`, `app/` (outside `app/api`).
 - [ ] `getAccessPolicy` is the only reader of `policy.json`.
-- [ ] Admin and viewer smoke runs: same pages reachable, same buttons visible (screenshots as both).
+- [ ] Admin and viewer smoke runs: same pages reachable, same buttons visible (a smoke run as each role, asserting the visible nav items and buttons by role/name).

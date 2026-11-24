@@ -1,5 +1,9 @@
 # Working in parallel (Claude and Gemini)
 
+## Rules that override the root CLAUDE.md
+
+- **No screenshots.** Do not run `e2e/shots.mjs` or `screen_compare`, and do not create `docs/verification/` folders, whatever the root `CLAUDE.md` says about screenshots (owner decision, 24 Nov 2026).
+
 ## Which folder to work in (read this first)
 
 - **Gemini works only in** `C:/Users/basil/projects/Agentic-FPA-gemini` (a git worktree on branch `refactor/ui-theme`).
@@ -33,14 +37,14 @@ Read, in order: `docs/frontend-refactor/README.md`, `phase-05-theme-and-styling.
 conflict), the Python backend.
 
 **Rules**
-- The look must not change: 0% changed pixels (light, dark, Arabic). Same token names (`--ff-*`) so existing `.module.css` keep working.
+- The look must not change. Same token names (`--ff-*`) so existing `.module.css` keep working.
 - Component folder: `Name.tsx`, `index.ts`, `Name.module.css`, `Name.test.tsx`; no catch-all barrel.
 - Keep the SPDX header on every file; run `corepack pnpm exec prettier --write <files>`.
 - Use `corepack pnpm`, not `pnpm`; run npm/Playwright from the junction `C:\Users\basil\fpa` (the `&` in the folder name breaks cmd).
 - Each commit passes `tsc --noEmit`, `test:unit`, `build`, with no new lint errors (baseline: 2 errors, 4 warnings, see `baseline.md`).
 - Move components with a temporary re-export left at the old path, so Claude's service work never breaks on a missing import;
   the old path is deleted in Phase 10.
-- Screenshots: stack at http://localhost:3100 (see below), `e2e/shots.mjs`, folder under `docs/verification/`.
+- No screenshots (owner decision): prove "the look did not change" with the token-parity test and by not editing component CSS beyond the phase.
 - Commit messages: concise, imperative, no `Co-Authored-By` trailer (repo rule).
 
 ## Shared test stack

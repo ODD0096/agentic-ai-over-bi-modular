@@ -60,5 +60,5 @@ keys. `keys.ts` has a type test (no string keys outside the factory).
 ## Acceptance
 - [ ] `api/` folder deleted; `lib/queries/` deleted; no `queryKey: [` literal outside `core/query/keys.ts`.
 - [ ] `fetch-inventory.md` complete.
-- [ ] Contract + smoke specs green; screenshots of settings (tags, zones, users), connections, terms, data at 0%.
+- [ ] Contract + smoke specs green; the settings (tags, zones, users), connections, terms and data pages load with their data.
 - [ ] READMEs: `core/services`, `core/query`.

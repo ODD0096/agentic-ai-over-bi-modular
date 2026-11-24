@@ -51,5 +51,5 @@ public path list are unchanged.
 
 ## Acceptance (infrastructure phase)
 - [ ] Provider, formatters, catalogues for `common` and `nav`, type-checked keys, CI message check.
-- [ ] Nav rail, top bar, user menu, language toggle fully on `t()` and `format` — screenshots en/ar unchanged.
+- [ ] Nav rail, top bar, user menu, language toggle fully on `t()` and `format` — the smoke suite passes in `en` and `ar`, and a test asserts the same keys exist in both catalogues.
 - [ ] `lib/i18n/lang.ts` users switched to `useLocale()`; file deleted.

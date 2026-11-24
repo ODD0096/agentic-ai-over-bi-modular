@@ -64,8 +64,7 @@ Corrections to the first inspection: `'use client'` files are 336 across the who
 - The repo folder name contains `&`, which breaks `npm.cmd` and Playwright launched from cmd. Use a junction without it
   (`C:\Users\basil\fpa`) for `npm`/`npx playwright`; `corepack pnpm` and `node` are not affected.
 - Docker stack running locally: frontend `:3000`, API `:3001`, ingestion `:3002`, mlflow. The containers were built before
-  the refactor, so they are the visual baseline. After edits, rebuild the frontend image (or run `next start`) before taking
-  `after/` screenshots.
+  the refactor. To see a branch's changes run your own `next start` on another port against the shared backend.
 - That stack has `QUICK_LOGIN` off and the working copy has no root `.env`, so the Playwright suite cannot sign in until it
   is given the administrator credentials (`AUTO_ONTOLOGY_ADMIN_EMAIL` / `AUTO_ONTOLOGY_ADMIN_PASSWORD` in a root `.env`,
   which `e2e/tests/helpers.ts` reads) or the stack is restarted with `QUICK_LOGIN=1`.

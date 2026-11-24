@@ -12,6 +12,7 @@ The frontend is being refactored phase by phase: see [`docs/frontend-refactor/`]
 Rules marked **(target)** apply to new and migrated code now; legacy code that has not been migrated yet is not
 a violation, and is moved when its slice runs (Phase 8). Do not mix: a file is either migrated fully or left alone.
 
+- **No screenshots (owner decision, 24 Nov 2026)**: do not take, compare or commit screenshots for frontend work, and do not create `docs/verification/` folders. This overrides the root `CLAUDE.md` rule "Screenshots of every screen change". Verify with `tsc`, `corepack pnpm test:unit`, `corepack pnpm build` and the Playwright smoke suite (`e2e/tests/smoke-routes.spec.ts`).
 - **Next.js 16**: Has breaking changes from prior versions. Read `node_modules/next/dist/docs/` before writing Next.js-specific code. See `frontend/AGENTS.md` for details.
 - **Formatting**: Prettier. **After editing ANY frontend file, ALWAYS run `corepack pnpm format` (or `cd frontend && npx prettier --write <file>`) to auto-format it.** CI will reject unformatted code. Files are LF (`.gitattributes`).
 - **Linting**: ESLint. Fix all lint errors; do not disable rules without a comment explaining why.

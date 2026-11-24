@@ -40,5 +40,5 @@ Each store: actions change state; persisted keys write the right cookie; hydrato
 
 ## Acceptance
 - [ ] `zustand` added; stores in place; theme/language/zoom/text/currency read from `preferences.store` everywhere.
-- [ ] No hydration warnings (dev console), no theme or language flash (screenshots at first paint).
+- [ ] No hydration warnings (dev console), no theme or language flash (the first server-rendered HTML already carries `data-theme`, `data-zoom`, `data-text`, `lang` and `dir`).
 - [ ] `core/store/README.md` documents the table above.

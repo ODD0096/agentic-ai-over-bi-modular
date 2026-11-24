@@ -25,8 +25,8 @@
 5. **BFF contract snapshot.** `e2e/tests/api-contract.spec.ts`: for the GET routes under `app/api/**` the UI uses
    most (list from the network log of the smoke run), record status + JSON shape (keys and types, not values).
    Later phases must not change these shapes.
-6. **Visual baseline.** `docs/verification/<date>-frontend-refactor-baseline/before/` with `e2e/shots.mjs` for the
-   smoke route list, light and `THEME=dark`, plus the Arabic variant of Home, a dashboard, chat, admin.
+6. **Visual baseline: none.** Owner decision (24 Nov 2026): no screenshots. The `before/` capture was abandoned part-way and deleted; `e2e/shots.mjs`
+   was only made tolerant of a never-idle network.
 7. **Rules update.** Rewrite `frontend/CLAUDE.md` "Frontend Rules" to the conventions in the master plan
    (styling rule, API layer rule pointing at `core/services`, component folder convention, i18n rule). Mark the old
    rules "until migrated" where code still follows them, so nobody is told off for legacy files.
@@ -36,7 +36,6 @@
 - [ ] Branch exists; baseline commit contains only `docs/frontend-refactor/*`, test config and the new specs.
 - [ ] `baseline.md` filled with real numbers and the commands that produced them.
 - [ ] Smoke + contract specs pass against the unchanged app.
-- [ ] `before/` screenshots taken (local only: git-ignored, not committed).
 - [ ] A sample `components/ui/__example__/Example.test.tsx` renders with `renderWithProviders` and passes (deleted
       in Phase 6 once real component tests exist).
 

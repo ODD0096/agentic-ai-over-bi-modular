@@ -5,7 +5,7 @@ or untouched, and the app works between slices.
 
 ## Per-slice checklist (copy into the slice's PR description)
 
-1. `before/` screenshots of the slice's routes (light, dark, ar) — **before** the first edit.
+1. Run the smoke suite and the contract spec **before** the first edit, so a failure afterwards is known to be new.
 2. Move code to `features/<domain>/` (`components/`, `hooks/`, `README.md`). Generic pieces found here go to
    `components/ui` / `charts` / `icons` instead.
 3. **Data:** every raw `fetch` / `requests` call from `fetch-inventory.md` for this area → service + query/mutation
@@ -23,7 +23,7 @@ or untouched, and the app works between slices.
     notes); keep *why* comments and owner-decision references only where they explain a non-obvious constraint (move
     long rationale into the feature README).
 11. Tests: hooks and utils tests; component tests for the feature's main view (renders with mocked services).
-12. `after/` screenshots, `screen_compare`, e2e specs for the area, contract spec, commit.
+12. Smoke suite, the area's e2e specs, contract spec, `tsc`, unit tests, build, commit. No screenshots.
 
 ## Slice order (smallest risk first; lines of code in brackets)
 
