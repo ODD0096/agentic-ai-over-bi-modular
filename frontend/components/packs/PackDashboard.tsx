@@ -4,7 +4,7 @@
    database and returns the rows; this page draws them, states every derived value on its face, and shows where each
    tile comes from (tables, metric definitions and their status, policy targets, the dataset version). */
 
-import { DashboardForecastRow } from '@components/predict/ForecastWidget';
+import { DashboardForecastRow } from '@/components/predict/ForecastWidget';
 import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
@@ -14,7 +14,6 @@ import { StatementsWorkspace } from './StatementsWorkspace';
 import { CustomDashboard, NameDialog, type CustomSummary } from './CustomDashboard';
 import { DashboardSwitcher, type SwitcherItem } from './DashboardSwitcher';
 import { ExportMenu } from './ExportMenu';
-import { CockpitDashboard } from '@components/fpaCockpit/CockpitDashboard';
 import { AnalyseModal, ComposeDialog, scopeLine } from './PackAnalysis';
 import {
 	Kpis,
@@ -29,16 +28,25 @@ import {
 } from './tiles';
 import { SmallMultiples } from './SmallMultiples';
 import styles from './packs.module.css';
+import { ModuleTheme } from '@/core/theme/ModuleTheme';
 import { dashboardQuery, usePrefetchLikelyNext } from './prefetch';
 import { DashContext, MetricExplorer } from './MetricExplorer';
-import { useTenant } from '@lib/tenant/context';
-import { legacyFpaOn } from '@lib/tenant/types';
+import { useTenant } from '@/lib/tenant/context';
+import { legacyFpaOn } from '@/lib/tenant/types';
+
+const CockpitDashboard = dynamic(() =>
+	import('@/features/budgeting-fpa/components/cockpit/CockpitDashboard').then(
+		(module) => module.CockpitDashboard,
+	),
+);
 
 // a module's own tools under its dashboard's tiles (Budgeting & FP&A), loaded only where they are used
-const FpaWorkbench = dynamic(() => import('@components/fpa/Workbench').then((m) => m.FpaWorkbench));
+const FpaWorkbench = dynamic(() =>
+	import('@/components/fpa/Workbench').then((m) => m.FpaWorkbench),
+);
 // the WS4 variance worklist under Performance & Variance (FF-V-08a): the cases a reviewer works through
 const VarianceWorklist = dynamic(() =>
-	import('@components/work/VarianceWorklist').then((m) => m.VarianceWorklist),
+	import('@/components/work/VarianceWorklist').then((m) => m.VarianceWorklist),
 );
 
 type Dashboard = {
@@ -137,6 +145,10 @@ export function PackDashboard({ dashId, customId }: { dashId?: string; customId?
 		: allowed
 			? (dashId ?? catalog?.dashboards[0]?.id)
 			: catalog?.dashboards[0]?.id;
+	useEffect(() => {
+		if (!customId && !allowed)
+			router.replace(id ? '/dashboards/' + encodeURIComponent(id) : '/dashboards');
+	}, [allowed, customId, id, router]);
 	const current = catalog?.dashboards.find((d) => d.id === id);
 	const period =
 		params.get('period') ??
@@ -345,10 +357,14 @@ export function PackDashboard({ dashId, customId }: { dashId?: string; customId?
 	// the FP&A cockpit (owner decision, 17 Nov 2026): a module with ``layout: cockpit`` is drawn by its own page; this
 	// generic layout stays for every other module (deprecated for the cockpit, not deleted)
 	if (catalog && id && !customId && current?.layout === 'cockpit')
-		return <CockpitDashboard dashId={id} catalog={catalog} />;
+		return (
+			<ModuleTheme module={current.module}>
+				<CockpitDashboard dashId={id} catalog={catalog} />
+			</ModuleTheme>
+		);
 
 	return (
-		<div className={styles.page}>
+		<ModuleTheme module={current?.module} className={styles.page}>
 			<div className={`${styles.inner} ${dash?.fit?.length ? styles.fitPage : ''}`}>
 				{catalog && (
 					<DashboardSwitcher
@@ -681,6 +697,6 @@ export function PackDashboard({ dashId, customId }: { dashId?: string; customId?
 					</>
 				)}
 			</div>
-		</div>
+		</ModuleTheme>
 	);
 }

@@ -1,0 +1,542 @@
+// SPDX-FileCopyrightText: Copyright (c) 2024-2026, NVIDIA CORPORATION & AFFILIATES.
+// All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Icon, IconName } from '@/common/icons';
+import { SkeletonBlock, SkeletonTable } from '@/common/Skeleton';
+import { TABLE_THEAD_CLASSNAME } from '@/common/Table';
+import { Button } from '@/common/Button';
+import { EmptyState } from '@/common/EmptyState';
+import { Size, ButtonTheme } from '@/enums/button';
+import { EmptyStateVariant } from '@/enums/emptyState';
+import { ModalCreateNewItem, ConfirmModal } from '@/common/modal';
+import { PopoverMenu } from '@/common/PopoverMenu';
+import { acronymService, promptService, type Acronym, type Prompt } from '@core/services/settings';
+import { SkeletonVariant } from '@/enums/skeleton';
+
+type SettingsSectionProps = {
+	title: string;
+	subtitle: string;
+	prompts: Prompt[];
+	loading: boolean;
+	onCreate: (content: string) => Promise<void>;
+	onUpdate: (id: string, content: string) => Promise<void>;
+	onDelete: (id: string) => Promise<void>;
+};
+
+const PromptEditor = ({
+	initialValue,
+	onSave,
+	onCancel,
+}: {
+	initialValue: string;
+	onSave: (content: string) => void;
+	onCancel: () => void;
+}) => {
+	const [value, setValue] = useState(initialValue);
+	const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+	useEffect(() => {
+		textareaRef.current?.focus();
+	}, []);
+
+	return (
+		<div className="space-y-3 p-4">
+			<div className="rounded-lg border border-zinc-200/90 bg-white p-4 dark:border-zinc-700/90 dark:bg-zinc-900/60">
+				<span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-secondary">
+					Prompt
+				</span>
+				<div className="space-y-2">
+					<textarea
+						ref={textareaRef}
+						value={value}
+						onChange={(e) => setValue(e.target.value)}
+						rows={3}
+						placeholder="Enter Your Custom Prompt Prefix…"
+						className="w-full resize-y rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm leading-relaxed text-body outline-none transition-colors placeholder:text-secondary focus:border-[var(--ff-accent)] focus:ring-2 focus:ring-[var(--ff-accent)]/30 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:placeholder:text-zinc-600"
+					/>
+					<div className="flex justify-end gap-2">
+						<Button
+							theme={ButtonTheme.Secondary}
+							size={Size.SMALL}
+							type="button"
+							onClick={onCancel}
+						>
+							Cancel
+						</Button>
+						<Button
+							theme={ButtonTheme.Primary}
+							size={Size.SMALL}
+							type="button"
+							onClick={() => onSave(value)}
+						>
+							Save
+						</Button>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+const AcronymRow = ({
+	acronym,
+	onEdit,
+	onDelete,
+}: {
+	acronym: Acronym;
+	onEdit: (a: Acronym) => void;
+	onDelete: (a: Acronym) => void;
+}) => (
+	<tr className="border-b border-zinc-100 transition-colors last:border-b-0 hover:bg-zinc-50/80 dark:border-zinc-800 dark:hover:bg-zinc-900/50">
+		<td className="px-3 py-2 font-medium text-heading dark:text-zinc-200">{acronym.name}</td>
+		<td className="px-3 py-2 wrap-anywhere text-heading dark:text-zinc-200">
+			{acronym.description}
+		</td>
+		<td className="relative px-2 py-2 text-right">
+			<PopoverMenu
+				items={[
+					{
+						label: 'Edit',
+						icon: <Icon name={IconName.Pencil} className="h-3.5 w-3.5" />,
+						onClick: () => onEdit(acronym),
+					},
+					{
+						label: 'Delete',
+						icon: <Icon name={IconName.Trash} className="h-3.5 w-3.5" />,
+						onClick: () => onDelete(acronym),
+						danger: true,
+					},
+				]}
+				trigger={({ toggle }) => (
+					<Button
+						theme={ButtonTheme.IconNeutral}
+						size={Size.SMALL}
+						iconOnly
+						type="button"
+						onClick={toggle}
+					>
+						<Icon name={IconName.DotsVertical} className="h-4 w-4" />
+					</Button>
+				)}
+			/>
+		</td>
+	</tr>
+);
+
+const AcronymsSection = () => {
+	const [acronyms, setAcronyms] = useState<Acronym[]>([]);
+	const [loading, setLoading] = useState(true);
+	const [modalOpen, setModalOpen] = useState(false);
+	const [editingAcronym, setEditingAcronym] = useState<Acronym | null>(null);
+	const [confirmDelete, setConfirmDelete] = useState<Acronym | null>(null);
+	const [name, setName] = useState('');
+	const [description, setDescription] = useState('');
+	const [nameExists, setNameExists] = useState(false);
+	const [checkingName, setCheckingName] = useState(false);
+	const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	const isEditing = editingAcronym !== null;
+
+	const fetchAcronyms = useCallback(async () => {
+		setLoading(true);
+		try {
+			const data = await acronymService.get();
+			setAcronyms(data);
+		} catch {
+			setAcronyms([]);
+		} finally {
+			setLoading(false);
+		}
+	}, []);
+
+	useEffect(() => {
+		fetchAcronyms();
+	}, [fetchAcronyms]);
+
+	useEffect(() => {
+		const trimmed = name.trim();
+		if (!trimmed || (isEditing && trimmed === editingAcronym.name)) {
+			setNameExists(false);
+			setCheckingName(false);
+			return;
+		}
+
+		setCheckingName(true);
+		if (debounceRef.current) clearTimeout(debounceRef.current);
+
+		debounceRef.current = setTimeout(async () => {
+			try {
+				const { exists } = await acronymService.checkName(trimmed);
+				setNameExists(exists);
+			} catch {
+				setNameExists(false);
+			} finally {
+				setCheckingName(false);
+			}
+		}, 1000);
+
+		return () => {
+			if (debounceRef.current) clearTimeout(debounceRef.current);
+		};
+	}, [name, isEditing, editingAcronym]);
+
+	const openAddModal = () => {
+		setEditingAcronym(null);
+		setName('');
+		setDescription('');
+		setModalOpen(true);
+	};
+
+	const openEditModal = (a: Acronym) => {
+		setEditingAcronym(a);
+		setName(a.name);
+		setDescription(a.description);
+		setModalOpen(true);
+	};
+
+	const handleClose = () => {
+		setModalOpen(false);
+		setEditingAcronym(null);
+		setName('');
+		setDescription('');
+		setNameExists(false);
+		setCheckingName(false);
+		if (debounceRef.current) clearTimeout(debounceRef.current);
+	};
+
+	const canSubmit = name.trim() && description.trim() && !nameExists && !checkingName;
+
+	const handleSubmit = async () => {
+		if (!canSubmit) return;
+		if (isEditing) {
+			await acronymService.update(editingAcronym.id, {
+				name: name.trim(),
+				description: description.trim(),
+			});
+		} else {
+			await acronymService.create({ name: name.trim(), description: description.trim() });
+		}
+		handleClose();
+		await fetchAcronyms();
+	};
+
+	const handleDelete = async () => {
+		if (!confirmDelete) return;
+		try {
+			await acronymService.delete(confirmDelete.id);
+		} catch {
+			// as before, a refused delete just leaves the row in place: the list read below shows what is left
+		}
+		setConfirmDelete(null);
+		await fetchAcronyms();
+	};
+
+	const hasAcronyms = acronyms.length > 0;
+
+	return (
+		<div className="rounded-lg border border-zinc-200/90 bg-white/90 p-5 shadow-sm ring-1 ring-zinc-950/[0.04] dark:border-zinc-700/90 dark:bg-zinc-950/50 dark:ring-white/[0.06]">
+			<div className="flex items-center justify-between">
+				<div className="flex items-baseline gap-2">
+					<h2 className="text-sm font-semibold text-heading dark:text-zinc-100">
+						Glossary
+					</h2>
+					<span className="text-sm text-secondary dark:text-zinc-400">
+						Define definitions for your account, department, or database context
+					</span>
+				</div>
+				{hasAcronyms && (
+					<Button
+						theme={ButtonTheme.Soft}
+						size={Size.REGULAR}
+						type="button"
+						onClick={openAddModal}
+						iconPosition="left"
+					>
+						<Icon name={IconName.ChatBubble} className="h-3.5 w-3.5" />
+						Add
+					</Button>
+				)}
+			</div>
+
+			{loading ? (
+				<div className="mt-4" role="status" aria-label="Loading glossary definitions">
+					<SkeletonTable columns={3} rows={5} />
+				</div>
+			) : hasAcronyms ? (
+				<div className="mt-4 overflow-visible rounded-md border border-zinc-200/90 dark:border-zinc-700">
+					<table className="w-full min-w-[28rem] text-left text-sm">
+						<thead>
+							<tr className={TABLE_THEAD_CLASSNAME}>
+								<th className="px-3 py-2">Name</th>
+								<th className="px-3 py-2">Description</th>
+								<th className="w-10" />
+							</tr>
+						</thead>
+						<tbody>
+							{acronyms.map((a) => (
+								<AcronymRow
+									key={a.id}
+									acronym={a}
+									onEdit={openEditModal}
+									onDelete={setConfirmDelete}
+								/>
+							))}
+						</tbody>
+					</table>
+				</div>
+			) : (
+				<EmptyState
+					variant={EmptyStateVariant.Inline}
+					title="No glossary definitions yet"
+					action={{
+						label: 'Add Definition',
+						icon: IconName.ChatBubble,
+						onClick: openAddModal,
+					}}
+					className="mt-4 rounded-lg border border-dashed border-zinc-300/90 bg-white/70 dark:border-zinc-600 dark:bg-zinc-900/30"
+				/>
+			)}
+
+			<ModalCreateNewItem
+				open={modalOpen}
+				onClose={handleClose}
+				title={isEditing ? 'Edit Glossary Definition' : 'Add Glossary Definition'}
+				submitLabel="Save"
+				onSubmit={handleSubmit}
+				canSubmit={Boolean(canSubmit)}
+			>
+				<div>
+					<label className="mb-1.5 block text-sm font-medium text-heading dark:text-zinc-100">
+						Name
+					</label>
+					<input
+						type="text"
+						value={name}
+						onChange={(e) => setName(e.target.value)}
+						placeholder="Name"
+						className={`w-full rounded-lg border bg-white px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary dark:bg-zinc-900 dark:text-zinc-300 dark:placeholder:text-zinc-500 ${nameExists ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/30 dark:border-red-500 dark:focus:border-red-400 dark:focus:ring-red-400/30' : 'border-zinc-300 focus:border-[var(--ff-accent)] focus:ring-2 focus:ring-[var(--ff-accent)]/30 dark:border-zinc-600 dark:focus:border-[#a3d63a] dark:focus:ring-[#a3d63a]/30'}`}
+					/>
+					{nameExists && (
+						<p className="mt-1 text-xs text-red-500 dark:text-red-400">
+							An acronym with this name already exists
+						</p>
+					)}
+					{checkingName && name.trim() && (
+						<p className="mt-1 text-xs text-secondary dark:text-zinc-500">
+							Checking name…
+						</p>
+					)}
+				</div>
+				<div>
+					<label className="mb-1.5 block text-sm font-medium text-heading dark:text-zinc-100">
+						Description
+					</label>
+					<textarea
+						value={description}
+						onChange={(e) => setDescription(e.target.value)}
+						placeholder="Add Short Description"
+						rows={4}
+						className="w-full resize-y rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-body outline-none transition-colors placeholder:text-secondary focus:border-[var(--ff-accent)] focus:ring-2 focus:ring-[var(--ff-accent)]/30 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:placeholder:text-zinc-500 dark:focus:border-[#a3d63a] dark:focus:ring-[#a3d63a]/30"
+					/>
+				</div>
+			</ModalCreateNewItem>
+
+			<ConfirmModal
+				open={confirmDelete !== null}
+				title="Delete Acronym"
+				message="Are you sure you want to delete this acronym? This action cannot be undone."
+				onConfirm={handleDelete}
+				onCancel={() => setConfirmDelete(null)}
+			/>
+		</div>
+	);
+};
+
+const SettingsSection = ({
+	title,
+	subtitle,
+	prompts,
+	loading,
+	onCreate,
+	onUpdate,
+	onDelete,
+}: SettingsSectionProps) => {
+	const hasPrompts = prompts.length > 0;
+	const [editing, setEditing] = useState(false);
+
+	const handleButtonClick = () => {
+		setEditing(true);
+	};
+
+	const handleSave = async (content: string) => {
+		const trimmed = content.trim();
+		if (hasPrompts) {
+			if (trimmed) {
+				await onUpdate(prompts[0].id, trimmed);
+			} else {
+				await onDelete(prompts[0].id);
+			}
+		} else if (trimmed) {
+			await onCreate(trimmed);
+		}
+		setEditing(false);
+	};
+
+	const handleCancel = () => {
+		setEditing(false);
+	};
+
+	return (
+		<div className="rounded-lg border border-zinc-200/90 bg-white/90 shadow-sm ring-1 ring-zinc-950/[0.04] dark:border-zinc-700/90 dark:bg-zinc-950/50 dark:ring-white/[0.06]">
+			<div className="flex items-center justify-between border-b border-zinc-200/90 px-5 py-3.5 dark:border-zinc-700/90">
+				<div className="flex items-baseline gap-2">
+					<h2 className="text-sm font-semibold text-heading dark:text-zinc-100">
+						{title}
+					</h2>
+					<span className="text-sm text-secondary dark:text-zinc-400">{subtitle}</span>
+				</div>
+				<Button
+					theme={ButtonTheme.Outline}
+					size={Size.SMALL}
+					type="button"
+					onClick={handleButtonClick}
+					iconPosition="left"
+				>
+					<Icon name={IconName.Pencil} className="h-3.5 w-3.5" />
+					{hasPrompts ? 'Edit' : 'Add'}
+				</Button>
+			</div>
+
+			{editing ? (
+				<PromptEditor
+					initialValue={hasPrompts ? prompts[0].content : ''}
+					onSave={handleSave}
+					onCancel={handleCancel}
+				/>
+			) : hasPrompts ? (
+				<div className="space-y-3 p-4">
+					<div className="rounded-lg border border-zinc-200/90 bg-white p-4 dark:border-zinc-700/90 dark:bg-zinc-900/60">
+						<span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-secondary">
+							Prompt
+						</span>
+						<p className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed text-body dark:text-zinc-300">
+							{prompts[0].content}
+						</p>
+					</div>
+				</div>
+			) : loading ? (
+				<div
+					className="space-y-3 rounded-b-lg bg-zinc-50/80 p-4 dark:bg-zinc-900/30"
+					role="status"
+					aria-label="Loading custom prompts"
+				>
+					<SkeletonBlock className="h-3 w-20" />
+					<SkeletonBlock variant={SkeletonVariant.RECTANGLE} className="h-24 w-full" />
+				</div>
+			) : (
+				<EmptyState
+					variant={EmptyStateVariant.Inline}
+					icon={IconName.ChatBubble}
+					title="No Prompt"
+					className="rounded-b-lg bg-zinc-50/80 dark:bg-zinc-900/30"
+				/>
+			)}
+		</div>
+	);
+};
+
+export function SemanticInputSettings() {
+	const [prompts, setPrompts] = useState<Prompt[]>([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState<string | null>(null);
+
+	const fetchPrompts = useCallback(async () => {
+		try {
+			setError(null);
+			const data = await promptService.get();
+			setPrompts(data);
+		} catch {
+			setError('Failed to load custom prompts.');
+		} finally {
+			setLoading(false);
+		}
+	}, []);
+
+	useEffect(() => {
+		fetchPrompts();
+	}, [fetchPrompts]);
+
+	const handleCreate = async (content: string) => {
+		try {
+			setError(null);
+			const created = await promptService.create({ content });
+			setPrompts((prev) => [created, ...prev]);
+		} catch {
+			setError('Failed to create custom prompt.');
+		}
+	};
+
+	const handleUpdate = async (id: string, content: string) => {
+		try {
+			setError(null);
+			const updated = await promptService.update(id, { content });
+			setPrompts((prev) => prev.map((p) => (p.id === id ? updated : p)));
+		} catch {
+			setError('Failed to save custom prompt.');
+		}
+	};
+
+	const handleDelete = async (id: string) => {
+		try {
+			setError(null);
+			await promptService.delete(id);
+			setPrompts((prev) => prev.filter((p) => p.id !== id));
+		} catch {
+			setError('Failed to delete custom prompt.');
+		}
+	};
+
+	return (
+		<>
+			{error ? (
+				<div className="shrink-0 border-b border-red-200/90 bg-red-50 px-7 py-3 text-sm text-red-800 sm:px-10 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200">
+					{error}
+				</div>
+			) : null}
+
+			<main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(250,250,250,0.6)_100%)] px-7 py-6 sm:px-10 sm:py-7 dark:bg-[linear-gradient(180deg,rgba(9,9,11,1)_0%,rgba(24,24,27,0.5)_100%)]">
+				<div className="w-full space-y-5">
+					{/* screen audit 20 Nov 2026 (H): these prefixes sit outside the Prompts registry; say so plainly */}
+					<div
+						role="note"
+						className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+					>
+						<b>Outside the governed Prompts registry.</b> A prefix here is added in
+						front of every question people ask in the chat. Unlike the prompts under
+						Admin → Prompts it has no versions, no review by a second administrator and
+						no rollback. Keep it to wording and context; put instructions that change
+						how agents decide in{' '}
+						<a className="underline" href="/admin/prompts">
+							Admin → Prompts
+						</a>
+						.
+					</div>
+					<SettingsSection
+						title="Chat question prefixes (not versioned)"
+						subtitle="Added in front of every question people ask in the chat of this organisation, outside the four-eyes Prompts registry"
+						prompts={prompts}
+						loading={loading}
+						onCreate={handleCreate}
+						onUpdate={handleUpdate}
+						onDelete={handleDelete}
+					/>
+					<AcronymsSection />
+				</div>
+			</main>
+		</>
+	);
+}

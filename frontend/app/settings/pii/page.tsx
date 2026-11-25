@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { requireAdmin } from '@/auth/auth-guards';
-import { isPiiDetectionEnabled } from '@lib/configurations';
-import { PiiSettingsForm } from './PiiSettingsForm';
+import { isPiiDetectionEnabled } from '@/lib/configurations';
+import { PiiSettingsForm } from '@/features/settings/components/PiiSettingsForm';
 
 const PiiSettingsPage = async () => {
 	await requireAdmin();

@@ -2,4 +2,4 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export { ProgressBar, type ProgressBarProps } from './ProgressBar';
+export { ProgressBar, ProgressBarKind, type ProgressBarProps } from '@/components/ui/ProgressBar';

@@ -6,7 +6,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { SkeletonRows } from '@/common/Skeleton';
+import { SkeletonRows } from '@components/ui/Skeleton';
 import { TagDetail } from '@features/tags/components/TagDetail';
 import { TagsList } from '@features/tags/components/TagsList';
 import { FOCUS_PARAM, TAGS_PANEL_CLASSNAME, TAGS_PANEL_PADDING } from '@features/tags/paths';

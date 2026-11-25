@@ -7,10 +7,10 @@
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { formatDate } from '@/common/date';
-import { EmptyState } from '@/common/EmptyState';
+import { EmptyState } from '@components/ui/EmptyState';
 import { Icon, IconName } from '@/common/icons';
-import { InfiniteScroll } from '@/common/InfiniteScroll';
-import { SkeletonBlock, SkeletonTable } from '@/common/Skeleton';
+import { InfiniteScroll } from '@components/ui/InfiniteScroll';
+import { SkeletonBlock, SkeletonTable } from '@components/ui/Skeleton';
 import { useBreadcrumbTrail } from '@/contexts/BreadcrumbContext';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import type { TagItem } from '@/types/tags';

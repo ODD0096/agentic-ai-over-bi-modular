@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { requireAdmin } from '@/auth/auth-guards';
-import { getPrisma } from '@lib/prisma';
-import { SsoConfigForm, type SsoStatus } from './SsoConfigForm';
+import { getPrisma } from '@/lib/prisma';
+import { SsoConfigForm, type SsoStatus } from '@/features/settings/components/SsoConfigForm';
 
 const AdminSsoPage = async () => {
 	await requireAdmin();

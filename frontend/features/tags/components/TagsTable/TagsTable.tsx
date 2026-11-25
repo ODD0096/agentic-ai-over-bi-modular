@@ -6,12 +6,12 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/common/Button';
+import { Button } from '@components/ui/Button';
 import { formatDate } from '@/common/date';
 import { Icon, IconName } from '@/common/icons';
-import { PopoverMenu } from '@/common/PopoverMenu';
-import { Table } from '@/common/Table';
-import { Text } from '@/common/Text';
+import { PopoverMenu } from '@components/ui/Popover';
+import { DataTable } from '@components/ui/Table';
+import { Text } from '@components/ui/Text';
 import { ButtonTheme, Size } from '@/enums/button';
 import { Action, Resource } from '@core/migration/access';
 import { useCan } from '@core/migration/access/useCan';
@@ -139,7 +139,7 @@ export const TagsTable = ({ tags, onOpen, onRename, onDelete }: TagsTableProps) 
 	];
 
 	return (
-		<Table
+		<DataTable
 			columns={columns}
 			rows={tags}
 			rowKey={(tag) => tag.id}

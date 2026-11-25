@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { requirePlatformAdmin } from '@/auth/auth-guards';
-import { UsersManager } from './UsersManager';
+import { UsersManager } from '@/features/settings/components/UsersManager';
 
 const AdminUsersPage = async () => {
 	// every organisation's accounts: platform administrators only; an organisation's administrator is sent to

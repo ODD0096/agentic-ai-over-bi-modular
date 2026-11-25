@@ -2,7 +2,7 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-import { ImportExportView } from './ImportExportView';
+import { ImportExportView } from '@/features/settings/components/ImportExportView';
 
 export default function ImportExportSettingsPage() {
 	return (

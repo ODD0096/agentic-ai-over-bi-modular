@@ -1,18 +1,30 @@
-'use client';
+// SPDX-FileCopyrightText: Copyright (c) 2024-2026, NVIDIA CORPORATION & AFFILIATES.
+// All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 
-// A retired Budgeting & FP&A screen that has a successor (error round, 20 Nov 2026): while the legacy experience is
-// off, the old route goes straight to the screen that replaced it instead of showing a "retired" notice.
-import { useRouter } from 'next/navigation';
-import { useEffect, type ReactNode } from 'react';
-import { useTenant } from '@lib/tenant/context';
-import { legacyFpaOn } from '@lib/tenant/types';
+import { redirect } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { requireUser } from '@/auth/auth-guards';
+import { getTenant } from '@/lib/tenant/server';
+import { legacyFpaOn } from '@/lib/tenant/types';
 
-export function LegacyOrRedirect({ to, children }: { to: string; children: ReactNode }) {
-	const tenant = useTenant();
-	const router = useRouter();
-	const legacy = !!tenant && legacyFpaOn(tenant);
-	useEffect(() => {
-		if (tenant && !legacy) router.replace(to);
-	}, [tenant, legacy, router, to]);
-	return legacy ? <>{children}</> : null;
+export type LegacySearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export async function LegacyOrRedirect({
+	to,
+	children,
+	searchParams,
+}: {
+	to: string;
+	children: ReactNode;
+	searchParams: LegacySearchParams;
+}) {
+	const session = await requireUser();
+	if (legacyFpaOn(await getTenant(session.user.id))) return children;
+	const query = new URLSearchParams();
+	for (const [name, value] of Object.entries(await searchParams)) {
+		if (Array.isArray(value)) value.forEach((item) => query.append(name, item));
+		else if (value !== undefined) query.append(name, value);
+	}
+	redirect(query.size ? to + '?' + query.toString() : to);
 }

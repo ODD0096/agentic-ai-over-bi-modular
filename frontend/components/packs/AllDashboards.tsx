@@ -7,20 +7,27 @@
    each figure its change against a year ago and against the forecast, one under the other, green when it is good
    news and red when not — only where the KPI row carries that value (`prev`, `fcst`), never guessed. */
 
-import { DotOrText } from '@components/home/DotNumber';
+import { DotOrText } from '@/components/home/DotNumber';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import f from '@components/fpa/fpa.module.css';
+import f from '@/components/fpa/fpa.module.css';
 import { fmt, setMoneySymbol, type Fmt } from './charts';
 import { DashboardSwitcher } from './DashboardSwitcher';
 import { NameDialog, type CustomSummary } from './CustomDashboard';
 import { ComposeDialog } from './PackAnalysis';
-import { CockpitAll } from '@components/fpaCockpit/CockpitAll';
+import dynamic from 'next/dynamic';
+import { ModuleTheme } from '@/core/theme/ModuleTheme';
 import { getJson, sendJson, type Catalog, type Tile } from './tiles';
 import styles from './packs.module.css';
-import w from '@components/widgets/widgets.module.css';
-import { plainError } from '@lib/failText';
+import w from '@/components/widgets/widgets.module.css';
+import { plainError } from '@/lib/failText';
+
+const CockpitAll = dynamic(() =>
+	import('@/features/budgeting-fpa/components/cockpit/CockpitAll').then(
+		(module) => module.CockpitAll,
+	),
+);
 
 type Dash = {
 	id: string;
@@ -157,7 +164,19 @@ export function AllDashboards() {
 		catalog.dashboards.length &&
 		catalog.dashboards.every((d) => d.layout === 'cockpit')
 	)
-		return <CockpitAll catalog={catalog} dashes={dashes} />;
+		return (
+			<ModuleTheme
+				module={
+					catalog.dashboards.every(
+						(entry) => entry.module === catalog.dashboards[0].module,
+					)
+						? catalog.dashboards[0].module
+						: undefined
+				}
+			>
+				<CockpitAll catalog={catalog} dashes={dashes} />
+			</ModuleTheme>
+		);
 	return (
 		<div className={styles.page}>
 			<div className={styles.inner}>

@@ -7,7 +7,7 @@
 import { useTranslations } from 'next-intl';
 import { formatDate } from '@/common/date';
 import { Icon, IconName } from '@/common/icons';
-import { Table } from '@/common/Table';
+import { DataTable } from '@components/ui/Table';
 import { TagItemType } from '@/enums/tags';
 import type { TableColumn } from '@/types/table';
 import type { TagItem } from '@/types/tags';
@@ -96,7 +96,7 @@ export const TaggedItemsTable = ({ items, onOpen }: TaggedItemsTableProps) => {
 	];
 
 	return (
-		<Table
+		<DataTable
 			columns={columns}
 			rows={items}
 			rowKey={rowKey}

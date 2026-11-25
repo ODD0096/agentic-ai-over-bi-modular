@@ -19,6 +19,7 @@ import styles from './packs.module.css';
 import { isOther, missingText, otherLast, rowsForComparison } from './varianceTree';
 import { axisLines, isStep, labelDecimals, missingSteps, waterfallBars } from './waterfall';
 import { ShapDrivers } from './ShapDrivers';
+export { RankedList } from '@/components/charts/RankedList';
 
 export type Row = Record<string, string | number | boolean | null>;
 export type Fmt =

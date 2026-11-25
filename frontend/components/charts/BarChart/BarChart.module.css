@@ -1,0 +1,20 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.
+ * All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+.wrapper {
+	position: relative;
+	width: 100%;
+	direction: ltr;
+}
+
+.bar {
+	transition: opacity 0.15s ease;
+	cursor: pointer;
+}
+
+.bar:hover {
+	opacity: 0.85;
+}

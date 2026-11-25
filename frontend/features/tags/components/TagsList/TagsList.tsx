@@ -6,12 +6,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/common/Button';
-import { EmptyState } from '@/common/EmptyState';
+import { Button } from '@components/ui/Button';
+import { EmptyState } from '@components/ui/EmptyState';
 import { Icon, IconName } from '@/common/icons';
-import { InfiniteScroll } from '@/common/InfiniteScroll';
-import { SearchInput } from '@/common/SearchInput';
-import { SkeletonRows } from '@/common/Skeleton';
+import { InfiniteScroll } from '@components/ui/InfiniteScroll';
+import { SearchInput } from '@components/ui/SearchInput';
+import { SkeletonRows } from '@components/ui/Skeleton';
 import { ButtonTheme, Size } from '@/enums/button';
 import { EmptyStateVariant } from '@/enums/emptyState';
 import { Action, Resource } from '@core/migration/access';

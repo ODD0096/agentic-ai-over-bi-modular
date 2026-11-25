@@ -2,4 +2,4 @@
 // All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-export { DataTreeSelect, type DataTreeSelectProps } from './DataTreeSelect';
+export { DataTreeSelect } from '@/components/ui/DataTreeSelect';

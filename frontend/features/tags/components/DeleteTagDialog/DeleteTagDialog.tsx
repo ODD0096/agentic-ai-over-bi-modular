@@ -5,7 +5,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ConfirmModal } from '@/common/modal';
+import { ConfirmModal } from '@components/ui/Dialog';
 import type { Tag } from '@/types/tags';
 
 type DeleteTagDialogProps = {

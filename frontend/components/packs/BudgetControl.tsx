@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { fmt, type Row } from './charts';
-import { LineChart } from '@components/fpaCockpit/kit';
+import { LineChart } from '@/features/budgeting-fpa/components/cockpit/kit';
 import styles from './budget.module.css';
 
 /* On the dashboard's fit grid (the card carries data-fit) a tile shows its compact face and the screen never scrolls;
