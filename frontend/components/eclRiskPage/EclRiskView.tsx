@@ -23,7 +23,8 @@ import { useTenant } from '@lib/tenant/context';
 import { deltaColor } from '@lib/deltaTone';
 import { ReportButton } from './ReportButton';
 import { usePersonal } from '@lib/personal/usePersonal';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { readCreditRisk as getJson } from '@core/services/browser/creditRiskActions';
 
 // ---------------------------------------------------------------- types
 
@@ -172,21 +173,6 @@ const fmtDate = (iso: string) =>
 const PERIOD_LABEL: Record<Period, string> = { mom: 'MoM', '3m': '3M', qtd: 'QTD', ytd: 'YTD' };
 const STAGE_COLOR = ['var(--ff-s1)', 'var(--ff-s2)', 'var(--ff-s3)'];
 const qs = (o: Record<string, string>) => new URLSearchParams(o).toString();
-
-async function getJson<T>(url: string): Promise<T> {
-	const res = await fetch(url, { cache: 'no-store' });
-	if (!res.ok) {
-		let msg = failText(res.status);
-		try {
-			const body = await res.json();
-			msg = body.detail ?? body.error ?? msg;
-		} catch {
-			/* keep default */
-		}
-		throw new Error(msg);
-	}
-	return res.json() as Promise<T>;
-}
 
 const activate = (fn: () => void) => ({
 	role: 'button' as const,

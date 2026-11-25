@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
 import { Role } from '@core/migration/access';
+import { adminBrowserService } from '@core/services/browser/admin';
 
 type Person = {
 	user_id: string;
@@ -37,8 +38,8 @@ export function OrgAccounts({ selfId }: { selfId: string }) {
 
 	const load = useCallback(async () => {
 		const [p, i] = await Promise.all([
-			fetch('/api/packs/admin', { cache: 'no-store' }),
-			fetch('/api/organisation/invitations', { cache: 'no-store' }),
+			adminBrowserService.getDashboardAdmin(),
+			adminBrowserService.listInvitations(),
 		]);
 		if (!p.ok) return setError(await errorOf(p));
 		setPeople(((await p.json()) as { people: Person[] }).people);
@@ -54,11 +55,7 @@ export function OrgAccounts({ selfId }: { selfId: string }) {
 		setBusy(true);
 		setError(null);
 		setLink(null);
-		const r = await fetch('/api/organisation/invitations', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ email, name, role }),
-		});
+		const r = await adminBrowserService.invite({ email, name, role });
 		setBusy(false);
 		if (!r.ok) return setError(await errorOf(r));
 		setLink(((await r.json()) as { url: string }).url);
@@ -67,22 +64,13 @@ export function OrgAccounts({ selfId }: { selfId: string }) {
 		void load();
 	};
 	const withdraw = async (address: string) => {
-		const r = await fetch(
-			`/api/organisation/invitations?email=${encodeURIComponent(address)}`,
-			{
-				method: 'DELETE',
-			},
-		);
+		const r = await adminBrowserService.revokeInvitation(address);
 		if (!r.ok) return setError(await errorOf(r));
 		void load();
 	};
 	const remove = async (userId: string) => {
 		setBusy(true);
-		const r = await fetch(`/api/organisation/members/${encodeURIComponent(userId)}`, {
-			method: 'DELETE',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ reason }),
-		});
+		const r = await adminBrowserService.removeMember(userId, { reason });
 		setBusy(false);
 		if (!r.ok) return setError(await errorOf(r));
 		setRemoving(null);

@@ -9,6 +9,7 @@ import { PageHeader } from '@components/work/ui';
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
 import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
 
 type Span = { rows: number; first: string | null; last: string | null } | null;
 type Table = { name: string; source: Span; warehouse: Span; columns: string[] };
@@ -117,7 +118,8 @@ export function AdminDataFeed() {
 	const [v, setV] = useState<View | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const load = useCallback(() => {
-		fetch('/api/packs/admin/data-feed', { cache: 'no-store' })
+		adminBrowserService
+			.getDataFeed()
 			.then(async (r) =>
 				r.ok
 					? r.json()
@@ -138,7 +140,7 @@ export function AdminDataFeed() {
 	}, [load]);
 	const running = !!v?.state?.running;
 	const runNow = async () => {
-		await fetch('/api/packs/admin/data-feed', { method: 'POST' }).catch(() => undefined);
+		await adminBrowserService.refreshDataFeed().catch(() => undefined);
 		load();
 	};
 	const last = v?.headline?.points.at(-1);

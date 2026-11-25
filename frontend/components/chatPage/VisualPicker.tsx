@@ -5,6 +5,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { refreshPersonal, usePersonal } from '@lib/personal/usePersonal';
+import { profileBrowserService } from '@core/services/browser/profile';
+
 
 const CHOICES = [
 	{ id: 'openui', name: 'Standard', text: 'Pages from checked components: cards, charts, tables. Fast and consistent.' },
@@ -31,11 +33,7 @@ export function VisualPicker() {
 	const current = CHOICES.find((c) => c.id === personal.renderer) ?? CHOICES[0];
 	const pick = async (id: (typeof CHOICES)[number]['id']) => {
 		setError(null);
-		const res = await fetch('/api/me/profile', {
-			method: 'PUT',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ renderer: id }),
-		}).catch(() => null);
+		const res = await profileBrowserService.update({ renderer: id }).catch(() => null);
 		if (!res?.ok) {
 			setError('Not saved, try again');
 			return;

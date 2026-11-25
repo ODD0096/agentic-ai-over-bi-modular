@@ -9,7 +9,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useReasonDialog } from '@components/predict/ReasonDialog';
 import styles from './admin.module.css';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
+import { requestAdminMetrics as call } from '@core/services/browser/adminOperations';
 
 type Summary = {
 	id: string;
@@ -84,20 +86,6 @@ const STORE: Record<string, string> = {
 	unreachable:
 		'The version store cannot be reached. The shipped definitions are in force; changes cannot be saved.',
 };
-
-async function call<T>(url: string, method: 'GET' | 'POST' = 'GET', body?: unknown): Promise<T> {
-	const r = await fetch(url, {
-		method,
-		cache: 'no-store',
-		headers: body ? { 'Content-Type': 'application/json' } : undefined,
-		body: body ? JSON.stringify(body) : undefined,
-	});
-	if (!r.ok) {
-		const d = await r.json().catch(() => ({}));
-		throw new Error(failText(r.status, d.detail));
-	}
-	return r.json();
-}
 
 const when = (iso: string | null | undefined) =>
 	iso
@@ -232,7 +220,8 @@ function MetricDetail({ id, onChanged }: { id: string; onChanged: () => void }) 
 	>([]);
 	const [owner, setOwner] = useState('');
 	useEffect(() => {
-		fetch('/api/packs/admin', { cache: 'no-store' })
+		adminBrowserService
+			.getDashboardAdmin()
 			.then((r) => (r.ok ? r.json() : { people: [] }))
 			.then((x) => setPeople(x.people ?? []))
 			.catch(() => setPeople([]));

@@ -8,6 +8,7 @@ import { AgentGrid, BAND_NOTE } from './AgentGrid';
 import { AGENT_FIGURES } from '@components/personal/agents';
 import { usePersonal } from '@lib/personal/usePersonal';
 import { useTenant } from '@lib/tenant/context';
+import { chatBrowserService } from '@core/services/browser/chatBrowser';
 
 type Starters = { questions: string[]; kind?: string };
 
@@ -30,11 +31,8 @@ export const ChatHome = ({
 
 	useEffect(() => {
 		let live = true;
-		fetch('/api/chat-suggestions', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ history: [], count: 4, lang: uiLang() }),
-		})
+		chatBrowserService
+			.getSuggestions({ history: [], count: 4, lang: uiLang() })
 			.then((r) => (r.ok ? r.json() : { questions: [] }))
 			.then((d: Starters) => {
 				if (!live) return;

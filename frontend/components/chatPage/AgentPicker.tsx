@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AGENT_FIGURES, AgentAvatar } from '@components/personal/agents';
 import { refreshPersonal, usePersonal } from '@lib/personal/usePersonal';
+import { profileBrowserService } from '@core/services/browser/profile';
 
 export function AgentPicker({ big = false }: { big?: boolean }) {
 	const agent = usePersonal()?.agent;
@@ -33,15 +34,11 @@ export function AgentPicker({ big = false }: { big?: boolean }) {
 		setBusy(id);
 		setError(null);
 		try {
-			const res = await fetch('/api/me/agent', {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					name,
-					look: { kind: 'figure', id },
-					instructions: agent.instructions,
-					memory_allowed: agent.memory_allowed,
-				}),
+			const res = await profileBrowserService.saveAgent({
+				name,
+				look: { kind: 'figure', id },
+				instructions: agent.instructions,
+				memory_allowed: agent.memory_allowed,
 			});
 			if (!res.ok) throw new Error();
 			await refreshPersonal();

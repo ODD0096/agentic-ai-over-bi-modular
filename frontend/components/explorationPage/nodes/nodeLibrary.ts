@@ -13,6 +13,7 @@
  */
 
 import type { NodeType } from '@components/explorationPage/graph/nodeTypeColors';
+import { loadNodeIcon } from '@core/services/browser/nodeIcons';
 
 export type NodeIconKind =
 	| 'cost_center'
@@ -247,7 +248,7 @@ export const preloadNodeLibrary = (): Promise<void> => {
 	loading = Promise.all(
 		(Object.keys(NODE_LIBRARY) as NodeIconKind[]).map(async (kind) => {
 			try {
-				const response = await fetch(nodeIconUrl(kind));
+				const response = await loadNodeIcon(nodeIconUrl(kind));
 				if (response.ok) sources.set(kind, await response.text());
 			} catch {
 				// Leave this kind on its static file.

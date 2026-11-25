@@ -63,7 +63,6 @@ import type { WidgetResult } from '@/types/widgets';
 import { OpenUITile } from './OpenUITile';
 import dynamic from 'next/dynamic';
 import styles from './packs.module.css';
-import { failText } from '@/lib/failText';
 
 const ScenarioPanel = dynamic(() =>
 	import('@/features/budgeting-fpa/components/cockpit/ScenarioPanel').then(
@@ -262,41 +261,9 @@ export type Dataset = {
 	label: string;
 } | null;
 
-async function readError(res: Response): Promise<string> {
-	let msg = failText(res.status);
-	try {
-		const body = await res.json();
-		msg = typeof body.detail === 'string' ? body.detail : (body.error ?? msg);
-	} catch {
-		/* keep */
-	}
-	return msg;
-}
-
 /** A dashboard's filters travel as one query string (e.g. "region=all&product=Auto%20Loan"); this reads it. */
 export const fq = (filters: string): Record<string, string> =>
 	Object.fromEntries(new URLSearchParams(filters));
-
-export async function getJson<T>(url: string): Promise<T> {
-	const res = await fetch(url, { cache: 'no-store' });
-	if (!res.ok) throw new Error(await readError(res));
-	return res.json() as Promise<T>;
-}
-
-export async function sendJson<T>(
-	url: string,
-	method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
-	body?: unknown,
-): Promise<T> {
-	const res = await fetch(url, {
-		method,
-		cache: 'no-store',
-		headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-		body: body === undefined ? undefined : JSON.stringify(body),
-	});
-	if (!res.ok) throw new Error(await readError(res));
-	return res.json() as Promise<T>;
-}
 
 /** A policy target applies to a headline figure only when it is stated in the same unit. */
 const unitKey = (u: string) =>
@@ -865,3 +832,5 @@ export function TileCard({
 		</section>
 	);
 }
+
+export { getJson, sendJson } from '@core/services/browser/packActions';

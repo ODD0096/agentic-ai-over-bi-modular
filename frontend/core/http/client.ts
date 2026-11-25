@@ -48,10 +48,14 @@ const parse = async <T>(res: Response, type: ResponseType): Promise<T> => {
 	return (await readBody(res)) as T;
 };
 
+/** Send a request whose caller needs the unconsumed body and original HTTP status. */
+export const sendHttpRequest = (url: string, init?: RequestInit): Promise<Response> =>
+	fetch(url, init);
+
 export const createHttpClient = (config: HttpClientConfig) => {
 	const interceptors = config.interceptors ?? [];
 	const policy = config.retry ?? NO_RETRY;
-	const doFetch = config.fetch ?? ((url, init) => fetch(url, init));
+	const doFetch = config.fetch ?? sendHttpRequest;
 
 	const buildRequest = async (
 		method: HttpMethod,

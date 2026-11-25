@@ -8,6 +8,7 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { documentsBrowserService } from '@core/services/browser/documents';
 
 export type EvidencePart = {
 	label: string;
@@ -193,7 +194,8 @@ function DocumentPage({
 	);
 	useEffect(() => {
 		let live = true;
-		fetch(`/api/datasources/documents/${encodeURIComponent(id)}/pages/${page}`)
+		documentsBrowserService
+			.getPage(id, page)
 			.then((r) =>
 				r.ok
 					? r.json()

@@ -9,6 +9,8 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './reports.module.css';
 import { fq } from './tiles';
 import { StylePicker } from './StylePicker';
+import { dashboardsBrowserService } from '@core/services/browser/dashboards';
+import { reportsBrowserService } from '@core/services/browser/reports';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -38,7 +40,8 @@ export function ScheduleDialog({
 	// the organisation's own periods (e.g. MoM, 3M, QTD, YTD for a bank)
 	const [periods, setPeriods] = useState<{ value: string; label: string }[]>([]);
 	useEffect(() => {
-		fetch('/api/packs/dashboards', { cache: 'no-store' })
+		dashboardsBrowserService
+			.list()
 			.then((r) => (r.ok ? r.json() : null))
 			.then((c) => {
 				if (!c) return;
@@ -56,22 +59,18 @@ export function ScheduleDialog({
 		typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'UTC';
 	const save = async () => {
 		setErr(null);
-		const res = await fetch('/api/packs/reports/schedules', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				title,
-				dashboards: ids,
-				period: per,
-				// every filter of the organisation's dashboards (e.g. region and product)
-				filters: fq(filters),
-				weekday,
-				hour,
-				tz,
-				style: style || null,
-				engine,
-				slides: slideCount,
-			}),
+		const res = await reportsBrowserService.createSchedule({
+			title,
+			dashboards: ids,
+			period: per,
+			// every filter of the organisation's dashboards (e.g. region and product)
+			filters: fq(filters),
+			weekday,
+			hour,
+			tz,
+			style: style || null,
+			engine,
+			slides: slideCount,
 		});
 		if (!res.ok) {
 			const b = await res.json().catch(() => ({}));
@@ -259,7 +258,8 @@ export function ExportMenu({
 	useEffect(() => () => clearTimeout(timer.current), []);
 	useEffect(() => {
 		if (!open) return;
-		fetch('/api/packs/designed-decks', { cache: 'no-store' })
+		reportsBrowserService
+			.listDesignedDecks()
 			.then((r) => (r.ok ? r.json() : null))
 			.then((b) => setDesigner(Boolean(b?.runner?.ready)))
 			.catch(() => setDesigner(false));
@@ -273,18 +273,16 @@ export function ExportMenu({
 	const style = styled ? exportStyle : '';
 	const design = async (ids: string[]) => {
 		setOpen(false);
-		const r = await fetch('/api/packs/designed-decks', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
+		const r = await reportsBrowserService
+			.startDesignedDeck({
 				dashboards: ids,
 				period,
 				filters: fq(filters),
 				engine,
 				slides: slideCount,
 				...(style ? { style } : {}),
-			}),
-		}).catch(() => null);
+			})
+			.catch(() => null);
 		const body = r ? await r.json().catch(() => ({})) : {};
 		say(
 			r?.ok

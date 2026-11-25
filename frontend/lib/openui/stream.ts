@@ -1,5 +1,7 @@
 /** Read the OpenUI NDJSON stream: chunks while the model writes, then done (checked + stored) or error. */
 /** A remembered preference the page followed (Memory): shown under the answer. */
+
+import { answerUiBrowserService } from '@core/services/browser/answerUi';
 export type AppliedMemory = { scope: 'personal' | 'business'; id: number; note: string };
 
 export type StreamEvent =
@@ -9,12 +11,7 @@ export type StreamEvent =
 	| { t: 'error'; message: string };
 
 export async function streamOpenUI(body: unknown, on: (e: StreamEvent) => void, signal?: AbortSignal): Promise<void> {
-	const res = await fetch('/api/openui/stream', {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(body),
-		signal,
-	});
+	const res = await answerUiBrowserService.streamOpenUi(body, signal);
 	if (!res.ok || !res.body) {
 		on({ t: 'error', message: `The page could not be composed (${res.status})` });
 		return;

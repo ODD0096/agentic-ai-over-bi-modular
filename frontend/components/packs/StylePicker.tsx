@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from 'react';
 import styles from './reports.module.css';
+import { reportsBrowserService } from '@core/services/browser/reports';
 
 type Library = {
 	skills: { key: string; name: string; text: string }[];
@@ -32,7 +33,8 @@ export function StylePicker({
 	const [v, setV] = useState(0);
 	useEffect(() => {
 		let live = true;
-		fetch('/api/packs/reports/prompts', { cache: 'no-store' })
+		reportsBrowserService
+			.listPrompts()
 			.then((r) => (r.ok ? r.json() : null))
 			.then((x) => live && setLib(x))
 			.catch(() => live && setLib(null));
@@ -136,10 +138,10 @@ export function StylePicker({
 							className={styles.primary}
 							disabled={name.trim().length < 3 || text.trim().length < 10}
 							onClick={async () => {
-								const r = await fetch('/api/packs/reports/prompts', {
-									method: 'POST',
-									headers: { 'Content-Type': 'application/json' },
-									body: JSON.stringify({ name, text, shared }),
+								const r = await reportsBrowserService.createPrompt({
+									name,
+									text,
+									shared,
 								});
 								if (!r.ok) {
 									setErr('The prompt could not be saved.');

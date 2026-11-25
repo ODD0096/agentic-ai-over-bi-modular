@@ -19,6 +19,8 @@
 
 import { OPENNESS, wordMs, wordVisemes, type Viseme } from './visemes';
 import { sentences } from './speakable';
+import { voiceBrowserService } from '@core/services/browser/voice';
+
 
 export type VoiceLang = 'en' | 'ar';
 export type VoiceErrorCode = 'unsupported' | 'unavailable' | 'denied' | 'no-speech' | 'audio' | 'other';
@@ -201,11 +203,7 @@ async function transcribe(blob: Blob, lang: VoiceLang): Promise<string> {
 	const buf = new Uint8Array(await blob.arrayBuffer());
 	let bin = '';
 	for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-	const res = await fetch('/api/ecl-dashboard/transcribe', {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({ audio: btoa(bin), lang }),
-	});
+	const res = await voiceBrowserService.transcribe({ audio: btoa(bin), lang });
 	if (!res.ok) throw new Error(`transcribe ${res.status}`);
 	return String(((await res.json()) as { text?: string }).text ?? '').trim();
 }

@@ -4,13 +4,16 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
-import { sqlQueryTimeoutService, visualizationService } from '@core/services/settings';
+import { useState } from 'react';
+import { useFormatter, useTranslations } from 'next-intl';
+import {
+	useAgentSettings,
+	type AgentSettingsValues,
+} from '@features/settings/hooks/useAgentSettings';
 import { plainError } from '@lib/failText';
-import { Button } from '@/common/Button';
-import { Toast } from '@/common/Toast';
+import { Button } from '@components/ui/Button';
+import { Toast, ToastVariant } from '@components/ui/Toast';
 import { ButtonTheme, Size } from '@/enums/button';
-import { ToastVariant } from '@/enums/toast';
 import {
 	DEFAULT_SQL_QUERY_TIMEOUT_SECONDS,
 	MAX_SQL_QUERY_TIMEOUT_SECONDS,
@@ -18,104 +21,70 @@ import {
 	isValidSqlQueryTimeout,
 } from '@lib/sqlQueryTimeout';
 
-export function AgentSettings() {
-	// Defaults to on (matches a missing `visualization_enabled` configuration)
-	// until the server value is fetched, so the switch never flashes "off" first.
-	const [visualization, setVisualization] = useState(true);
-	const [saving, setSaving] = useState(false);
+export const AgentSettings = ({
+	initialSettings,
+	canEdit,
+}: {
+	initialSettings: AgentSettingsValues;
+	canEdit: boolean;
+}) => {
+	const t = useTranslations('agentSettings');
+	const common = useTranslations('common');
+	const format = useFormatter();
+	const { values, saveVisualization, saveTimeout } = useAgentSettings(initialSettings);
+	const [draft, setTimeoutDraft] = useState<string | null>(null);
 	const [error, setError] = useState<string | null>(null);
-
-	// `timeoutSeconds` is what the server holds; `timeoutDraft` is the raw input text.
-	const [timeoutSeconds, setTimeoutSeconds] = useState(DEFAULT_SQL_QUERY_TIMEOUT_SECONDS);
-	const [timeoutDraft, setTimeoutDraft] = useState(String(DEFAULT_SQL_QUERY_TIMEOUT_SECONDS));
-	const [savingTimeout, setSavingTimeout] = useState(false);
-
+	const timeoutDraft = draft ?? String(values.timeoutSeconds);
 	const draftSeconds = Number(timeoutDraft);
 	const draftValid = timeoutDraft.trim() !== '' && isValidSqlQueryTimeout(draftSeconds);
-	const timeoutDirty = draftValid && draftSeconds !== timeoutSeconds;
+	const timeoutDirty = draftValid && draftSeconds !== values.timeoutSeconds;
+	const saving = saveVisualization.isPending;
+	const savingTimeout = saveTimeout.isPending;
+	const visualization = saving
+		? (saveVisualization.variables ?? values.visualization)
+		: values.visualization;
 
-	useEffect(() => {
-		let cancelled = false;
-		// a failed read leaves the controls at their defaults
-		visualizationService.get().then(
-			(res) => {
-				if (cancelled) return;
-				setVisualization(res.enabled);
-			},
-			() => undefined,
-		);
-		sqlQueryTimeoutService.get().then(
-			(res) => {
-				if (cancelled) return;
-				setTimeoutSeconds(res.seconds);
-				setTimeoutDraft(String(res.seconds));
-			},
-			() => undefined,
-		);
-		return () => {
-			cancelled = true;
-		};
-	}, []);
+	const reportError = (failure: Error) => setError(plainError(failure) || t('saveError'));
 
-	const handleSaveTimeout = async () => {
-		if (savingTimeout || !timeoutDirty) return;
-		setSavingTimeout(true);
+	const handleToggle = () => {
+		if (!canEdit || saving) return;
 		setError(null);
-
-		try {
-			const res = await sqlQueryTimeoutService.set(draftSeconds);
-			setSavingTimeout(false);
-			setTimeoutSeconds(res.seconds);
-			setTimeoutDraft(String(res.seconds));
-		} catch (failure) {
-			setSavingTimeout(false);
-			setError(plainError(failure) || 'Failed to update setting. Please try again.');
-		}
+		saveVisualization.mutate(!values.visualization, { onError: reportError });
 	};
 
-	const handleToggle = async () => {
-		if (saving) return;
-		const next = !visualization;
-		setSaving(true);
+	const handleSaveTimeout = () => {
+		if (!canEdit || savingTimeout || !timeoutDirty) return;
 		setError(null);
-		setVisualization(next);
-
-		try {
-			await visualizationService.setEnabled(next);
-			setSaving(false);
-		} catch (failure) {
-			setSaving(false);
-			setVisualization(!next); // roll back the optimistic update
-			setError(plainError(failure) || 'Failed to update setting. Please try again.');
-		}
+		saveTimeout.mutate(draftSeconds, {
+			onSuccess: () => setTimeoutDraft(null),
+			onError: reportError,
+		});
 	};
 
 	return (
 		<main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-[linear-gradient(180deg,rgba(255,255,255,1)_0%,rgba(250,250,250,0.6)_100%)] px-7 py-6 sm:px-10 sm:py-7 dark:bg-[linear-gradient(180deg,rgba(9,9,11,1)_0%,rgba(24,24,27,0.5)_100%)]">
 			<div className="w-full space-y-5">
 				<h1 className="text-base font-semibold text-heading dark:text-zinc-100">
-					SQL answers
+					{t('heading')}
 				</h1>
 
 				<div className="rounded-lg border border-zinc-200/90 bg-white/90 p-4 shadow-sm ring-1 ring-zinc-950/[0.04] dark:border-zinc-700/90 dark:bg-zinc-950/50 dark:ring-white/[0.06]">
 					<div className="flex items-center justify-between gap-4">
 						<div className="min-w-0">
 							<h2 className="text-sm font-semibold text-heading dark:text-zinc-100">
-								Visualize SQL Results
+								{t('visualizationLabel')}
 							</h2>
 							<p className="mt-1 text-xs text-secondary dark:text-zinc-400">
-								Auto-generate visualizations for SQL results, for all users
+								{t('visualizationDescription')}
 							</p>
 						</div>
 						<button
 							type="button"
 							role="switch"
 							aria-checked={visualization}
-							aria-label="Visualize SQL Results"
-							disabled={saving}
-							onClick={() => {
-								void handleToggle();
-							}}
+							aria-label={t('visualizationLabel')}
+							disabled={!canEdit || saving}
+							onClick={handleToggle}
 							className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
 								visualization
 									? 'bg-[var(--ff-accent)]'
@@ -136,7 +105,7 @@ export function AgentSettings() {
 						className="flex items-center justify-between gap-4"
 						onSubmit={(e) => {
 							e.preventDefault();
-							void handleSaveTimeout();
+							handleSaveTimeout();
 						}}
 					>
 						<div className="min-w-0">
@@ -144,13 +113,14 @@ export function AgentSettings() {
 								htmlFor="sql-query-timeout"
 								className="text-sm font-semibold text-heading dark:text-zinc-100"
 							>
-								SQL Query Timeout
+								{t('timeoutLabel')}
 							</label>
 							<p className="mt-1 text-xs text-secondary dark:text-zinc-400">
-								Seconds a query generated by the agent may run before it is
-								cancelled ({MIN_SQL_QUERY_TIMEOUT_SECONDS}–
-								{MAX_SQL_QUERY_TIMEOUT_SECONDS}, default{' '}
-								{DEFAULT_SQL_QUERY_TIMEOUT_SECONDS})
+								{t('timeoutDescription', {
+									min: format.number(MIN_SQL_QUERY_TIMEOUT_SECONDS),
+									max: format.number(MAX_SQL_QUERY_TIMEOUT_SECONDS),
+									defaultValue: format.number(DEFAULT_SQL_QUERY_TIMEOUT_SECONDS),
+								})}
 							</p>
 						</div>
 						<div className="flex shrink-0 items-center gap-2">
@@ -162,7 +132,7 @@ export function AgentSettings() {
 								max={MAX_SQL_QUERY_TIMEOUT_SECONDS}
 								step={1}
 								value={timeoutDraft}
-								disabled={savingTimeout}
+								disabled={!canEdit || savingTimeout}
 								aria-invalid={!draftValid}
 								onChange={(e) => setTimeoutDraft(e.target.value)}
 								className="h-9 w-24 rounded-md border border-zinc-300 bg-white px-3 text-sm text-body outline-none transition-colors focus:border-[var(--ff-accent)] focus:ring-2 focus:ring-[var(--ff-accent)]/30 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-disabled aria-[invalid=true]:border-red-500 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:disabled:bg-zinc-800/50 dark:disabled:text-zinc-400"
@@ -171,9 +141,9 @@ export function AgentSettings() {
 								theme={ButtonTheme.Primary}
 								size={Size.REGULAR}
 								type="submit"
-								disabled={savingTimeout || !timeoutDirty}
+								disabled={!canEdit || savingTimeout || !timeoutDirty}
 							>
-								{savingTimeout ? 'Saving…' : 'Save'}
+								{savingTimeout ? t('saving') : common('actions.save')}
 							</Button>
 						</div>
 					</form>
@@ -188,4 +158,4 @@ export function AgentSettings() {
 			/>
 		</main>
 	);
-}
+};

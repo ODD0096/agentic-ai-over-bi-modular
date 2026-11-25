@@ -13,7 +13,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Scorecard, UserCriteriaView, type RatedRun } from './UserCriteria';
 import { SkillTests } from './SkillTests';
 import styles from './tests.module.css';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { requestAnswerTest as api } from '@core/services/browser/answerReviewActions';
 
 type Kind = 'chat' | 'tile' | 'kpi';
 type Check = { name: string; pass: boolean; detail: string };
@@ -79,26 +80,6 @@ const EMPTY: Omit<
 	tolerance_pct: 0.5,
 	expected_text: '',
 };
-
-async function api<T>(url: string, method = 'GET', body?: unknown): Promise<T> {
-	const res = await fetch(url, {
-		method,
-		headers: body ? { 'Content-Type': 'application/json' } : undefined,
-		body: body ? JSON.stringify(body) : undefined,
-		cache: 'no-store',
-	});
-	if (!res.ok) {
-		let msg = failText(res.status);
-		try {
-			const b = await res.json();
-			msg = b.detail ?? b.error ?? msg;
-		} catch {
-			/* keep */
-		}
-		throw new Error(msg);
-	}
-	return res.json() as Promise<T>;
-}
 
 const statusOf = (c: Case) => (c.running ? 'running' : (c.last_status ?? 'never'));
 const when = (iso: string | null) =>

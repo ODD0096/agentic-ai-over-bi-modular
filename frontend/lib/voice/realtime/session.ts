@@ -14,6 +14,7 @@ import {
 } from './audio';
 import { createNormalizer } from './events';
 import type { EngineEvent, VoiceEvent, VoiceSessionController, VoiceSessionGrant } from './types';
+import { voiceBrowserService } from '@core/services/browser/voice';
 
 export interface Socket {
 	send(data: string): void;
@@ -64,27 +65,19 @@ async function json<T>(res: Response): Promise<T> {
 export const browserDeps: SessionDeps = {
 	requestGrant: async (conversationId, evidence, agentName) =>
 		json<VoiceSessionGrant>(
-			await fetch('/api/voice/session', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					conversation_id: conversationId ?? null,
-					evidence: evidence ?? null,
-					agent_name: agentName ?? null,
-				}),
+			await voiceBrowserService.startSession({
+				conversation_id: conversationId ?? null,
+				evidence: evidence ?? null,
+				agent_name: agentName ?? null,
 			}),
 		),
 	endSession: async (id) => {
-		await fetch(`/api/voice/session/${encodeURIComponent(id)}/end`, { method: 'POST' }).catch(
-			() => undefined,
-		);
+		await voiceBrowserService.endSession(id).catch(() => undefined);
 	},
 	openSocket: (url) => new WebSocket(url) as unknown as Socket,
 	greeting: async (voice, name) => {
 		const slug = name && GREETED.includes(name.toLowerCase()) ? name.toLowerCase() : 'default';
-		const res = await fetch(`/voice/greetings/${encodeURIComponent(voice)}/${slug}.wav`).catch(
-			() => null,
-		);
+		const res = await voiceBrowserService.getGreeting(voice, slug).catch(() => null);
 		if (!res?.ok) return null;
 		const text =
 			slug === 'default'

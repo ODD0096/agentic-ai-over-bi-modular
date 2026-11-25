@@ -6,6 +6,8 @@
 
 import { useEffect, useState } from 'react';
 import { AgentAvatar, DEFAULT_AGENT_LOOK } from '@components/personal/agents';
+import { chatBrowserService } from '@core/services/browser/chatBrowser';
+
 
 /* At the top of the chat (product owner, 19 Nov 2026): what the Chief of Staff noticed by itself — the largest
    movements in the organisation's KPIs, worst first — each with a recommendation to hand to it in one click. The
@@ -26,7 +28,7 @@ export const ProactivePrompts = ({ onAsk }: { onAsk: (prompt: string) => void })
 	const [openOnPhone, setOpenOnPhone] = useState(false);
 	useEffect(() => {
 		let live = true;
-		fetch('/api/chat/sidekick/proactive', { cache: 'no-store' })
+		chatBrowserService.getProactivePrompts()
 			.then((r) => (r.ok ? r.json() : { items: [] }))
 			.then((b: { items?: Item[] }) => live && setItems(b.items ?? []))
 			.catch(() => {});

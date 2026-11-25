@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createVoiceSession } from './session';
 import type { EffectiveVoiceConfig, VoiceEvent, VoiceSessionController, VoiceState } from './types';
+import { voiceBrowserService } from '@core/services/browser/voice';
 
 let cached: Promise<EffectiveVoiceConfig | null> | null = null;
 
@@ -14,7 +15,8 @@ let cached: Promise<EffectiveVoiceConfig | null> | null = null;
 export function useVoiceConfig(): EffectiveVoiceConfig | null | undefined {
 	const [cfg, setCfg] = useState<EffectiveVoiceConfig | null | undefined>(undefined);
 	useEffect(() => {
-		cached ??= fetch('/api/voice/config', { cache: 'no-store' })
+		cached ??= voiceBrowserService
+			.getConfig()
 			.then((r) => (r.ok ? (r.json() as Promise<EffectiveVoiceConfig>) : null))
 			.catch(() => null);
 		let live = true;

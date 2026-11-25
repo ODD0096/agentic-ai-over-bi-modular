@@ -8,6 +8,8 @@ import { PageHeader } from '@components/work/ui';
 import shared from './packs.module.css';
 import { ScheduleDialog } from './ExportMenu';
 import styles from './reports.module.css';
+import { reportsBrowserService } from '@core/services/browser/reports';
+import { act } from '@core/services/browser/reportActions';
 
 type Schedule = {
 	id: number;
@@ -79,7 +81,8 @@ export function ReportsView({ embedded = false }: { embedded?: boolean } = {}) {
 	// designed decks (SlidePoise): followed while one is waiting or being designed
 	const [dd, setDd] = useState<DesignedData | null>(null);
 	const loadDesigned = useCallback(() => {
-		fetch('/api/packs/designed-decks', { cache: 'no-store' })
+		reportsBrowserService
+			.listDesignedDecks()
 			.then((r) => (r.ok ? r.json() : null))
 			.then((x: DesignedData | null) => x && setDd(x))
 			.catch(() => undefined);
@@ -92,7 +95,8 @@ export function ReportsView({ embedded = false }: { embedded?: boolean } = {}) {
 		return () => clearInterval(t);
 	}, [loadDesigned, pending]);
 	const load = useCallback(() => {
-		fetch('/api/packs/reports', { cache: 'no-store' })
+		reportsBrowserService
+			.list()
 			.then(async (r) =>
 				r.ok
 					? setD(await r.json())
@@ -105,16 +109,7 @@ export function ReportsView({ embedded = false }: { embedded?: boolean } = {}) {
 		setToast(m);
 		setTimeout(() => setToast(null), 4000);
 	};
-	const act = async (url: string, method: string, body?: unknown) => {
-		const r = await fetch(url, {
-			method,
-			headers: body ? { 'Content-Type': 'application/json' } : undefined,
-			body: body ? JSON.stringify(body) : undefined,
-		});
-		if (!r.ok)
-			throw new Error((await r.json().catch(() => ({}))).detail ?? 'That did not work.');
-		return r.json();
-	};
+
 	// nothing made yet: one empty state with the one action instead of three empty sections (audit S2)
 	const nothing = !!d && !d.schedules.length && !d.files.length && !(dd?.decks ?? []).length;
 	const newReport = (

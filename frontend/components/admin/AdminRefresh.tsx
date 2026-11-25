@@ -9,6 +9,7 @@ import { PageHeader } from '@components/work/ui';
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
 import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
 
 type Run = {
 	id: number;
@@ -64,7 +65,8 @@ export function AdminRefresh() {
 	const [error, setError] = useState<string | null>(null);
 	const [asked, setAsked] = useState(false);
 	const load = useCallback(() => {
-		fetch('/api/packs/admin/ai-refresh', { cache: 'no-store' })
+		adminBrowserService
+			.getAiRefresh()
 			.then(async (r) =>
 				r.ok
 					? r.json()
@@ -86,7 +88,7 @@ export function AdminRefresh() {
 	}, [load]);
 	const runNow = async () => {
 		setAsked(true);
-		await fetch('/api/packs/admin/ai-refresh', { method: 'POST' }).catch(() => undefined);
+		await adminBrowserService.refreshAi().catch(() => undefined);
 		load();
 	};
 	const running = !!v?.state?.running || v?.runs[0]?.status === 'running';

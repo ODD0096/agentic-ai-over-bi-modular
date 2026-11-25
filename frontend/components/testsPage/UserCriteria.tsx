@@ -18,6 +18,8 @@ import {
 } from './rubric';
 import styles from './tests.module.css';
 import { failText, plainError } from '@lib/failText';
+import { answerReviewBrowserService } from '@core/services/browser/answerReview';
+import { saveUserCriterion as send } from '@core/services/browser/answerReviewActions';
 
 type Avg = { avg: number; n: number; min?: number };
 type Bar = { rated: boolean; meets: boolean; reasons: string[]; missing: string[] };
@@ -64,19 +66,6 @@ const when = (iso: string) =>
 		hour: '2-digit',
 		minute: '2-digit',
 	});
-
-async function send<T>(url: string, method: string, body?: unknown): Promise<T> {
-	const res = await fetch(url, {
-		method,
-		headers: body ? { 'Content-Type': 'application/json' } : undefined,
-		body: body ? JSON.stringify(body) : undefined,
-	});
-	if (!res.ok) {
-		const d = (await res.json().catch(() => ({}))) as { detail?: string };
-		throw new Error(failText(res.status, d.detail));
-	}
-	return res.json() as Promise<T>;
-}
 
 function Chip({ n, label }: { n: number | null | undefined; label?: string }) {
 	return (
@@ -245,7 +234,8 @@ export function UserCriteriaView() {
 	const [error, setError] = useState<string | null>(null);
 
 	const load = useCallback(() => {
-		fetch('/api/tests/rubric', { cache: 'no-store' })
+		answerReviewBrowserService
+			.getRubric()
 			.then(async (r) => {
 				if (!r.ok) throw new Error(failText(r.status));
 				setData((await r.json()) as Summary);

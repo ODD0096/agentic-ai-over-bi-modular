@@ -4,6 +4,7 @@
    1–5 score picker used on test runs and on chat answers. */
 
 import { useEffect, useState } from 'react';
+import { answerReviewBrowserService } from '@core/services/browser/answerReview';
 
 export type Criterion = { id: string; name: string; question: string; priority: 'P0' | 'P1' };
 export type AiScore = { score: number; reason: string } | null;
@@ -20,7 +21,8 @@ let cache: Promise<Criterion[]> | null = null;
 
 /** The ten criteria, read once per page. */
 export function loadCriteria(): Promise<Criterion[]> {
-	cache ??= fetch('/api/tests/rubric/criteria', { cache: 'no-store' })
+	cache ??= answerReviewBrowserService
+		.listCriteria()
 		.then((r) => (r.ok ? (r.json() as Promise<{ criteria: Criterion[] }>) : { criteria: [] }))
 		.then((d) => {
 			if (!d.criteria.length) cache = null;

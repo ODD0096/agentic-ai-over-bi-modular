@@ -17,6 +17,8 @@
 import { useEffect } from 'react';
 import type { Money } from '@lib/money';
 import { loadPersonal } from '@lib/personal/usePersonal';
+import { translationBrowserService } from '@core/services/browser/translation';
+
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 // the reader's display currency (Personalization); amounts in the data are USD
@@ -186,11 +188,7 @@ export function ArabicLayer() {
 			await Promise.all(
 				chunks.map(async (chunk) => {
 					try {
-						const res = await fetch('/api/i18n/translate', {
-							method: 'POST',
-							headers: { 'Content-Type': 'application/json' },
-							body: JSON.stringify({ texts: chunk }),
-						});
+						const res = await translationBrowserService.translate({ texts: chunk });
 						const data = res.ok ? ((await res.json()) as { entries: Record<string, string> }) : { entries: {} };
 						for (const [k, v] of Object.entries(data.entries)) dict.set(k, v);
 					} catch {
@@ -221,7 +219,7 @@ export function ArabicLayer() {
 		(async () => {
 			try {
 				// the stored words and the reader's display currency, before the first pass
-				const [res, p] = await Promise.all([fetch('/api/i18n/dict', { cache: 'no-store' }), loadPersonal().catch(() => null)]);
+				const [res, p] = await Promise.all([translationBrowserService.getDictionary(), loadPersonal().catch(() => null)]);
 				MONEY = p?.money ?? null;
 				if (res.ok) {
 					const { entries } = (await res.json()) as { entries: Record<string, string> };

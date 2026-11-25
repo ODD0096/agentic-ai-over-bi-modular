@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import styles from './tests.module.css';
 import { plainError } from '@lib/failText';
+import { answerReviewBrowserService } from '@core/services/browser/answerReview';
 
 type Check = { name: string; pass: boolean; detail: string };
 type Score = { dimension: string; score: number; reason: string };
@@ -59,7 +60,8 @@ export function SkillTests() {
 
 	const load = useCallback(
 		() =>
-			fetch('/api/tests/skill-evals', { cache: 'no-store' })
+			answerReviewBrowserService
+				.listSkillEvaluations()
 				.then((r) =>
 					r.ok
 						? (r.json() as Promise<Data>)
@@ -80,11 +82,8 @@ export function SkillTests() {
 	}, [load, running]);
 
 	const start = (skill: string) =>
-		fetch('/api/tests/skill-evals/run', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ skill }),
-		})
+		answerReviewBrowserService
+			.runSkillEvaluation({ skill })
 			.then(async (r) => {
 				if (r.ok) return load();
 				const b = (await r.json().catch(() => null)) as { detail?: string } | null;

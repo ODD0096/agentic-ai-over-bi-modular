@@ -4,6 +4,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import { createHttpClient } from '@core/http/client';
+import { createAdminFeedbackService } from '@core/services/adminFeedback/adminFeedback.service';
 import { createConnectionService } from '@core/services/connections/connections.service';
 import { createOwnerService } from '@core/services/owners/owners.service';
 import { createTagService } from '@core/services/tags/tags.service';
@@ -127,6 +128,25 @@ describe('connection service', () => {
 			createConnectionService(http).test({ database: 'd' } as never),
 		).rejects.toMatchObject({
 			message: 'Connection test failed.',
+		});
+	});
+});
+
+describe('admin feedback service', () => {
+	it('preserves filters and sends triage to the encoded message route', async () => {
+		const { http, call } = setup(() => json({ items: [] }));
+		const service = createAdminFeedbackService(http);
+		await expect(service.list('')).resolves.toEqual([]);
+		await service.list('down');
+		await service.triage('message/1', 'wrong', 'Incorrect figure');
+		expect(call(0).url).toBe('/api/packs/admin/feedback');
+		expect(call(0).init.cache).toBe('no-store');
+		expect(call(1).url).toBe('/api/packs/admin/feedback?thumb=down');
+		expect(call(2).url).toBe('/api/packs/admin/ai-hub/feedback/message%2F1');
+		expect(call(2).init.method).toBe('PUT');
+		expect(JSON.parse(String(call(2).init.body))).toEqual({
+			status: 'wrong',
+			note: 'Incorrect figure',
 		});
 	});
 });

@@ -1,8 +1,8 @@
-# Raw `fetch()` inventory (Phase 2)
+# Raw `fetch()` inventory (Phase 2 baseline)
 
-Generated 24 Nov 2026 by scanning `frontend/` outside `core/http` and the BFF route handlers (`app/api`). Each row is a place that still calls the
-network without going through `core/services`; the feature slice that owns it (Phase 8) replaces it with a service call. Re-generate by re-running the scan
-(the script is in the Phase 2 commit message) and shrink this file as slices land. **128 calls in 33 areas.**
+This table records the 24 Nov 2026 baseline of 128 calls in 33 areas. On 25 Nov the application UI and browser helpers moved direct HTTP calls into services. ESLint checks the boundary across app components, shared components, features, hooks, contexts, and libraries.
+
+The baseline also includes proxy routes and authentication transports. Those calls belong to the server and authentication boundaries. Some service adapters still accept a path from legacy callers and preserve their existing response handling. Convert those callers to named operations during the relevant feature slice.
 
 | Area | Calls |
 | --- | --- |
@@ -332,4 +332,3 @@ network without going through `core/services`; the feature slice that owns it (P
 | File | Line | Method | URL |
 | --- | --- | --- | --- |
 | `lib/work/relay.ts` | 18 | GET | ``${PYTHON_API_URL}${url.pathname}${url.search}`` |
-

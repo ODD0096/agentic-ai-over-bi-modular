@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { ScorePicker, useCriteria, type Scores } from '@components/testsPage/rubric';
 import styles from './RateAnswer.module.css';
+import { answerReviewBrowserService } from '@core/services/browser/answerReview';
 
 type Rating = {
 	thumb: 'up' | 'down' | null;
@@ -29,9 +30,8 @@ function readRating(id: string): Promise<Rating | null> {
 			timer = null;
 			let found: Record<string, Rating> = {};
 			try {
-				const res = await fetch(
-					`/api/tests/answers/ratings?ids=${encodeURIComponent([...batch.keys()].join(','))}`,
-					{ cache: 'no-store' },
+				const res = await answerReviewBrowserService.getRatings(
+					[...batch.keys()].join(','),
 				);
 				if (res.ok)
 					found = ((await res.json()) as { ratings: Record<string, Rating> }).ratings;
@@ -82,10 +82,10 @@ export function RateAnswer({
 		setBusy(true);
 		setSaved(null);
 		try {
-			const res = await fetch(`/api/tests/answers/${encodeURIComponent(messageId)}/rating`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ question, answer_text: answerText, ...next }),
+			const res = await answerReviewBrowserService.saveRating(messageId, {
+				question,
+				answer_text: answerText,
+				...next,
 			});
 			setSaved(res.ok ? note : 'Not saved, try again');
 			return res.ok;

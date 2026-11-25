@@ -8,6 +8,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import S from './agentStudio.module.css';
+import { adminBrowserService } from '@core/services/browser/admin';
 
 type TableOpt = { id: string; schema: string; name: string; description: string };
 type TermOpt = { id: string; name: string; description: string; tables: string[] };
@@ -25,7 +26,8 @@ export function DataRightsPicker({
 	const [tab, setTab] = useState<'ontology' | 'tables'>('ontology');
 	const [q, setQ] = useState('');
 	useEffect(() => {
-		fetch('/api/admin/agents/data-objects')
+		adminBrowserService
+			.listAgentDataObjects()
 			.then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
 			.then(setOpts)
 			.catch(() => setError('The data objects could not be read.'));
@@ -143,7 +145,8 @@ export function VersionHistory({ subject, refresh = 0 }: { subject: string; refr
 	const [rows, setRows] = useState<Version[] | null>(null);
 	const [open, setOpen] = useState<string | null>(null);
 	useEffect(() => {
-		fetch(`/api/admin/versions?${new URLSearchParams({ subject })}`)
+		adminBrowserService
+			.listVersions(new URLSearchParams({ subject }))
 			.then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
 			.then((d: { versions: Version[] }) => setRows(d.versions))
 			.catch(() => setRows([]));

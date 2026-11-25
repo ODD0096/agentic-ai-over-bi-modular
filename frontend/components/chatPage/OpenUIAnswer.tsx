@@ -9,6 +9,8 @@ import { usePersonal } from '@lib/personal/usePersonal';
 import { OIUAnswer, longForm, viewOptions, type View } from '@components/chatPage/oiu/OIUAnswer';
 import { ChartView } from '@components/chatPage/oiu/ChartView';
 import oiuStyles from '@components/chatPage/oiu/oiu.module.css';
+import { answerUiBrowserService } from '@core/services/browser/answerUi';
+
 
 /** Rows of the first ```chart / ```chart-carousel fence in an answer. */
 export function chartRows(content: string): Record<string, unknown>[] | null {
@@ -199,7 +201,7 @@ const OpenUIAnswerPage = ({
 		started.current = true;
 		const ctrl = new AbortController();
 		(async () => {
-			const stored = await fetch(`/api/openui/answer/${encodeURIComponent(messageId)}`).catch(() => null);
+			const stored = await answerUiBrowserService.getOpenUiAnswer(messageId).catch(() => null);
 			if (stored?.ok) {
 				const d = (await stored.json()) as { source: string | null; applied?: AppliedMemory[] };
 				// pages from before live queries are composed again

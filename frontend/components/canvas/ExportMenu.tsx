@@ -7,6 +7,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { uiLang } from '@lib/i18n/lang';
 import styles from './ExportMenu.module.css';
+import { canvasBrowserService } from '@core/services/browser/canvas';
+
 
 type Format = 'docx' | 'pptx' | 'xlsx';
 const ITEMS: { format: Format; label: string; hint: string }[] = [
@@ -51,7 +53,7 @@ export function ExportMenu({ pageId }: { pageId: number }) {
 		setError(null);
 		setBusy(format);
 		try {
-			const res = await fetch(`/api/canvas/export?page=${pageId}&format=${format}&lang=${uiLang()}`, { cache: 'no-store' });
+			const res = await canvasBrowserService.exportPage(pageId, format, uiLang());
 			if (!res.ok) {
 				const j = (await res.json().catch(() => ({}))) as { error?: string };
 				throw new Error(j.error || `The file could not be made (${res.status}).`);

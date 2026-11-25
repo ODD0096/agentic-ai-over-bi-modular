@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import styles from './admin.module.css';
 import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
 
 type Overview = {
 	organisation: string;
@@ -45,7 +46,8 @@ export function AdminOverview() {
 	const [o, setO] = useState<Overview | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	useEffect(() => {
-		fetch('/api/packs/admin/overview', { cache: 'no-store' })
+		adminBrowserService
+			.getOverview()
 			.then(async (r) =>
 				r.ok
 					? r.json()
