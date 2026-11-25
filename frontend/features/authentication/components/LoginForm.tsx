@@ -15,6 +15,7 @@ import { resumeAuthorizeFromApp } from '@/auth/oauth-loopback';
 import { Role } from '@core/migration/access';
 
 import { LoginLoading } from './LoginLoading';
+import { signInBrowserService } from '@core/services/browser/signIn';
 
 const inputClass = 'ff-login-input';
 
@@ -47,7 +48,8 @@ export const LoginForm = () => {
 			!destination.startsWith('/admin') &&
 			!destination.startsWith('/settings')
 		) {
-			const session = await fetch('/api/auth/get-session', { cache: 'no-store' })
+			const session = await signInBrowserService
+				.getSession()
 				.then((r) => (r.ok ? r.json() : null))
 				.catch(() => null);
 			if (session?.user?.role === Role.Admin) destination = '/admin';
@@ -110,7 +112,8 @@ export const LoginForm = () => {
 	const [company, setCompany] = useState('');
 	const companies = [...new Set(quick.map((a) => a.company))];
 	useEffect(() => {
-		fetch('/api/dev-login', { cache: 'no-store' })
+		signInBrowserService
+			.getDemoAccounts()
 			.then((r) =>
 				r.ok
 					? (r.json() as Promise<{
@@ -131,11 +134,7 @@ export const LoginForm = () => {
 		if (!key) return;
 		setSubmitting(true);
 		setError(null);
-		const res = await fetch('/api/dev-login', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ key }),
-		});
+		const res = await signInBrowserService.signInToDemo({ key });
 		if (!res.ok) {
 			setError('Quick sign-in did not work; sign in with email and password.');
 			setSubmitting(false);

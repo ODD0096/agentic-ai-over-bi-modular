@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon, IconName } from '@/common/icons';
 import { useDashboardHome, useTenant } from '@lib/tenant/context';
+import { workItemsBrowserService } from '@core/services/browser/workItems';
 
 type NavItem = {
 	icon: IconName;
@@ -108,7 +109,8 @@ function useReviewCount(pathname: string, enabled: boolean): number {
 		let alive = true;
 		// the unified inbox (canonical and legacy work, each once): what waits for review or a decision
 		const read = () =>
-			fetch('/api/work/items?scope=mine&include_done=false&limit=1', { cache: 'no-store' })
+			workItemsBrowserService
+				.getReviewCount()
 				.then((r) =>
 					r.ok ? (r.json() as Promise<{ counts?: Record<string, number> }>) : null,
 				)

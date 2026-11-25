@@ -10,6 +10,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { useReasonDialog } from '@components/predict/ReasonDialog';
 import styles from './admin.module.css';
 import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
 
 type Tokens = Record<string, string>;
 type View = {
@@ -89,7 +90,8 @@ export function AdminBrand() {
 	const [proposal, setProposal] = useState<Proposal | null>(null);
 	const { askReason, reasonDialog } = useReasonDialog();
 	useEffect(() => {
-		fetch('/api/packs/admin/brand', { cache: 'no-store' })
+		adminBrowserService
+			.getBrand()
 			.then(async (r) =>
 				r.ok
 					? r.json()
@@ -110,11 +112,7 @@ export function AdminBrand() {
 					confirm: 'Apply',
 				},
 			);
-			const r = await fetch('/api/packs/admin/brand', {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ palette, name, tokens, reason }),
-			});
+			const r = await adminBrowserService.saveBrand({ palette, name, tokens, reason });
 			if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail ?? 'Not applied');
 			setV(await r.json());
 			// the whole app takes the new colours
@@ -134,7 +132,7 @@ export function AdminBrand() {
 			.slice(0, 6)
 			.forEach((f) => form.append('files', f));
 		try {
-			const r = await fetch('/api/packs/admin/brand/extract', { method: 'POST', body: form });
+			const r = await adminBrowserService.extractBrand(form);
 			if (!r.ok)
 				throw new Error(
 					(await r.json().catch(() => ({}))).detail ??

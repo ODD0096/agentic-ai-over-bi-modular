@@ -15,6 +15,8 @@ import { canvasApi } from '@lib/canvas/api';
 import { parseSqlResponse } from '@lib/parseSqlResponse';
 import { chartRows } from '@components/chatPage/OpenUIAnswer';
 import styles from './canvas.module.css';
+import { answerUiBrowserService } from '@core/services/browser/answerUi';
+
 
 type Ctx = {
 	open: boolean;
@@ -197,7 +199,7 @@ export function CanvasProvider({
 			if (!meName.current) meName.current = await canvasApi.me().then((m) => m.me.name).catch(() => '');
 			// the visual's OpenUI program, when the answer has one
 			const source = t.answer.renderer === 'openui'
-				? await fetch(`/api/openui/answer/${encodeURIComponent(t.answer.message_id)}`)
+				? await answerUiBrowserService.getOpenUiAnswer(t.answer.message_id)
 						.then((r) => (r.ok ? (r.json() as Promise<{ source?: string }>) : null))
 						.then((d) => d?.source ?? null)
 						.catch(() => null)

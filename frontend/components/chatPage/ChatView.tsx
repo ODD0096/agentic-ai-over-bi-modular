@@ -37,6 +37,8 @@ const CanvasPanel = dynamic(
 import { VoiceMode } from '@components/voice/VoiceMode';
 import { primeVoiceAudio } from '@lib/voice/realtime/audio';
 import { Dictation } from '@components/voice/Dictation';
+import { profileBrowserService } from '@core/services/browser/profile';
+import { translationBrowserService } from '@core/services/browser/translation';
 
 // v2 (product owner, 19 Nov 2026): the history starts closed; a person's choice to open it is remembered
 const HISTORY_KEY = 'ecl.chat.history.v2';
@@ -354,11 +356,8 @@ export const ChatView = () => {
 	const handleSend = useCallback(
 		async (input: string): Promise<boolean> => {
 			// learn lasting preferences from the person's own words, beside the answer (never blocks it)
-			void fetch('/api/me/learn', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ text: input }),
-			})
+			void profileBrowserService
+				.learn({ text: input })
 				.then((r) => (r.ok ? (r.json() as Promise<Learned>) : null))
 				.then((l) => {
 					if (l && (l.saved.length || l.pending.length)) setLearned(l);
@@ -369,11 +368,7 @@ export const ChatView = () => {
 			let text = input;
 			if (hasArabic(input)) {
 				try {
-					const res = await fetch('/api/i18n/to-english', {
-						method: 'POST',
-						headers: { 'Content-Type': 'application/json' },
-						body: JSON.stringify({ text: input }),
-					});
+					const res = await translationBrowserService.toEnglish({ text: input });
 					if (res.ok) text = ((await res.json()) as { english: string }).english || input;
 				} catch {
 					/* send as typed */

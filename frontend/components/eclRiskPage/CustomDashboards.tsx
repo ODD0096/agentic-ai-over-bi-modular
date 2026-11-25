@@ -8,7 +8,9 @@ import { OpenUIPage, type ToolMap } from '@components/openui/OpenUIPage';
 import { streamOpenUI, type StreamEvent } from '@lib/openui/stream';
 import styles from './eclRisk.module.css';
 import { History, Proposal, versionsApi, type Version } from './DashboardVersions';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { creditRiskBrowserService } from '@core/services/browser/creditRisk';
+import { sendCustomDashboard as send } from '@core/services/browser/creditRiskActions';
 
 export type CustomDash = {
 	id: number;
@@ -41,7 +43,7 @@ export function useEclTools(): ToolMap {
 				if (!cache.current.has(q)) {
 					cache.current.set(
 						q,
-						fetch(`/api/ecl-dashboard/datasets?${q}`).then((r) => {
+						creditRiskBrowserService.listDatasets(q).then((r) => {
 							if (!r.ok) throw new Error(`datasets ${r.status}`);
 							return r.json();
 						}),
@@ -56,12 +58,6 @@ export function useEclTools(): ToolMap {
 }
 
 const stateOf = (f: Filters) => ({ $region: f.region, $product: f.product, $period: f.period });
-
-async function send<T>(url: string, method: string): Promise<T> {
-	const res = await fetch(url, { method });
-	if (!res.ok) throw new Error(failText(res.status));
-	return res.json() as Promise<T>;
-}
 
 /** Run one composition stream and expose its live source. */
 function useComposition() {

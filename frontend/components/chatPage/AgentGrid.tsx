@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 import { AgentAvatar } from '@components/personal/agents';
 import { StepIcon } from './SidekickSteps';
 import S from './agentGrid.module.css';
+import { chatBrowserService } from '@core/services/browser/chatBrowser';
+
 
 /* The empty chat's top agents (owner, 20 Nov 2026): forecasting, scenario planning, budgeting and variance. Each card
    says what the agent does, whether it is switched on (Admin → Agents → Chief of Staff team) and three questions for
@@ -36,7 +38,7 @@ export const AgentGrid = ({ onPick }: { onPick: (q: string) => void }) => {
 		// a card without questions (the model was not reachable when they were written) asks again a few times
 		// rather than standing empty (owner, 22 Nov 2026)
 		const load = (left: number) =>
-			fetch('/api/chat/sidekick/agents', { cache: 'no-store' })
+			chatBrowserService.listAgents()
 				.then((r) => (r.ok ? r.json() : { agents: [] }))
 				.then((b: { agents?: Card[] }) => {
 					if (!live) return;

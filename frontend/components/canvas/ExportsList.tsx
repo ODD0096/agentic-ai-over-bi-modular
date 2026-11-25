@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { fileSize } from '@components/work/ExportFileCard';
 import styles from './canvas.module.css';
+import { canvasBrowserService } from '@core/services/browser/canvas';
 
 type ExportRow = {
 	id: number;
@@ -75,7 +76,8 @@ export function ExportsList() {
 	const [error, setError] = useState<string | null>(null);
 
 	useEffect(() => {
-		fetch('/api/exports')
+		canvasBrowserService
+			.listExports()
 			.then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
 			.then((d: { exports: ExportRow[] }) => setRows(d.exports))
 			.catch(() => {

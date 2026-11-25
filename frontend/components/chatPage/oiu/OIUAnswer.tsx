@@ -23,6 +23,8 @@ import { SandboxFrame } from './SandboxFrame';
 import { streamOIU } from './stream';
 import styles from './oiu.module.css';
 import { usePersonal } from '@lib/personal/usePersonal';
+import { answerUiBrowserService } from '@core/services/browser/answerUi';
+
 
 type Props = {
 	messageId: string;
@@ -205,7 +207,7 @@ function OIUAnswerWidget({ messageId, question, rows, fallback, onAsk }: Omit<Pr
 			if (!timer) timer = setTimeout(flush, FLUSH_MS);
 		};
 		const { question: q, rows: r } = input.current;
-		fetch(`/api/oiu/answer/${encodeURIComponent(messageId)}`, { signal: ctrl.signal })
+		answerUiBrowserService.getOiuAnswer(messageId, ctrl.signal)
 			.then(async (res) => {
 				const d = res.ok ? ((await res.json()) as { widget: OIUWidget | null }) : null;
 				if (d?.widget) {

@@ -1,0 +1,9 @@
+{
+	"heading": "إجابات SQL",
+	"visualizationLabel": "عرض نتائج SQL بصريًا",
+	"visualizationDescription": "إنشاء رسوم بيانية تلقائيًا لنتائج SQL لجميع المستخدمين",
+	"timeoutLabel": "مهلة استعلام SQL",
+	"timeoutDescription": "المدة بالثواني قبل إلغاء الاستعلام الذي ينشئه الوكيل ({min}–{max}، الافتراضي {defaultValue})",
+	"saving": "جارٍ الحفظ…",
+	"saveError": "تعذّر تحديث الإعداد. يُرجى المحاولة مرة أخرى."
+}

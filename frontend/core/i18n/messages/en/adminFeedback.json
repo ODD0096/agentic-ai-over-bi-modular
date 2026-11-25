@@ -1,0 +1,23 @@
+{
+	"title": "Feedback",
+	"description": "What people said about the chat's answers, newest first. Triage each one: a wrong answer or a hallucination is kept with what was wrong and shows in AI governance → Run log.",
+	"show": "Show",
+	"all": "All",
+	"helpful": "Helpful",
+	"notHelpful": "Not helpful",
+	"helpfulMarker": "· helpful",
+	"notHelpfulMarker": "· not helpful",
+	"empty": "No feedback yet.",
+	"question": "Question:",
+	"quotedComment": "“{comment}”",
+	"score": "{name}: {value}/5",
+	"triage": "Triage",
+	"note": "Triage note",
+	"notePlaceholder": "What was wrong, or why dismissed",
+	"save": "Save triage",
+	"new": "Not triaged",
+	"wrong": "Wrong answer",
+	"hallucination": "Hallucination",
+	"dismissed": "Dismissed",
+	"fixed": "Fixed"
+}

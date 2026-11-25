@@ -1,4 +1,6 @@
 import type { OIUWidget } from './frame';
+import { answerUiBrowserService } from '@core/services/browser/answerUi';
+
 
 /** Events of the Open Intelligent UI stream: parts while the model writes, then the checked widget. */
 export type OIUEvent =
@@ -14,12 +16,7 @@ export async function streamOIU(
 	on: (e: OIUEvent) => void,
 	signal?: AbortSignal,
 ): Promise<void> {
-	const res = await fetch('/api/oiu/stream', {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(body),
-		signal,
-	});
+	const res = await answerUiBrowserService.streamOiu(body, signal);
 	if (!res.ok || !res.body) {
 		on({ t: 'error', message: `The widget could not be written (${res.status})` });
 		return;

@@ -24,6 +24,8 @@ import { type Agent as RegAgent } from './AgentTable';
 import { DataRightsPicker, VersionHistory } from './AgentDataRights';
 import S from './agentStudio.module.css';
 import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
+import { readAgentStudio as read } from '@core/services/browser/adminOperations';
 
 type TeamTool = { name: string; capability: string; action: string; data: string };
 type TeamAgent = {
@@ -255,12 +257,6 @@ const FUNCTION_TITLE: Record<string, string> = {
 };
 
 type Tab = 'functional' | 'modules' | 'tools' | 'skills' | 'plugins';
-
-async function read<T>(url: string): Promise<T> {
-	const r = await fetch(url, { cache: 'no-store' });
-	if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail ?? 'Not available');
-	return r.json();
-}
 
 const figureName = (id: string) => AGENT_FIGURES.find((f) => f.id === id)?.name ?? '';
 const words = (s: string) => s.replace(/[._]/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
@@ -1319,11 +1315,7 @@ function EditAgent({
 			changes[`team.${a.id}.instructions`] = extra;
 		}
 		setBusy(true);
-		const r = await fetch('/api/harness/v1/sidekick/settings', {
-			method: 'PUT',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ changes, reason }),
-		});
+		const r = await adminBrowserService.saveSidekickSettings({ changes, reason });
 		setBusy(false);
 		if (!r.ok) {
 			setError((await r.json().catch(() => ({}))).detail ?? 'Not saved');
@@ -1710,10 +1702,9 @@ function PluginPreview({
 		const now = all.filter((x) => x.requested).map((x) => x.id);
 		const next = request ? [...now, p.id] : now.filter((x) => x !== p.id);
 		setBusy(true);
-		const r = await fetch('/api/harness/v1/sidekick/settings', {
-			method: 'PUT',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ changes: { 'plugins.requested': next }, reason }),
+		const r = await adminBrowserService.saveSidekickSettings({
+			changes: { 'plugins.requested': next },
+			reason,
 		});
 		setBusy(false);
 		if (!r.ok) {

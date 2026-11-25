@@ -10,7 +10,8 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTenant } from '@lib/tenant/context';
 import { PageHeader } from '@components/work/ui';
 import styles from './plugins.module.css';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { requestPlugin as api } from '@core/services/browser/pluginActions';
 
 type Status = 'connected' | 'available' | 'needs_setup';
 type Database = {
@@ -63,26 +64,6 @@ const STATUS_LABEL: Record<Status, string> = {
 	available: 'Not connected',
 	needs_setup: 'Needs setup',
 };
-
-async function api<T>(url: string, method = 'GET', body?: unknown): Promise<T> {
-	const res = await fetch(url, {
-		method,
-		headers: body ? { 'Content-Type': 'application/json' } : undefined,
-		body: body ? JSON.stringify(body) : undefined,
-		cache: 'no-store',
-	});
-	if (!res.ok) {
-		let msg = failText(res.status);
-		try {
-			const b = await res.json();
-			msg = b.detail ?? b.error ?? msg;
-		} catch {
-			/* keep */
-		}
-		throw new Error(msg);
-	}
-	return res.json() as Promise<T>;
-}
 
 const when = (iso?: string | null) =>
 	iso

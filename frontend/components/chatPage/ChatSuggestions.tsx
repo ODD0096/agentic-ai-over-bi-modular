@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChatMessage } from '@/types/chat';
 import { uiLang } from '@lib/i18n/lang';
 import S from './suggest.module.css';
+import { chatBrowserService } from '@core/services/browser/chatBrowser';
 
 type Props = {
 	messages: ChatMessage[];
@@ -55,11 +56,8 @@ export const ChatSuggestions = ({ messages, isLoading, onPick }: Props) => {
 		// one more try a few seconds later: a request that fails (the server restarting, a busy model) used to
 		// leave the conversation without follow-ups for good
 		const ask = (attempt: number) =>
-			fetch('/api/chat-suggestions', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ history: JSON.parse(key), count: 3, lang: uiLang() }),
-			})
+			chatBrowserService
+				.getSuggestions({ history: JSON.parse(key), count: 3, lang: uiLang() })
 				.then((r) => (r.ok ? r.json() : null))
 				.catch(() => null)
 				.then((d: Result | null) => {

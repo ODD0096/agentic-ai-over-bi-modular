@@ -16,6 +16,7 @@ import { Change, FitContext, PopupContext, fmt, fmtDate, type Fmt } from './char
 import { uiLang } from '@lib/i18n/lang';
 import { TileBody, fq, getJson, sendJson, type Glossary, type Target, type Tile } from './tiles';
 import { plainError } from '@lib/failText';
+import { dashboardsBrowserService } from '@core/services/browser/dashboards';
 
 type Graded = { text: string; grounded: boolean; ungrounded_numbers: string[] };
 type Insight = {
@@ -447,7 +448,8 @@ export function ComposeDialog({
 		let live = true;
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		const read = () =>
-			fetch('/api/packs/dashboard-suggestions', { cache: 'no-store' })
+			dashboardsBrowserService
+				.listSuggestions()
 				.then((r) => (r.ok ? r.json() : null))
 				.then((d) => {
 					if (!live || !d) return;
@@ -463,9 +465,7 @@ export function ComposeDialog({
 	}, [tick]);
 	const refresh = async () => {
 		setSugg((x) => (x ? { ...x, status: 'running' } : { items: [], status: 'running' }));
-		await fetch('/api/packs/dashboard-suggestions/refresh', { method: 'POST' }).catch(
-			() => undefined,
-		);
+		await dashboardsBrowserService.refreshSuggestions().catch(() => undefined);
 		setTick((n) => n + 1);
 	};
 

@@ -21,33 +21,13 @@ import type {
 	Submission,
 	TaskInfo,
 } from '@/types/budget';
+import { workItemsBrowserService } from '@core/services/browser/workItems';
+import { requestPlanningControl as call } from '@core/services/browser/planningControls';
 
 const API = '/api/budget/v1';
 const newKey = () => `bs-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 
 /** A request whose refusal reads as the API's own sentence, never as "Request failed (409)". */
-async function call<T>(url: string, body?: unknown): Promise<T> {
-	const res = await fetch(url, {
-		method: body === undefined ? 'GET' : 'POST',
-		cache: 'no-store',
-		headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-		body: body === undefined ? undefined : JSON.stringify(body),
-	});
-	const data = await res.json().catch(() => ({}));
-	if (!res.ok) {
-		const d = (data as { detail?: unknown }).detail;
-		const msg =
-			typeof d === 'string'
-				? d
-				: d && typeof d === 'object' && 'message' in d
-					? String((d as { message: unknown }).message)
-					: res.status === 404
-						? 'Not available to you.'
-						: 'This could not be done right now.';
-		throw new Error(msg);
-	}
-	return data as T;
-}
 
 const money = (v: string | number | null | undefined) =>
 	v === null || v === undefined || v === '' ? '—' : fmt(Number(v), 'money');
@@ -1263,17 +1243,13 @@ export function BudgetApprovalCard({
 		setBusy(true);
 		setMsg(null);
 		try {
-			const res = await fetch(`/api/work/items/${encodeURIComponent(itemId)}/decision`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					option_key: route,
-					rationale: why,
-					expected_work_item_version: v.work_item_version,
-					expected_candidate_hash: v.expected_candidate_hash,
-					acknowledgements: Object.keys(acks).filter((k) => acks[k]),
-					idempotency_key: newKey(),
-				}),
+			const res = await workItemsBrowserService.submitDecision(itemId, {
+				option_key: route,
+				rationale: why,
+				expected_work_item_version: v.work_item_version,
+				expected_candidate_hash: v.expected_candidate_hash,
+				acknowledgements: Object.keys(acks).filter((k) => acks[k]),
+				idempotency_key: newKey(),
 			});
 			const data = await res.json().catch(() => ({}));
 			if (!res.ok) {

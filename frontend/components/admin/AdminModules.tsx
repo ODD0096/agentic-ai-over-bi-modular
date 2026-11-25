@@ -18,7 +18,9 @@ import { type Catalogue } from './ProductCatalogue';
 import styles from './admin.module.css';
 import fx from './flow/flow.module.css';
 import m$ from './modules.module.css';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
+import { requestAdminMetrics } from '@core/services/browser/adminOperations';
 
 type Mod = {
 	id: string;
@@ -225,17 +227,6 @@ const LABEL: Record<string, string> = {
 	growth_weak: 'Growth: weak coverage from',
 	growth_watch: 'Growth: needs improvement from',
 };
-
-async function call(url: string, method: 'GET' | 'PUT', body?: unknown): Promise<View> {
-	const r = await fetch(url, {
-		method,
-		cache: 'no-store',
-		headers: body ? { 'Content-Type': 'application/json' } : undefined,
-		body: body ? JSON.stringify(body) : undefined,
-	});
-	if (!r.ok) throw new Error(failText(r.status, (await r.json().catch(() => ({}))).detail));
-	return r.json();
-}
 
 /* the value as the person reads and types it (a share in %, a percentage or an amount as it is), and back to the
    module's own unit */
@@ -722,13 +713,15 @@ export function AdminModules() {
 	const [q, setQ] = useState('');
 	const [show, setShow] = useState<'all' | 'on' | 'off'>('all');
 	useEffect(() => {
-		fetch('/api/harness/v1/sidekick/team', { cache: 'no-store' })
+		adminBrowserService
+			.getSidekickTeam()
 			.then((r) => (r.ok ? r.json() : { agents: [] }))
 			.then((d) => setTeam(d.agents ?? []))
 			.catch(() => setTeam([]));
 	}, []);
 	useEffect(() => {
-		fetch('/api/admin/agents', { cache: 'no-store' })
+		adminBrowserService
+			.listAgents()
 			.then((r) => (r.ok ? r.json() : { agents: [] }))
 			.then((d) => setAgents(d.agents ?? []))
 			.catch(() => setAgents([]));
@@ -737,7 +730,7 @@ export function AdminModules() {
 	const [version, setVersion] = useState(0);
 	const { askReason, reasonDialog } = useReasonDialog();
 	const load = useCallback(() => {
-		call('/api/packs/admin/modules', 'GET')
+		requestAdminMetrics<View>('/api/packs/admin/modules', 'GET')
 			.then((x) => {
 				setV(x);
 				setVersion((n) => n + 1);
@@ -749,10 +742,14 @@ export function AdminModules() {
 		setError(null);
 		try {
 			const reason = await askReason(title, { confirm: 'Save' });
-			const x = await call(`/api/packs/admin/modules/${encodeURIComponent(id)}`, 'PUT', {
-				...patch,
-				reason,
-			});
+			const x = await requestAdminMetrics<View>(
+				`/api/packs/admin/modules/${encodeURIComponent(id)}`,
+				'PUT',
+				{
+					...patch,
+					reason,
+				},
+			);
 			setV(x);
 			setVersion((n) => n + 1);
 		} catch (e) {

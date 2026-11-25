@@ -9,6 +9,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CLAUDE_MODELS, setPick, usePick, type ModelOption } from '@lib/chat/modelPick';
+import { chatBrowserService } from '@core/services/browser/chatBrowser';
+
 
 const EFFORT: Record<string, string> = { low: 'Low', medium: 'Medium', high: 'High', xhigh: 'Extra', max: 'Max', ultra: 'Ultra' };
 const HEAVY = new Set(['max', 'ultra']);
@@ -70,7 +72,7 @@ export function ModelPicker() {
 	useEffect(() => {
 		if (!open || listCache) return;
 		let alive = true;
-		fetch('/api/ecl-dashboard/chat-models', { cache: 'no-store' })
+		chatBrowserService.listModels()
 			.then((r) => (r.ok ? (r.json() as Promise<{ models: ModelOption[] }>) : null))
 			.then((d) => {
 				if (!alive || !d?.models?.length) return;

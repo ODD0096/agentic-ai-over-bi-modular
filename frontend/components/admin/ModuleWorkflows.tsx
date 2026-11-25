@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Dialog } from '@components/fpa/ui';
 import w from './moduleWorkflows.module.css';
+import { adminBrowserService } from '@core/services/browser/admin';
 
 type StartableStep = {
 	key: string;
@@ -398,14 +399,13 @@ export function ModuleWorkflows({ moduleIds }: { moduleIds: string[]; organisati
 	useEffect(() => {
 		const ids = [...new Set(key.split('|'))];
 		Promise.all([
-			fetch('/api/admin/processes/templates', { cache: 'no-store' }).then((r) =>
-				r.ok ? r.json() : { roles: [] },
-			),
+			adminBrowserService
+				.listProcessTemplates()
+				.then((r) => (r.ok ? r.json() : { roles: [] })),
 			Promise.all(
 				ids.map((m) =>
-					fetch(`/api/admin/modules/${encodeURIComponent(m)}/workflows`, {
-						cache: 'no-store',
-					})
+					adminBrowserService
+						.getModuleWorkflows(m)
 						.then((r) => (r.ok ? r.json() : { workflows: [] }))
 						.catch(() => ({ workflows: [] })),
 				),

@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode 
 import { createPortal } from 'react-dom';
 import styles from './admin.module.css';
 import { plainError } from '@lib/failText';
+import { requestAgentGovernance as api } from '@core/services/browser/adminOperations';
 
 // ----------------------------------------------------------------------------------------------- types
 
@@ -128,31 +129,6 @@ type History = {
 };
 
 // ----------------------------------------------------------------------------------------------- helpers
-
-export async function api<T>(
-	url: string,
-	method: 'GET' | 'POST' = 'GET',
-	body?: unknown,
-): Promise<T> {
-	const r = await fetch(url, {
-		method,
-		cache: 'no-store',
-		headers: body ? { 'Content-Type': 'application/json' } : undefined,
-		body: body ? JSON.stringify(body) : undefined,
-	});
-	if (!r.ok) {
-		const d = await r.json().catch(() => ({}));
-		const det = d.detail;
-		throw new Error(
-			typeof det === 'string'
-				? det
-				: det?.message
-					? `${det.message}${det.violations ? ' ' + det.violations.map((v: { reason: string }) => v.reason).join('; ') : ''}`
-					: `Not done (${r.status})`,
-		);
-	}
-	return r.json();
-}
 
 const short = (h: string | null | undefined) => (h ? h.slice(0, 12) : '—');
 const when = (iso: string | null | undefined) =>
@@ -1274,3 +1250,5 @@ export function MigrateOverrides({ onDone }: { onDone: () => void }) {
 		</>
 	);
 }
+
+export { api };

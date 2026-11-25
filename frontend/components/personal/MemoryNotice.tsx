@@ -5,6 +5,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { profileBrowserService } from '@core/services/browser/profile';
+
 
 export type MemoryRow = { id: number; scope: 'personal' | 'business'; text: string; sensitive?: boolean };
 export type Learned = { saved: MemoryRow[]; pending: MemoryRow[] };
@@ -17,7 +19,7 @@ export function MemoryNotice({ learned, onDone }: { learned: Learned; onDone: ()
 	const call = async (m: MemoryRow, init: RequestInit) => {
 		setBusy(true);
 		try {
-			await fetch(`/api/me/memories/${m.scope}/${m.id}`, { ...init, headers: { 'Content-Type': 'application/json' } });
+			await profileBrowserService.changeMemory(m.scope, m.id, init);
 		} finally {
 			setBusy(false);
 		}

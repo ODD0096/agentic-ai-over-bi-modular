@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { BACKEND_RETRY, fetchWithRetry } from '@core/http/retry';
+import { sendHttpRequest } from '@core/http/client';
 
 /**
  * One hop to the Python API that never turns a dropped connection into a bare 500 (screen audit 20 Nov 2026: the
@@ -28,4 +29,4 @@ export const backendUnavailable = (): Response =>
 	);
 
 export const fetchBackend = (url: string, init: RequestInit): Promise<Response | null> =>
-	fetchWithRetry((target, options) => fetch(target, options), url, init, BACKEND_RETRY);
+	fetchWithRetry(sendHttpRequest, url, init, BACKEND_RETRY);

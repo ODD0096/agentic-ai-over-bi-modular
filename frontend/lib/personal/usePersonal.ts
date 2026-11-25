@@ -7,6 +7,8 @@
 import { useEffect, useState } from 'react';
 import type { AgentLook } from '@components/personal/agents';
 import type { Money } from '@lib/money';
+import { profileBrowserService } from '@core/services/browser/profile';
+
 
 export type Agent = { name: string; look: AgentLook | null; instructions: string; memory_allowed: boolean };
 export type Skill = {
@@ -71,7 +73,7 @@ let cache: Promise<Personal | null> | null = null;
 const listeners = new Set<(p: Personal | null) => void>();
 
 function load(): Promise<Personal | null> {
-	cache ??= fetch('/api/me/profile', { cache: 'no-store' })
+	cache ??= profileBrowserService.get()
 		.then((r) => (r.ok ? (r.json() as Promise<Personal>) : null))
 		.catch(() => null)
 		.then((p) => {

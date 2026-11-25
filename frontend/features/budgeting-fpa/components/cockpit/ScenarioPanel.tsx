@@ -14,6 +14,7 @@ import styles from '@components/packs/packs.module.css';
 import { LineChart, monthLabel, seriesOf, type Series } from './kit';
 import x from '@components/fpaCockpit/scenario.module.css';
 import { plainError } from '@lib/failText';
+import { scenariosBrowserService } from '@core/services/browser/scenarios';
 
 type Driver = {
 	label: string;
@@ -73,7 +74,6 @@ export type ScenarioResult = {
 	};
 };
 
-const API = '/api/fpa-cockpit/scenario';
 const PRESETS = ['Baseline', 'Best case', 'Worst case'] as const;
 
 async function readError(res: Response): Promise<string> {
@@ -124,7 +124,8 @@ export function ScenarioPanel() {
 
 	useEffect(() => {
 		let live = true;
-		fetch(API, { cache: 'no-store' })
+		scenariosBrowserService
+			.getInputs()
 			.then(async (res) => {
 				if (!res.ok) throw new Error(await readError(res));
 				return res.json() as Promise<ScenarioResult>;
@@ -148,12 +149,7 @@ export function ScenarioPanel() {
 			const n = ++seq.current;
 			setBusy(true);
 			try {
-				const res = await fetch(API, {
-					method: 'POST',
-					cache: 'no-store',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ drivers }),
-				});
+				const res = await scenariosBrowserService.run({ drivers });
 				if (!res.ok) throw new Error(await readError(res));
 				const d = (await res.json()) as ScenarioResult;
 				if (n === seq.current) {

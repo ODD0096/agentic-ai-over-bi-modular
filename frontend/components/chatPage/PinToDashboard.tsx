@@ -9,7 +9,8 @@ import Link from 'next/link';
 import type { ChatMessage } from '@/types/chat';
 import { turnOf, useCanvas } from '@components/canvas/CanvasContext';
 import styles from './PinToDashboard.module.css';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { requestDashboardPin as call } from '@core/services/browser/dashboardActions';
 
 type Mine = { id: number; title: string; mine: boolean; tiles: unknown[] };
 export type ChatVisual = {
@@ -114,25 +115,6 @@ export function PinToDashboard({ message }: { message: ChatMessage }) {
 			)}
 		</>
 	);
-}
-
-async function call<T>(url: string, init?: RequestInit): Promise<T> {
-	const res = await fetch(url, {
-		cache: 'no-store',
-		...init,
-		headers: init?.body ? { 'Content-Type': 'application/json' } : undefined,
-	});
-	if (!res.ok) {
-		let msg = failText(res.status);
-		try {
-			const b = await res.json();
-			msg = typeof b.detail === 'string' ? b.detail : (b.error ?? msg);
-		} catch {
-			/* keep */
-		}
-		throw new Error(msg);
-	}
-	return res.json() as Promise<T>;
 }
 
 const NEW = 'new';

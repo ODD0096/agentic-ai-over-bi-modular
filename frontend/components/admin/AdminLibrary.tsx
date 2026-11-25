@@ -12,7 +12,8 @@ import { useSearchParams } from 'next/navigation';
 import { useReasonDialog } from '@components/predict/ReasonDialog';
 import { MigrateOverrides, PromptRevisions, TopLayer } from '@components/admin/AgentGovernance';
 import styles from './admin.module.css';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { requestAdminMetrics as call } from '@core/services/browser/adminOperations';
 
 /** Text for finance administrators: no internal decision references such as "(ADR-14)" (audit AD7). */
 const plain = (t: string | null | undefined): string =>
@@ -108,24 +109,6 @@ type Library = {
 	format_fields: Record<string, string>;
 	format_defaults: Record<string, string | boolean>;
 };
-
-async function call<T>(
-	url: string,
-	method: 'GET' | 'PUT' | 'POST' = 'GET',
-	body?: unknown,
-): Promise<T> {
-	const r = await fetch(url, {
-		method,
-		cache: 'no-store',
-		headers: body ? { 'Content-Type': 'application/json' } : undefined,
-		body: body ? JSON.stringify(body) : undefined,
-	});
-	if (!r.ok) {
-		const d = await r.json().catch(() => ({}));
-		throw new Error(failText(r.status, d.detail));
-	}
-	return r.json();
-}
 
 function useLibrary(): [
 	Library | null,

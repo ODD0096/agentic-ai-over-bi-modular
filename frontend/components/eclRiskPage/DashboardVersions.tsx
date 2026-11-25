@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import styles from './eclRisk.module.css';
 import type { CustomDash } from './CustomDashboards';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { requestDashboardVersion as call } from '@core/services/browser/creditRiskActions';
 
 export type Part = { name: string; type: string; title: string };
 export type Changes = { added: Part[]; changed: Part[]; removed: Part[] };
@@ -62,15 +63,6 @@ const KIND: Record<Version['kind'], string> = {
 	recompose: 'Recomposed',
 	restore: 'Restored',
 };
-
-async function call<T>(url: string, init?: RequestInit): Promise<T> {
-	const res = await fetch(url, init);
-	if (!res.ok) {
-		const d = (await res.json().catch(() => ({}))) as { detail?: string };
-		throw new Error(failText(res.status, d.detail));
-	}
-	return res.json() as Promise<T>;
-}
 
 export const versionsApi = {
 	list: (id: number) =>

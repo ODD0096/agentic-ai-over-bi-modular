@@ -12,6 +12,8 @@ import { useReasonDialog } from '@components/predict/ReasonDialog';
 import { useCallback, useEffect, useState } from 'react';
 import styles from './admin.module.css';
 import { plainError } from '@lib/failText';
+import { adminBrowserService } from '@core/services/browser/admin';
+import { saveAiGovernance as send } from '@core/services/browser/adminOperations';
 
 type Agent = {
 	id: string;
@@ -90,16 +92,6 @@ const when = (iso: string) =>
 		minute: '2-digit',
 	});
 
-async function send(url: string, body: unknown): Promise<void> {
-	const r = await fetch(url, {
-		method: 'PUT',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(body),
-	});
-	if (!r.ok)
-		throw new Error((await r.json().catch(() => ({}))).detail ?? `Not saved (${r.status})`);
-}
-
 type Tab = 'inventory' | 'runs' | 'literacy' | 'data';
 
 export function AiGovernance() {
@@ -108,7 +100,8 @@ export function AiGovernance() {
 	const [tab, setTab] = useState<Tab>('inventory');
 	const { askReason, reasonDialog } = useReasonDialog();
 	const load = useCallback(() => {
-		fetch('/api/packs/admin/ai-hub', { cache: 'no-store' })
+		adminBrowserService
+			.getAiGovernance()
 			.then(async (r) =>
 				r.ok
 					? r.json()
@@ -502,7 +495,8 @@ function RunLog({ hub }: { hub: Hub }) {
 		if (grounding) p.set('grounding', grounding);
 		let live = true;
 		const t = setTimeout(() => {
-			fetch(`/api/packs/admin/ai-hub/runs?${p.toString()}`, { cache: 'no-store' })
+			adminBrowserService
+				.listAiRuns(p.toString())
 				.then(async (r) =>
 					r.ok
 						? r.json()

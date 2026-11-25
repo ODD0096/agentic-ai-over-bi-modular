@@ -10,6 +10,11 @@ import { DIALECTS, figureVoice, type Dialect } from '@lib/voice/dialect';
 import { refreshPersonal, usePersonal, type Personal, type Settings, type Skill, type Thresholds } from '@lib/personal/usePersonal';
 import { MorningBriefPrompt } from '@components/work/MorningBriefPrompt';
 import styles from './personal.module.css';
+import { profileBrowserService } from '@core/services/browser/profile';
+import { creditRiskBrowserService } from '@core/services/browser/creditRisk';
+import { updatePersonalSettings as send } from '@core/services/browser/profileActions';
+
+
 
 type Memory = {
 	id: number;
@@ -83,18 +88,7 @@ const THRESHOLD_UI: { key: keyof Thresholds; label: string }[] = [
 	{ key: 'growth_watch', label: 'ECL growth · Needs improvement from' },
 ];
 
-async function send(path: string, method: string, body?: unknown) {
-	const res = await fetch(`/api/me/${path}`, {
-		method,
-		headers: { 'Content-Type': 'application/json' },
-		body: body === undefined ? undefined : JSON.stringify(body),
-	});
-	if (!res.ok) {
-		const d = (await res.json().catch(() => ({}))) as { detail?: unknown };
-		throw new Error(typeof d.detail === 'string' ? d.detail : `The change was not saved (${res.status})`);
-	}
-	return res.json();
-}
+
 
 const TABS = [
 	{ id: 'agent', label: 'Agent' },
@@ -117,7 +111,7 @@ export function PersonalView() {
 	const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
 	const loadMems = useCallback(() => {
-		fetch('/api/me/memories', { cache: 'no-store' })
+		profileBrowserService.listMemories()
 			.then((r) => (r.ok ? (r.json() as Promise<Memories>) : null))
 			.then(setMems)
 			.catch(() => setMems(null));
@@ -753,7 +747,7 @@ function SlidesGroup({ personal, onDone, onError }: SectionProps) {
 	const [agents, setAgents] = useState<DeckAgents | null>(null);
 	useEffect(() => {
 		let alive = true;
-		fetch('/api/ecl-dashboard/report/ai-deck-agents', { cache: 'no-store' })
+		creditRiskBrowserService.listReportAgents()
 			.then((r) => (r.ok ? (r.json() as Promise<DeckAgents>) : null))
 			.then((d) => alive && setAgents(d))
 			.catch(() => alive && setAgents(null));
@@ -844,7 +838,7 @@ function DashboardRequests() {
 	const [rows, setRows] = useState<DashboardRequest[] | null>(null);
 	useEffect(() => {
 		let alive = true;
-		fetch('/api/ecl-dashboard/my-prompts', { cache: 'no-store' })
+		creditRiskBrowserService.listPrompts()
 			.then((r) => (r.ok ? (r.json() as Promise<DashboardRequest[]>) : []))
 			.then((d) => alive && setRows(d))
 			.catch(() => alive && setRows([]));

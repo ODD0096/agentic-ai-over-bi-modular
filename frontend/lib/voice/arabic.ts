@@ -1,4 +1,6 @@
 import { sayFigures, speakable, stripForSpeech } from './speakable';
+import { translationBrowserService } from '@core/services/browser/translation';
+
 
 /* The agent writes its answers in English (the data agent works in English); in Arabic the voice says
    them in Arabic, translated sentence by sentence through the app's translation service (stored, so a
@@ -9,11 +11,7 @@ export async function toArabic(text: string): Promise<string> {
 	const parts = text.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 30);
 	if (!parts.length) return text;
 	try {
-		const res = await fetch('/api/i18n/translate', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ texts: parts }),
-		});
+		const res = await translationBrowserService.translate({ texts: parts });
 		if (!res.ok) return text;
 		const { entries } = (await res.json()) as { entries: Record<string, string> };
 		return parts.map((p) => entries[p] ?? p).join(' ');
@@ -28,11 +26,7 @@ export async function toDialect(text: string, dialect: string, gender: 'male' | 
 	const parts = text.split(/(?<=[.!?؟])\s+/).filter(Boolean).slice(0, 30);
 	if (!parts.length) return text;
 	try {
-		const res = await fetch('/api/i18n/dialect', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ texts: parts, dialect, gender }),
-		});
+		const res = await translationBrowserService.adaptDialect({ texts: parts, dialect, gender });
 		if (!res.ok) return text;
 		const { entries } = (await res.json()) as { entries: Record<string, string> };
 		return parts.map((p) => entries[p] ?? p).join(' ');

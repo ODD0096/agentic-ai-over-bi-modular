@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { uiLang } from '@lib/i18n/lang';
 import { usePersonal } from '@lib/personal/usePersonal';
+import { creditRiskBrowserService } from '@core/services/browser/creditRisk';
 
 type Props = { region: string; product: string; period: 'mom' | 'qtd' | 'ytd' | string };
 type State =
@@ -132,7 +133,7 @@ export function ReportButton({ region, product, period }: Props) {
 		setState({ kind: 'running' });
 		const qs = new URLSearchParams({ region, product, period, lang: uiLang() });
 		try {
-			const res = await fetch(`/api/report/pptx?${qs}`, { cache: 'no-store' });
+			const res = await creditRiskBrowserService.exportReport(qs);
 			if (!res.ok) {
 				const err = (await res.json().catch(() => ({}))) as { error?: string };
 				throw new Error(err.error || `The report could not be made (${res.status}).`);
@@ -151,9 +152,7 @@ export function ReportButton({ region, product, period }: Props) {
 	};
 
 	const download = async (id: number) => {
-		const res = await fetch(`/api/ecl-dashboard/report/ai-deck/${id}/file`, {
-			cache: 'no-store',
-		});
+		const res = await creditRiskBrowserService.downloadDeck(id);
 		if (!res.ok) throw new Error(`The deck could not be downloaded (${res.status}).`);
 		await save(await res.blob(), `ECL-report-${id}.pptx`);
 	};
@@ -162,9 +161,7 @@ export function ReportButton({ region, product, period }: Props) {
 	const follow = (id: number) => {
 		const tick = async () => {
 			try {
-				const j = (await (
-					await fetch(`/api/ecl-dashboard/report/ai-deck/${id}`, { cache: 'no-store' })
-				).json()) as Job;
+				const j = (await (await creditRiskBrowserService.getDeck(id)).json()) as Job;
 				if (j.status === 'ready') {
 					try {
 						localStorage.removeItem(KEY);
@@ -217,10 +214,11 @@ export function ReportButton({ region, product, period }: Props) {
 		if (maker !== 'slidepoise') return template();
 		setState({ kind: 'ai', id: 0, progress: 'Starting the agent' });
 		try {
-			const res = await fetch('/api/ecl-dashboard/report/ai-deck', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ region, product, period, lang: uiLang() }),
+			const res = await creditRiskBrowserService.startDeck({
+				region,
+				product,
+				period,
+				lang: uiLang(),
 			});
 			if (!res.ok) throw new Error(`The agent could not start (${res.status}).`);
 			const job = (await res.json()) as Job;

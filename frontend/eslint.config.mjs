@@ -55,11 +55,52 @@ const aliasImports = {
 	},
 };
 
+const frontendServiceBoundary = {
+	files: [
+		'app/**/*.{ts,tsx}',
+		'components/**/*.{ts,tsx}',
+		'features/**/*.{ts,tsx}',
+		'common/**/*.{ts,tsx}',
+		'hooks/**/*.{ts,tsx}',
+		'contexts/**/*.{ts,tsx}',
+		'lib/**/*.{ts,tsx}',
+	],
+	ignores: [
+		'app/**/route.ts',
+		'app/api/**',
+		'lib/backendFetch.ts',
+		'lib/work/relay.ts',
+		'**/*.test.{ts,tsx}',
+	],
+	rules: {
+		'no-restricted-globals': [
+			'error',
+			{
+				name: 'fetch',
+				message: 'Call a service in core/services to read or write backend data.',
+			},
+		],
+		'no-restricted-syntax': [
+			'error',
+			{
+				selector:
+					"MemberExpression[object.name=/^(globalThis|window|self)$/][property.name='fetch']",
+				message: 'Call a service in core/services to read or write backend data.',
+			},
+			{
+				selector: "ImportSpecifier[imported.name='sendHttpRequest']",
+				message: 'The HTTP transport belongs in services and server relays.',
+			},
+		],
+	},
+};
+
 const eslintConfig = defineConfig([
 	...nextVitals,
 	...nextTs,
 	routeAuthCoverage,
 	aliasImports,
+	frontendServiceBoundary,
 	globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', '.cache/**']),
 ]);
 

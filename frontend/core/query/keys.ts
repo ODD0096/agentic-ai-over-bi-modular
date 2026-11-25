@@ -17,6 +17,11 @@ const CONNECTIONS = ['connections'] as const;
 const OWNERS = ['owners'] as const;
 
 export const queryKeys = {
+	adminFeedback: {
+		all: (userId: string) => ['adminFeedback', userId] as const,
+		list: (userId: string, filter: string) => ['adminFeedback', userId, filter] as const,
+	},
+	agentSettings: { all: ['agentSettings'] as const },
 	tags: {
 		all: TAGS,
 		vocabulary: () => [...TAGS, 'vocabulary'] as const,

@@ -4,26 +4,7 @@
 
 import type { Catalog, Filters, Person, Schedule, TaskStatus } from './types';
 import styles from './automation.module.css';
-import { failText } from '@lib/failText';
-
-export async function api<T = unknown>(path: string, method = 'GET', body?: unknown): Promise<T> {
-	const res = await fetch(`/api/automations/${path}`, {
-		method,
-		headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-		body: body === undefined ? undefined : JSON.stringify(body),
-		cache: 'no-store',
-	});
-	if (!res.ok) {
-		const d = (await res.json().catch(() => ({}))) as { detail?: unknown };
-		const detail = Array.isArray(d.detail)
-			? d.detail.map((x: { msg?: string }) => x.msg ?? '').join('; ')
-			: typeof d.detail === 'string'
-				? d.detail
-				: '';
-		throw new Error(detail || failText(res.status));
-	}
-	return res.json() as Promise<T>;
-}
+import { requestAutomation as api } from '@core/services/browser/automation';
 
 /** A moment in the reader's own time zone: "Mon 9 Nov 2026, 08:00". */
 export function fmtWhen(iso: string | null | undefined): string {
@@ -197,3 +178,5 @@ export function PeriodPicker({
 		</label>
 	);
 }
+
+export { api };

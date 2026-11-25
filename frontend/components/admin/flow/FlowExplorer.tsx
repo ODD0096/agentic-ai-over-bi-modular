@@ -24,38 +24,12 @@ import type {
 	FlowView,
 } from '@/types/flow';
 import S from './flow.module.css';
-import { failText, plainError } from '@lib/failText';
+import { plainError } from '@lib/failText';
+import { requestAdminFlow as api, ApiError } from '@core/services/browser/adminFlow';
 
-const API = '/api/admin/data-ops/flow';
 const COLLAPSE = 7; // nodes shown per stage before "+ n more"
 const TABS = ['overview', 'quality', 'lineage', 'runs', 'usage', 'access'] as const;
 type Tab = (typeof TABS)[number];
-
-class ApiError extends Error {
-	constructor(
-		public status: number,
-		message: string,
-		public detail?: unknown,
-	) {
-		super(message);
-	}
-}
-
-async function api<T>(path: string, init?: RequestInit): Promise<T> {
-	const r = await fetch(`${API}${path}`, { cache: 'no-store', ...init });
-	if (!r.ok) {
-		const d = await r.json().catch(() => ({}));
-		const detail = (d as { detail?: unknown }).detail;
-		const msg =
-			typeof detail === 'string'
-				? detail
-				: typeof (detail as { message?: string })?.message === 'string'
-					? (detail as { message: string }).message
-					: failText(r.status);
-		throw new ApiError(r.status, msg, detail);
-	}
-	return r.json() as Promise<T>;
-}
 
 const qs = (p: Record<string, string | number | null | undefined>) =>
 	new URLSearchParams(
