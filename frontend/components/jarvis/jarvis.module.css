@@ -1,0 +1,108 @@
+.guide {
+	position: relative;
+	flex: none;
+}
+
+.launch,
+.submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	min-height: 2.5rem;
+	padding-inline: 0.85rem;
+	border-radius: 999px;
+	color: var(--ff-title);
+	background: var(--ff-surface, var(--ff-bg));
+	border: 1px solid var(--ff-line, #8884);
+	font-weight: 650;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.launch[aria-expanded='true'],
+.submit {
+	background: var(--ff-solid);
+	color: var(--ff-on-solid);
+}
+
+.submit:disabled {
+	cursor: default;
+	opacity: 0.45;
+}
+
+.panel {
+	position: fixed;
+	inset-block-start: 5rem;
+	inset-inline-end: clamp(0.75rem, 3vw, 2.5rem);
+	width: min(31rem, calc(100vw - 1.5rem));
+	padding: clamp(0.65rem, 2vw, 1rem);
+	border: 1px solid var(--ff-line, #8884);
+	border-radius: 1.25rem;
+	background: var(--ff-surface);
+	backdrop-filter: blur(18px);
+	color: var(--ff-title);
+	box-shadow: 0 1rem 3rem #0003;
+	z-index: 80;
+}
+
+.form {
+	display: flex;
+	gap: clamp(0.3rem, 1vw, 0.65rem);
+	align-items: center;
+}
+
+.form input {
+	min-width: 0;
+	flex: 1;
+	padding: 0.6rem;
+	border-radius: 0.65rem;
+	background: var(--ff-surface, transparent);
+	border: 1px solid var(--ff-line, #8884);
+	font-size: 1rem;
+}
+
+.close {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	flex: none;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.feedback,
+.examples,
+.chat {
+	font-size: 0.86rem;
+}
+
+.feedback:not(:empty),
+.examples,
+.chat {
+	margin-block-start: 0.75rem;
+}
+
+.examples {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.examples button {
+	border: 1px solid var(--ff-line, #8884);
+	border-radius: 999px;
+	padding: 0.35rem 0.65rem;
+	cursor: pointer;
+}
+
+.chat {
+	display: inline-block;
+	text-decoration: underline;
+}
+
+.guide :is(button, input, a):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}

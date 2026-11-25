@@ -7,6 +7,7 @@
 import { Breadcrumbs } from '@/common/Breadcrumbs';
 import { FrontierLogo } from '@components/brand/FrontierLogo';
 import { UserMenu } from '@/common/UserMenu';
+import { JarvisGuide } from '@/components/jarvis/JarvisGuide';
 import { useBreadcrumbs } from '@/contexts/BreadcrumbContext';
 import { useAppName, useDashboardHome, useTenant } from '@lib/tenant/context';
 
@@ -33,7 +34,10 @@ export const AppTopBar = ({ version, lang = 'en' }: { version?: string; lang?: '
 				className="me-2 flex shrink-0 items-center gap-2 sm:me-4"
 				aria-label={`${appName} home`}
 			>
-				<FrontierLogo size={58} />
+				<FrontierLogo
+					size={58}
+					className="max-sm:[&_svg]:h-auto max-sm:[&_svg]:w-[min(45vw,13rem)]"
+				/>
 			</a>
 			{!glass && tenant?.short_label && (
 				<span
@@ -49,6 +53,7 @@ export const AppTopBar = ({ version, lang = 'en' }: { version?: string; lang?: '
 			<div id="ff-topbar-center" className="ff-topbar-center" />
 			<div className="ms-auto flex min-w-0 items-center gap-2 sm:gap-3">
 				{rightSlot ? <div className="flex items-center gap-2">{rightSlot}</div> : null}
+				<JarvisGuide />
 				<span className={glass ? 'ff-glass-round ff-unzoom' : 'ff-unzoom'}>
 					<UserMenu version={version} lang={lang} />
 				</span>

@@ -1080,3 +1080,9 @@ outcome first, "test runs". Open owner decision: the ±20-point coverage toleran
 ## 2026-11-23 — M4 FF-PF-11 FP&A forecast read scope (PF-P1-07) — CODE_COMPLETE, in review
 
 `fpa.forecast.may_read` (whole-organisation scope only, fail-closed) gates `forecast_tab`, `readiness_for`, the passport route, the FP&A Home card, the `forecast` and `approved_forecast` widget providers, scope-options and Work `forecast_facts`. Measured: no current exposure (Corvane 7/7 `all`; Cedarline and Qarnet have 7 limited users, FP&A module off, 0 official runs). Tests: `test_ff_pf_11_forecast_read_scope.py`; the affected suites fail the same 21 tests with and without this change (Work platform/step 03 and others, pre-existing on `main`). Open: pack forecast tiles, `/predict` routes, entity-level forecast mapping, owner policy.
+
+## 2026-11-25 | Jarvis platform navigation | In review
+
+Jarvis opens signed-in platform views from the header, including permitted curated and personal dashboards and named workspaces. A dashboard follow-up applies supported scope through the existing URL filters.
+
+Evidence includes 11 passing resolver tests, targeted ESLint and TypeScript checks, and a passing Playwright journey. Playwright used a fixture for the dashboard catalog and dataset because the local Corvane demo returned HTTP 500 for its missing `peers.peer_company` relation. The browser test also opened the real Workspaces page while simulating a catalog outage. See the [responsive visual evidence](../verification/2026-11-25-jarvis/README.md).
