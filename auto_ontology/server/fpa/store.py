@@ -46,6 +46,10 @@ CREATE TABLE IF NOT EXISTS fpa_scope (
     granted_by text NOT NULL, granted_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, user_id, kind, ref));
 
+CREATE TABLE IF NOT EXISTS fpa_plan_snapshot (
+    tenant_id text NOT NULL, plan_id text NOT NULL, input jsonb NOT NULL, input_hash text NOT NULL,
+    cutoff text NOT NULL, how text NOT NULL, pinned_by text NOT NULL, pinned_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, plan_id));
 CREATE TABLE IF NOT EXISTS fpa_plan (
     tenant_id text NOT NULL, id text NOT NULL,
     kind text NOT NULL CHECK (kind IN ('budget', 'forecast', 'outlook')),

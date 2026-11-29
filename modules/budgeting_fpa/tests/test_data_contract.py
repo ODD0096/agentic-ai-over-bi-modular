@@ -294,3 +294,47 @@ def test_readme_lists_every_sql_check():
     readme = (DATA / "fixtures" / "README.md").read_text()
     for name, _what, _sql in gen.SQL_CHECKS:
         assert name in readme, name
+
+
+def test_ff_ff_11_shared_entities_are_declared_and_not_provided_ones_named():
+    """Corvane provides the cockpit and the ledger part; the four names both parts define are declared shared, and the
+    ledger entities it does not have are declared not provided (FF-FF-11)."""
+    import yaml as _yaml
+    from pathlib import Path as _Path
+
+    b = _yaml.safe_load((_Path(__file__).parents[1] / "data" / "bindings" / "corvane_energy_group.yaml").read_text())
+    assert b["parts"] == ["cockpit", "ledger"]
+    assert set(b["shared_entities"]) == {"legal_entity", "gl_account", "budget_code", "fx_rate"}
+    assert "pr_line" in b["not_provided"] and "pl_actual" not in b["not_provided"]
+
+
+def test_ff_ff_11_an_undeclared_overlap_is_still_refused(tmp_path):
+    from modules._platform import contract as ct
+
+    class M:
+        id = "m"
+
+        def bindings(self):
+            return ["t"]
+
+        def parts(self):
+            return {"one": {"x": {}}, "two": {"x": {}}}
+
+        def parts_of(self, tenant):
+            return ["one", "two"]
+
+        def binding(self, tenant):
+            return {"tenant_id": "t"}
+
+        def agents(self):
+            return {}
+
+        def processes(self):
+            return {}
+
+    import pytest as _pytest
+
+    with _pytest.raises(ct.ContractError, match="both define x"):
+        ct.validate(M())
+    M.binding = lambda self, tenant: {"tenant_id": "t", "shared_entities": ["x"]}
+    ct.validate(M())

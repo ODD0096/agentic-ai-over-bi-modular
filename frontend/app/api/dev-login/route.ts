@@ -114,6 +114,12 @@ const ACCOUNTS: Account[] = [
 				'Hessa Al Mansoori · Head of FP&A',
 			],
 			[
+				'qrn_cfo',
+				'khalid.alsuwaidi@qarnet.example',
+				'Qarnet Energy Group (fictional)',
+				'Khalid Al Suwaidi · CFO',
+			],
+			[
 				'qrn_analyst',
 				'priya.raman@qarnet.example',
 				'Qarnet Energy Group (fictional)',

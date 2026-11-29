@@ -17,8 +17,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from auto_ontology.server.work import permissions
 
-from . import (admin, control, data, forecast, model, overview, peers, plans, scenarios, scope as sc, settings,
-               variance, variance_cases, variance_contract, workforce, workspaces)
+from . import (admin, control, data, forecast, intercompany, model, overview, peers, plans, predictive_link, scenarios, scope as sc, settings,
+               variance, variance_cases, variance_contract, workforce, workspaces, ws5)
 
 router = APIRouter()
 
@@ -163,8 +163,12 @@ async def get_forecast(request: Request, entity_id: str | None = None) -> dict:
     s = await _scope(request)
 
     def go() -> dict:
-        pid = model.working_plan_id(s.tenant_id)
-        out: dict[str, Any] = {"plan_id": pid, "predictive": forecast.forecast_tab(s.tenant_id, s)}
+        choice = model.plan_choice(s.tenant_id)
+        pid = choice["plan_id"]
+        out: dict[str, Any] = {"plan_id": pid, "plan_reason": choice["reason"],
+                               "predictive": forecast.forecast_tab(s.tenant_id, s)}
+        if pid:
+            out["predictive_link"] = predictive_link.link_of(s.tenant_id, pid)
         if pid:
             if entity_id and not (s.all or entity_id in s.entities):
                 raise HTTPException(404, {"code": "NOT_FOUND", "message": "No such entity in your scope."})
@@ -172,9 +176,11 @@ async def get_forecast(request: Request, entity_id: str | None = None) -> dict:
                 raise HTTPException(403, {"code": "ACCESS_DENIED",
                                           "message": "The group statements need a group scope: choose one of your entities."})
             inp, res = model.run(s.tenant_id, pid)
+            out["result_status"] = model.status(inp, res)
             out["plan"] = plans.store.q("SELECT id, name, status, created_at FROM fpa_plan WHERE tenant_id=%s AND id=%s",
                                         (s.tenant_id, pid), one=True)
-            out["kpis"] = model.kpis(res, entity_id)
+            # TS-P1-05: no KPI figure from a result whose controls failed; the statements carry the failed checks
+            out["kpis"] = None if out["result_status"]["status"] == "FAILED_CONTROL" else model.kpis(res, entity_id)
             out["statements"] = model.statements(res, entity_id)
             cut = inp.cutoff
             fy = int(cut[:4])
@@ -183,6 +189,34 @@ async def get_forecast(request: Request, entity_id: str | None = None) -> dict:
             out["policies"] = inp.policies.to_dict()
         return out
     return await _run(go)
+
+
+class PredictiveLinkIn(_In):
+    forecast_run_id: int | None = None
+    driver_id: str | None = None
+    manual: bool = False
+    reason: str
+
+
+@router.post("/fpa/planning/forecast/{plan_id}/predictive-link")
+async def post_predictive_link(plan_id: str, body: PredictiveLinkIn, request: Request) -> dict:
+    """Name the official predictive run a draft forecast is built on (and the driver it feeds), or declare it is built
+    without one (TS-P1-06); the W02 model-policy control checks this link."""
+    s = await _scope(request)
+    if body.manual:
+        return await _run(predictive_link.declare_manual, s.tenant_id, s.user_id, plan_id, body.reason)
+    if body.forecast_run_id is None or not body.driver_id:
+        raise HTTPException(422, {"code": "MISSING_INPUT", "message": "Name the run and the driver it feeds."})
+    return await _run(predictive_link.link_run, s.tenant_id, s.user_id, plan_id, body.forecast_run_id, body.driver_id,
+                      body.reason)
+
+
+@router.get("/fpa/ws5/{step}")
+async def get_ws5_view(step: str, request: Request, process_id: str | None = None) -> dict:
+    """WS5 Forecast / Latest Estimate: the read view of one screen (roll, drivers, owner, bridge, trigger, publish),
+    from the three-statement plan, for the person's FP&A scope (group screens need a group-wide scope)."""
+    s = await _scope(request)
+    return await _run(ws5.view, s.tenant_id, s, step, process_id)
 
 
 @router.get("/fpa/forecast/readiness")
@@ -580,6 +614,53 @@ class EnableIn(_In):
 async def post_enable(body: EnableIn, request: Request) -> dict:
     t, u = _who(request)
     return await _run(admin.set_enabled, t, u, body.on, body.reason)
+
+
+class IcRuleIn(_In):
+    rule_id: str = Field(min_length=1, max_length=60)
+    seller: str
+    buyer: str
+    lines: list[str] = Field(min_length=2, max_length=12)
+    amount: float | None = Field(default=None, ge=0)
+    pct: float | None = None
+    entity_id: str | None = None
+    base_line: str | None = None
+    periods: list[str] | None = None
+    note: str | None = Field(default=None, max_length=500)
+    reason: str
+
+
+class ReasonIn(_In):
+    reason: str
+
+
+@router.get("/fpa/admin/intercompany")
+async def get_intercompany(request: Request) -> dict:
+    """The organisation's intercompany elimination rules and its latest declaration (rules, or certified none)."""
+    t, u = _who(request)
+    await run_in_threadpool(permissions.need, t, u, "fpa:configure", "Only an administrator sees the intercompany rules.")
+    return {"rules": await _run(intercompany.rules, t), "declaration": await _run(intercompany.declaration, t)}
+
+
+@router.post("/fpa/admin/intercompany/rules")
+async def post_ic_rule(body: IcRuleIn, request: Request) -> dict:
+    """Add or replace a balanced elimination rule (with a reason; audited)."""
+    t, u = _who(request)
+    rule = body.model_dump(exclude={"reason"})
+    return await _run(intercompany.save_rule, t, u, rule, body.reason)
+
+
+@router.delete("/fpa/admin/intercompany/rules/{rule_id}")
+async def delete_ic_rule(rule_id: str, body: ReasonIn, request: Request) -> dict:
+    t, u = _who(request)
+    return await _run(intercompany.delete_rule, t, u, rule_id, body.reason)
+
+
+@router.post("/fpa/admin/intercompany/certify-none")
+async def post_ic_none(body: ReasonIn, request: Request) -> dict:
+    """A named person certifies the entities do not trade with each other (refused while rules exist; audited)."""
+    t, u = _who(request)
+    return await _run(intercompany.certify_none, t, u, body.reason)
 
 
 @router.get("/fpa/admin/checks")

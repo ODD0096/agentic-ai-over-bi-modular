@@ -6,6 +6,8 @@ from decimal import Decimal as D
 
 import pytest
 
+from auto_ontology.server.predict import forecasts
+from dev_tools import gen_corvane_fpa as g
 from dev_tools.gen_corvane_fpa import ACC, CODES, generate
 
 
@@ -19,7 +21,7 @@ def _ebitda(lines, pred=lambda r: True):
 
 
 def test_shape(t):
-    assert len(t) == 53
+    assert len(t) == 56
     assert len({n.split(".")[0] for n in t}) == 10
     assert len(t["predictive.approved_forecast"]) == 48 and len(t["fpa_store.process_task"]) == 40
 
@@ -98,3 +100,61 @@ def test_approved_forecast_matches_the_working_estimate(t):
 def test_deterministic():
     a, b = generate(), generate()
     assert a["erp_fin.gl_line"][1][:50] == b["erp_fin.gl_line"][1][:50]
+
+
+def test_reset_keeps_the_engines_publications(monkeypatch: pytest.MonkeyPatch) -> None:
+    """FF-PF-13: the daily --reset rewrites only the demo runs' rows of predictive.approved_forecast; a run the engine
+    published, the table's owner and its description stay."""
+    import os
+    import uuid
+
+    psycopg = pytest.importorskip("psycopg")
+    if not os.environ.get("POSTGRES_PASSWORD"):
+        pytest.skip("needs the test Postgres")
+    db = f"ff_test_gen_{uuid.uuid4().hex[:8]}"
+    with psycopg.connect(g._dsn("postgres"), autocommit=True) as admin:
+        admin.execute(f'CREATE DATABASE "{db}"')
+    try:
+        with psycopg.connect(g._dsn(db), autocommit=True) as pg:
+            pg.execute("CREATE SCHEMA predictive")
+            pg.execute(forecasts._FORECAST_DDL)
+            pg.execute("INSERT INTO predictive.approved_forecast (forecast_run_id, prediction, model_version, "
+                       "prediction_as_of, target_date, scenario, predicted_value, authorized_by) VALUES "
+                       "(43, 'Upstream production', 'v1.1', '2026-10-01', '2026-11-30', 'baseline', 433.2, 'u'), "
+                       "(8, 'old demo row', 'v0', '2026-01-01', '2026-02-28', 'baseline', 1, 'u')")
+        monkeypatch.setattr(g, "TARGET_DB", db)
+        cols = "forecast_run_id bigint, prediction text, model_version text, model_name text, target_date date, " \
+               "scenario text, predicted_value double precision, authorized_by text, prediction_as_of date"
+        demo = [(8, "Group EBITDA", "v1.3", "gbm_drivers", g.date(2026, 9, 30), "baseline", 1503.4, "CFO",
+                 g.date(2026, 9, 1))]
+        g.write({"predictive.approved_forecast": (g.T(cols), demo)}, reset=True)
+        with psycopg.connect(g._dsn(db)) as pg:
+            rows = pg.execute("SELECT forecast_run_id, prediction FROM predictive.approved_forecast "
+                              "ORDER BY 1").fetchall()
+            note = pg.execute("SELECT obj_description('predictive.approved_forecast'::regclass)").fetchone()[0]
+        assert rows == [(8, "Group EBITDA"), (43, "Upstream production")]
+        assert note.startswith("Approved forecasts published by Predictive")
+    finally:
+        with psycopg.connect(g._dsn("postgres"), autocommit=True) as admin:
+            admin.execute(f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
+
+
+def test_every_operational_kpi_has_a_forecast_series(t):
+    """Owner, 26 Nov 2026 ("ik wil voor alles forecasts"): the operational KPIs without a forecast get a prediction on
+    a monthly series; uptime and flaring are the daily feed's months where it reaches, the archive before."""
+    preds = {r["prediction"]: r for r in t["fpa_store.forecast_series"]}
+    for p in ("Brent", "3-2-1 crack", "Uptime", "Flaring", "Cost of sales"):
+        tbl = preds[p]["series_table"]
+        rows = t[tbl] if tbl in t else None
+        assert rows and preds[p]["value_column"] in rows[0], p
+    up = {r["period_month"]: r["uptime_pct"] for r in t["fpa_series.uptime_monthly"]}
+    fl = {r["period_month"]: r["flared_mmscf"] for r in t["fpa_series.flaring_monthly"]}
+    assert len(up) == len(fl) == 58 and min(up) == date(2022, 1, 1) and max(up) == date(2026, 10, 1)
+    days = [r for r in t["daily_feed.uptime_daily"] if r["business_date"].month == 10]
+    assert abs(float(up[date(2026, 10, 1)]) - sum(float(r["uptime_pct"]) for r in days) / len(days)) < 1e-3
+    oct_fl = sum(float(r["total_flared_mscf"]) for r in t["daily_feed.flaring_daily"] if r["flare_date"].month == 10)
+    assert abs(float(fl[date(2026, 10, 1)]) - oct_fl / 1000) < 1e-3
+    cos = {r["period_month"]: r["cost_of_sales_usd_m"] for r in t["fpa_series.cost_of_sales_monthly"]}
+    oct_cos = -sum(r["pl_amount_usd_m"] for r in t["erp_fin.gl_line"]
+                   if r["fiscal_period"] == date(2026, 10, 1) and r["pl_line"] == "Cost of sales")
+    assert abs(float(cos[date(2026, 10, 1)]) - float(oct_cos)) < 1e-3

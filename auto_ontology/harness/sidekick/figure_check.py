@@ -96,7 +96,30 @@ def evidence(results: list[Any], question: str = "") -> Any:
             ev.counts |= sub.counts
             for r in group:  # text values (period labels, names) as text: dates and identifiers
                 ev.add_text(" ".join(str(v) for v in r.values() if isinstance(v, str))[:2000])
+                _row_unit(r, ev)
     return ev
+
+
+_VALUE_COLUMNS = ("certified_value", "last_certified_value", "shown_value", "value")
+
+
+def _row_unit(row: dict[str, Any], ev: Any) -> None:
+    """A row that names its own unit (a Company Brain fact: ``unit`` "USD m", "kboe/d" …) gives its values that unit,
+    which no column name carries (FF-H3-01: "−53.21 USD m [brain:…]" was read, not missing). A USD amount of a
+    million or more is also read in USD m, as finance writes it."""
+    from auto_ontology.server import grounding  # noqa: PLC0415
+
+    unit = row.get("unit")
+    if not isinstance(unit, str) or not unit.strip():
+        return
+    parsed = grounding.parse(f"1 {unit}").figures
+    u = parsed[0].unit if parsed else None
+    for c in _VALUE_COLUMNS:
+        v = row.get(c)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            ev.add_value(v, u)
+            if unit.strip() == "USD" and abs(v) >= 1e6:
+                ev.add_value(v / 1e6, u)
 
 
 def _tolerance(raw: str) -> float:

@@ -976,11 +976,23 @@ def explain(engine: str, model: Any, y: pd.Series) -> dict[str, Any]:
             "permutation": sorted(perm, key=lambda r: -r["importance"]), "note": note}
 
 
-def save(model: Any, path: str) -> None:
+class ArtifactIntegrityError(RuntimeError):
+    """A model file whose bytes are not the ones recorded when it was written: never deserialized (PF-P2-02)."""
+
+
+def save(model: Any, path: str) -> str:
+    """Write the model and return the SHA-256 of the bytes written, to be recorded with the version or run."""
+    data = pickle.dumps(model)
     with open(path, "wb") as f:
-        pickle.dump(model, f)
+        f.write(data)
+    return hashlib.sha256(data).hexdigest()
 
 
-def load(path: str) -> Any:
+def load(path: str, sha256: str | None = None) -> Any:
+    """Read a model file. With ``sha256`` the bytes are checked BEFORE unpickling, and a mismatch is refused."""
     with open(path, "rb") as f:
-        return pickle.load(f)  # noqa: S301 — our own artifacts, written by this service
+        data = f.read()
+    if sha256 is not None and hashlib.sha256(data).hexdigest() != sha256:
+        raise ArtifactIntegrityError(f"The model file {path} is not the one recorded when it was written: refused "
+                                     "before loading.")
+    return pickle.loads(data)  # noqa: S301 — our own artifacts, written by this service, checked above when recorded

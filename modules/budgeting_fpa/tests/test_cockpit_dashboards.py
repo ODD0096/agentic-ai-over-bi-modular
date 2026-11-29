@@ -27,7 +27,7 @@ def test_module_uses_the_platform_look_and_keeps_the_cockpit_look_available():
 def test_every_contract_entity_is_bound_for_corvane():
     entities = set(_y(ROOT / "data" / "contract.cockpit.yaml")["entities"])
     binding = _y(ROOT / "data" / "bindings" / "corvane_energy_group.yaml")
-    assert binding["parts"] == ["cockpit"]
+    assert binding["parts"] == ["cockpit", "ledger"]  # the ledger part since FF-FF-11
     bound = set(re.findall(r"^\s*(\w+) AS NOT MATERIALIZED", binding["with"], re.M))
     assert entities <= bound, entities - bound
 

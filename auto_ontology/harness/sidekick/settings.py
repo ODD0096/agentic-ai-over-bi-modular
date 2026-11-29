@@ -49,6 +49,10 @@ CATALOGUE: tuple[Setting, ...] = (
     # owner, 20 Nov 2026: the answer is checked before it is sent (figures in code; a short judge on team answers)
     Setting("sidekick.precheck", "agent", "bool", True, _t("Check the answer before sending it",
                                                            "Antwoord controleren voor het verzenden")),
+    # Harness V3.1 H3 (FF-H3-01): a certified figure is read directly, a governed process is pointed to its Workspace
+    Setting("sidekick.direct_mode", "agent", "bool", True, _t("Answer certified-figure questions directly (no agent)",
+                                                              "Vragen naar gecertificeerde cijfers direct beantwoorden "
+                                                              "(geen agent)")),
     Setting("sidekick.agent_seconds", "agent", "int", 300, _t("Max seconds per team agent", "Max. seconden per teamagent"),
             30, 900),
     Setting("sidekick.effort", "agent", "choice", "medium", _t("Model effort", "Inspanning model"), choices=("low", "medium", "high")),

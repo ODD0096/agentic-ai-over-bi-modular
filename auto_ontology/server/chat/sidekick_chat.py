@@ -158,7 +158,8 @@ async def _stream(run: Callable[[Callable[[dict[str, Any]], None]], dict[str, An
     info = {"thread_id": result["thread_id"], "pending": result.get("pending"),
             "tools_used": result.get("tools_used") or [], "steps": result.get("steps") or [],
             "team": result.get("team") or [], "figure_check": result.get("figure_check"),
-            "precheck": result.get("precheck")}
+            "precheck": result.get("precheck"), "mode": result.get("mode"),
+            "skills": result.get("skills") or []}
     message_id: str | None = None
     try:
         message_id = await asyncio.to_thread(persist, text, info)

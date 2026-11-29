@@ -32,7 +32,8 @@ MAX_DAILY_COST_USD = 10_000
 
 # the tools a connected plugin gives an agent (a plugin switched off for an agent takes these away from it)
 PLUGIN_TOOLS: dict[str, tuple[str, ...]] = {
-    "warehouse": ("query_data", "look_up_definitions", "read_metrics", "read_variance", "read_forecast"),
+    "warehouse": ("query_data", "look_up_definitions", "read_metrics", "read_variance", "read_forecast", "read_plan",
+                  "read_brain"),
     "documents": ("search_documents", "open_passage"),
     "web": ("search_web",),
 }

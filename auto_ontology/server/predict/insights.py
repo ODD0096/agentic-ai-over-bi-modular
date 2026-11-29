@@ -14,7 +14,7 @@ from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
@@ -22,10 +22,11 @@ from pydantic import BaseModel, Field
 from auto_ontology.server import tenancy
 
 from . import dataset, engines, governance, store
+from .access import forecast_reader
 from . import placement as placing
 
 logger = logging.getLogger(__name__)
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(forecast_reader)])
 
 ENGINE_NAMES = {"gbm_drivers": "Gradient boosting with drivers", "gbm_lags": "Lag-feature gradient boosting", "auto_ets": "AutoETS", "auto_arima": "AutoARIMA",
                 "auto_theta": "AutoTheta", "naive": "Naive", "seasonal_naive": "Seasonal naive"}
@@ -104,7 +105,9 @@ def _model_and_series(tenant_id: str, mv: dict[str, Any], h: int, run_id: int | 
     pinned = None
     if mv.get("artifact_path") and Path(mv["artifact_path"]).exists():
         try:
-            pinned = engines.load(mv["artifact_path"])
+            from .forecasts import version_model  # noqa: PLC0415
+
+            pinned = version_model(mv["tenant_id"], mv)
         except Exception as exc:  # noqa: BLE001
             logger.warning("artifact of version %s could not be loaded: %s", mv["id"], exc)
     if pinned is not None and train and ds["id"] == train["id"]:

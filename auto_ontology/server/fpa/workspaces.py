@@ -24,7 +24,7 @@ from auto_ontology.server.work import items, permissions, runtime, store as wsto
 from . import data, eligibility, plans, scope as sc, settings, store
 
 MODULE = "budgeting_fpa"
-KEYS = ("W01", "W01S", "W02", "W03", "W04", "W05", "W06", "W07")
+KEYS = ("W01", "W01S", "W02", "W03", "W04", "W05", "W06", "W07", "WS5")  # WS5: the forecast workspace (FF-FF-09)
 PP_PREFIX = "pp_"  # the Planning & Performance templates built anew (modules/budgeting_fpa/processes/PP*.yaml)
 #: per key, the Planning & Performance template the wizard starts when several are active (owner decision 13 Nov 2026:
 #: the annual budget cycle opens with the 3-step "Set financial targets" process, never the retired six-stage copy)
@@ -299,7 +299,7 @@ def _artifact(cur: Any, tenant_id: str, s: sc.Scope, key: str, body: dict[str, A
                         (tenant_id, pid, fy, f"FY{fy} budget (draft)", body.get("actuals_cutoff"), s.user_id))
             return {"kind": "budget_plan", "ref": pid}
         return {"kind": "budget_plan", "ref": p["id"]}
-    if key in ("W02", "W06"):
+    if key in ("W02", "W06", "WS5"):  # WS5 (FF-FF-09): its own forecast version, like the W02 cycle
         base = store.q("SELECT id FROM fpa_plan WHERE tenant_id=%s AND kind='forecast' AND status IN ('draft','approved',"
                        "'published') ORDER BY created_at DESC LIMIT 1", (tenant_id,), one=True)
         if key == "W06" and base:

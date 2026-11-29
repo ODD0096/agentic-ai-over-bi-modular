@@ -44,7 +44,7 @@ type Mod = {
 	start_dashboard: string | null;
 	default_period: string | null;
 	/** who may use the module: everyone in the organisation, or the people and business functions named */
-	access?: { open: boolean; people: string[]; functions: string[] };
+	access?: { everyone: boolean; people: string[]; functions: string[] };
 	/** the module's agents from the one registry (agents_registry.module_roster), with runs, tokens and cost */
 	roster?: Roster | null;
 	settings: Record<string, number>;
@@ -110,8 +110,9 @@ function Fold({
 	);
 }
 
-/** Who may use the module (owner, 20 Nov 2026). The API enforces it on the module's dashboards, routes and agents
-    from the next request on; administrators always keep access. */
+/** Who may use the module (owner, 20 Nov 2026; deny-default since B-04, 26 Nov 2026). Only the people and business
+    functions named here, the CFO and the administrators; nobody else, also not someone who joins later. The API
+    enforces it on the module's dashboards, routes, Work steps and agents from the next request on. */
 function ModuleAccess({
 	m,
 	v,
@@ -121,7 +122,8 @@ function ModuleAccess({
 	v: View;
 	onSave: (patch: Record<string, unknown>, title: string) => Promise<void>;
 }) {
-	const a = m.access ?? { open: true, people: [], functions: [] };
+	const a = m.access ?? { everyone: false, people: [], functions: [] };
+	const named = [...a.functions, ...a.people];
 	const [editing, setEditing] = useState(false);
 	const [people, setPeople] = useState<string[]>(a.people);
 	const [fns, setFns] = useState<string[]>(a.functions);
@@ -134,11 +136,13 @@ function ModuleAccess({
 			<p className={styles.muted} style={{ marginBottom: 6 }}>
 				Who has access:{' '}
 				<b>
-					{a.open
-						? 'everyone in the organisation'
-						: [...a.functions.map(fnOf), ...a.people.map(nameOf)].join(', ')}
+					{a.everyone
+						? 'everyone in the organisation today'
+						: named.length
+							? [...a.functions.map(fnOf), ...a.people.map(nameOf)].join(', ')
+							: 'nobody named'}
 				</b>
-				{a.open ? '' : ' (and administrators)'}
+				{', and the CFO and administrators. Someone who joins later needs a grant.'}
 			</p>
 			{!editing ? (
 				<button type="button" className={styles.pill} onClick={() => setEditing(true)}>
@@ -182,28 +186,27 @@ function ModuleAccess({
 						<button
 							type="button"
 							className={styles.primaryBtn}
-							disabled={people.length === 0 && fns.length === 0}
 							onClick={() =>
 								void onSave(
 									{ access_people: people, access_functions: fns },
-									`Limit who has access to ${m.title}`,
+									`Change who has access to ${m.title}`,
 								).then(() => setEditing(false))
 							}
 						>
 							Save access
 						</button>
-						{!a.open && (
+						{!a.everyone && (
 							<button
 								type="button"
 								className={styles.pill}
 								onClick={() =>
 									void onSave(
 										{ access_open: true },
-										`Give everyone in the organisation access to ${m.title}`,
+										`Give everyone in the organisation today access to ${m.title}`,
 									).then(() => setEditing(false))
 								}
 							>
-								Open to everyone
+								Give everyone today access
 							</button>
 						)}
 						<button
@@ -293,7 +296,7 @@ function ModuleCard({
 			([k, x]) => Math.abs(fromPct(m, k, Number(x)) - m.settings[k]) > 1e-9,
 		);
 	const onCount = order.filter((id) => dd.includes(id)).length;
-	const access = m.access ?? { open: true, people: [], functions: [] };
+	const access = m.access ?? { everyone: false, people: [], functions: [] };
 	const nAgents = m.roster ? m.roster.agents.length : agents.length;
 	const nShown =
 		m.roster && !switchable
@@ -305,7 +308,13 @@ function ModuleCard({
 			summary={[
 				m.enabled ? 'On' : m.available ? 'Off' : 'Not set up',
 				m.dashboards.length ? `${onCount} of ${m.dashboards.length} dashboards on` : null,
-				m.enabled ? (access.open ? 'everyone has access' : 'limited access') : null,
+				m.enabled
+					? access.everyone
+						? 'everyone today has access'
+						: access.people.length || access.functions.length
+							? 'limited access'
+							: 'CFO and administrators only'
+					: null,
 				`${nAgents} agent${nAgents === 1 ? '' : 's'}`,
 			]
 				.filter(Boolean)
@@ -338,9 +347,9 @@ function ModuleCard({
 				<Fold
 					title="Who has access"
 					summary={
-						access.open
-							? 'Everyone in the organisation'
-							: `${access.functions.length} function${access.functions.length === 1 ? '' : 's'} · ${access.people.length} ${access.people.length === 1 ? 'person' : 'people'}, and administrators`
+						access.everyone
+							? 'Everyone in the organisation today, the CFO and administrators'
+							: `${access.functions.length} function${access.functions.length === 1 ? '' : 's'} · ${access.people.length} ${access.people.length === 1 ? 'person' : 'people'}, the CFO and administrators`
 					}
 				>
 					<ModuleAccess m={m} v={v} onSave={onSave} />

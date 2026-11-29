@@ -323,8 +323,12 @@ tiles:
   row: 2
   cols: 1.3
   type: commentary
+  # M7 B-05: the WS4 variances certified in the Company Brain come first, with the same value and version as WS4 and
+  # the Chief of Staff (or an honest state: not current, certification pending, conflict); the source's driver
+  # commentary follows
+  certified: variance_case
   title: Variance commentary
-  subtitle: "The last month in the data, every driver commented on, USD m; commentary carries no region, so under a region filter it is the commentary of all regions; the drivers of each P&L line add up to its variance · above the organisation's materiality (Admin → Modules, default USD 5 m) is material (the KPI counts those; a smaller driver is listed, not counted) · accepted commentary appears as text; who accepted it and when is not recorded in the source"
+  subtitle: "The last month in the data, USD m: first the WS4 variances certified in the Company Brain (entity · P&L line, the accepted value and its approval, or why it is not current), then every driver commented on in the source; commentary carries no region, so under a region filter it is the commentary of all regions; the drivers of each P&L line add up to its variance · above the organisation's materiality (Admin → Modules, default USD 5 m) is material (the KPI counts those; a smaller driver is listed, not counted) · accepted commentary appears as text; who accepted it and when is not recorded in the source"
   format: number
   sql: |
     SELECT variance_line AS line, amount_usd_m AS amount, commentary_status AS status,

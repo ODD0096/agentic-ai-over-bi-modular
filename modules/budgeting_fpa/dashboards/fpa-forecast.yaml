@@ -413,7 +413,7 @@ tiles:
   detail: true
   type: table
   title: Predictive outlook by metric
-  subtitle: Open months, the promoted model's engine forecast per metric (not an approved governance outcome), its accuracy and the best other candidate
+  subtitle: Open months, each metric's approved forecast from the model deployed for it, its back-test accuracy and the best other candidate of the same experiment
   # the reference's five columns; the model, the best other candidate, the plan and the prior year stay in the rows
   # (the Analyse pop-up reads them)
   columns:
@@ -450,7 +450,8 @@ tiles:
   detail: true
   type: bars
   title: Forecast sensitivity
-  subtitle: FY Group EBITDA impact of +1 standard deviation per driver, open months, the model's driver model (not an approved governance outcome), USD m
+  subtitle: FY Group EBITDA impact of +1 standard deviation per driver, open months, from the deployed Group EBITDA model when it uses business drivers, USD m
+  empty: The deployed Group EBITDA model forecasts from EBITDA's own history and uses no business drivers, so it has no driver sensitivity.
   format: number
   better: up
   sql: |
@@ -460,7 +461,8 @@ tiles:
   detail: true
   type: table
   title: Forecast at three Brent prices
-  subtitle: FY Group EBITDA, actual to date plus the model's driver model for the open months at each case price, USD m
+  subtitle: FY Group EBITDA, actual to date plus the deployed driver model for the open months at each case price, USD m
+  empty: Brent price cases need a deployed Group EBITDA model that uses Brent as a driver; the deployed model forecasts from EBITDA's own history.
   columns:
   - {key: case_label, label: Case}
   - {key: brent_usd_bbl, label: Brent, format: number1}
@@ -503,7 +505,7 @@ tiles:
   cols: 1
   type: model_health
   title: Model health & governance
-  subtitle: Back-test accuracy of each metric's promoted model, and whether another candidate scored better
+  subtitle: Back-test accuracy of the model deployed for each metric, and whether another candidate of its experiment scored better
   format: number2
   # an approved prediction shows its approved version and the best other candidate of the same prediction
   governed_models: true
@@ -522,7 +524,7 @@ tiles:
   detail: true
   type: line
   title: Back-test WAPE by origin · Group EBITDA
-  subtitle: Back-test WAPE of the promoted Group EBITDA model by origin, %
+  subtitle: Back-test WAPE of the deployed Group EBITDA model by origin, %
   format: number1
   sql: |
     SELECT origin_month AS x, 'WAPE' AS series, wape_pct AS value FROM backtest_origin
@@ -626,7 +628,7 @@ tiles:
   type: table
   detail: true
   title: Forecast candidates per metric
-  subtitle: Every candidate model of the last engine run, its back-test accuracy and RMSE; the promoted one's open-month forecast
+  subtitle: Every candidate of the experiment the deployed model came from, its back-test accuracy and RMSE; the deployed one's open-month forecast
   columns:
   - {key: prediction, label: Metric}
   - {key: engine, label: Model}
@@ -647,7 +649,7 @@ tiles:
   type: line
   detail: true
   title: Forecast detail series
-  subtitle: Each metric's monthly actuals, the promoted model's engine forecast with its 80% interval (P10–P90), and the budget, in the metric's unit
+  subtitle: Each metric's monthly actuals, the approved forecast of the deployed model with its 80% interval (P10–P90), and the budget, in the metric's unit
   format: number1
   sql: |
     WITH run AS (SELECT prediction, max(forecast_run_id) AS rid FROM approved_forecast GROUP BY 1),
@@ -670,6 +672,7 @@ tiles:
   detail: true
   title: Forecast drivers per metric
   subtitle: Each driver the metric's model reads, its correlation with the metric over the common months, and its latest value
+  empty: No deployed forecast model reads business drivers yet; each forecasts from its metric's own history.
   columns:
   - {key: driver_label, label: Driver}
   - {key: unit, label: Unit}

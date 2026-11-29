@@ -90,7 +90,51 @@ def _against(r: dict[str, Any], tile: dict[str, Any]) -> str | None:
     return tile.get("prev_label") or r.get("vs") or None
 
 
+#: the window a driver analysis opens on (``DriverAnalysis`` in packs/charts.tsx): its analysis leads with it
+DRIVER_WINDOW = "12 months"
+
+
+def _t_crit(n: int) -> float:
+    """The two-sided 5% critical t for n observations (n − 2 degrees of freedom), as ``tCrit`` in packs/charts.tsx."""
+    for top, t in ((4, 4.3), (5, 3.18), (6, 2.78), (8, 2.45), (12, 2.23), (24, 2.07)):
+        if n <= top:
+            return t
+    return 2.03
+
+
+def _driver_sentence(r: dict[str, Any]) -> str:
+    """A driver analysis row as the chart shows it: the driver, the window, the lag, r and its t-test; or the driver
+    model's sensitivity. Without this the rows read "Value: 0.91", with no driver and no window."""
+    v = r.get("value")
+    if r.get("kind") == "sens":
+        return f"Driver model sensitivity (all months), {r.get('driver')}: {DK.fmt(v, 'number2')} for a rise of one standard deviation"
+    lag = int(r.get("lag") or 0)
+    when = "same month" if not lag else f"driver {lag} month{'s' if lag > 1 else ''} ahead"
+    n, t = int(r.get("n") or 0), r.get("t")
+    sig = isinstance(t, (int, float)) and abs(t) >= _t_crit(n)
+    test = f"n {n}, t {DK.fmt(t, 'number2')}, {'significant' if sig else 'not significant'} at 5%" if isinstance(t, (int, float)) else f"n {n}"
+    return f"{r.get('window')} window, {r.get('driver')}: correlation {'+' if (v or 0) > 0 else ''}{DK.fmt(v, 'number2')} ({when}; {test})"
+
+
+def _model_sentence(r: dict[str, Any]) -> str:
+    """A model health row as the chart shows it: the deployed model's engine, its back-test accuracy and WAPE, and the
+    best other candidate. Without this the rows read "Group EBITDA: —" (no ``value``) and the analysis said no model
+    had a back-test score."""
+    acc, wape, n = r.get("accuracy"), r.get("wape"), r.get("n")
+    text = f"{r.get('label')}: deployed model {r.get('engine')}"
+    text += f", back-test accuracy {DK.fmt(acc, 'number1')}%" if isinstance(acc, (int, float)) else ", no back-test score"
+    if isinstance(wape, (int, float)):
+        text += f" (WAPE {DK.fmt(wape, 'number2')}%" + (f", {int(n)} origins)" if isinstance(n, (int, float)) else ")")
+    if r.get("best_engine") and isinstance(r.get("best_accuracy"), (int, float)):
+        text += f"; best other candidate {r['best_engine']} at {DK.fmt(r['best_accuracy'], 'number1')}%"
+    return text
+
+
 def _row_sentence(r: dict[str, Any], tile: dict[str, Any]) -> str:
+    if tile.get("type") == "driver_analysis" and r.get("driver"):
+        return _driver_sentence(r)
+    if tile.get("type") == "model_health" and r.get("engine"):
+        return _model_sentence(r)
     if tile.get("ai_kv"):
         # a tile of several kinds of rows (parts) read for one metric: every column by its name
         def val(k: str, v: Any) -> Any:
@@ -140,6 +184,13 @@ def _row_sentence(r: dict[str, Any], tile: dict[str, Any]) -> str:
 
 def _rows_for(tile: dict[str, Any]) -> list[dict[str, Any]]:
     rows = tile.get("rows") or []
+    if tile.get("type") == "driver_analysis":
+        # the window the chart opens on first, then the model's sensitivity, then the other windows: every row fits
+        # (the general limit cut the 12-month window and the sensitivity, and the analysis quoted the 6-month r)
+        lead = [r for r in rows if r.get("kind") == "corr" and r.get("window") == DRIVER_WINDOW]
+        sens = [r for r in rows if r.get("kind") == "sens"]
+        rest = [r for r in rows if r.get("kind") == "corr" and r.get("window") != DRIVER_WINDOW]
+        return (lead + sens + rest)[: int(tile.get("ai_max_rows") or 3 * MAX_ROWS)]
     if tile["type"] in ("line", "stacked") and len(rows) > MAX_ROWS:
         xs = sorted({str(r.get("x")) for r in rows})[-6:]
         keep = [r for r in rows if str(r.get("x")) in xs]
@@ -164,6 +215,8 @@ _TYPE_WORDS = {"line": "a line chart over months", "stacked": "a stacked chart o
                "boxplot": "box plots, one per metric: the industry's P10, P25, median, P75 and P90, and the company's "
                           "own value against them (better says which direction is favourable)",
                "heatmap": "a heat map", "pareto": "a Pareto chart of causes",
+               "driver_analysis": "a driver analysis: per driver its correlation with the metric (Pearson r at the "
+                                  "best lag of 0-2 months, with a 5% t-test) and the driver model's sensitivity",
                "burn_down": "a budget burn-down: per budget code its budget, spend, commitments, spend pace and when "
                             "the budget runs out, over the code's own window (a project's planned start to end, an "
                             "opex code's calendar year)",
@@ -208,6 +261,10 @@ def reading(tile: dict[str, Any]) -> str:
     cols = [c.get("label") for c in tile.get("columns") or [] if c.get("label")]
     if cols:
         parts.append(f"Its columns are: {', '.join(cols)}.")
+    if tile.get("type") == "driver_analysis":
+        parts.append(f"Each driver has its strongest correlation per window (6, 12, 24 months and all months); the "
+                     f"chart opens on the {DRIVER_WINDOW} window, so lead with it, name the driver of every figure and "
+                     "say the window whenever a figure is from another one. Correlation is not cause.")
     return " ".join(parts)
 
 
@@ -655,6 +712,11 @@ def _shape(tile: dict[str, Any]) -> str:
     shape["series"] = _series(tile)
     shape["columns"] = [(c.get("key"), c.get("label"), c.get("format")) for c in tile.get("columns") or []]
     shape["vs"] = sorted({str(r["vs"]) for r in tile.get("rows") or [] if r.get("vs")})
+    if tile.get("type") == "driver_analysis":
+        # the evidence names driver, window and test since 26 Nov 2026: analyses written before are written once more
+        shape["evidence"] = "drivers-named-1"
+    if tile.get("type") == "model_health":  # the evidence reads the accuracy since 26 Nov 2026: written once more
+        shape["evidence"] = "model-health-1"
     return hashlib.sha256(json.dumps(shape, sort_keys=True, default=str).encode()).hexdigest()[:8]
 
 
@@ -668,6 +730,17 @@ def _version(tile: dict[str, Any]) -> str:
 def _same_shape(stored_version: str, version: str) -> bool:
     """A version saved before the shape was part of it (no "<shape>.") never matches: it is written again once."""
     return "." in stored_version and stored_version.split(".", 1)[0] == version.split(".", 1)[0]
+
+
+def serve_stored(stored_version: str, version: str, refresh: bool, stored_ok: bool, stored_only: bool) -> bool:
+    """Whether a read serves the saved analysis instead of writing one. It is served while the tile's figures are the
+    ones it was written on (on a refresh only when it was grounded). Once they changed (a daily load, a late posting)
+    it is written again on this read, never shown out of date with figures that no longer hold: the AI refresh does
+    not write the detail tiles opened from a KPI, so this is where they catch up. Only a reader that asked for the
+    stored analysis alone (the FP&A cockpit pop-up) is shown a saved one of the same shape, flagged out of date."""
+    if stored_version == version:
+        return not refresh or stored_ok
+    return stored_only and _same_shape(stored_version, version)
 
 
 def _lock_key(tenant_id: str, scope: str) -> int:
@@ -807,7 +880,7 @@ def _get(tenant: tenancy.Tenant, uid: str, pack: dict[str, Any], dash_id: str, t
     version = _version(tile)
     row = _latest(tenant.tenant_id, scope)
     stored_ok = bool(row) and (row["payload"].get("grounding") or {}).get("grounded", True)
-    if row and _same_shape(row["data_version"], version) and (not refresh or (row["data_version"] == version and stored_ok)):
+    if row and serve_stored(row["data_version"], version, refresh, stored_ok, stored_only):
         return _stored(row, tile, version, refresh, current=evidence(dash, tile, division_label))
     if stored_only:
         # the reader asked for the stored analysis only (the FP&A cockpit pop-up): none is written on this read

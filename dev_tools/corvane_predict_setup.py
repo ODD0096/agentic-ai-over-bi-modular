@@ -12,9 +12,11 @@ It never calls: /specs/{id}/approve, /models/{id}/submit|validate|signoff|approv
 
 Run inside the backend container, after the warehouse and the catalog ingest:
     docker exec -i auto-ontology python - < dev_tools/corvane_predict_setup.py
+Only some predictions (defined if new, trained): -e ONLY="Brent,Uptime" on docker exec.
 Idempotent: a prediction that already has a specification is not defined again.
 """
 
+import os
 import time
 
 import httpx
@@ -40,6 +42,18 @@ NEW = [
      "The refinery's average daily throughput in the month."),
     ("Gas plant throughput", "fpa_series.midstream_throughput_monthly", "throughput_mmscf_d", "avg", True, "MMscfd",
      "The gas plant's average daily throughput in the month."),
+    # forecasts for every operational KPI (owner, 26 Nov 2026: "ik wil voor alles forecasts")
+    ("Brent", "fpa_series.market_driver_monthly", "brent_usd_bbl", "avg", False, "USD/bbl",
+     "The month's average Brent crude price."),
+    ("3-2-1 crack", "fpa_series.market_driver_monthly", "crack_321_usd_bbl", "avg", False, "USD/bbl",
+     "The month's average 3-2-1 crack spread: the refining margin of three barrels of crude into two of gasoline and "
+     "one of distillate."),
+    ("Uptime", "fpa_series.uptime_monthly", "uptime_pct", "avg", False, "%",
+     "The month's average uptime of the refinery units and the gas plant."),
+    ("Flaring", "fpa_series.flaring_monthly", "flared_mmscf", "sum", False, "MMscf",
+     "The gas flared at the gas plant in the month, routine and non-routine."),
+    ("Cost of sales", "fpa_series.cost_of_sales_monthly", "cost_of_sales_usd_m", "sum", False, "USD m",
+     "The group's cost of sales per month (crude and product purchases); the inventory estimate is derived from it."),
 ]
 # the predictions in use (their specifications were set up in the app on 18-19 Nov 2026)
 IN_USE = ["Group EBITDA", "Upstream EBITDA", "Refining & Marketing EBITDA", "Midstream & Corporate EBITDA",
@@ -63,8 +77,56 @@ def latest_spec(name: str) -> dict | None:
     return max(specs, key=lambda s: s["id"]) if specs else None
 
 
-# 1. the five new predictions: a hand-defined target, then a specification (a draft; a person approves it)
+ONLY = {n.strip() for n in os.environ.get("ONLY", "").split(",") if n.strip()}
+# WITH_DRIVERS=1: define the ONLY predictions again as a new specification with business drivers (owner, 26 Nov 2026:
+# "retrain with drivers" — the seven whose own-history models passed no acceptance criteria set); the driver model
+# (gbm_drivers) trains on them next to the other engines. The earlier specification stays a draft.
+WITH_DRIVERS = os.environ.get("WITH_DRIVERS") == "1"
+MD = "fpa_series.market_driver_monthly"
+DRV = {  # label: (table, column, aggregation, semantics)
+    "Brent": (MD, "brent_usd_bbl", "avg", "stock"), "Crack spread": (MD, "crack_321_usd_bbl", "avg", "stock"),
+    "Gas price": (MD, "gas_price_usd_mmbtu", "avg", "stock"), "Cost inflation": (MD, "cost_inflation_index", "avg", "stock"),
+    "Rig services index": (MD, "rig_services_index", "avg", "stock"), "Steel index": (MD, "steel_index", "avg", "stock"),
+    "USD/EUR": ("fpa_series.usd_eur_monthly", "usd_eur", "avg", "stock"),
+    "Uptime": ("fpa_series.uptime_monthly", "uptime_pct", "avg", "stock"),
+    "Refinery throughput": ("fpa_series.refinery_throughput_monthly", "throughput_kbbl_d", "avg", "stock"),
+    "Gas plant throughput": ("fpa_series.midstream_throughput_monthly", "throughput_mmscf_d", "avg", "stock"),
+}
+DRIVERS = {  # a prediction never drives itself
+    "Brent": ["Gas price", "USD/EUR", "Cost inflation"],
+    "3-2-1 crack": ["Brent", "Gas price"],
+    "Flaring": ["Gas plant throughput", "Uptime"],
+    "Cost of sales": ["Brent", "Crack spread", "Refinery throughput"],
+    "Refinery throughput": ["Crack spread", "Uptime"],
+    "Gas plant throughput": ["Gas price", "Uptime"],
+    "Capital expenditure": ["Brent", "Rig services index", "Steel index"],
+}
+
+
+def drivers_of(name: str) -> list[dict]:
+    return [{"label": d, "table": DRV[d][0], "date_column": "period_month", "measure_column": DRV[d][1],
+             "aggregation": DRV[d][2], "semantics": DRV[d][3], "per_day": False} for d in DRIVERS.get(name, [])]
+
+
+if WITH_DRIVERS:
+    for name, table, column, agg, per_day, unit, what in NEW:
+        if name not in ONLY or name not in DRIVERS:
+            continue
+        old = latest_spec(name)
+        if old and (old.get("config") or {}).get("drivers"):
+            print(f"{name}: already defined with drivers (specification {old['id']})")
+            continue
+        body = {"candidate_id": old["candidate_id"], "name": name, "business_definition": what, "horizon_months": 12,
+                "purpose": f"Forecast of {name} for the next twelve months, with its business drivers, for the AI Cockpit and the dashboards",
+                "business_owner_user_id": ids[OWNER], "business_unit": "Company-wide", "approval_tier": 2, "engines": [],
+                "drivers": drivers_of(name), "override_reason": OVERRIDE}
+        spec = ok(httpx.post(f"{B}/predict/specs", headers=H(), json=body, timeout=120), f"{name}: specification with drivers")
+        print(f"{name}: defined with drivers {DRIVERS[name]} (specification {spec['id']}), awaiting approval")
+
+# 1. the new predictions: a hand-defined target, then a specification (a draft; a person approves it)
 for name, table, column, agg, per_day, unit, what in NEW:
+    if ONLY and name not in ONLY:
+        continue
     if latest_spec(name):
         print(f"{name}: already defined")
         continue
@@ -81,7 +143,7 @@ for name, table, column, agg, per_day, unit, what in NEW:
     print(f"{name}: defined (specification {spec['id']}, {cand.get('feasibility_status')}), awaiting approval")
 
 # 2. train every prediction again, a few at a time (each run is a thread in the API; the AutoML worker is shared)
-todo = [(n, latest_spec(n)) for n in [x[0] for x in NEW] + IN_USE]
+todo = [(n, latest_spec(n)) for n in [x[0] for x in NEW] + IN_USE if not ONLY or n in ONLY]
 for k in range(0, len(todo), 3):
     running = []
     for name, spec in todo[k:k + 3]:

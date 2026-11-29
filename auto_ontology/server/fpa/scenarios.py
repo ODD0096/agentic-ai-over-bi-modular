@@ -102,6 +102,7 @@ def driver_register(tenant_id: str, plan_id: str | None = None) -> list[dict[str
 
 
 def scenarios_view(tenant_id: str, s: sc.Scope) -> dict[str, Any]:
+    sc.require_group(s)  # TS-P0-01: scenarios run on the group result
     pid, inp, res = _base(tenant_id, None)
     scen = store.q("SELECT * FROM fpa_scenario WHERE tenant_id=%s AND status <> 'withdrawn' ORDER BY created_at", (tenant_id,))
     out = []
@@ -124,6 +125,7 @@ def scenarios_view(tenant_id: str, s: sc.Scope) -> dict[str, Any]:
 
 
 def preview(tenant_id: str, s: sc.Scope, deltas: list[dict[str, Any]], plan_id: str | None = None) -> dict[str, Any]:
+    sc.require_group(s)  # TS-P0-01: scenarios run on the group result
     if not s.can("fpa:scenario:preview"):
         raise _err(403, "ACCESS_DENIED", sc.denied("fpa:scenario:preview", "previewing a scenario"), permission="fpa:scenario:preview")
     pid, inp, res = _base(tenant_id, plan_id)
@@ -135,6 +137,7 @@ def preview(tenant_id: str, s: sc.Scope, deltas: list[dict[str, Any]], plan_id: 
 def save(tenant_id: str, s: sc.Scope, name: str, kind: str, deltas: list[dict[str, Any]], note: str = "",
          plan_id: str | None = None) -> dict[str, Any]:
     """Save a branch: base hash + deltas + the preview's result hash. The base plan is not touched (M05-F01)."""
+    sc.require_group(s)  # TS-P0-01: scenarios run on the group result
     if not s.can("fpa:scenario:save"):
         raise _err(403, "ACCESS_DENIED", sc.denied("fpa:scenario:save", "saving a scenario"), permission="fpa:scenario:save")
     name = (name or "").strip()
@@ -179,6 +182,7 @@ def _scenario_input(tenant_id: str, scenario_id: str | None) -> tuple[str | None
 
 def sensitivity(tenant_id: str, s: sc.Scope, driver_ids: list[str], pct: float | None = None,
                 scenario_id: str | None = None) -> dict[str, Any]:
+    sc.require_group(s)  # TS-P0-01: scenarios run on the group result
     if not s.can("fpa:scenario:preview"):
         raise _err(403, "ACCESS_DENIED", sc.denied("fpa:scenario:preview", "running a sensitivity"), permission="fpa:scenario:preview")
     cfg = settings.model(tenant_id).scenarios
@@ -192,6 +196,7 @@ def sensitivity(tenant_id: str, s: sc.Scope, driver_ids: list[str], pct: float |
 
 def two_way(tenant_id: str, s: sc.Scope, d1: str, d2: str, steps1: list[float], steps2: list[float], kpi: str,
             scenario_id: str | None = None) -> dict[str, Any]:
+    sc.require_group(s)  # TS-P0-01: scenarios run on the group result
     if not s.can("fpa:scenario:preview"):
         raise _err(403, "ACCESS_DENIED", sc.denied("fpa:scenario:preview", "running a sensitivity"), permission="fpa:scenario:preview")
     if len(steps1) * len(steps2) > 121:
@@ -207,6 +212,7 @@ def two_way(tenant_id: str, s: sc.Scope, d1: str, d2: str, steps1: list[float], 
 def monte_carlo(tenant_id: str, s: sc.Scope, dists: dict[str, Any], corr: Any, iterations: int, seed: int | None,
                 scenario_id: str | None = None) -> dict[str, Any]:
     """A seeded simulation — only with the distributions (and correlations) a person set here (M05-F03)."""
+    sc.require_group(s)  # TS-P0-01: scenarios run on the group result
     if not s.can("fpa:scenario:preview"):
         raise _err(403, "ACCESS_DENIED", sc.denied("fpa:scenario:preview", "running a simulation"), permission="fpa:scenario:preview")
     cfg = settings.model(tenant_id).scenarios
@@ -266,6 +272,7 @@ def compare(tenant_id: str, s: sc.Scope, scenario_ids: list[str], objective: str
     """Saved scenarios against the working base, keyed by scenario id (two scenarios may share a name; spec 01
     SR-11). A scenario saved on another base than the one compared is listed under ``stale`` with its reason and left
     out of the ranking — never recomputed on a base it was not saved on."""
+    sc.require_group(s)  # TS-P0-01: scenarios run on the group result
     pid, inp, res = _base(tenant_id, None)
     previews = {"base": _engine(SC.preview, inp, [], base_result=res)}
     labels = {"base": "Base"}
@@ -313,8 +320,9 @@ def drivers_view(tenant_id: str, s: sc.Scope) -> dict[str, Any]:
                  "basis": "Drivers in the register with status active"},
                 {"id": "changed", "label": "Changed assumptions", "value": len(changes), "unit": "count",
                  "basis": f"Driver changes recorded in {(plan or {}).get('name', 'the working version')}"},
-                {"id": "impact", "label": "Financial impact", "value": impact, "unit": "currency",
-                 "basis": "Sum of the recorded changes' EBITDA effect over the horizon, each measured when recorded"},
+                {"id": "impact", "label": "Financial impact", "value": impact if s.all else None, "unit": "currency",
+                 "basis": "Sum of the recorded changes' EBITDA effect over the horizon, each measured when recorded"
+                 if s.all else sc.GROUP_ONLY},
                 {"id": "pending", "label": "Pending reviews", "value": pending, "unit": "count",
                  "basis": "Recorded changes in a draft version not yet released in a forecast cycle (W02 G4)"},
             ]}

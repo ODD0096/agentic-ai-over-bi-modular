@@ -605,6 +605,14 @@ def _run_forecast(tenant: tenancy.Tenant, t: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _forecasts_in_scope(tenant: tenancy.Tenant, uid: str) -> None:
+    """403 for a reader whose FP&A scope is narrower than the organisation: company forecasts are not theirs (PF-P1-07)."""
+    from auto_ontology.server.fpa import forecast as fpa_forecast  # noqa: PLC0415
+
+    if fpa_forecast.limited(tenant.tenant_id, uid):
+        raise HTTPException(403, {"code": "ACCESS_DENIED", "message": fpa_forecast.OUTSIDE_SCOPE})
+
+
 def forecast_preview(tenant: tenancy.Tenant, spec_id: int, kind: str, horizon: int | None) -> dict[str, Any]:
     kinds = _forecast_kinds()
     try:
@@ -834,6 +842,7 @@ def add_tile(
         }
         kind = t["type"]
     elif body.source == "forecast":
+        _forecasts_in_scope(tenant, uid)
         try:
             tile = forecast_ref(body.spec_id, body.kind, body.horizon, body.title, _forecast_kinds())
         except ValueError as exc:
@@ -882,6 +891,9 @@ def render_dashboard(
         except HTTPException:
             curated[dash] = None
     fids = _filter_ids(pack)
+    from auto_ontology.server.fpa import forecast as fpa_forecast  # noqa: PLC0415
+
+    forecast_hidden = fpa_forecast.limited(tenant.tenant_id, uid)
     has_ai = any(t.get("source") in ("ai", "chat") for t in specs)
     known = tenantdb.tables(tenant.catalog_database) if has_ai else set()
     names = dashboards.source_labels(tenant, pack) if has_ai else {}
@@ -892,6 +904,10 @@ def render_dashboard(
         if t.get("source") == "ai":
             return _run_ai(tenant, t, values, known, fids, names)
         if t.get("source") == "forecast":
+            if forecast_hidden:  # company forecasts follow the FP&A scope (PF-P1-07)
+                return {"id": t["key"], "key": t["key"], "source": "forecast", "type": "forecast", "rows": [],
+                        "sources": [], "source_labels": [], "forecast": None, "title": t.get("title"),
+                        "notice": fpa_forecast.OUTSIDE_SCOPE}
             return _run_forecast(tenant, t)
         if t.get("source") == "chat":
             return _run_chat(tenant, t, values, fids, names)
@@ -1337,6 +1353,7 @@ async def get_forecast_preview(
 ) -> dict[str, Any]:
     """A forecast widget with this prediction's latest approved forecast, to preview before adding it as a tile."""
     tenant = await run_in_threadpool(tenancy.require, request)
+    await run_in_threadpool(_forecasts_in_scope, tenant, _uid(request))
     return await run_in_threadpool(forecast_preview, tenant, spec_id, kind, horizon)
 
 

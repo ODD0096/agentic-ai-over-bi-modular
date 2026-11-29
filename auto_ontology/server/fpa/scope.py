@@ -110,6 +110,12 @@ def require(tenant_id: str, user_id: str, perm: str = "fpa:read", *, need_scope:
         tenancy.record_denial(user_id, tenant_id, f"module:{MODULE}", "fpa")
         raise HTTPException(403, {"code": "ACCESS_DENIED",
                                   "message": "Budgeting & FP&A is not switched on for your organisation."})
+    from auto_ontology.server.packs import admin as packs_admin  # noqa: PLC0415 — packs.admin imports Work
+
+    if not packs_admin.person_has_module(tenant_id, user_id, MODULE):  # B-04: an explicit grant, CFO or admin
+        tenancy.record_denial(user_id, tenant_id, f"module:{MODULE}:person", "fpa")
+        raise HTTPException(403, {"code": "ACCESS_DENIED",
+                                  "message": "Your administrator has not given you access to Budgeting & FP&A."})
     s = of(tenant_id, user_id)
     if perm not in s.perms:
         raise HTTPException(403, {"code": "ACCESS_DENIED", "permission": perm, "message": denied(perm)})
@@ -118,6 +124,17 @@ def require(tenant_id: str, user_id: str, perm: str = "fpa:read", *, need_scope:
                                   "message": "You have no FP&A data scope yet: ask your administrator to assign "
                                              "the entities or business units you work on."})
     return s
+
+
+GROUP_ONLY = ("This shows group figures, and your FP&A scope covers part of the organisation. Ask your administrator "
+              "for a group-wide scope.")
+
+
+def require_group(s: Scope) -> None:
+    """Group figures (the planning engine's consolidated result, scenarios on it) need a group-wide scope (TS-P0-01):
+    the group result is never computed and then labelled "your scope"."""
+    if not s.all:
+        raise HTTPException(403, {"code": "GROUP_SCOPE_REQUIRED", "message": GROUP_ONLY})
 
 
 def require_hr(s: Scope) -> None:

@@ -4,8 +4,10 @@
    switch Grid · Table · One. Grid: an open grid with hairline dividers, no boxes; per measure its name, a chip with
    the gap to plan, the latest value in dots and a mini line with the plan dashed. Table: a row per measure with its
    sparkline, latest, plan and the chip. One: the measures as a quiet text row and one large chart. Lines and chips
-   are coloured by meaning: green when better than plan, red when worse, ink within 1% (`better` per measure). Rows:
-   measure, unit, fmt, better, o, x, actual, plan. */
+   are coloured by meaning: green when better than plan, red when worse, ink within 1% (`better` per measure). After
+   the last closed month each measure shows its forecast, dashed, from the forecast engine's published run (owner,
+   26 Nov 2026: "ik wil voor alles forecasts"); a measure whose model awaits approval says so instead. Rows: measure,
+   unit, fmt, better, o, x, actual, plan, forecast, forecast_state. */
 
 import { useState } from 'react';
 import { DotOrText } from '@components/home/DotNumber';
@@ -19,7 +21,8 @@ type M = {
 	unit: string;
 	f: Fmt;
 	better: string;
-	pts: { x: string; a: number | null; p: number | null }[];
+	pts: { x: string; a: number | null; p: number | null; fc: number | null }[];
+	state: string;
 	last: { x: string; a: number; p: number | null } | null;
 	gap: number | null;
 	tone: string;
@@ -33,7 +36,7 @@ function measures(rows: Row[]): M[] {
 	}
 	return [...by.entries()].map(([name, rs]) => {
 		const pts = rs
-			.map((r) => ({ x: String(r.x), a: num(r.actual), p: num(r.plan) }))
+			.map((r) => ({ x: String(r.x), a: num(r.actual), p: num(r.plan), fc: num(r.forecast) }))
 			.sort((p, q) => p.x.localeCompare(q.x));
 		const la = [...pts].reverse().find((p) => p.a !== null);
 		const last = la ? { x: la.x, a: la.a as number, p: la.p } : null;
@@ -51,6 +54,7 @@ function measures(rows: Row[]): M[] {
 			unit: String(rs[0]?.unit ?? ''),
 			f: (rs[0]?.fmt as Fmt) ?? 'number',
 			better,
+			state: String(rs[0]?.forecast_state ?? 'none'),
 			pts,
 			last,
 			gap,
@@ -81,7 +85,7 @@ function Mini({
 	h?: number;
 	axis?: boolean;
 }) {
-	const vals = m.pts.flatMap((p) => [p.a, p.p]).filter((v): v is number => v !== null);
+	const vals = m.pts.flatMap((p) => [p.a, p.p, p.fc]).filter((v): v is number => v !== null);
 	if (!vals.length) return null;
 	const lo = Math.min(...vals);
 	const hi = Math.max(...vals);
@@ -91,7 +95,7 @@ function Mini({
 	const X = (i: number) => m0 + (i / n) * (w - 2 * m0);
 	const Y = (v: number) =>
 		4 + (1 - (v - (lo - pad)) / (hi - lo + 2 * pad)) * (h - 8 - (axis ? 14 : 0));
-	const path = (k: 'a' | 'p') =>
+	const path = (k: 'a' | 'p' | 'fc') =>
 		m.pts
 			.map((p, i) => (p[k] === null ? null : `${X(i)},${Y(p[k] as number)}`))
 			.filter(Boolean)
@@ -112,6 +116,13 @@ function Mini({
 				strokeDasharray="4 3"
 			/>
 			<polyline points={path('a')} fill="none" stroke={m.tone} strokeWidth={2} />
+			<polyline
+				points={path('fc')}
+				fill="none"
+				stroke="var(--ff-series-3)"
+				strokeWidth={1.75}
+				strokeDasharray="2 3"
+			/>
 			{m.last && li >= 0 && (
 				<circle
 					cx={X(li)}
@@ -185,6 +196,11 @@ export function SmallMultiples({ rows, focus }: { rows: Row[]; focus?: string })
 								{m.last ? <DotOrText value={fmt(m.last.a, m.f)} size={18} /> : '—'}
 							</span>
 							<Mini m={m} />
+							{m.state === 'awaiting approval' && (
+								<small className={styles.smNote}>
+									forecast awaits model approval
+								</small>
+							)}
 						</button>
 					))}
 				</div>
@@ -249,6 +265,12 @@ export function SmallMultiples({ rows, focus }: { rows: Row[]; focus?: string })
 						</small>
 						<Chip m={cur} />
 					</div>
+					{cur.state === 'awaiting approval' && (
+						<p className={styles.smNote}>
+							The forecast of {cur.name} appears here once its model is approved and
+							published in Admin → Predictive.
+						</p>
+					)}
 					{/* the One view draws with the dashboards' own line chart (owner, 22 Nov 2026: "like the previous one
 					    more"): legend, axis, hover, the plan dashed */}
 					<div className={styles.smOneChart}>
@@ -256,10 +278,13 @@ export function SmallMultiples({ rows, focus }: { rows: Row[]; focus?: string })
 							rows={cur.pts.flatMap((p) => [
 								...(p.a !== null ? [{ x: p.x, series: 'Actual', value: p.a }] : []),
 								...(p.p !== null ? [{ x: p.x, series: 'Plan', value: p.p }] : []),
+								...(p.fc !== null
+									? [{ x: p.x, series: 'Forecast', value: p.fc }]
+									: []),
 							])}
 							f={cur.f}
-							order={['Actual', 'Plan']}
-							dashed={['Plan']}
+							order={['Actual', 'Plan', 'Forecast']}
+							dashed={['Plan', 'Forecast']}
 							better={cur.better}
 						/>
 					</div>

@@ -50,6 +50,8 @@ type Explorer = {
 		version_label: string;
 		created_at: string;
 		data_version: string;
+		publication_status?: 'pending' | 'failed' | 'published' | null;
+		publication_error?: string | null;
 	} | null;
 	values: FValue[];
 	history: Point[];
@@ -73,6 +75,12 @@ type Explorer = {
 	} | null;
 	drivers: { feature: string; importance: number; method: string; note: string }[];
 	deployment: { authorized_by: string; at: string; expires_at: string; reason: string } | null;
+	can_run_official: boolean;
+};
+const PUBLICATION: Record<string, string> = {
+	published: 'Published to your warehouse',
+	pending: 'Waiting to be published to your warehouse',
+	failed: 'Publishing to your warehouse failed; it is retried',
 };
 type Overview = { roles: string[]; people: { user_id: string; email: string }[] };
 
@@ -102,6 +110,8 @@ export function ForecastsView() {
 	const [horizon, setHorizon] = useState<number | null>(null);
 	// the forecast month explained in the Drivers tab, per forecast run: kept while switching Forecast, Drivers and Model
 	const [explainMonth, setExplainMonth] = useState<Record<number, string>>({});
+	const [running, setRunning] = useState(false);
+	const [reload, setReload] = useState(0);
 
 	useEffect(() => {
 		api<CatalogItem[]>('/api/predict/forecasts')
@@ -120,7 +130,25 @@ export function ForecastsView() {
 		return () => {
 			live = false;
 		};
-	}, [selected]);
+	}, [selected, reload]);
+
+	// the official run from the version in production; the API checks the role again and records who ran it
+	const runOfficial = async () => {
+		if (!data) return;
+		setRunning(true);
+		setError(null);
+		try {
+			await api(`/api/predict/specs/${data.spec.id}/forecast`, {
+				method: 'POST',
+				body: {},
+			});
+			setReload((n) => n + 1);
+		} catch (e) {
+			setError(plainError(e as Error));
+		} finally {
+			setRunning(false);
+		}
+	};
 
 	const go = (k: string, v: string) => {
 		const q = new URLSearchParams(params.toString());
@@ -225,6 +253,31 @@ export function ForecastsView() {
 									))}
 								</div>
 							</div>
+							{(data.can_run_official || data.run?.official) && (
+								<div className="flex flex-wrap items-center justify-between gap-3">
+									<p className="m-0 text-sm text-[var(--ff-fg-muted)]">
+										{data.run?.official
+											? `Official run ${data.run.id} of ${fmtDate(data.run.created_at)} · ${
+													PUBLICATION[
+														data.run.publication_status ?? ''
+													] ?? 'Publication not recorded'
+												}`
+											: 'No official run yet from the version in production.'}
+									</p>
+									{data.can_run_official && (
+										<button
+											type="button"
+											className={styles.btnPrimary}
+											disabled={running}
+											onClick={runOfficial}
+										>
+											{running
+												? 'Running the forecast…'
+												: 'Run the official forecast'}
+										</button>
+									)}
+								</div>
+							)}
 							{data.status === 'exploratory' && (
 								<p className={styles.warnBox}>
 									Exploratory forecast: this version has not been independently

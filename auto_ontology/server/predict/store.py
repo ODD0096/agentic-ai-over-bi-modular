@@ -78,6 +78,11 @@ CREATE TABLE IF NOT EXISTS pi_forecast_run (
 -- an official run's publication to the organisation's warehouse (M4 FF-PF-05, PF-P1-04): its own state, never swallowed —
 -- pending until written, failed with the reason (retried), published with when; an exploratory run is never published
 ALTER TABLE pi_forecast_run ADD COLUMN IF NOT EXISTS publication_status text;
+-- the model file's SHA-256, checked before it is deserialized (M4 FF-PF-16, PF-P2-02)
+ALTER TABLE pi_model_version ADD COLUMN IF NOT EXISTS artifact_sha256 text;
+-- which process runs an experiment and when it last said it is alive (M4 FF-PF-17, PF-P2-01)
+ALTER TABLE pi_experiment ADD COLUMN IF NOT EXISTS runner text;
+ALTER TABLE pi_experiment ADD COLUMN IF NOT EXISTS heartbeat_at timestamptz;
 ALTER TABLE pi_forecast_run ADD COLUMN IF NOT EXISTS publication_error text;
 ALTER TABLE pi_forecast_run ADD COLUMN IF NOT EXISTS publication_attempts int NOT NULL DEFAULT 0;
 ALTER TABLE pi_forecast_run ADD COLUMN IF NOT EXISTS published_at timestamptz;

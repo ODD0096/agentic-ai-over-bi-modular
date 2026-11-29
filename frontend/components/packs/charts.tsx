@@ -2877,24 +2877,28 @@ export function Dumbbell({
  *  awaited, and the status as a chip. Rows: line, amount, status, text. */
 export function Commentary({ rows, f }: { rows: Row[]; f: Fmt }) {
 	if (!rows.length) return <p className={styles.empty}>No material variances in this period.</p>;
+	// "Certified" (the Company Brain's WS4 fact, B-05) reads as accepted; "Certification pending" as awaited
 	const tone = (s: string) =>
-		s === 'Accepted'
+		s === 'Accepted' || s === 'Certified'
 			? styles.chipAccepted
-			: s === 'Owner input'
+			: s === 'Owner input' || s === 'Certification pending'
 				? styles.chipOwner
 				: styles.chipDraft;
 	return (
 		<ul className={styles.comments}>
 			{rows.map((r) => {
-				const v = num(r.amount) ?? 0;
+				const v = num(r.amount);
 				return (
-					<li key={String(r.line)}>
+					<li key={`${String(r.line)}·${String(r.status)}`}>
 						<b>
 							{String(r.line)}{' '}
-							<span className={v >= 0 ? styles.good : styles.bad}>
-								{v > 0 ? '+' : '−'}
-								{fmt(Math.abs(v), f)}
-							</span>
+							{/* no value for a variance that is not current or in conflict: nothing is claimed */}
+							{v === null ? null : (
+								<span className={v >= 0 ? styles.good : styles.bad}>
+									{v > 0 ? '+' : '−'}
+									{fmt(Math.abs(v), f)}
+								</span>
+							)}
 						</b>
 						<span className={styles.commentText}>{String(r.text ?? '')}</span>
 						<span className={`${styles.statusChip} ${tone(String(r.status))}`}>

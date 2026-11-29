@@ -80,6 +80,10 @@ def world(work_db, monkeypatch):
     monkeypatch.setattr(tenancy, "people_of", lambda t: frozenset(w.members.get(t, set())))
     monkeypatch.setattr(tenancy, "is_org_admin", lambda u, t: u in w.admins and u in w.members.get(t, set()))
     monkeypatch.setattr(tenancy, "_load", lambda t: tenants.get(t))
+    # module access is deny-default (B-04): the world's members were granted its modules, as the transition did
+    from auto_ontology.server.packs import admin as packs_admin  # noqa: PLC0415
+
+    monkeypatch.setattr(packs_admin, "module_access", lambda t, m: (sorted(tenancy.people_of(t)), []))
     monkeypatch.setattr(items, "people", lambda t: {u: {"id": u, "name": u.title(), "email": f"{u}@example.test"}
                                                     for u in w.members.get(t, set())})
     monkeypatch.setattr(adapters, "items_for", lambda *a, **k: [])

@@ -70,13 +70,14 @@ def governed_version(tenant_id: str) -> dict[str, Any] | None:
 
     try:
         return store.q(
-            """SELECT mv.id, mv.version_label, mv.engine, mv.metrics, mv.artifact_path, s.name, s.config,
-                      r.id AS run_id, r.prediction_as_of, r.model_artifact, r.created_at AS run_at,
+            """SELECT mv.id, mv.version_label, mv.engine, mv.metrics, mv.artifact_path, mv.artifact_sha256, s.name,
+                      s.config, mv.tenant_id, r.id AS run_id, r.prediction_as_of, r.model_artifact,
+                      r.refit->>'artifact_sha256' AS run_sha256, r.created_at AS run_at,
                       ds.last_period, mv.created_at
                  FROM pi_model_version mv JOIN pi_spec s ON s.id = mv.spec_id
                  JOIN pi_deployment d ON d.model_version_id = mv.id AND d.status = 'active'
                  LEFT JOIN pi_dataset ds ON ds.id = (mv.evidence->>'dataset_id')::bigint
-                 LEFT JOIN LATERAL (SELECT id, prediction_as_of, model_artifact, created_at FROM pi_forecast_run
+                 LEFT JOIN LATERAL (SELECT id, prediction_as_of, model_artifact, refit, created_at FROM pi_forecast_run
                                      WHERE model_version_id = mv.id AND official ORDER BY created_at DESC LIMIT 1) r ON true
                 WHERE mv.tenant_id = %s AND mv.engine = 'gbm_drivers' AND s.name LIKE %s
                 ORDER BY d.at DESC LIMIT 1""",
@@ -147,7 +148,14 @@ def _model(tenant_id: str, twelve: bool = False) -> tuple[Any, dict[str, Any]]:
                 hit = _cache.get(tenant_id)
                 if hit and hit[0] == mtime and hit[2].get("artifact") == path:
                     return hit[1], hit[2]
-                model, meta = engines.load(path), _governed_meta(mv, path)
+                # checked before it is deserialized (PF-P2-02): the run's recorded hash, or the version's
+                if path == mv.get("model_artifact"):
+                    model = engines.load(path, mv.get("run_sha256"))
+                else:
+                    from auto_ontology.server.predict.forecasts import version_model  # noqa: PLC0415
+
+                    model = version_model(tenant_id, mv)
+                meta = _governed_meta(mv, path)
                 _cache[tenant_id] = (mtime, model, meta)
                 return model, meta
     path, meta_p = (

@@ -741,3 +741,24 @@ ALTER TABLE ONLY proc.commitment_document
 ALTER TABLE ONLY proc.vendor
     ADD CONSTRAINT vendor_region_id_fkey FOREIGN KEY (region_id) REFERENCES erp_fin.region(region_id);
 
+
+-- the FP&A contract's ledger part (FF-FF-11: Corvane's binding reads it; gen_corvane_ledger.py fills it), empty here
+CREATE SCHEMA IF NOT EXISTS ledger;
+CREATE TABLE ledger.company (company_id text, company_name text, reporting_currency text, amount_scale text, fiscal_year_start_month int, sector text, entity_type text);
+CREATE TABLE ledger.legal_entity (entity_id text, entity_code text, entity_name text, functional_currency text, parent_entity_id text, segment text);
+CREATE TABLE ledger.business_unit (bu_id text, entity_id text, bu_code text, bu_name text, owner_email text);
+CREATE TABLE ledger.cost_center (cost_center_id text, bu_id text, cc_code text, cc_name text);
+CREATE TABLE ledger.gl_account (account_id text, account_code text, account_name text, statement text, line text, normal_sign text);
+CREATE TABLE ledger.fiscal_period (period text, period_start date, period_end date, fiscal_year int, status text, closed_at timestamptz);
+CREATE TABLE ledger.pl_actual (period text, entity_id text, bu_id text, cost_center_id text, account_id text, line text, amount numeric(18,2), source_system text, source_record_id text, period_start date, currency text);
+CREATE TABLE ledger.bs_balance (period text, entity_id text, account_id text, line text, balance numeric(18,2), source_system text, source_record_id text, period_start date, currency text);
+CREATE TABLE ledger.headcount_monthly (period text, entity_id text, bu_id text, department text, opening_fte numeric, hires numeric, exits numeric, transfers_in numeric, transfers_out numeric, closing_fte numeric, payroll_cost numeric(18,2), benefits_cost numeric(18,2), bonus_accrual numeric(18,2), bonus_paid numeric(18,2), period_start date);
+CREATE TABLE ledger.debt_facility (facility_id text, entity_id text, facility_kind text, limit_amount numeric(18,2), drawn_amount numeric(18,2), rate_pct numeric, maturity_date date, monthly_repayment numeric(18,2));
+CREATE TABLE ledger.fx_rate (rate_date date, from_currency text, to_currency text, rate numeric, source text);
+CREATE TABLE ledger.driver_actual (period text, entity_id text, driver_code text, value numeric, unit text, source_system text);
+CREATE TABLE ledger.pr_line (pr_id text, pr_line_no int, entity_id text, cost_center_id text, budget_code text, amount numeric(18,2), status text, created_on date, requester_email text);
+CREATE TABLE ledger.po_line (po_id text, po_line_no int, pr_id text, pr_line_no int, supplier_name text, budget_code text, amount numeric(18,2), status text, created_on date);
+CREATE TABLE ledger.goods_receipt (gr_id text, po_id text, po_line_no int, amount numeric(18,2), received_on date, reversal_of_gr_id text);
+CREATE TABLE ledger.ap_invoice (invoice_id text, po_id text, po_line_no int, amount numeric(18,2), invoice_date date, gl_journal_id text, status text);
+CREATE TABLE ledger.position (position_id text, entity_id text, bu_id text, department text, job_title text, grade text, fte numeric, status text, annual_cost numeric(18,2), start_date date);
+CREATE TABLE ledger.external_series (series_id text, series_name text, unit text, period text, value numeric, published_on date, source text);

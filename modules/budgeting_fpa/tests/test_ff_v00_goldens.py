@@ -15,6 +15,8 @@ review says, and the day a fix makes it pass the suite turns red until the marke
 
 from __future__ import annotations
 
+import json
+
 from types import SimpleNamespace
 from typing import Any
 
@@ -220,6 +222,11 @@ class _Source:
         self.plan_status = "published"
         self.tax_rate_pct = st["policies"]["tax_rate"] * 100
         self.missing: set[tuple[str, str]] = set()
+        # the governed intercompany rules (FF-FF-03): the fixture's internal sale and balance, declared as rules
+        self.ic_kind = "rules"
+        self.ic_rules = [{"rule_id": r["rule_id"], "seller": r["seller"], "buyer": r["buyer"], "lines": r["lines"],
+                          "amount": r["amount"], "pct": None, "entity_id": None, "base_line": None, "periods": None}
+                         for r in st["intercompany"]]
         self.pl: list[dict[str, Any]] = []
         self.bs = [
             {
@@ -262,6 +269,12 @@ class _Source:
         ]
 
     def q(self, sql: str, params: tuple[Any, ...] = (), one: bool = False) -> Any:
+        if "FROM fpa_plan_snapshot" in sql:
+            return getattr(self, "snapshot", None)
+        if "INSERT INTO fpa_plan_snapshot" in sql:
+            if getattr(self, "snapshot", None) is None:
+                self.snapshot = {"input": json.loads(params[2]) if isinstance(params[2], str) else params[2]}
+            return None
         if "FROM fpa_plan" in sql:
             row = {
                 "id": "PLAN-F1",
@@ -276,6 +289,10 @@ class _Source:
             return self.workforce
         if "FROM fpa_capex_plan" in sql:
             return []
+        if "FROM fpa_ic_declaration" in sql:
+            return {"kind": self.ic_kind, "version": 1} if one else [{"kind": self.ic_kind, "version": 1}]
+        if "FROM fpa_ic_rule" in sql:
+            return self.ic_rules
         raise AssertionError(f"unexpected store query: {sql[:80]}")
 
     def read(self, tenant_id: str, entity: str) -> list[dict[str, Any]]:
@@ -296,6 +313,11 @@ class _Source:
             ]
         if entity == "headcount_monthly":
             return self.headcount
+        if entity == "company":
+            return [{"company_id": "F", "reporting_currency": FX["statements"]["currency"]}]
+        if entity == "fx_rate":  # the fixture's monthly actual average rate, as one rate on the month's last day
+            return [{"rate_date": f"{r['rate_month'][:7]}-28", "from_currency": r["currency_pair"][:3],
+                     "to_currency": r["currency_pair"][3:], "rate": r["actual_average_rate"]} for r in FX["fx"]]
         raise AssertionError(f"unexpected warehouse entity: {entity}")
 
     def settings(self, tenant_id: str) -> Any:
@@ -317,7 +339,8 @@ class _Source:
             treasury=treasury,
             workforce=SimpleNamespace(bonus_payment_month=pol["bonus_payment_month"]),
             planning=SimpleNamespace(
-                default_horizon_months=len(FX["statements"]["periods"])
+                default_horizon_months=len(FX["statements"]["periods"]),
+                opening_not_applicable={},
             ),
         )
 
@@ -334,15 +357,20 @@ def source(monkeypatch: pytest.MonkeyPatch) -> _Source:
     monkeypatch.setattr(data, "read", src.read)
     monkeypatch.setattr(store, "q", src.q)
     monkeypatch.setattr(settings, "model", src.settings)
+    from auto_ontology.server.fpa import intercompany
+
+    monkeypatch.setattr(intercompany, "_ready", True)
     model.clear()
     yield src
     model.clear()
 
 
 def test_adapter_on_a_complete_source_reproduces_the_engine_goldens(source: _Source):
-    """The adapter's own assembly (no store): opening, drivers, FTE-weighted workforce → the G08 group."""
+    """The adapter's own assembly (no store): opening, drivers, FTE-weighted workforce → the G08 group (gross: this
+    source certifies no intercompany, so the adapter's assembly is compared alone)."""
     from auto_ontology.server.fpa import model
 
+    source.ic_kind, source.ic_rules = "none", []
     inp, res = model.run(TENANT, "PLAN-F1")
     assert inp.eliminations == []
     for line in (
@@ -357,11 +385,7 @@ def test_adapter_on_a_complete_source_reproduces_the_engine_goldens(source: _Sou
         )
 
 
-@pytest.mark.xfail(
-    raises=REPRODUCED,
-    strict=True,
-    reason="TS-P0-02 OPEN: missing opening BS rows are loaded as 0.0 and still balance",
-)
+# TS-P0-02 closed by FF-FF-02 (25 Nov 2026): the adapter refuses and names the missing lines
 def test_ts_p0_02_missing_opening_lines_are_named_not_zero_filled(source: _Source):
     from auto_ontology.server.fpa import data, model
 
@@ -377,11 +401,7 @@ def test_ts_p0_02_missing_opening_lines_are_named_not_zero_filled(source: _Sourc
     }
 
 
-@pytest.mark.xfail(
-    raises=REPRODUCED,
-    strict=True,
-    reason="TS-P0-03 OPEN: the plan adapter always passes eliminations=[]",
-)
+# TS-P0-03 closed by FF-FF-03 (25 Nov 2026): the adapter loads the governed elimination rules
 def test_ts_p0_03_group_plan_is_net_of_intercompany(source: _Source):
     from auto_ontology.server.fpa import model
 
@@ -392,11 +412,7 @@ def test_ts_p0_03_group_plan_is_net_of_intercompany(source: _Source):
     ), res.group["revenue"][P]
 
 
-@pytest.mark.xfail(
-    raises=REPRODUCED,
-    strict=True,
-    reason="TS-P0-04 OPEN: a published plan is rebuilt from current policies after release",
-)
+# TS-P0-04 closed by FF-FF-04 (25 Nov 2026): a released plan is read from its pinned snapshot
 def test_ts_p0_04_a_published_plan_keeps_its_released_input(source: _Source):
     from auto_ontology.server.fpa import model
 
@@ -407,11 +423,7 @@ def test_ts_p0_04_a_published_plan_keeps_its_released_input(source: _Source):
     assert S.input_hash(again) == S.input_hash(released)
 
 
-@pytest.mark.xfail(
-    raises=REPRODUCED,
-    strict=True,
-    reason="TS-P0-01 OPEN: the overview planning tile shows group KPIs to a BU-only user",
-)
+# TS-P0-01 closed by FF-FF-01 (PR #47, 25 Nov 2026): no group KPI for a BU-only scope
 def test_ts_p0_01_bu_only_user_sees_no_group_plan_figures(
     source: _Source, monkeypatch: pytest.MonkeyPatch
 ):
@@ -443,11 +455,7 @@ def test_ts_p0_01_bu_only_user_sees_no_group_plan_figures(
     )
 
 
-@pytest.mark.xfail(
-    raises=REPRODUCED,
-    strict=True,
-    reason="TS-P1-01 OPEN: entity rows are added without translating the functional currency",
-)
+# TS-P1-01 closed by FF-FF-05 (25 Nov 2026): entity amounts are translated to the reporting currency first
 def test_ts_p1_01_a_eur_entity_is_translated_before_it_is_added(
     source: _Source, monkeypatch: pytest.MonkeyPatch
 ):
@@ -572,11 +580,7 @@ def test_ve_p0_02_both_parts_bound_cockpit_tiles_get_the_cockpit_shared_ctes(
     )  # the cockpit part's shared CTEs, not the ledger's
 
 
-@pytest.mark.xfail(
-    raises=REPRODUCED,
-    strict=True,
-    reason="TS-P0-04 OPEN (second path): a released plan is rebuilt from the latest closed actuals",
-)
+# TS-P0-04 closed by FF-FF-04 (25 Nov 2026): a released plan is read from its pinned snapshot
 def test_ts_p0_04b_closing_a_month_after_release_keeps_the_released_input(
     source: _Source, monkeypatch: pytest.MonkeyPatch
 ):
@@ -645,14 +649,9 @@ def test_ve_p0_02_each_dashboard_gets_its_own_parts_shared_ctes(
     assert pack["asof_sql"]  # the pack's as-of date comes from the part that states one
 
 
-@pytest.mark.xfail(
-    raises=REPRODUCED,
-    strict=True,
-    reason="Q1 decided 22 Nov 2026 (FF-B-01 / M7): a module is closed by default; today an unlimited module is open to everyone",
-)
 def test_q1_a_module_is_closed_by_default(monkeypatch: pytest.MonkeyPatch):
-    """AUTH-02: a person of another module only (u-tre, treasury) gets no budgeting_fpa without a grant. The stored
-    module settings are stubbed as 'not limited' (no grant for anyone), the state of a newly enabled module."""
+    """AUTH-02 (Q1, decided 22 Nov 2026; closed by M7 B-04): a person of another module only (u-tre, treasury) gets no
+    budgeting_fpa without a grant. No stored grant for anyone: the state of a newly enabled module."""
     from auto_ontology.server import tenancy
     from auto_ontology.server.packs import admin
 
@@ -662,6 +661,7 @@ def test_q1_a_module_is_closed_by_default(monkeypatch: pytest.MonkeyPatch):
         admin, "person_functions", lambda tid, uid: list(tre.get("modules") or [])
     )
     monkeypatch.setattr(tenancy, "is_org_admin", lambda uid, tid: False)
+    monkeypatch.setattr(admin, "_is_cfo", lambda tid, uid: False)
     assert not admin.person_has_module(TENANT, tre["user_id"], "budgeting_fpa"), (
         "a person without a grant may use budgeting_fpa (open by default)"
     )

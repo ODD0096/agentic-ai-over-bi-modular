@@ -123,6 +123,7 @@ async def lifespan(_app: FastAPI):
     from auto_ontology.server.packs import refresh as packs_refresh
     from auto_ontology.server.packs import reports as packs_reports
     from auto_ontology.server.predict import explain as predict_explain
+    from auto_ontology.server.predict import pipeline as predict_pipeline
     from auto_ontology.server.work import runtime as work_runtime
 
     workers = [
@@ -136,6 +137,8 @@ async def lifespan(_app: FastAPI):
         (packs_designed.start_worker, packs_designed.stop_worker),
         # forecast explanations: every forecast run gets its own, calculated once and stored (predict/explain.py)
         (predict_explain.start, predict_explain.stop),
+        # experiments a stopped process left: failed and said so, or started again when never claimed (pipeline.py)
+        (predict_pipeline.start_worker, predict_pipeline.stop_worker),
         # the Automation Center's scheduler and the agent task worker
         (ecl_automation.start, ecl_automation.stop),
         (ecl_agent_tasks.start, ecl_agent_tasks.stop),

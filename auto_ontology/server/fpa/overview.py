@@ -64,7 +64,23 @@ def _planning(tenant_id: str, s: sc.Scope) -> dict[str, Any]:
     if not pid:
         return {"status": "Needs data", "metrics": [], "asof": data.cutoff(tenant_id)}
     plan = store.q("SELECT name, status FROM fpa_plan WHERE tenant_id=%s AND id=%s", (tenant_id, pid), one=True)
+    if not s.all:  # TS-P0-01: the plan's KPIs are group figures; a narrower scope gets its own submissions only
+        bv = plans.budget_view(tenant_id, s)
+        subs = next((t["value"] for t in bv.get("tiles", []) if t["id"] == "open_submissions"), None)
+        return {"status": "Draft" if plan["status"] == "draft" else plan["status"].capitalize(),
+                "asof": data.cutoff(tenant_id),
+                "metrics": [{"label": "Revenue, next 12 months", "value": None, "unit": "currency", "basis": sc.GROUP_ONLY},
+                            {"label": "EBITDA, next 12 months", "value": None, "unit": "currency", "basis": sc.GROUP_ONLY},
+                            {"label": "Open submissions", "value": subs, "unit": "count",
+                             "basis": f"FY{bv.get('fiscal_year')} budget submissions not in, in your scope"}],
+                "data_quality": None, "spark": []}
     inp, res = model.run(tenant_id, pid)
+    st = model.status(inp, res)
+    if st["status"] == "FAILED_CONTROL":  # TS-P1-05: a failed control shows no KPI as a figure
+        return {"status": plan["status"].capitalize(), "asof": inp.cutoff, "data_quality": "Engine check failed",
+                "metrics": [{"label": lbl, "value": None, "unit": "currency",
+                             "basis": "Not shown: an engine check failed (" + ", ".join(map(str, st["failed"])) + ")"}
+                            for lbl in ("Revenue, next 12 months", "EBITDA, next 12 months")], "spark": []}
     k = model.kpis(res)
     bv = plans.budget_view(tenant_id, s)
     open_subs = next((t["value"] for t in bv.get("tiles", []) if t["id"] == "open_submissions"), None)
@@ -76,7 +92,8 @@ def _planning(tenant_id: str, s: sc.Scope) -> dict[str, Any]:
                          "basis": f"Sum of EBITDA over {_mon(inp.periods[0])} – {_mon(inp.periods[-1])} (the next 12 months)"},
                         {"label": "Open submissions", "value": open_subs, "unit": "count",
                          "basis": f"FY{bv.get('fiscal_year')} budget submissions not in"}],
-            "data_quality": "Engine checks pass" if res.ok else "Engine check failed",
+            "data_quality": "Engine checks pass" if st["status"] == "VERIFIED" else
+            "Incomplete actuals: " + ", ".join(st["missing"][:4]),
             "spark": [_fmt(res.group["closing_cash"][p]) for p in inp.periods]}
 
 

@@ -74,11 +74,115 @@ and monitoring against actuals as months close.
 | Models approved before 23 November 2026 may hold their 80% range outside ±10 points; boosting models have no 95% range | do not use a range marked too narrow for headroom decisions | their next retraining and approval; more test history |
 | Publication to the warehouse needs the organisation's writer role; without it official runs stay *failed* (shown, retried) | dashboards read the last published forecasts | configuration per organisation |
 | Physical rates are not weighted by production days | a month with a shutdown weighs like any other | data contract (a production-day source) |
-| Forecast tiles in saved dashboards and the Predictive module's own screens do not yet check the FP&A scope | someone with a narrower FP&A scope and access there can still read a company forecast | owner decision on who reads company forecasts, then a next step |
 
 ## 8. Release notes
 
-### M4 FF-PF-11 — Company forecasts follow the FP&A scope · 23 November 2026 · *in review*
+### The model shown next to a forecast is the model in production · 27 November 2026 · *in review*
+
+- Before: the Forecast & Outlook dashboard showed model names, accuracies, candidates, back-tests, driver sensitivities
+  and Brent price cases from a demo run of 19 November, not from the approved models. Group EBITDA read "gbm_drivers
+  96.0%" while its published forecast came from auto_arima v2.1.
+- Now the engine writes these tables with every official publication. For each metric they hold the model deployed
+  for its latest published forecast, the candidates it was chosen from, and their back-test by month.
+- Sensitivities and Brent price cases are shown only for a deployed model that uses business drivers. None does
+  today, so those cards say why they are empty.
+- The *Model health* analysis now reads each model's accuracy (before: it said no model had a back-test score).
+
+### Near-miss forecasts approved; refinery forecast kept off the total · 26 November 2026 · *in review*
+
+The owner approved two things on 26 Nov 2026: "jij moet te approven" and "Override the near misses".
+
+- **Forecasts now on the Operational KPIs charts:** Upstream production, Gas plant throughput, Brent, 3-2-1 crack and
+  Uptime.
+  - Uptime passed every acceptance criterion.
+  - Gas plant, Brent and the crack were approved with an override of their failed criteria, each recorded with the
+    observed and required value:
+    - Gas plant: the overfitting check was not measured.
+    - Brent: holdout error 9.9% against 8.8% allowed, and an 80% band that covered every outcome.
+    - Crack: an 80% band that covered every outcome, and an 11% bias in one segment against 8% allowed.
+- **Also approved, not on these charts:** Group net income and Free cash flow passed every criterion and are on the
+  forecast dashboards. Refinery throughput was approved with an override (holdout 1.48% against 1.17% allowed).
+- **Refinery throughput is not drawn.** Its prediction covers the crude unit (REF-CDU1) only, while the chart adds
+  both refinery units (crude and FCC), so a forecast of another scope is never drawn on that line.
+- **Still without a forecast:** Flaring and the cost of sales (their bands were too narrow), and capital expenditure
+  (holdout error too high, too few back-test origins). The inventory estimate and AFE spend follow from the last two.
+
+### Forecasts for every operational KPI · 26 November 2026 · *in review*
+
+Owner, 26 Nov 2026: "ik wil voor alles forecasts" (data may be generated in the warehouse, never on a screen).
+
+- **On the screen:** *Operational KPIs by month* and the nine KPI charts behind it (Executive overview) now show the
+  forecast after the last closed month as a dashed line that joins the last actual. It comes from the forecast
+  engine's latest published run of that KPI's own prediction.
+  - **Derived KPIs:** the inventory estimate is 20/30 of the cost of sales forecast, the same derivation as its
+    actual. AFE spend to date is the actual to date plus the capital expenditure forecast, month by month.
+  - **Filters:** the forecasts are the group's, so they are not drawn under an entity or region filter.
+- **Forecasts not yet approved:** a KPI whose model has not been approved says *"forecast awaits model approval"*.
+  There is no number until a person approves and publishes it in Admin → Predictive (owner decision of 20 Nov
+  2026: "I approve them myself").
+- **Five new predictions, defined and trained, not approved:** Brent, 3-2-1 crack, Uptime, Flaring and Cost of
+  sales. The best candidate per prediction in the rolling back-test:
+
+  | Prediction | Best candidate | Back-test accuracy |
+  |---|---|---|
+  | Brent | auto_theta | 97.3% |
+  | 3-2-1 crack | gbm_lags | 92.6% |
+  | Uptime | auto_arima | 99.0% |
+  | Flaring | gbm_lags | 97.3% |
+  | Cost of sales | auto_ets | 98.5% |
+
+- **Data behind the new series:** uptime and flaring have monthly series reaching back to January 2022. They use the
+  daily feed's months where the feed reaches (from August and May 2026) and the operations archive before that, all
+  in the warehouse (synthetic demo data). Cost of sales comes from the ledger and the archive.
+- **Still to approve:** besides these five, the five predictions prepared on 20 Nov 2026 (refinery and gas plant
+  throughput, net income, capital expenditure, free cash flow) await approval. Until then only Upstream production
+  shows a forecast on these charts.
+
+### M4 FF-PF-17 — An experiment cut off by a restart says so · 25 November 2026 · *in review*
+- **Changed:** a model experiment that was running when the service stopped no longer stays "running" for ever: within
+  a few minutes it is marked failed with a plain reason ("start the experiment again"), and the event is audited. An
+  experiment that was waiting and never started is started again. Each experiment is run by one process only.
+- **Measured:** no experiment was stuck on the store today (86 done, 11 failed for ordinary reasons).
+
+### M4 FF-PF-16 — A model file is checked before it is used · 25 November 2026 · *in review*
+- **Changed:** every model file gets a fingerprint when it is written. Before a forecast, an explanation or a scenario
+  uses the model, the file is checked against that fingerprint; a changed file is refused before it is opened, and the
+  refusal is in the audit trail.
+- **Existing models:** a model made before this release gets its fingerprint on first use (audited). All 9 Corvane
+  production models now have one.
+- **Limitation:** the demo scenario model of the FP&A cockpit (used only when no governed model is approved) is not
+  fingerprinted.
+
+### M4 FF-PF-15 — Company forecasts follow the FP&A scope everywhere · 25 November 2026 · *in review*
+- **Changed:** someone whose FP&A scope is narrower than the whole organisation now reads no company forecast anywhere:
+  not on the Forecasts and model screens, not in a forecast tile of a saved dashboard (it says why instead), and not as
+  the model series of a standard dashboard.
+- **Owner decision taken as the safe option (reversible):** this also applies to people with a model role, until a
+  forecast can be tied to an entity or business unit.
+- **Today:** nobody's screen changes; no organisation with FP&A switched on has people with a narrower scope.
+
+### M4 FF-PF-14 — "Published" is checked against the warehouse · 25 November 2026 · *released*
+- **Changed:** before publications are retried, every run recorded as published is checked against your warehouse.
+  A run whose months are no longer all there is marked failed with what is missing, and published again.
+- **When:** on every official run, on "retry publication", and in the daily Corvane refresh right after the demo data
+  is rebuilt.
+- **Measured on Corvane:** 18 published runs, none missing.
+
+### M4 FF-PF-13 — Run the official forecast from the Forecasts screen · 25 November 2026 · *released*
+- **New:** a forecast operator, approver or administrator starts the official forecast from the Forecasts screen with
+  **Run the official forecast**. A line shows which official run is current and whether it is published to your
+  warehouse. Others see no button; the API checks the role again.
+- **Fixed:** the daily Corvane demo refresh replaced the warehouse's forecast table every morning, so published
+  forecasts disappeared while the platform still said "published". It now keeps the engine's publications and only
+  rewrites its own demo rows.
+- **Measured on Corvane:** run 43 started with the button, published, its 3 months certified in Company Brain; all 18
+  official runs re-published, 198 values equal to the source.
+
+### M4 FF-PF-12 — Approved forecasts in Company Brain · 25 November 2026 · *released*
+- **New:** an approved forecast can be found in Company Brain, month by month, with its model version, run and
+  approver. It is certified once published to the warehouse. Details: the Company Brain document.
+
+### M4 FF-PF-11 — Company forecasts follow the FP&A scope · 23 November 2026 · *released*
 - **Who sees a forecast in FP&A:** official forecasts cover the whole organisation, so only people with a whole-organisation FP&A scope read them. Someone limited to an entity, business unit or cost centre gets a plain message instead of model names, versions or figures.
 - **Where:** the Forecast tab, forecast readiness, the model passport, the FP&A Home card, both forecast widgets and their picker, and the evidence for prepared work.
 - **Today:** nobody's screen changes. Corvane's 7 FP&A users all have a whole-organisation scope; the 7 limited users at Cedarline and Qarnet are in organisations with the FP&A module off and no official forecast.

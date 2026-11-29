@@ -4,6 +4,7 @@
    commentary with its sources, a question to a budget owner and their answer, and the Head of FP&A's acceptance (gate
    G1) or return. The screen shows only the steps the API says this person may take; the API checks them again. */
 
+import { BrainState, type BrainCertified } from './BrainState';
 import { useState } from 'react';
 import { Dialog } from '@components/fpa/ui';
 import { call } from './api';
@@ -24,6 +25,7 @@ type Detail = {
 	state: string;
 	revision: number;
 	stale: boolean;
+	brain?: BrainCertified | null;
 	version: number;
 	revisions: { revision: number; variance: number | null; reason: string; created_at: string }[];
 	drivers: { ref: string; driver: string; variance: number | null; unit: string }[];
@@ -110,6 +112,7 @@ export function VarianceCase({ id, onClose }: { id: string; onClose: () => void 
 					Actual {usd(d.actual)} · budget {usd(d.budget)} · variance{' '}
 					<b>{signed(d.variance)}</b> USD m · {d.why_material}
 				</p>
+				<BrainState b={d.brain} what="Variance" />
 				{d.stale && (
 					<p className={styles.note}>
 						The commentary explains earlier figures (the source changed): write it again

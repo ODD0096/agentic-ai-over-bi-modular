@@ -58,6 +58,7 @@ The reviewed defects were observed through **static source inspection and indepe
 - While **M0–M2 Variance** and **M3–M6 Forecasting** are being fixed, implement only minimal **H0 baseline**, **H1 module authorization/Company Brain contracts** and typed **H2 verified finance read interfaces** as needed; avoid adding autonomous LLM complexity before the underlying values are correct.
 - Once trusted numeric outputs and approval flows exist, implement **H3 mode/skills selection**, **H4 human collaboration**, **H5 background runs + conversation artifact index/Opus 5.5**, **H6 memory, observability and evaluation**, and **H7 pilot**.
 - This includes **ten user experiences** and the screenshot-grounded WS1–WS9 FP&A Workspace processes. The workflows remain owned by Workspaces, not by chat.
+- **Status 27 Nov 2026:** H0 inventory done (FF-B-01); H1 delivered with M7 (B-01 typed objects, B-04 module access); H2 partly (`brain.read`, `fpa.plan.read`, `variance.read`). **H3 started: FF-H3-01** — DIRECT answers for certified Company Brain figures (no model) and WORKFLOW pointers to the Workspace / Work (COS-05D); FF-H3-02: AI_FUNCTION — a draft commentary on one certified variance in one bounded call of the Variance & Commentary Agent (no tools, figures checked, fail closed). FF-H3-03: skills selected per task, pinned to the SHA-256 of their text and recorded per run (`name@version`). FF-H3-04: DIRECT reads of the plan's full-year KPIs (`fpa.plan.read`, with B-05 certification) and the dashboard variance result (`variance.read`, labelled working figures). Open in H3: organisation skills as candidates, the lead's own skills. Evidence: Implementation Ledger.
 - **Do not infer `COMPLETE` from a new doc or empty API**: use the Implementation Ledger, real DB tests and V3 eval plan for each release.
 
 
@@ -100,7 +101,7 @@ The reviewed defects were observed through **static source inspection and indepe
 
 **M3 status (23 Nov 2026):** **complete** — `FF-PF-01` (PR #32), `FF-PF-02` (PR #33), `FF-PF-03` (PR #34); open as data contract: production-day weighting.
 
-**M4 status (23 Nov 2026):** measured first on the store — Corvane: 17/17 official runs never published (writer role missing, error swallowed), 9/9 versions approved in administrator mode (one recorded approval stands for validation; no separate `pi_validation` row), no monitoring, GBM intervals "insufficient calibration"; no driver model (PF-P1-01 not affecting Corvane). `FF-PF-05` RELEASED (PR #35; writer role still to configure). `FF-PF-04` RELEASED (PR #36). **`FF-PF-06` CODE_COMPLETE, in review** (PF-P1-02 interval support); next train/serve parity.
+**M4 status (25 Nov 2026): complete** — PF-P1-01…08 and PF-P2-01…03 closed by `FF-PF-04`…`FF-PF-17` (PRs #35–#46 and the FF-PF-15/16/17 branches); exit chain executed on Corvane (run 43 from the Forecasts screen → published and reconciled → CERTIFIED Company Brain fact). Owner decisions taken as the safe option, reversible: interval calibration (draft PR #38) not adopted; a narrower FP&A scope reads no company forecast, model roles included. Evidence: IMPLEMENTATION_LEDGER "M4 PF-P2-03 … M4 closing".
 
 ### Small, dependency-ordered PR slices
 
@@ -167,6 +168,8 @@ The reviewed defects were observed through **static source inspection and indepe
 
 ### M5: four P0 correctness / security issues
 
+**M5 status (25 Nov 2026): complete** — `FF-FF-01` scope protection (PR #47), `FF-FF-02` opening balance sheet (PR #48), `FF-FF-03` intercompany (PR #49), `FF-FF-04` immutable released input; the M0 goldens TS-P0-01…04 pass. Open: rules generated from ledger counterparty postings; FF-V-00-N1.
+
 | Slice | Review ID | Required fix and independent proof |
 |---|---|---|
 | **FF-01 — Scope protection** | TS-P0-01 | No group plan KPIs shown to BU-only roles in FP&A Overview, Scenario and Chat; same rights in Company Brain |
@@ -177,6 +180,8 @@ The reviewed defects were observed through **static source inspection and indepe
 **Code:** `modules/budgeting_fpa/engine/statements.py` (reuse), `auto_ontology/server/fpa/model.py`, `data.py`, `plans.py`, `controls.py`, `overview.py`, `scenarios.py`, Work W02 templates and tests.
 
 ### M6: eight P1 items + a real WS5 user experience
+
+**M6 status (25 Nov 2026): complete on Qarnet and Cedarline** — `FF-FF-05`…`FF-FF-10`; exit walked end to end on Qarnet (WS5 → CFO G1 → pinned published version → the same values in Company Brain). Open: a Predictive driver feeding the version (no model on Qarnet), Corvane ledger mapping (owner: "allemaal").
 
 | Slice | Review IDs | Outcome |
 |---|---|---|
@@ -190,6 +195,8 @@ The reviewed defects were observed through **static source inspection and indepe
 **M6 exit demonstration:** User opens the **FP&A Forecast Workspace**, selects a permitted legal-entity scope and cutoff, consumes a versioned Predictive production driver, recalculates all three statements, reviews forecast bridge, obtains the appropriate human CFO/FP&A gate, publishes an immutable official version and finds that version and its values through Company Brain and authorized Dashboard/Chief of Staff — without a different or stale number on each surface.
 
 ## 7. Milestone M7 — Company Brain finance facts + modular user authorization
+
+**M7 status (26 Nov 2026): exit evidence on Corvane, slices open** — a certified VarianceResult (WS4 G1) and the released WS5 OfficialOutlook are retrievable by the CFO and FP&A analyst (`brain.read`, B-03, PR #61) and found by no one without an FP&A data scope. B-04 module deny-default (owner decision 26 Nov 2026, "Ja, dicht"; reversible: an administrator can grant everyone again): named people, named functions, the CFO and org admins only; current members granted by name in the transition (10 modules, 6 organisations); enforced on dashboards, module routes, every FP&A read/action, Work steps and evidence, Brain and the agent team. B-01 typed objects: every certified fact is served as a strict VarianceResult / PredictiveForecastRun / OfficialOutlook built from KPI, Entity, Period, Approval (and FinancialForecastVersion), validated before it is certified (`brain/objects.py`, `GET /brain/schemas`); all 3,223 stored facts validate. B-02 outbox: an approval writes a `brain_outbox` event in its own transaction (variance G1, outlook release) or right after publication (forecast runs; a sweep catches up), projected idempotently with an independent source checksum (stale when the source moved on), retried then failed with the reason, superseded runs marked, admin reprocessing with an audited reason (`brain/outbox.py`, `GET /brain/outbox`, `POST /brain/outbox/reprocess`). B-05 one certified fact across surfaces (27 Nov 2026): WS4, WS5, the Performance & Variance dashboard and the Chief of Staff judge the figure they show against the Brain (`brain/consistency.py`) — CERTIFIED with the same value and version, or STALE / PROJECTION_PENDING / CONFLICT / NOT_APPROVED / UNAVAILABLE with no value; the Chief of Staff receives no value for a non-certified fact. Open: per-document RAG, cross-module search and downloads (M9); the Executive Overview's warehouse forecast KPI vs the WS5 released outlook (owner decision).
 
 **This track begins at M0/M1 in parallel, but the official-value certification release gate follows verified financial engine work.**
 

@@ -193,15 +193,12 @@ def _cash_floor(ctx: Ctx, p: dict[str, Any]) -> Result:
 
 
 def _forecast_official(ctx: Ctx, p: dict[str, Any]) -> Result:
-    from . import forecast  # noqa: PLC0415
+    """TS-P1-06: the official predictive run THIS forecast version is built on (or a named declaration that it uses
+    none) — never "some official run exists"."""
+    from . import predictive_link  # noqa: PLC0415
 
-    runs = forecast.official_runs(ctx.tenant_id)
-    if not runs:
-        return Result(False, "no_official_run", "No official forecast run of an approved model: approve a model in "
-                                                "Predictive Intelligence (its own governance) first.")
-    r = runs[0]
-    return Result(True, "official_run", f"Official run {r['id']} of {r['spec_name']} ({r['version_label']}), "
-                                        f"as of {r['prediction_as_of']}.")
+    ok, code, detail = predictive_link.check(ctx.tenant_id, _art(ctx).get("ref"))
+    return Result(ok, code, detail)
 
 
 def _publish_hash(ctx: Ctx, p: dict[str, Any]) -> Result:
@@ -418,7 +415,7 @@ CHECKS = [
     Check("fpa_fte_rollforward", "FTE roll-forward holds every month", {}, _engine_check("fte_rollforward"), hard=True,
           module=MODULE),
     Check("fpa_cash_floor", "Closing cash stays above the minimum cash", {}, _cash_floor, module=MODULE),
-    Check("fpa_forecast_run_official", "An official run of an approved model exists", {}, _forecast_official,
+    Check("fpa_forecast_run_official", "The forecast names the official predictive run it uses", {}, _forecast_official,
           module=MODULE),
     Check("fpa_publish_hash_matches", "What is published equals what was approved", {}, _publish_hash, hard=True,
           module=MODULE),
@@ -537,14 +534,25 @@ def on_passed(cur: Any, tenant_id: str, proc: dict[str, Any], gate_id: str, revi
         plans.freeze(cur, tenant_id, art["ref"], decider, "approved", review_id)
     elif key == "W01" and gate_id == "G6":
         plans.freeze(cur, tenant_id, art["ref"], decider, "published", review_id)
-    elif key == "W02" and gate_id == "G4":
+    elif (key == "W02" and gate_id == "G4") or (key == "WS5" and gate_id == "G1"):  # the outlook is released
         cur.execute("UPDATE fpa_plan SET status='superseded', version=version+1 WHERE tenant_id=%s AND kind='forecast' "
                     "AND status='published' AND id<>%s", (tenant_id, art["ref"]))
         cur.execute("UPDATE fpa_plan SET status='published', published_by=%s, published_at=now(), version=version+1 "
                     "WHERE tenant_id=%s AND id=%s", (decider, tenant_id, art["ref"]))
+        # TS-P0-04: the released outlook keeps the exact input it was released with
+        try:
+            model.pin(cur, tenant_id, art["ref"], model._assemble(tenant_id, art["ref"]),
+                      f"released at {key} {gate_id} (review {review_id})", decider)
+        except data.NeedsSetup:  # the gate's own checks passed on this input; if it cannot be read now, the first
+            pass                 # read of the released version pins it (said in the snapshot's "how")
         store.event(cur, tenant_id, "fpa_outlook_released", actor_type="human", actor_id=decider,
                     correlation_id=f"fpa-plan:{art['ref']}", origin_service="fpa",
                     payload={"plan": art["ref"], "review": review_id})
+        # B-02: the Brain event commits with the release (a version that could not be pinned here is enqueued by the
+        # outbox sweep once its first read pins it)
+        from auto_ontology.server.brain import outbox  # noqa: PLC0415
+
+        outbox.enqueue_source(cur, tenant_id, "released_outlook", art["ref"])
     elif key == "W03" and gate_id == "G3":
         control.set_transfer_state(cur, tenant_id, art["ref"], "approved", decider)
     elif key == "W03" and gate_id == "G4":

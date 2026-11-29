@@ -10,7 +10,11 @@ business language: what changed for you in each release and what is still being 
 | **Variance Engine** | Which variances against budget, forecast and prior year matter, why did they happen, are they explained? | [VARIANCE_ENGINE.md](VARIANCE_ENGINE.md) |
 | **Predictive Forecasting Engine** | What will a business driver (production, prices, volumes) be in the coming months, and how much can we trust it? | [PREDICTIVE_FORECASTING_ENGINE.md](PREDICTIVE_FORECASTING_ENGINE.md) |
 | **WS4 Variance & Commentary workspace** | Which variances are material this month, and is each one explained, reviewed and accepted? | [VARIANCE_COMMENTARY_WORKSPACE.md](VARIANCE_COMMENTARY_WORKSPACE.md) |
+| **WS5 Forecast / Latest Estimate workspace** | How does the latest closed month become a released, CFO-approved Latest Estimate? | [FORECAST_WORKSPACE_WS5.md](FORECAST_WORKSPACE_WS5.md) |
 | **Company Brain** | Which approved figures can I rely on, where do they come from and do they still hold? | [COMPANY_BRAIN.md](COMPANY_BRAIN.md) |
+| **✦ Analyse (AI tile analysis)** | What does this card say, and which of its figures can I rely on? | [AI_TILE_ANALYSIS.md](AI_TILE_ANALYSIS.md) |
+| **Module access** | Who in the organisation may use each switched-on module (deny-default; the CFO and administrators always)? | [MODULE_ACCESS.md](MODULE_ACCESS.md) |
+| **Chief of Staff — how a question is answered** | Is my question answered from the certified figure, pointed to its Workspace, or investigated by the AI? | [CHIEF_OF_STAFF.md](CHIEF_OF_STAFF.md) |
 | **Financial Forecasting Engine (three-statement)** | What do P&L, balance sheet and cash flow look like for the rest of the year, and is the released outlook stable? | [FINANCIAL_FORECASTING_ENGINE.md](FINANCIAL_FORECASTING_ENGINE.md) |
 
 **Rule (CLAUDE.md, owner decision 22 November 2026):** every engine and every major feature has a document here, created

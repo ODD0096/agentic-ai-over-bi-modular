@@ -105,6 +105,8 @@ def test_catalogue_lists_the_five_capabilities_with_rules_and_limits(
         "finance.verify",
         "metric.read",
         "forecast.read",
+        "fpa.plan.read",
+        "brain.read",
         "variance.read",
         "scenario.preview",
         "memory.read",

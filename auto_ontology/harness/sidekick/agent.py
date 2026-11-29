@@ -17,6 +17,7 @@ import uuid
 from typing import Any, Callable
 
 from auto_ontology.harness import intent
+from auto_ontology.harness.sidekick import mode
 from auto_ontology.harness.sidekick import settings as sk_settings
 from auto_ontology.harness.sidekick.steps import Steps
 from auto_ontology.harness.sidekick.tools import RunBudget, ToolKit
@@ -183,6 +184,8 @@ CREATE TABLE IF NOT EXISTS {s}.sidekick_run (
     updated_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS follow_up boolean NOT NULL DEFAULT false;
+ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS execution_mode text;
+ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS skills jsonb;
 """
 
 # A message that continues the previous data answer in the same conversation (owner, 19 Nov 2026: "make a deck about
@@ -357,6 +360,7 @@ def _go(
     model: Any,
     team_model: Callable[[str], Any] | None = None,
     follow_up: bool = False,
+    resolution: mode.Resolution | None = None,
 ) -> dict[str, Any]:
     from auto_ontology.harness.runtime import gateway  # noqa: PLC0415
 
@@ -438,6 +442,10 @@ def _go(
         gw.close_turn(turn)
     result = _result(out, thread_id, steps)
     result["team"] = team.get("agents") or []
+    result["mode"] = (resolution or mode.Resolution(  # a resumed or retried run is the agent's own
+        "AGENT", "investigative", "The Chief of Staff continues its investigation.")).view()
+    # the skills its team followed, each at its pinned version (skills.py)
+    result["skills"] = sorted({s for a in result["team"] for s in a.get("skills") or []})
     if precheck is not None:
         result["precheck"] = precheck
     if result["answer"]:
@@ -446,7 +454,7 @@ def _go(
         # the answer's figures against everything read in this run, in code (the judge is told this result)
         result["figure_check"] = figure_check.check(result["answer"], kit.results, message)
     _record_lead(turn, thread_id, out, t_start, runtime.recorded_model(runtime.LEAD_ID, cfg))
-    _set_status(thread_id, "waiting" if result["pending"] else "answered")
+    _set_status(thread_id, "waiting" if result["pending"] else "answered", result["skills"])
     return result
 
 
@@ -510,13 +518,18 @@ def _precheck(agent: Any, config: dict[str, Any], out: dict[str, Any], kit: Tool
     return checked | {"out": revised}
 
 
-def _set_status(thread_id: str, status: str) -> None:
+def _set_status(thread_id: str, status: str, skills: list[str] | None = None) -> None:
+    """The run's status; with *skills*, the pinned skills it followed (``name@version``, skills.py)."""
+    import json  # noqa: PLC0415
+
     store = _runs()
     with store.connect(autocommit=True) as c:
-        c.execute(
-            store.sql.SQL("UPDATE {} SET status=%s, updated_at=now() WHERE thread_id=%s").format(store.q("sidekick_run")),
-            (status, thread_id),
-        )
+        if skills is None:
+            c.execute(store.sql.SQL("UPDATE {} SET status=%s, updated_at=now() WHERE thread_id=%s").format(
+                store.q("sidekick_run")), (status, thread_id))
+        else:
+            c.execute(store.sql.SQL("UPDATE {} SET status=%s, skills=%s::jsonb, updated_at=now() WHERE thread_id=%s")
+                      .format(store.q("sidekick_run")), (status, json.dumps(skills), thread_id))
 
 
 def start(
@@ -538,19 +551,95 @@ def start(
     # may read data (ADR-14 follow-up basis, as the chat route decides it)
     earlier = _earlier_turn(conversation_id, user_id)
     follow_up = _is_follow_up(message, earlier[0], base.tenant)
+    # H3: how this question is answered, from the person's own words, before any model runs (mode.py)
+    resolution = mode.resolve(message, follow_up=follow_up, has_context=bool(context))
     store = _runs()
     with store.connect(autocommit=True) as c:
         c.execute(
             store.sql.SQL(
-                "INSERT INTO {} (thread_id, tenant_id, user_id, conversation_id, message, status, follow_up) "
-                "VALUES (%s,%s,%s,%s,%s,'running',%s)"
+                "INSERT INTO {} (thread_id, tenant_id, user_id, conversation_id, message, status, follow_up, "
+                "execution_mode) VALUES (%s,%s,%s,%s,%s,'running',%s,%s)"
             ).format(store.q("sidekick_run")),
-            (thread_id, base.tenant_id, user_id, conversation_id, message[:4000], follow_up),
+            (thread_id, base.tenant_id, user_id, conversation_id, message[:4000], follow_up, resolution.mode),
         )
+    if resolution.mode in ("DIRECT", "WORKFLOW", "AI_FUNCTION"):
+        done = _without_model(user_id=user_id, thread_id=thread_id, message=message, conversation_id=conversation_id,
+                              lang=lang, emit=emit, resolution=resolution, model=model)
+        if done is not None:
+            return done
+        # no single certified fact this question names: the Chief of Staff investigates, and the result says why
+        resolution = mode.Resolution("AGENT", "investigative", "No single certified figure matched the question in "
+                                     "the Company Brain, so the Chief of Staff investigates.")
+        _set_mode(thread_id, resolution.mode)
     return _go(user_id=user_id, thread_id=thread_id, message=message, conversation_id=conversation_id, lang=lang,
                payload={"messages": [{"role": "user", "content": _with_context(message, earlier) + _untrusted(context)}]},
                emit=emit,
-               model=model, team_model=team_model, follow_up=follow_up)
+               model=model, team_model=team_model, follow_up=follow_up, resolution=resolution)
+
+
+def _set_mode(thread_id: str, execution_mode: str) -> None:
+    store = _runs()
+    with store.connect(autocommit=True) as c:
+        c.execute(
+            store.sql.SQL("UPDATE {} SET execution_mode=%s, updated_at=now() WHERE thread_id=%s").format(
+                store.q("sidekick_run")),
+            (execution_mode, thread_id),
+        )
+
+
+def _without_model(*, user_id: str, thread_id: str, message: str, conversation_id: str | None, lang: str,
+                   emit: Callable[[dict[str, Any]], None] | None, resolution: mode.Resolution,
+                   model: Any = None) -> dict[str, Any] | None:
+    """A DIRECT or WORKFLOW answer, written in code (direct.py): the gateway turn and the steps are the agent's, no
+    model is called, so no agent run is recorded. AI_FUNCTION adds the one bounded call of the Variance & Commentary
+    Agent (recorded as its run), with no tool loop. None when nothing single and certified matches (the agent takes
+    over), or the commentary agent may not run now (its cost limit, or its Brain read switched off)."""
+    from auto_ontology.harness.runtime import gateway  # noqa: PLC0415
+    from auto_ontology.harness.sidekick import direct, figure_check  # noqa: PLC0415
+
+    base = _context(user_id, conversation_id)
+    cfg = sk_settings.values(base.tenant_id)
+    if not cfg["sidekick.enabled"]:
+        raise RunError("The Chief of Staff is switched off for your organisation (Admin → Agents).")
+    if not cfg.get("sidekick.direct_mode", True):
+        return None
+    steps = Steps(emit, lang)
+    if resolution.mode == "WORKFLOW":
+        answer = direct.workflow_answer(resolution, lang)
+        results: list[Any] = []
+    else:
+        gw = gateway()
+        turn = gw.open_turn(base, message=message)
+        kit = ToolKit(gw, turn, steps, RunBudget(int(cfg["sidekick.max_steps"]), 0), cfg, ask=_interrupt,
+                      run_id=thread_id)
+        try:
+            if resolution.mode == "AI_FUNCTION":
+                from auto_ontology.harness.sidekick import runtime  # noqa: PLC0415
+
+                who = direct.COMMENTARY_AGENT
+                if runtime.over_limit(base.tenant_id, who, cfg) or "read_brain" in runtime.tools_off(who, cfg):
+                    return None
+                answer = direct.commentary_answer(
+                    kit, resolution, message, lang, base.tenant_id,
+                    getattr(base.tenant, "display_name", base.tenant_id),
+                    model or _model(cfg["sidekick.effort"], runtime.model_name(who, cfg)))
+            elif resolution.read.get("source") == "plan":
+                answer = direct.plan_answer(kit, resolution, message, lang, base.tenant_id)
+            elif resolution.read.get("source") == "variance":
+                answer = direct.variance_answer(kit, resolution, message, lang)
+            else:
+                answer = direct.certified_answer(kit, resolution, message, lang, base.tenant_id)
+        finally:
+            gw.close_turn(turn)
+        results = kit.results
+        if answer is None:
+            return None
+    result = {"thread_id": thread_id, "answer": answer, "pending": None, "steps": [s.event() for s in steps.items],
+              "tools_used": sorted(set(steps.tool_ids())), "team": [], "mode": resolution.view(),
+              "skills": list(getattr(kit, "skills_used", []) if resolution.mode != "WORKFLOW" else [])}
+    result["figure_check"] = figure_check.check(answer, results, message) if results else None
+    _set_status(thread_id, "answered", result["skills"])
+    return result
 
 
 RETRY = object()  # resume(..., RETRY): continue a run the model left unfinished

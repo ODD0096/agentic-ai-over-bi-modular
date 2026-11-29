@@ -4,15 +4,16 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from auto_ontology.server import tenancy
 
+from .access import forecast_reader
 from . import chain, dataset, discovery, engines, external, forecasts, governance, lineage, pipeline, policy, progress, risk, store, tracking
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(forecast_reader)])
 
 
 def _who(request: Request) -> tuple[tenancy.Tenant, str]:

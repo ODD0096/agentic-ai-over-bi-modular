@@ -165,9 +165,11 @@ def _model_and_series(tenant: tenancy.Tenant, run: dict[str, Any], mv: dict[str,
     y = pd.Series(df["value"].to_numpy(dtype=float), index=pd.to_datetime(df["period"]))
     h = int(spec["config"]["horizon_months"])
     if run.get("model_artifact") and Path(run["model_artifact"]).exists():
-        return engines.load(run["model_artifact"]), y, df
+        return engines.load(run["model_artifact"], (run.get("refit") or {}).get("artifact_sha256")), y, df
     # a run made before runs kept their model: the version's model, refitted on the run's data like the run was
-    pinned = engines.load(mv["artifact_path"]) if mv.get("artifact_path") and Path(mv["artifact_path"]).exists() else None
+    from .forecasts import version_model  # noqa: PLC0415
+
+    pinned = version_model(mv["tenant_id"], mv) if mv.get("artifact_path") and Path(mv["artifact_path"]).exists() else None
     train = store.q("SELECT id FROM pi_dataset WHERE id=%s", (mv["evidence"].get("dataset_id"),), one=True)
     if pinned is not None and train and train["id"] == ds["id"]:
         return pinned, y, df

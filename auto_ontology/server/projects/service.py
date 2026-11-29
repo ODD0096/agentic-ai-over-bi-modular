@@ -29,7 +29,7 @@ from auto_ontology.server.work import items, permissions, runtime, store as wsto
 
 from . import readiness, store
 
-CANONICAL = ("W01", "W01S")  # W01S: budget submissions (Step 07), its own process after the target set
+CANONICAL = ("W01", "W01S", "WS5")  # W01S: budget submissions (Step 07); WS5: forecast / Latest Estimate (FF-FF-09)
 #: roles that may lead a W01 project (besides the template's starters): the module's business owner
 LEAD_ROLES = ("head_fpa", "fpa_analyst", "cfo")
 PRIORITIES = ("low", "normal", "high", "urgent")
@@ -52,8 +52,10 @@ NOT_SET_UP = (
 
 
 def _pp(row: dict[str, Any] | None) -> bool:
-    """Only a rebuilt Planning & Performance template is started here, never a retired or legacy fpa_* one."""
-    return bool(row) and str(row.get("code") or "").startswith(workspaces.PP_PREFIX)
+    """Only a rebuilt Planning & Performance template (pp_*) or a module workspace (fpa_ws*, owner 20 Nov 2026: "these
+    are the Budgeting & FP&A Work Spaces") is started here, never a retired or legacy fpa_w0* one."""
+    code = str((row or {}).get("code") or "")
+    return bool(row) and (code.startswith(workspaces.PP_PREFIX) or code.startswith("fpa_ws"))
 
 
 def _scope(tenant_id: str, user_id: str) -> sc.Scope:

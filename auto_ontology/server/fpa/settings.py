@@ -49,6 +49,9 @@ class Planning(_S):
     rounding_decimals: int = Field(0, ge=0, le=2)
     submission_deadline_days: int = Field(10, ge=1, le=90)
     allow_owner_edit_after_submit: bool = False
+    # TS-P0-02: balance-sheet lines an entity does not have (entity id -> lines); every other line must be in the
+    # opening balance sheet, a source row of 0 being a real zero. A missing line stops the plan instead of reading 0.
+    opening_not_applicable: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class Forecasting(_S):

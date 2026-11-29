@@ -332,8 +332,9 @@ def run_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Any):  # noqa: ANN201
         trained["drv:Rigs"] = np.linspace(10, 20, 36)
         pinned, _ = engines.fit_predict("gbm_drivers", _y(trained), 3, trained[["drv:Rigs"]])
         art = tmp_path / "model.pkl"
-        engines.save(pinned, str(art))
+        sha = engines.save(pinned, str(art))
         mv = {"id": 7, "engine": "gbm_drivers", "version_label": "v1.1", "artifact_path": str(art), "params": {},
+              "artifact_sha256": sha,
               "evidence": {"dataset_id": 1}}
         fs = FakeStore(tmp_path, trained, mv, fail_value_at)
         today = _frame(37)
@@ -357,9 +358,9 @@ def run_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Any):  # noqa: ANN201
         monkeypatch.setattr(explain, "enqueue", lambda tid, rid: fs.events.append("enqueue"))
         real_save = engines.save
 
-        def save(model: Any, path: str) -> None:
+        def save(model: Any, path: str) -> str:
             fs.events.append("artifact")
-            real_save(model, path)
+            return real_save(model, path)
 
         monkeypatch.setattr(engines, "save", save)
         return fs

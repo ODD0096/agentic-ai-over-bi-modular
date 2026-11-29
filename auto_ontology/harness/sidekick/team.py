@@ -24,6 +24,8 @@ TOOL_RIGHTS: dict[str, dict[str, str]] = {
     "read_forecast": {"capability": "forecast.read", "action": "read", "data": "approved forecasts"},
     "read_variance": {"capability": "variance.read", "action": "read", "data": "the FP&A cockpit's variances, as the dashboard shows them"},
     "what_if": {"capability": "scenario.preview", "action": "read", "data": "the driver model; nothing saved, audited"},
+    "read_plan": {"capability": "fpa.plan.read", "action": "read", "data": "the three-statement plan, for the person's FP&A scope"},
+    "read_brain": {"capability": "brain.read", "action": "read", "data": "certified Company Brain facts, for the person's access"},
     "search_documents": {"capability": "knowledge.search", "action": "read", "data": "documents the person may open"},
     "open_passage": {"capability": "knowledge.fetch_evidence", "action": "read", "data": "one passage, access checked again"},
     "search_web": {"capability": "web.search", "action": "read", "data": "public web, external, never organisation figures"},
@@ -96,7 +98,7 @@ TEAM: tuple[Member, ...] = (
            "exploratory, with its run, as-of date, band and approver. Compare the forecast with actuals to date and "
            "the run rate, and say whether the gap is inside the band. Recalculate only with the driver model; the "
            "new assumptions are the person's, say so.",
-           ("read_forecast", "what_if", "query_data", "look_up_definitions"),
+           ("read_forecast", "read_plan", "what_if", "query_data", "look_up_definitions"),
            examples=("Recalculate Q4 EBITDA", "Roll the change into the full year")),
     Member("scenario_planning", "Scenario Planning Agent", _FPA, _FPA_T, "youssef",
            "Builds what-if scenarios on the driver model and shows what moves.",

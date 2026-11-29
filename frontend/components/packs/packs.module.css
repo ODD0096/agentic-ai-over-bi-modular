@@ -5791,7 +5791,7 @@
 .smCell {
 	display: grid;
 	grid-template-columns: 1fr auto;
-	grid-template-areas: 'n c' 'v v' 'l l';
+	grid-template-areas: 'n c' 'v v' 'l l' 's s';
 	gap: 4px 8px;
 	padding: 12px 14px;
 	border: 0;
@@ -5831,6 +5831,13 @@
 .smVal {
 	grid-area: v;
 	color: var(--ff-title);
+}
+/* a measure whose forecast model awaits approval says so (no number) */
+.smNote {
+	grid-area: s;
+	margin: 0;
+	font-size: 0.68rem;
+	color: var(--ff-fg-muted);
 }
 .smSvg {
 	grid-area: l;

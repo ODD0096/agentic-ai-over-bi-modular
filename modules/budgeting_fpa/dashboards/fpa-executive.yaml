@@ -510,9 +510,10 @@ tiles:
   detail: true
   type: small_multiples
   title: Operational KPIs by month
-  subtitle: The nine operational series of the year, each actual against its plan (or price deck, budget), in its own unit
-  # rows: one per measure and month: measure (the strip's label), unit, fmt, better, o, x, actual, plan; the same reads as
-  # the op_* tiles and the strip
+  subtitle: The nine operational series of the year, each actual against its plan (or price deck, budget) and its forecast after the last closed month, in its own unit
+  # rows: one per measure and month: measure (the strip's label), unit, fmt, better, o, x, actual, plan, forecast (the
+  # published forecast after cur_end, joined at cur_end) and forecast_state (published | awaiting approval | none); the
+  # same reads as the op_* tiles and the strip
   sql: |
     WITH pm AS (
       SELECT a.asset_type, p.fiscal_period AS x, sum(p.actual_volume) FILTER (WHERE p.fiscal_period <= :cur_end) AS a, sum(p.plan_volume) AS p
@@ -533,17 +534,48 @@ tiles:
              FROM pl, ver, fy WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y GROUP BY 1),
     af AS (SELECT c.fiscal_period AS x, sum(c.actual_to_date_usd_m) FILTER (WHERE c.fiscal_period <= :cur_end) AS a, sum(c.planned_to_date_usd_m) AS p
              FROM capex.afe_cost_monthly c JOIN capex.afe f USING (afe_id), fy
-            WHERE extract(year FROM c.fiscal_period) = fy.y AND (:entity = 'all' OR f.entity_id = :entity) GROUP BY 1)
-    SELECT 'Upstream production' AS measure, 'kboe/d' AS unit, 'number1' AS fmt, 'up' AS better, 1 AS o, x, a AS actual, p AS plan FROM pm WHERE asset_type = 'field'
-    UNION ALL SELECT 'Refinery throughput', 'kbbl/d', 'number1', 'up', 2, x, a, p FROM pm WHERE asset_type = 'refinery'
-    UNION ALL SELECT 'Gas plant throughput', 'MMscfd', 'number1', 'up', 3, x, a, p FROM pm WHERE asset_type = 'gas_plant'
-    UNION ALL SELECT 'Brent', 'USD/bbl', 'number1', 'up', 4, x, b, bd FROM mk
-    UNION ALL SELECT '3-2-1 crack', 'USD/bbl', 'number1', 'up', 5, x, c, cp FROM mk
-    UNION ALL SELECT 'Uptime', '%', 'pct', 'up', 6, x, a, NULL FROM up
-    UNION ALL SELECT 'Flaring', 'MMscf', 'number1', 'down', 7, x, a, NULL FROM fl
-    UNION ALL SELECT 'Inventory (est.)', 'USD m', 'number', 'down', 8, coalesce(iv.x, ib.x), iv.a, ib.p FROM iv FULL JOIN ib USING (x)
-    UNION ALL SELECT 'AFE spend to date', 'USD m', 'number', 'down', 9, x, a, p FROM af
-    ORDER BY 5, 6
+            WHERE extract(year FROM c.fiscal_period) = fy.y AND (:entity = 'all' OR f.entity_id = :entity) GROUP BY 1),
+    base AS (
+      SELECT 'Upstream production' AS measure, 'kboe/d' AS unit, 'number1' AS fmt, 'up' AS better, 1 AS o, 'Upstream production' AS pred, 1.0 AS k, x, a::float8 AS actual, p::float8 AS plan FROM pm WHERE asset_type = 'field'
+      -- no forecast: the prediction 'Refinery throughput' covers the crude unit (REF-CDU1) only, this line both units
+      UNION ALL SELECT 'Refinery throughput', 'kbbl/d', 'number1', 'up', 2, NULL, 1.0, x, a, p FROM pm WHERE asset_type = 'refinery'
+      UNION ALL SELECT 'Gas plant throughput', 'MMscfd', 'number1', 'up', 3, 'Gas plant throughput', 1.0, x, a, p FROM pm WHERE asset_type = 'gas_plant'
+      UNION ALL SELECT 'Brent', 'USD/bbl', 'number1', 'up', 4, 'Brent', 1.0, x, b, bd FROM mk
+      UNION ALL SELECT '3-2-1 crack', 'USD/bbl', 'number1', 'up', 5, '3-2-1 crack', 1.0, x, c, cp FROM mk
+      UNION ALL SELECT 'Uptime', '%', 'pct', 'up', 6, 'Uptime', 0.01, x, a, NULL FROM up
+      UNION ALL SELECT 'Flaring', 'MMscf', 'number1', 'down', 7, 'Flaring', 1.0, x, a, NULL FROM fl
+      UNION ALL SELECT 'Inventory (est.)', 'USD m', 'number', 'down', 8, 'Cost of sales', 20 / 30.0, coalesce(iv.x, ib.x), iv.a, ib.p FROM iv FULL JOIN ib USING (x)
+      UNION ALL SELECT 'AFE spend to date', 'USD m', 'number', 'down', 9, 'Capital expenditure', NULL, x, a, p FROM af),
+    -- the forecast after the last closed month: each measure's own prediction, the latest run the forecast engine
+    -- published (Admin -> Predictive); uptime as a share, the inventory estimate as its cost of sales x 20/30 (as the
+    -- actual), AFE spend to date as the actual to date plus the capital expenditure forecast month by month
+    run AS (SELECT prediction, max(forecast_run_id) AS rid FROM approved_forecast GROUP BY 1),
+    fc AS (SELECT a.prediction, date_trunc('month', a.target_date)::date AS x, a.predicted_value AS f
+             FROM approved_forecast a JOIN run ON run.prediction = a.prediction AND run.rid = a.forecast_run_id, fy
+            WHERE date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+              AND :entity = 'all' AND :region = 'all'),  -- the forecasts are the group's: not under an entity or region filter
+    ms AS (SELECT DISTINCT measure, unit, fmt, better, o, pred, k FROM base),
+    fcr AS (
+      SELECT ms.measure, fc.x, fc.f * ms.k AS forecast FROM ms JOIN fc ON fc.prediction = ms.pred WHERE ms.k IS NOT NULL
+      UNION ALL
+      SELECT ms.measure, fc.x, (SELECT max(actual) FROM base WHERE measure = ms.measure AND x = date_trunc('month', :cur_end::date))
+                              + sum(fc.f) OVER (ORDER BY fc.x)
+        FROM ms JOIN fc ON fc.prediction = ms.pred WHERE ms.k IS NULL),
+    -- whether a measure's forecast is published, or its prediction is set up and awaits a person's approval
+    st AS (SELECT ms.measure, CASE WHEN :entity <> 'all' OR :region <> 'all' THEN 'none'
+                                   WHEN EXISTS (SELECT 1 FROM run WHERE run.prediction = ms.pred) THEN 'published'
+                                   WHEN EXISTS (SELECT 1 FROM forecast_series f WHERE f.prediction = ms.pred) THEN 'awaiting approval'
+                                   ELSE 'none' END AS forecast_state FROM ms)
+    SELECT ms.measure, ms.unit, ms.fmt, ms.better, ms.o, x.x,
+           b.actual, b.plan,
+           -- the forecast line starts at the last closed month's actual, so it joins the actual line
+           coalesce(f.forecast, CASE WHEN x.x = date_trunc('month', :cur_end::date) AND st.forecast_state = 'published' THEN b.actual END) AS forecast,
+           st.forecast_state
+      FROM ms JOIN st USING (measure)
+      JOIN (SELECT measure, x FROM base UNION SELECT measure, x FROM fcr) x ON x.measure = ms.measure
+      LEFT JOIN (SELECT measure, x, max(actual) AS actual, max(plan) AS plan FROM base GROUP BY 1, 2) b ON b.measure = ms.measure AND b.x = x.x
+      LEFT JOIN fcr f ON f.measure = ms.measure AND f.x = x.x
+     ORDER BY 5, 6
 - id: op_prod
   detail: true
   type: line
@@ -551,14 +583,26 @@ tiles:
   subtitle: Fields, average daily rate, actual against plan, kboe/d
   format: number1
   better: up
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT p.fiscal_period AS x, 'Actual' AS series, sum(p.actual_volume) AS value FROM production_monthly p JOIN asset a USING (asset_id), fy
-     WHERE a.asset_type = 'field' AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period <= :cur_end
-       AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1
-    UNION ALL SELECT p.fiscal_period, 'Plan', sum(p.plan_volume) FROM production_monthly p JOIN asset a USING (asset_id), fy
-     WHERE a.asset_type = 'field' AND extract(year FROM p.fiscal_period) = fy.y
-       AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1
+    -- after the last closed month: the group forecast of 'Upstream production' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual
+    WITH t AS (
+      SELECT p.fiscal_period AS x, 'Actual' AS series, sum(p.actual_volume) AS value FROM production_monthly p JOIN asset a USING (asset_id), fy
+       WHERE a.asset_type = 'field' AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period <= :cur_end
+         AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1
+      UNION ALL SELECT p.fiscal_period, 'Plan', sum(p.plan_volume) FROM production_monthly p JOIN asset a USING (asset_id), fy
+       WHERE a.asset_type = 'field' AND extract(year FROM p.fiscal_period) = fy.y
+         AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = 'Upstream production' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Upstream production')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Actual' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', v * 1 FROM fc
     ORDER BY 1, 2
 - id: op_ref
   detail: true
@@ -567,8 +611,10 @@ tiles:
   subtitle: Refineries, average daily rate, actual against plan, kbbl/d
   format: number1
   better: up
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
+    -- no forecast here: the prediction 'Refinery throughput' covers the crude unit (REF-CDU1) only, this chart both
+    -- refinery units; a forecast of another scope is never drawn on a line
     SELECT p.fiscal_period AS x, 'Actual' AS series, sum(p.actual_volume) AS value FROM production_monthly p JOIN asset a USING (asset_id), fy
      WHERE a.asset_type = 'refinery' AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period <= :cur_end
        AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1
@@ -583,14 +629,26 @@ tiles:
   subtitle: Gas plant, average daily rate, actual against plan, MMscfd
   format: number1
   better: up
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT p.fiscal_period AS x, 'Actual' AS series, sum(p.actual_volume) AS value FROM production_monthly p JOIN asset a USING (asset_id), fy
-     WHERE a.asset_type = 'gas_plant' AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period <= :cur_end
-       AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1
-    UNION ALL SELECT p.fiscal_period, 'Plan', sum(p.plan_volume) FROM production_monthly p JOIN asset a USING (asset_id), fy
-     WHERE a.asset_type = 'gas_plant' AND extract(year FROM p.fiscal_period) = fy.y
-       AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1
+    -- after the last closed month: the group forecast of 'Gas plant throughput' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual
+    WITH t AS (
+      SELECT p.fiscal_period AS x, 'Actual' AS series, sum(p.actual_volume) AS value FROM production_monthly p JOIN asset a USING (asset_id), fy
+       WHERE a.asset_type = 'gas_plant' AND extract(year FROM p.fiscal_period) = fy.y AND p.fiscal_period <= :cur_end
+         AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1
+      UNION ALL SELECT p.fiscal_period, 'Plan', sum(p.plan_volume) FROM production_monthly p JOIN asset a USING (asset_id), fy
+       WHERE a.asset_type = 'gas_plant' AND extract(year FROM p.fiscal_period) = fy.y
+         AND (:entity = 'all' OR a.entity_id = :entity) AND (:region = 'all' OR a.region_id = :region) GROUP BY 1),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = 'Gas plant throughput' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Gas plant throughput')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Actual' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', v * 1 FROM fc
     ORDER BY 1, 2
 - id: op_price
   detail: true
@@ -599,10 +657,22 @@ tiles:
   subtitle: Monthly Brent and the price deck the plan uses, USD/bbl
   format: number1
   better: up
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT price_month AS x, 'Brent' AS series, brent_usd_bbl AS value FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y AND price_month <= :cur_end
-    UNION ALL SELECT price_month, 'Price deck', price_deck_brent_usd_bbl FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y
+    -- after the last closed month: the group forecast of 'Brent' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual
+    WITH t AS (
+      SELECT price_month AS x, 'Brent' AS series, brent_usd_bbl AS value FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y AND price_month <= :cur_end
+      UNION ALL SELECT price_month, 'Price deck', price_deck_brent_usd_bbl FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = 'Brent' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Brent')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Brent' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', v * 1 FROM fc
     ORDER BY 1, 2
 - id: op_crack
   detail: true
@@ -611,10 +681,22 @@ tiles:
   subtitle: Monthly refining margin and the plan spread, USD/bbl
   format: number1
   better: up
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT price_month AS x, 'Crack' AS series, crack_321_usd_bbl AS value FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y AND price_month <= :cur_end
-    UNION ALL SELECT price_month, 'Plan', plan_crack_321_usd_bbl FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y
+    -- after the last closed month: the group forecast of '3-2-1 crack' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual
+    WITH t AS (
+      SELECT price_month AS x, 'Crack' AS series, crack_321_usd_bbl AS value FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y AND price_month <= :cur_end
+      UNION ALL SELECT price_month, 'Plan', plan_crack_321_usd_bbl FROM mkt.market_price_monthly, fy WHERE extract(year FROM price_month) = fy.y),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = '3-2-1 crack' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = '3-2-1 crack')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Crack' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', v * 1 FROM fc
     ORDER BY 1, 2
 - id: op_uptime
   detail: true
@@ -623,12 +705,25 @@ tiles:
   subtitle: Average daily uptime of the assets, %
   format: pct
   better: up
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT date_trunc('month', u.business_date)::date AS x, 'Uptime' AS series, avg(u.uptime_pct) / 100.0 AS value
-      FROM daily_feed.uptime_daily u JOIN asset a USING (asset_id), fy
-     WHERE extract(year FROM u.business_date) = fy.y AND u.business_date <= :cur_end AND (:entity = 'all' OR a.entity_id = :entity)
-     GROUP BY 1 ORDER BY 1
+    -- after the last closed month: the group forecast of 'Uptime' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual
+    WITH t AS (
+      SELECT date_trunc('month', u.business_date)::date AS x, 'Uptime' AS series, avg(u.uptime_pct) / 100.0 AS value
+        FROM daily_feed.uptime_daily u JOIN asset a USING (asset_id), fy
+       WHERE extract(year FROM u.business_date) = fy.y AND u.business_date <= :cur_end AND (:entity = 'all' OR a.entity_id = :entity)
+       GROUP BY 1),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = 'Uptime' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Uptime')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Uptime' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', v * 0.01 FROM fc
+    ORDER BY 1, 2
 - id: op_flaring
   detail: true
   type: line
@@ -636,12 +731,24 @@ tiles:
   subtitle: Gas flared, total and non-routine, MMscf
   format: number1
   better: down
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT date_trunc('month', flare_date)::date AS x, 'Total' AS series, sum(total_flared_mscf) / 1000.0 AS value
-      FROM daily_feed.flaring_daily, fy WHERE extract(year FROM flare_date) = fy.y AND flare_date <= :cur_end GROUP BY 1
-    UNION ALL SELECT date_trunc('month', flare_date)::date, 'Non-routine', sum(non_routine_flared_mscf) / 1000.0
-      FROM daily_feed.flaring_daily, fy WHERE extract(year FROM flare_date) = fy.y AND flare_date <= :cur_end GROUP BY 1
+    -- after the last closed month: the group forecast of 'Flaring' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual
+    WITH t AS (
+      SELECT date_trunc('month', flare_date)::date AS x, 'Total' AS series, sum(total_flared_mscf) / 1000.0 AS value
+        FROM daily_feed.flaring_daily, fy WHERE extract(year FROM flare_date) = fy.y AND flare_date <= :cur_end GROUP BY 1
+      UNION ALL SELECT date_trunc('month', flare_date)::date, 'Non-routine', sum(non_routine_flared_mscf) / 1000.0
+        FROM daily_feed.flaring_daily, fy WHERE extract(year FROM flare_date) = fy.y AND flare_date <= :cur_end GROUP BY 1),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = 'Flaring' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Flaring')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Total' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', v * 1 FROM fc
     ORDER BY 1, 2
 - id: op_inventory
   detail: true
@@ -650,12 +757,24 @@ tiles:
   subtitle: 20 days of cost of sales at each month end (DIO 20), actual and budget, USD m
   format: number
   better: down
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT fiscal_period AS x, 'Actual' AS series, -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Cost of sales') * 20 / 30.0 AS value
-      FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y GROUP BY 1
-    UNION ALL SELECT fiscal_period, 'Budget', -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Cost of sales') * 20 / 30.0
-      FROM pl, ver, fy WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y GROUP BY 1
+    -- after the last closed month: the group forecast of 'Cost of sales' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual
+    WITH t AS (
+      SELECT fiscal_period AS x, 'Actual' AS series, -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Cost of sales') * 20 / 30.0 AS value
+        FROM gl, fy WHERE extract(year FROM fiscal_period) = fy.y GROUP BY 1
+      UNION ALL SELECT fiscal_period, 'Budget', -sum(pl_amount_usd_m) FILTER (WHERE pl_line = 'Cost of sales') * 20 / 30.0
+        FROM pl, ver, fy WHERE version_id = ver.bud AND extract(year FROM fiscal_period) = fy.y GROUP BY 1),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = 'Cost of sales' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Cost of sales')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Actual' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', v * 20 / 30.0 FROM fc
     ORDER BY 1, 2
 - id: op_afe
   detail: true
@@ -664,14 +783,27 @@ tiles:
   subtitle: Capital projects, actual to date against planned to date, USD m
   format: number
   better: down
-  dashed: [Plan, Price deck, Budget, Non-routine]
+  dashed: [Plan, Price deck, Budget, Non-routine, Forecast]
   sql: |
-    SELECT c.fiscal_period AS x, 'Actual to date' AS series, sum(c.actual_to_date_usd_m) AS value
-      FROM capex.afe_cost_monthly c JOIN capex.afe f USING (afe_id), fy
-     WHERE extract(year FROM c.fiscal_period) = fy.y AND c.fiscal_period <= :cur_end AND (:entity = 'all' OR f.entity_id = :entity) GROUP BY 1
-    UNION ALL SELECT c.fiscal_period, 'Plan', sum(c.planned_to_date_usd_m)
-      FROM capex.afe_cost_monthly c JOIN capex.afe f USING (afe_id), fy
-     WHERE extract(year FROM c.fiscal_period) = fy.y AND (:entity = 'all' OR f.entity_id = :entity) GROUP BY 1
+    -- after the last closed month: the group forecast of 'Capital expenditure' from the forecast engine's latest published run
+    -- (owner, 26 Nov 2026: forecasts for every KPI), joined to the last actual; spend to date = the actual to date plus the capital expenditure forecast
+    WITH t AS (
+      SELECT c.fiscal_period AS x, 'Actual to date' AS series, sum(c.actual_to_date_usd_m) AS value
+        FROM capex.afe_cost_monthly c JOIN capex.afe f USING (afe_id), fy
+       WHERE extract(year FROM c.fiscal_period) = fy.y AND c.fiscal_period <= :cur_end AND (:entity = 'all' OR f.entity_id = :entity) GROUP BY 1
+      UNION ALL SELECT c.fiscal_period, 'Plan', sum(c.planned_to_date_usd_m)
+        FROM capex.afe_cost_monthly c JOIN capex.afe f USING (afe_id), fy
+       WHERE extract(year FROM c.fiscal_period) = fy.y AND (:entity = 'all' OR f.entity_id = :entity) GROUP BY 1),
+    fc AS (
+      SELECT date_trunc('month', a.target_date)::date AS x, a.predicted_value AS v
+        FROM approved_forecast a, fy
+       WHERE a.prediction = 'Capital expenditure' AND a.forecast_run_id = (SELECT max(forecast_run_id) FROM approved_forecast WHERE prediction = 'Capital expenditure')
+         AND date_trunc('month', a.target_date) > date_trunc('month', :cur_end::date) AND extract(year FROM a.target_date) = fy.y
+         AND :entity = 'all' AND :region = 'all')
+    SELECT x, series, value FROM t
+    UNION ALL SELECT x, 'Forecast', value FROM t WHERE series = 'Actual to date' AND x = date_trunc('month', :cur_end::date) AND EXISTS (SELECT 1 FROM fc)
+    UNION ALL SELECT x, 'Forecast', (SELECT value FROM t WHERE series = 'Actual to date' AND x = date_trunc('month', :cur_end::date))
+                                     + sum(v) OVER (ORDER BY x) FROM fc
     ORDER BY 1, 2
 - id: drivers_ai
   detail: true

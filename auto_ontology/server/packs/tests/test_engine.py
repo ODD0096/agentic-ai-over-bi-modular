@@ -32,7 +32,8 @@ def test_pack_periods_and_default() -> None:
 def test_shared_sql_goes_in_front_of_each_tile() -> None:
     pack = {"with": "d AS (SELECT 1 AS x)"}
     assert D.with_shared(pack, "SELECT x FROM d") == "WITH d AS (SELECT 1 AS x)\nSELECT x FROM d"
-    assert D.with_shared(pack, "WITH e AS (SELECT 2) SELECT * FROM e").startswith("WITH d AS (SELECT 1 AS x),\ne AS")
+    assert D.with_shared(pack, "WITH e AS (SELECT x FROM d) SELECT * FROM e").startswith("WITH d AS (SELECT 1 AS x),\ne AS")
+    assert D.with_shared(pack, "WITH e AS (SELECT 2) SELECT * FROM e") == "WITH e AS (SELECT 2) SELECT * FROM e"  # unread
     assert D.with_shared({}, "SELECT 1") == "SELECT 1"
 
 

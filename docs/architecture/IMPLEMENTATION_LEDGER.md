@@ -798,7 +798,7 @@ clean; no route docstring changed, so no OpenAPI regeneration. After merging mai
 `test_route_coverage.py`, `test_exports_routes.py` and the three new files 19 passed. NOT RUN: live check
 on the :3000 stack.
 
-## 2026-11-22 — M1 FF-V-01 scope and units (VE-P0-01, -05, -06) — CODE_COMPLETE, in review
+## 2026-11-22 — M1 FF-V-01 scope and units (VE-P0-01, -05, -06) — RELEASED (PR #22)
 
 Branch `feat/ff-v-01-scope-units` from `main` @ `97d45460`. Owning module `budgeting_fpa`; changed:
 `modules/budgeting_fpa/dashboards/fpa-performance.yaml` (investigation volumes scoped to the Upstream fields in the
@@ -1008,7 +1008,7 @@ per-day and stock unchanged. M0 strict xfails converted: `test_pf_p0_02_avg_targ
 `aggregation='avg'` outside `per_day` and no `pi_forecast_run` whose model version is of another spec — no stored data
 was affected by PF-P0-01 or PF-P0-02; nothing to retrain.
 
-## 2026-11-23 — M3 FF-PF-03 finishing PF-P0-01/02 as the review specifies — CODE_COMPLETE, in review
+## 2026-11-23 — M3 FF-PF-03 finishing PF-P0-01/02 as the review specifies — RELEASED (PR #34)
 
 Branch `feat/ff-pf-03-finish-m3` from `main` (PR #33 merged). Compared with the review's "Proposed fix" and
 "Regression" for both P0s, PR #32/#33 delivered about half; this slice adds the rest:
@@ -1032,7 +1032,7 @@ unset; `_publish` logged and swallowed). Corvane: no `pi_validation` row for any
 `pi_monitoring` "ok" with an empty value: demo 3, Sahra 2. `pi_publish_job` needs_attention 12 (demo: no version
 authorised). PF-P1-01 (driver leakage) affects only the demo's one gbm_drivers deployment.
 
-## 2026-11-23 — M4 FF-PF-05 publication state and retry (PF-P1-04) — CODE_COMPLETE, in review
+## 2026-11-23 — M4 FF-PF-05 publication state and retry (PF-P1-04) — RELEASED (PR #35)
 
 Branch `feat/ff-pf-05-publication` from `main` (PR #34 merged). `predict/store.py`: `publication_status`,
 `publication_error`, `publication_attempts`, `published_at` on `pi_forecast_run` (backfilled pending/published).
@@ -1045,7 +1045,7 @@ published run. `ModelChain.tsx`: the state and the reason. Applied on Corvane: r
 146 passed / 1 xfailed; ruff, tsc clean. Screens: [2026-11-23-ff-pf05-publication](../verification/2026-11-23-ff-pf05-publication/README.md).
 Open: the writer role (configuration, credentials — the owner's); PF-P1-07 scope → with FF-PF-04/after.
 
-## 2026-11-23 — M4 FF-PF-04 not measured is not a pass (PF-P1-03, PF-P1-06) — CODE_COMPLETE, in review
+## 2026-11-23 — M4 FF-PF-04 not measured is not a pass (PF-P1-03, PF-P1-06) — RELEASED (PR #36)
 
 Branch `feat/ff-pf-04-governance` from `main` @ `a7e02178`. `risk.criterion_met` (tier >= 2: not_measured is not met), used by
 `pipeline.acceptance`, `governance.acceptance_view` and `override`; `forecasts.coverage_check` (finite bounds, minimum 6,
@@ -1055,7 +1055,7 @@ Correction of the M4 measurement: Corvane's 9 versions are approved in administr
 **Tests:** `test_ff_pf_04_governance.py`; `predict/tests` 165 passed / 1 xfailed; ruff, tsc clean.
 Screens: [2026-11-23-ff-pf04-governance](../verification/2026-11-23-ff-pf04-governance/README.md). Business review: not run for this slice.
 
-## 2026-11-23 — M4 FF-PF-06 interval support (PF-P1-02) — CODE_COMPLETE, in review
+## 2026-11-23 — M4 FF-PF-06 interval support (PF-P1-02) — RELEASED (PR #37)
 
 Branch `feat/ff-pf-06-calibration` from `main` @ `58b3a2ea`. `engines.interval_support` (per level: origins per forecast month,
 points, coverage; unavailable / thin / supported; minimum 4, a proposal), acceptance criterion for tier >= 2 at
@@ -1065,18 +1065,534 @@ outcome first, "test runs". Open owner decision: the ±20-point coverage toleran
 
 - FF-PF-06 owner decision (23 Nov 2026): 80% coverage tolerance ±10 points for new evaluations (`policy.MAX_COVERAGE_GAP`), capped over stored specs and policies; deployed versions and stored evidence untouched.
 
-## 2026-11-23 — M4 FF-PF-08 driver train/serve parity (PF-P1-01) — CODE_COMPLETE, in review
+## 2026-11-23 — M4 FF-PF-08 driver train/serve parity (PF-P1-01) — RELEASED (PR #39)
 
 `GbmDrivers._target_driver` builds each training sample from `D[:t+1]` with the projection live inference uses; `feature_mode` is pinned through refits and legacy pickles stay `realized`. PF-P1-05 and PF-P1-08 remain open as separate slices.
 
-## 2026-11-23 — M4 FF-PF-09 business forecast cutoff (PF-P1-05) — CODE_COMPLETE, in review
+## 2026-11-23 — M4 FF-PF-09 business forecast cutoff (PF-P1-05) — RELEASED (PR #40)
 
 `engines.forecast_cutoff`: origin decided at month end + N days (configured, else the median delay of months up to the first rolling origin; zero delay is labelled an assumption). Pinned on the version as `forecast_clock`, kept through refits and used by the official run (`decided_frame`); versions without it keep per-month availability. Open: a real close calendar per organisation; revised values have no vintages.
 
-## 2026-11-23 — M4 FF-PF-10 explicit target scope (PF-P1-08) — CODE_COMPLETE, in review
+## 2026-11-23 — M4 FF-PF-10 explicit target scope (PF-P1-08) — RELEASED (PR #41)
 
 `target.scope {column, value}` filters `dataset.series`; ambiguous entity/segment columns are refused for forecasts; passport shows `covers` and `unit_is_label`. Open: a picker in the configuration screen; permission-based scope is PF-P1-07.
 
-## 2026-11-23 — M4 FF-PF-11 FP&A forecast read scope (PF-P1-07) — CODE_COMPLETE, in review
+## 2026-11-23 — M4 FF-PF-11 FP&A forecast read scope (PF-P1-07) — RELEASED (PR #43)
 
 `fpa.forecast.may_read` (whole-organisation scope only, fail-closed) gates `forecast_tab`, `readiness_for`, the passport route, the FP&A Home card, the `forecast` and `approved_forecast` widget providers, scope-options and Work `forecast_facts`. Measured: no current exposure (Corvane 7/7 `all`; Cedarline and Qarnet have 7 limited users, FP&A module off, 0 official runs). Tests: `test_ff_pf_11_forecast_read_scope.py`; the affected suites fail the same 21 tests with and without this change (Work platform/step 03 and others, pre-existing on `main`). Open: pack forecast tiles, `/predict` routes, entity-level forecast mapping, owner policy.
+
+## 2026-11-25 — M4 FF-PF-12 approved forecasts as Company Brain facts — RELEASED (PR #44)
+
+`brain.facts.forecast_facts` / `project_forecast_run`: each prediction's latest approved run, one `brain_fact` per month (`forecast:<spec>:<YYYY-MM>`, `source_version run:<id>`), projected idempotently only when `publication_status = published`, else `PROJECTION_PENDING` with no value; access as FF-PF-11 (`fpa.forecast.limited`). `GET /api/brain/facts?kind=approved_forecast`, by id; Chief of Staff `forecast.read` adds `brain:` refs. Measured on Corvane: 9 forecasts, 99 facts, all CERTIFIED; a second read writes nothing. Tests: `test_ff_pf_12_forecast_brain_facts.py`; `harness/tests/test_measures.py::test_both_demo_tenants_have_definitions` fails on `main` too. Open: the M4 exit's run from the Predictive Workspace UI; earlier runs' facts are history, not served.
+
+## 2026-11-25 — M4 FF-PF-13 official run from the Forecasts screen; demo refresh keeps publications — RELEASED (PR #45)
+
+`ForecastsView`: **Run the official forecast** (`POST /api/predict/specs/{id}/forecast`) when `explorer.can_run_official` (active deployment and a `FORECAST_ROLES` role); the current official run's publication state. `dev_tools/gen_corvane_fpa.write`: `--reset` no longer drops `predictive.approved_forecast`; it replaces only the demo runs' rows, keeps the owner (writer role) and the engine's description (`dev_tools/tests/test_gen_corvane_fpa.py::test_reset_keeps_the_engines_publications`). Found: the 06:30 refresh had replaced the table (48 demo rows, owner `postgres`), so the 17 publications of 23 Nov were gone while `pi_forecast_run` said published, and new publications failed. Repaired on Corvane: owner restored, 18 runs re-published, 198/198 values equal. M4 exit chain executed: run 43 by the button (cvn_admin) → published → 3 CERTIFIED Brain facts. The publication state is not re-checked against the warehouse (a later drift would still read published). The ffv07 dev API has no writer setting; the :3000 API has.
+
+## 2026-11-25 — M4 FF-PF-14 publication reconciled with the warehouse (PF-P1-04) — RELEASED (PR #46)
+
+`forecasts.verify_publication`: runs with `publication_status='published'` whose distinct target months are not all in `predictive.approved_forecast` become `failed` (attempts reset, reason, audit `forecast_publication_missing`); called first by `retry_publication` (each official run, the retry route) and by `scripts/corvane_daily_refresh.sh` after the generator. No writer role: no check. Tests `predict/tests/test_ff_pf_14_publication_check.py`; predict suite 201 passed, 1 xfailed. Corvane: 18 published, 0 missing.
+
+## 2026-11-25 — M4 FF-PF-15 Predictive routes, forecast tiles and model series under the FP&A scope (PF-P1-07) — CODE_COMPLETE, in review
+
+`predict/access.forecast_reader`: a dependency on both Predictive routers (403 `OUTSIDE_SCOPE` when `fpa.forecast.limited`); `packs/custom`: forecast tiles return a notice, preview and adding a forecast tile 403; `packs/dashboards`: `_run_tile(..., forecasts)` passes an empty approved set to `_approved_only` / `_approved_totals` for a limited reader, and the result cache key carries it. Owner decision (safe option, 25 Nov 2026, reversible): model roles are not exempt. Tests `predict/tests/test_ff_pf_15_predict_read_scope.py`; predict + packs 327 passed, 1 xfailed.
+
+## 2026-11-25 — M4 FF-PF-16 model artifact integrity before deserialization (PF-P2-02) — CODE_COMPLETE, in review
+
+`engines.save` returns the SHA-256 of the pickled bytes; `engines.load(path, sha256)` checks before `pickle.loads` and raises `ArtifactIntegrityError`. `pi_model_version.artifact_sha256` (set in `pipeline`); runs keep theirs in `refit.artifact_sha256`. `forecasts.version_model` loads versions (records a missing hash once, audit `model_artifact_hash_recorded`; refusal audit `model_artifact_refused`), used by run, insights, explain and the FP&A cockpit governed model. Tests `predict/tests/test_ff_pf_16_artifact_integrity.py` (a tampered pickle whose unpickling would fail the test is refused); predict 226 passed, 1 xfailed; related suites fail the same 5 tests as `main`. Corvane: 9/9 production versions loaded, hashes recorded. Open: the cockpit demo model (`fpa/cockpit/router.py` demo path) is not hashed.
+
+## 2026-11-25 — M4 FF-PF-17 experiment restart recovery (PF-P2-01) — CODE_COMPLETE, in review
+
+`pipeline.run` claims a queued experiment (`status='queued'` → `running`, `runner`, `heartbeat_at`) and beats every 30 s; `pipeline.recover` (lifespan worker: at start-up, then every minute; safe with several API processes on one store) fails a running experiment without a heartbeat for 5 minutes (`INTERRUPTED`, step, audit `experiment_interrupted`) and restarts a queued one unclaimed for a minute. Model versions already written stay (each is written whole). Not a durable external queue: work in flight is lost and said so, not resumed. Tests `predict/tests/test_ff_pf_17_experiment_recovery.py`; predict 207 passed, 1 xfailed.
+
+## 2026-11-25 — M4 PF-P2-03 cross-contract evidence, and M4 closing — TEST_VERIFIED
+
+Each gap the review names, with the test that now covers it, run on 25 Nov 2026 (`uv run pytest -q -p no:cacheprovider <file>`):
+
+| Review gap | Test | Outcome |
+|---|---|---|
+| negative cross-spec forecast binding | `predict/tests/test_ff_v00_goldens.py::test_pf_p0_01_cross_spec_version_is_refused_before_loading` | 1 passed |
+| exact monthly average for several daily rows | `predict/tests/test_ff_pf_02_aggregation.py` | 20 passed |
+| train/serve future-driver mismatch | `predict/tests/test_ff_pf_08_train_serve_parity.py` | 6 passed |
+| minimum calibration sample in deployment policy | `predict/tests/test_ff_pf_06_calibration.py` | 9 passed |
+| lack-of-interval monitoring behaviour | `predict/tests/test_ff_pf_04_governance.py` (not measured is not a pass; too few usable intervals) | 19 passed |
+| scoped FP&A access | `tests/test_ff_pf_11_forecast_read_scope.py` (+ `predict/tests/test_ff_pf_15_predict_read_scope.py` on its branch) | 9 passed |
+| platform/warehouse parity | `predict/tests/test_ff_pf_05_publication.py`, `test_ff_pf_14_publication_check.py`; live Corvane 198/198 values equal (FF-PF-13) | 7 passed |
+
+**Owner decision taken as the safe option (25 Nov 2026, reversible): interval calibration (draft PR #38) is not adopted.** Measured with honest origins it passes no new version without an override at 6 origins and is thin at 12; the shipped ±10-point coverage rule with its sample minimum (FF-PF-06) already refuses unsupported ranges. Revisit with 12+ calibrated origins.
+
+**M4 exit (ROADMAP §5): met on Corvane.** A permitted user ran a production prediction from the Forecasts screen (run 43, FF-PF-13), quality and approval evidence are recorded, its values are persisted and reconciled with the warehouse (FF-PF-05/14), and an authorized Company Brain query resolves it as CERTIFIED (FF-PF-12). PF-P1-01…08 and PF-P2-01…03 are closed by FF-PF-04…17 (PF-P1-02: support evidence and band, calibration deferred by the decision above).
+
+## 2026-11-25 — M5 FF-FF-01 scope protection (TS-P0-01) — RELEASED (PR #47)
+
+`fpa.scope.require_group` (403 `GROUP_SCOPE_REQUIRED`): `scenarios.scenarios_view/preview/save/sensitivity/two_way/monte_carlo/compare` (optimise already); `overview._planning` returns no group KPI or cash spark for `not s.all` (the engine is not run), keeps the scoped open submissions; `scenarios.drivers_view` hides the EBITDA impact; Chief of Staff `scenario.preview` refuses a limited reader; `brain.facts.variance_facts` serves the reader's entities only (`Scope.allows`), none without a scope. Tests `tests/test_ff_ff_01_scope_protection.py`, `tests/test_fpa_variance_cases.py::test_brain_variance_facts_follow_the_readers_entities`. Corvane: 7/7 FP&A users group-wide, no change.
+
+## 2026-11-25 — M5 FF-FF-02 opening balance sheet completeness (TS-P0-02) — RELEASED (PR #48)
+
+`fpa.model.check_opening` before the engine input is built: per entity every `S.BS_LINES` line present at the cutoff (a source row, 0 included) or listed in `settings.planning.opening_not_applicable[entity]`; otherwise `NeedsSetup` naming entity code and lines. Tests `tests/test_ff_ff_02_opening_bs.py` (one line, AR+AP both missing, missing entity, certified zero, not applicable); M0 goldens `test_ts_p0_02…` and `test_ts_p0_01…` (the latter fixed by FF-FF-01) now pass, xfail markers removed. Measured: Cedarline and Qarnet complete at 2026-10.
+
+## 2026-11-25 — M5 FF-FF-03 governed intercompany eliminations (TS-P0-03) — RELEASED (PR #49)
+
+`fpa/intercompany.py`: `fpa_ic_rule` (seller, buyer, balanced lines, amount or pct, periods) and `fpa_ic_declaration` (versioned `rules` / `none`, actor, reason); `save_rule` (engine balance check, 422), `delete_rule`, `certify_none` (refused while rules exist), each needing `fpa:configure` and a 10-character reason, each an audit event; `eliminations(tenant, entities)` feeds `model.build_input` (NeedsSetup for an undeclared group of 2+ entities). Routes `GET /fpa/admin/intercompany`, `POST …/rules`, `DELETE …/rules/{id}`, `POST …/certify-none`. Tests `tests/test_ff_ff_03_intercompany.py`; M0 golden `test_ts_p0_03_group_plan_is_net_of_intercompany` passes (xfail removed; the G08 adapter golden now certifies none to compare gross). Not done: an IC source from the ledger (counterparty postings) to generate rules; FF-V-00-N1 (elimination larger than the counterparty balance) stays open.
+
+## 2026-11-25 — M5 FF-FF-04 immutable released plan input (TS-P0-04) — RELEASED (PR #50)
+
+`fpa_plan_snapshot` (input jsonb, input_hash, cutoff, how, pinned_by); `model.build_input` reads a version with status approved/published/superseded from its snapshot, pins it at the first read when none exists (`how` says so), and assembles drafts fresh (`_assemble`); W02 G4 pins the released outlook in the gate transaction (`controls.on_passed`; a NeedsSetup there leaves the first-read pin). The result follows from the pinned input (engine is deterministic: same input hash, same result hash, G10). Tests `tests/test_ff_ff_04_immutable_release.py`; M0 goldens `test_ts_p0_04…` and `test_ts_p0_04b…` pass, xfail markers removed.
+
+**M5 status (25 Nov 2026): complete** — TS-P0-01…04 closed by FF-FF-01…04 (PRs #47–#49 and this one). Owner decisions taken as the safe option, reversible: group figures need a group-wide scope; a group of several entities must declare intercompany (rules or certified none) before a plan runs; a missing opening line stops the plan.
+
+## 2026-11-25 — M6 FF-FF-05 currency translation and workforce weights (TS-P1-01, TS-P1-02) — RELEASED (PR #51)
+
+`model.translator`: rows in a currency other than `company.reporting_currency` (row currency, else entity functional currency) are translated with `fx_rate` (to the reporting currency): P&L at the mean of the month's rates, balances at the month's last rate; a missing rate is NeedsSetup. Workforce: each department's FTE is projected month by month from the cutoff (`hires − exits + transfers`), and its unit cost, benefits and bonus rates are weighted by that month's average FTE. Tests `tests/test_ff_ff_05_workforce_weights.py` (A 10×1,000 + B hiring 10×2,000 → 1,333.33); M0 golden `test_ts_p1_01…` passes (xfail removed). Measured: Cedarline EUR-only, Qarnet AED-only. Not done: forward drivers in a functional currency (drivers are taken in the reporting currency); CTA.
+
+## 2026-11-25 — M6 FF-FF-06 input-hash cache and result status (TS-P1-03, -04, -05) — RELEASED (PR #52)
+
+`model.run` assembles the input on every read and reuses the cached result only for the same `input_hash` (no TTL). `model.status(inp, res)`: `FAILED_CONTROL` (any engine check not PASS), `INCOMPLETE` (an entity without rows in a closed month present for others), else `VERIFIED`; `/fpa/planning/forecast` returns `result_status` and no `kpis` on FAILED_CONTROL; `overview._planning` shows no KPI figure on FAILED_CONTROL and names missing months. Tests `tests/test_ff_ff_06_cache_status.py`. Not done: the warehouse read cache (`data`, 120 s) still delays a source change; a per-account GL control-total certificate.
+
+## 2026-11-25 — M6 FF-FF-07 predictive input link and plan selection (TS-P1-06, TS-P1-08) — RELEASED (PR #53)
+
+`fpa/predictive_link.py`: `fpa_plan_predictive_link` (kind run/manual, run, spec, model version, data as-of, driver, actor, reason; drafts only, `fpa:plan:edit`, audited); `POST /fpa/planning/forecast/{plan}/predictive-link`; W02 control `fpa_forecast_run_official` now `predictive_link.check` on the workspace's plan (no link fails; a linked run no longer official fails; a manual declaration passes, naming who). `model.plan_choice`: released outlook (published, then approved) of the cutoff's fiscal year or later, else newest draft, with a reason (returned as `plan_reason`). Tests `tests/test_ff_ff_07_release_integrity.py`. Effect: a W02 cycle at G2 now needs the link (the earlier any-run pass is gone).
+
+## 2026-11-25 — M6 FF-FF-08 typed plan read for the Chief of Staff (TS-P1-07) — RELEASED (PR #55)
+
+One read capability `fpa.plan.read` (`part`: resolve | kpis | statements | checks — the review's `fpa.plan.resolve`, `fpa.kpis.read`, `fpa.statements.read`, `fpa.checks.read` as one contract; `fpa.scenario.preview` stays `scenario.preview`): FP&A scope required, group needs `s.all`, an entity must be in scope; returns `plan_choice`, cutoff, input hash, engine version, `model.status`; no KPIs/statements on FAILED_CONTROL; evidence `fpa_plan:<id>@<hash>`. Tool `read_plan` (ToolKit, warehouse plugin, Forecasting agent), step label, Admin catalogue entry. Tests `harness/tests/test_ff_ff_08_plan_read.py`; capability lists updated. Availability: Corvane has no ledger binding for the engine, so the tool says it is not set up there.
+
+## 2026-11-25 — M6 FF-FF-09 WS5 Forecast / Latest Estimate workspace — RELEASED (PR #57)
+
+`fpa/ws5.py` + `GET /fpa/ws5/{step}?process_id=`: per step (roll, drivers, owner, bridge, trigger, publish) a read view of the workspace's own forecast version (`fpa_workspace.artifact`, kind `forecast_plan`), scoped (`require_group` except `owner`), with unit (reporting currency, scale), status and input hash; trigger advice: full reforecast on FAILED_CONTROL or |ΔEBITDA| > 5% vs the last released outlook. Frontend `work/Ws5Panel.tsx` in the step context. `workspaces.KEYS` and `projects.service.CANONICAL` gain `WS5`; `_pp` admits `fpa_ws*` module workspaces; `workspaces._artifact` gives WS5 its own draft forecast version (as W02); `controls.on_passed` releases and pins at WS5 G1 (as W02 G4). Names, never ids, in `predictive_link` (`actor_name`). Dev login `qrn_cfo`. Data: FP&A on for Qarnet and Cedarline (all 7 checks), intercompany declared none (cash pool only, measured), module workspace templates adopted (`seed.seed_templates`). Executed on Qarnet: `pr-00031`/`pc-00047` walked by analyst, controller, Head of FP&A, CFO; D5 sent back once (rationale without evidence, caught by the post-gate review) and decided again; G1 approved; `plan-00007` published and pinned (`released at WS5 G1`, input hash = reviewed candidate hash). Tests `tests/test_ff_ff_09_ws5.py`. Open: `pr-00030` (started before the artifact fix) to be cancelled; Corvane ledger mapping; WS1–4/6–9 in the wizard (M8).
+
+## 2026-11-25 — M6 FF-FF-10 released outlook as Company Brain facts — RELEASED (PR #58)
+
+`brain.facts.project_outlook` / `outlook_facts`: the latest published forecast plan, from its `fpa_plan_snapshot`, only when `model.run` reproduces the pinned `input_hash`; one `brain_fact` per (group or entity, line of P&L/BS/CF, forward period), kind `released_outlook`, `source_version` = input hash, idempotent; read with the module and the FP&A scope (group needs `s.all`, entity needs `Scope.allows`). `GET /api/brain/facts?kind=released_outlook`, by id. Executed on Qarnet (`plan-00007`): 1,872 facts; Σ group revenue facts = `revenue_fy` KPI = WS5 roll view = 106,766,250,437 AED; a BU-only owner reads none; a second read writes none. Tests `tests/test_ff_ff_10_outlook_brain.py`.
+
+**M6 status (25 Nov 2026): complete** — FF-FF-05…10 (PRs #51–#53, #55, #57 and this one). Exit demonstrated on Qarnet: WS5 started from the wizard, scoped screens on the workspace's own version, D5 and CFO G1 with post-gate reviews, immutable published version, the same values in the forecast read, WS5 and Company Brain. Not covered: a versioned Predictive production driver feeding the version (Qarnet has no Predictive model; declared manual), and Corvane (its ledger is not mapped onto the planning engine).
+
+## 2026-11-25 — M6 FF-FF-11 Corvane on the three-statement engine (ledger part) — RELEASED (PR #59)
+
+`dev_tools/gen_corvane_ledger.py` builds schema `ledger` in `corvane_energy_group` in the contract's shape from Corvane's generated rows (gl_line, below_ebitda, capex, headcount, FX) with a SYNTHETIC balance sheet (fixed days, PP&E roll, term loan, equity roll, cash balancing; ties to the cent), and seeds treasury policies and the working forecast (drivers from the last three months, flat workforce, capex LE else budget); daily refresh runs it after the generator. Binding `parts: [cockpit, ledger]`, `shared_entities` (legal_entity, gl_account, budget_code, fx_rate carry both parts' columns/rows) and `not_provided` (purchasing chain, positions, driver actuals, external series: empty, readiness says so). Platform: `contract.validate` admits an overlap only when declared shared; `packs.dashboards.with_shared` passes each statement only the CTEs it reads (`_ctes`/`_used`), keeping tile SQL under the guard's 20,000 characters; `data.readiness` honours `not_provided`. FF-V-00 fixture schema gains the empty ledger tables (manifest hash updated). Executed: all module checks OK (peers optional), plan VERIFIED; WS5 `pr-00032` to D5 with run 39 feeding revenue (36 driver changes; Σ plan revenue = Σ run 39 = 34,609.2 USD m); Corvane dashboards 0.0% changed. Open: the D5/G1 post-gate reviews are picked up by the :3000 stack (older code, cannot read the ledger part) and come back STALE; `test_licensing` fails on main for many files (not this slice).
+
+## 2026-11-26 — M6 closing on Corvane; WS5 panel design — CODE_COMPLETE, in review
+
+The :3000 stack runs main (applied into the cockpit folder by three-way merges, rebuilt). Corvane WS5 `pr-00033`: run 39 → revenue drivers → `plan-00003` VERIFIED → D5, CFO G1 (post-gate reviews advisory, accepted) → published and pinned (input hash = G1 candidate) → 1,248 Brain facts, group revenue = run 39 sum (USD 34,609.2 m). M6 exit demonstrated end to end including a versioned Predictive production driver. `Ws5Panel` KPIs as a dotted KPI strip (`DotOrText`, `.kpi .kpiDots` in title ink, light and dark). Open: `pr-00030` (Qarnet) and `pr-00032` (Corvane, suspended) to be cancelled by an administrator.
+
+## 2026-11-26 — M7 B-03 `brain.read` for the Chief of Staff — RELEASED (PR #61)
+
+`harness/sidekick/capabilities.brain_read` (read authority): `brain.facts.fact` by id or `variance_facts` / `forecast_facts` / `outlook_facts` by kind, filtered by period, entity, metric; the Brain's module and FP&A-scope rules unchanged (not allowed reads as not found, with no count); evidence `brain:<id>`. Tool `read_brain` (ToolKit, warehouse plugin), step label, Admin catalogue. Tests `harness/tests/test_ff_b_03_brain_read.py`. Corvane: CFO and auditor read the released-outlook revenue fact; the platform administrator (no FP&A scope) reads none.
+
+## 2026-11-26 — M7 exit evidence (certified VarianceResult and OfficialOutlook)
+
+Corvane, executed: WS4 case `vc-2026-10-up-operating-cost` (Upstream operating cost, Oct 2026, −53.21 USD m, material) — reasons (all drivers marked unexplained: measured, cause not investigated in this demonstration) and commentary by the FP&A analyst, accepted at G1 by the FP&A Manager → `variance:vc-2026-10-up-operating-cost` CERTIFIED. With the released WS5 outlook (`plan-00003`, M6): through `brain.read` the CFO and the FP&A analyst read both (by kind and by id); the platform administrator (no FP&A data scope) reads neither — no value, no count. Undiscoverability here rests on the FP&A data scope; the module entitlement (B-04, deny-default per module) is not switched on: Corvane's Budgeting & FP&A access is open to the whole organisation. Open: B-04 deny-default (owner decision with a reviewed migration), B-01 typed object schemas, B-02 outbox projection, B-05 cross-surface conflict states.
+
+## 2026-11-26 — Driver analysis evidence and out-of-date analyses — CODE_COMPLETE, in review
+
+Owner report (screenshot, 26 Nov 2026): *Driver analysis · EBITDA* (Corvane, `fpa-executive/drivers_ai`) showed the
+18 Nov analysis "Out of date" with "Not in the data: 0.90, 0.88, -0.89, 0.35". Causes: (1) `refresh._tiles` skips
+`detail: true` tiles, and `insights._get` served a stale analysis instead of writing it again; (2) driver rows have no
+label, so `_row_sentence` read "Value: 0.91", and `MAX_ROWS` (24) cut the 12-month window and the sensitivity.
+Fix: `insights.serve_stored` — a saved analysis is served only while the tile's data version matches (stored-only
+readers still get it, flagged); `_driver_sentence` (driver, window, lag, n, t, 5% test as `tCrit` in charts.tsx);
+`_rows_for` orders driver rows 12-month window → sensitivity → other windows with room for all; `reading` and
+`_TYPE_WORDS` describe the tile; the driver tile's shape carries an evidence version so analyses written before are
+written once more. Tests: `packs/tests/test_insights.py` (`serve_stored`, driver evidence). Live: Corvane CFO pop-up
+rewritten, headline +0.75 (12 months), no ungrounded figure. Screenshots:
+`docs/verification/2026-11-26-driver-analysis-evidence/`.
+## 2026-11-26 — M7 B-04 module entitlements deny-default — CODE_COMPLETE, in review
+
+Owner decision 26 Nov 2026 ("Ja, dicht"). `packs.admin.person_has_module` is deny-default: a person named in
+`org_module_setting.access_people`, a person of a function in `access_functions`, the CFO (Work role `cfo`, new) or an org
+admin; no row / both NULL / both empty = nobody else; no user id = no access; a grant that cannot be read fails closed.
+`modules_denied` now covers every enabled module (was: only limited ones). Enforcement points: `sees` (dashboards),
+`tenancy.require_module` (module routes), `fpa.scope.require` (new: every FP&A read/action and the Brain's FP&A facts,
+before the data scope — the CFO still needs a data scope), `work.scope_guard.check/viewer` (new: step ownership and
+evidence for any module process), Chief of Staff agent team (`modules_denied`). Admin: `access_open` now names every
+current member (a snapshot, not open), an empty grant is allowed (CFO/admins only); the card returns `access.everyone`
+instead of `access.open`. Transition `dev_tools/module_access_transition.py` (`--apply`): each enabled module without
+a grant → `access_people` = its members of that day, audited `module_access_migrated` — applied 26 Nov 2026 on the shared database: 10 modules in 6
+organisations, a second run grants nothing. Tests: `auto_ontology/server/tests/test_module_access.py` (MOD-01…06, 09, 10, 12
+in unit form); the golden AUTH-02 / Q1 xfail now passes and is a plain test; the Work test world grants its members
+(as the transition did). The 37 server/module test files that failed in the first run were run on this branch and on
+main: the same failures and errors on both (pre-existing: `fpa_ic_declaration` missing, `BASELINE_REQUIRED`, …), none
+new.
+Open: per-document RAG, cross-module search and artifact downloads (B-01/B-05, M9). Screenshots:
+`docs/verification/2026-11-26-module-deny-default/`.
+
+## 2026-11-26 — Forecasts for every operational KPI — CODE_COMPLETE, in review
+
+Owner, 26 Nov 2026: "ik wil voor alles forecasts"; data may be generated in SQL, never on a screen.
+
+**Generator** (`dev_tools/gen_corvane_fpa.py`, deterministic: no new random draws):
+- New series `fpa_series.uptime_monthly`, `flaring_monthly` and `cost_of_sales_monthly`, 58 months each. Uptime and
+  flaring come from the daily feed where it reaches and the archive before; cost of sales from the ledger and the
+  legacy archive.
+- Five new `fpa_store.forecast_series` rows: Brent and 3-2-1 crack on `market_driver_monthly`, Uptime, Flaring and
+  Cost of sales.
+- Written to the live warehouse without a reset. The existing tables were compared first and came out identical.
+- Catalog re-ingested.
+
+**Predictions** (`dev_tools/corvane_predict_setup.py`, new `ONLY=` filter):
+- The five predictions were defined as specs 161–165 and trained to candidates only. Per the owner's 20 Nov
+  decision, approval, deploy and the official run stay with a person.
+- A connectivity probe created candidate 305 by mistake; it was dismissed.
+
+**Tiles** (`fpa-executive.yaml`):
+- `ops_multiples` and the nine `op_*` line tiles read the latest published run per prediction
+  (`approved_forecast`, `max(forecast_run_id)`) after `cur_end`.
+- Uptime is scaled to a share. Inventory = cost of sales × 20/30. AFE to date = actual to date plus the cumulative
+  capex forecast.
+- The forecast is joined at `cur_end`, and nothing is drawn under an entity or region filter.
+- `forecast_state` is published | awaiting approval | none.
+
+**Frontend:** `SmallMultiples.tsx` draws the forecast dashed and shows the awaiting-approval note; the `op_*` tiles
+draw "Forecast" dashed.
+
+**Tests:**
+- `dev_tools/tests/test_gen_corvane_fpa.py` (new: every KPI has a series; October matches the daily feed and the
+  ledger): 9 passed.
+- `packs/tests`, FP&A goldens and dashboards: 159 passed. The 12 errors in `test_fpa_dashboards` are the same on
+  main (`fpa_ic_declaration`).
+- All ten tiles parse and return rows through the dev API.
+
+Screenshots: `docs/verification/2026-11-26-forecasts-every-kpi/`.
+
+## 2026-11-26 — Operational forecasts retrained with drivers; three approved — CODE_COMPLETE, in review
+
+**Owner decisions:**
+- "jij moet te approven" (26 Nov 2026) replaces the 20 Nov "I approve them myself".
+- "Retrain with drivers" for the seven predictions without a passing candidate.
+
+**Approved, deployed and run officially** as platform administrator in administrator mode, choosing the most
+accurate candidate that passes every acceptance criterion (the 19 Nov rule):
+- Uptime: run 44
+- Group net income: run 45
+- Free cash flow: run 46
+
+All three are published to the warehouse. Uptime is on the Operational KPIs charts.
+
+**Seven still unapproved.** `dev_tools/corvane_predict_setup.py` gained `WITH_DRIVERS=1`, and they were redefined
+with business drivers as specs 166–172. Capital expenditure (Brent, Rig services index, Steel index) has no driver
+row of its own in the generator yet. The generator's `forecast_driver` links were extended (live rows added). After
+retraining (8 candidates each, `gbm_drivers` included), still no candidate passes every criterion. The closest
+misses:
+- Refinery: holdout WAPE 1.48% against 1.17% allowed.
+- Brent: holdout 9.9% against 8.8%, and 80% interval coverage 100%.
+- Crack: coverage 100%, and segment bias 11% against 8%.
+- Flaring: coverage 67%.
+- Cost of sales: coverage 54%.
+- Gas plant: overfitting gap not measured.
+- Capex: holdout 24% against 19%, and only 2 back-test origins.
+
+None is overridden: an override of an acceptance criterion stays the owner's decision.
+
+## 2026-11-26 — Near-miss forecasts overridden and approved; refinery forecast scope fix — CODE_COMPLETE, in review
+
+**Owner decision "Override the near misses":** the candidate with the fewest failed criteria was taken, each failed
+criterion overridden with the decision and the observed/required value as the reason, then approved, deployed and
+run officially. All four are published to the warehouse (25 runs in total).
+
+| Prediction | Version | Engine | Overridden | Official run |
+|---|---|---|---|---|
+| Refinery throughput | v781 | auto_ets | holdout | 47 |
+| Gas plant throughput | v771 | autogluon | overfitting gap not measured | 48 |
+| Brent | v794 | auto_theta | holdout, coverage | 49 |
+| 3-2-1 crack | v803 | auto_theta | coverage, segment bias | 50 |
+
+**Found on :3000:** the 'Refinery throughput' series (`fpa_series.refinery_throughput_monthly`, generator: REF-CDU1
+only, about 177 kbbl/d) is not the chart's refinery total (CDU1 + FCC1, 235.4). The refinery forecast is no longer
+joined in `ops_multiples` (pred NULL, state none) or `op_ref`. The other five pairs were checked to the same scope:
+Upstream production (4 fields), Gas plant (GP-1), and Brent, crack and Uptime (same source).
+
+## 2026-11-26 — M7 B-01 typed Company Brain objects — CODE_COMPLETE, in review
+
+**Schemas** (`auto_ontology/server/brain/objects.py`): strict Pydantic models (`extra="forbid"`, frozen):
+- Parts: `KPI` (metric_id, name, exact unit, owner_module), `Entity` (group | legal_entity | forecast_scope),
+  `Period` (YYYY-MM, month, start/end), `Approval` (approved_by, control, source_ref) and `FinancialForecastVersion`
+  (plan, name, input hash of at least 16 characters, cutoff, released).
+- Objects: `VarianceResult`, `PredictiveForecastRun` (run id, model version, 80/95 intervals,
+  `is_business_outlook = False`) and `OfficialOutlook` (section, line, version). Each has a value, unit,
+  source_version and status (CERTIFIED | STALE | PROJECTION_PENDING).
+- `build(kind, row, status)` maps a `brain_fact` row; `check(kind, row)` returns the schema errors; `schemas()` is
+  served at `GET /brain/schemas`.
+
+**`facts.py`:**
+- Each projection (`project_variance_case`, `project_forecast_run`, `project_outlook`) validates the row before the
+  insert. A failing row is not written: `brain_fact_rejected` event, with its errors.
+- Every read returns `Fact.object_type`/`object`, plus `approved_by`. A pending fact has no object. A stored row
+  that does not validate is served without an object and with `content.object_error`; it is not dropped or crashed.
+
+**Evidence:**
+- All 3,223 stored facts validate: Corvane and Qarnet, 1 variance, 102 forecast months, 3,120 outlook lines.
+- Live as the Corvane CFO: 104 OfficialOutlook, 16 PredictiveForecastRun and 1 VarianceResult, all CERTIFIED and
+  typed.
+- Tests: `test_ff_b_01_typed_objects.py` (13 passed). The Brain, variance, outlook, forecast, `brain.read` and
+  sidekick read suites: 38 passed. The outlook test's fake store now keeps `approved_by`, and its pin is a real-length
+  hash.
+- OpenAPI regenerated. No screen reads the Brain API (the Chief of Staff does, via `brain.read`), so there is no
+  screenshot folder.
+
+## 2026-11-26 — M7 B-02 Company Brain publication outbox — CODE_COMPLETE, in review
+
+**Table and module:** `auto_ontology/server/brain/outbox.py` and the `brain_outbox` table, unique on
+(tenant, kind, source_ref, source_version), with status pending | projected | stale | superseded | rejected | failed.
+
+**Enqueue:**
+- In the approval's own transaction: `variance_cases` accept and `controls` outlook release (W02 G4 / WS5 G1),
+  through `enqueue_source(cur, …)`, which reads the source through the same cursor.
+- Right after publication: `forecasts` official runs, own connection.
+- `sweep` enqueues approved or published records without an event (pre-B-02 data, missed publications), one source
+  kind at a time, at most every 30 s per organisation. Only the latest run per prediction is swept.
+
+**`drain`:**
+- Claims each event `FOR UPDATE SKIP LOCKED`, recomputes the source checksum, and marks it stale when the source
+  differs or is no longer approved.
+- Projects through the existing idempotent `project_*` functions, then requires that a fact exists for the source
+  version.
+- Retries up to `MAX_ATTEMPTS` (5), then marks the event failed with its error. A run that is no longer its
+  prediction's latest is superseded.
+- A retried event does not block the others in the same drain.
+
+**Reads:** all three Brain readers call `catch_up` (sweep, then drain) instead of projecting inline. A pending or
+failed event reads as PROJECTION_PENDING.
+
+**Admin routes:** `GET /brain/outbox` and `POST /brain/outbox/reprocess`, for org admins only; the CFO gets 403.
+Reprocessing requires a reason of at least 10 characters and writes a `brain_outbox_reprocessed` audit event.
+
+**Tests:**
+- `test_ff_b_02_brain_outbox.py` (throw-away DB): 7 passed.
+- Variance, outlook, forecast, B-01, `brain.read` and sidekick suites: 39 passed. The fake-store tests route
+  `catch_up` straight to the projection.
+
+**Live (dev API on Corvane):** 18 events projected (16 runs, 1 outlook, 1 variance), 9 superseded, 0 failed. The CFO
+reads 1 variance, 183 forecast and 1,248 outlook facts, all CERTIFIED. A second read takes 0.6 s.
+
+## 2026-11-27 — H3 FF-H3-04 DIRECT reads of the plan and the variance result — CODE_COMPLETE, in review
+
+Owner, 27 Nov 2026: "Yes, H3-04". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §3 (DIRECT: existing typed read or
+deterministic engine call), journey 02 (EBITDA variance) read part.
+
+**Problem:** a plan KPI or a dashboard variance question ran the agent (31 s and 159 s live), although `fpa.plan.read`
+and `variance.read` return the figure; the plan answer wrote raw USD ("currency units as the plan returns them").
+
+**Change:**
+- `mode.resolve`: value cue + plan KPI (EBITDA, margin, revenue, net profit, closing / lowest cash) + plan / full year /
+  FY / horizon → DIRECT `plan_read` (`{"source": "plan", "kpi"}`); value cue + variance or "against/vs budget|forecast|
+  prior year", not accepted/certified → DIRECT `variance_read` (period `ytd`/`mom`, comparison). The comparison phrase
+  no longer counts as an investigation cue; a named month stays AGENT (the result is relative).
+- `direct.plan_answer`: `fpa.plan.read` (scope enforced by the capability; an entity named → `entity`), KPI in USD m or
+  %, plan id and reason, status, input hash, B-05 certification (group) or "only the group outlook is certified";
+  FAILED_CONTROL → no figure. `direct.variance_answer`: `variance.read`, the metric (longest match, default EBITDA) and
+  entities named, the comparison named (else all three), each line's ref, the versions compared, "working figures, not
+  certified". Both add their figures with units to the run's evidence (figure check).
+- `agent._without_model` dispatches DIRECT by `read.source`; chat header names the source (plan engine, variance result).
+
+**Tests:** `harness/tests/test_ff_h3_04_direct_plan_variance.py` 16 passed (mode table, why/month/compare stay AGENT,
+accepted stays Brain, plan answer, entity and failed control, refused → None, variance line and comparison, all
+entities, unknown metric → None, two runs with no model); H3-01..03 47 passed; touched suites in the PR.
+
+**Live (dev :3025, Corvane, CFO):** plan → 18,717.6 USD m, plan-00003, Verified, input 1107a38a4bc7, Certified;
+variance → Upstream vs budget +375.0 USD m YTD, Budget FY26 v4 (locked). **Screenshots:**
+`docs/verification/2026-11-27-h3-04-direct-plan-variance/`.
+
+## 2026-11-27 — H3 FF-H3-03 skills selected per task, version-pinned and recorded — CODE_COMPLETE, in review
+
+Owner, 27 Nov 2026: "Yes, H3-03". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §4.3 ("skills are approved,
+version-pinned instruction packages … resolve only required skills for the task").
+
+**Problem:** `crew._run_member` gave a team agent every skill of its module on every task (all three FP&A skills, the
+peer-benchmark method included, for a variance question); skills carried no version; no run recorded which it followed.
+
+**Change:**
+- `harness/sidekick/skills.py`: `catalogue()` — every library skill with its version (`sha256(body)[:12]`) and its
+  triggers (`TRIGGERS`, per skill file stem: benchmark, finance verification, budgeting); `select(candidates, task)` —
+  a skill with triggers only when the task names one, one without always; `prompt(chosen)` names each with its version.
+- `crew`: the agent's candidates (as Admin set them, `team.effective`) selected on task + sub-tasks + hints; the agent
+  event and result carry `skills` (`name@version`), kept by `fold`.
+- AI_FUNCTION commentary: the Variance & Commentary Agent's candidates selected for "variance commentary", given before
+  its rules (the rules come first).
+- `agent`: `result["skills"]` (team, or the function's); `sidekick_run.skills jsonb`; stored with the chat answer.
+
+**Tests:** `harness/tests/test_ff_h3_03_skills.py` 10 passed (pinning and a new version on change, selection table
+en/nl, always-on and unknown skills, a team agent's prompt and event, the function's prompt and the run row, DIRECT none);
+touched suites in the PR.
+
+**Live (dev API, Corvane, CFO):** draft commentary → `sidekick_run.skills` `["Budgeting fpa · budgeting@e3981bbc3821"]`;
+"Why is Upstream operating cost over budget in October 2026?" (lead + Variance & Commentary Agent, 117 s) →
+`["Budgeting fpa · budgeting@e3981bbc3821", "Budgeting fpa · finance verification@f7d13869dfd2"]`, no benchmark method.
+
+**No screen change** (no verification folder).
+
+**Open:** organisation skills (`org_skill`, approved) as candidates with their own version; the lead's own skills;
+DIRECT plan/variance-result reads.
+
+## 2026-11-27 — H3 FF-H3-02 AI_FUNCTION: draft commentary on one certified variance — CODE_COMPLETE, in review
+
+Owner, 27 Nov 2026: "Yes, H3-02". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §3 (AI_FUNCTION: one bounded,
+registered LLM operation, no free tool loop, no invented figures).
+
+**Problem:** "draft commentary on a variance" started a full Deep Agents run (29 s, its own reads and tables), although
+the certified variance already holds everything the commentary may use.
+
+**Change:**
+- `mode.resolve`: draft/write/prepare … commentary + variance (en, nl), without why/compare → `AI_FUNCTION`
+  (`variance_commentary`, `brain.read` kind `variance_case`, period). Starting WS4 stays WORKFLOW; a why stays AGENT.
+- `direct.commentary_answer`: `brain.read` through the gateway; `_pick` the one variance named (an entity named without
+  a fact is refused, no longer read as another — also for DIRECT); only a CERTIFIED fact; one `model.invoke` (no
+  tools) of the Variance & Commentary Agent on its Admin model (`runtime.model_name`), recorded as
+  `cos.variance_commentary` in `ai_agent_run`; `figure_check` against the fact, its actual/budget in the fact's unit and
+  the figures of its accepted texts (`_accepted_figures`); a draft with a figure not found is not shown (fail closed).
+  The answer adds actual, budget, variance and `[brain:id]` in code and the WS4 link; nothing is saved.
+- `agent.start`: AI_FUNCTION runs in `_without_model` with the given model; at the agent's cost limit or with its
+  `read_brain` plugin off, or without one certified variance, it falls back to AGENT with the reason.
+- Step `ai_function.variance_commentary`; chat header "Drafted by the Variance & Commentary Agent · one call, no tools".
+
+**Tests:** `harness/tests/test_ff_h3_02_ai_function.py` 12 passed (mode table, one call and no tools, prompt holds only
+the fact, fail closed on an unread figure, not certified → agent, entity without a fact → agent, cost limit → agent,
+DIRECT unchanged, accepted-text amounts with the fact's unit); H3-01 25 passed; touched suites green (`test_sidekick`
+29, Sidekick suites, `test_ff_b_03`, `test_ff_ff_08`, `test_chat_entry` 18, `test_ff_b_05` 10, `server/chat` 145).
+
+**Live (dev :3025 on API :3021, Corvane, CFO):** the draft for `vc-2026-10-up-operating-cost` in 19 s — 507.1 actual,
+453.9 budget, 53.2 over, Field B 21.3 / A 17.0 / C 10.3 / D 5.9, Exploration 1.3 under, cause not recorded yet;
+`ai_agent_run` row `cos.variance_commentary`. One live run before the unit fix was withheld by the fail-closed check
+(field amounts quoted with "USD m" while the accepted text has none) — fixed and tested.
+
+**Screenshots:** `docs/verification/2026-11-27-h3-02-ai-function/`.
+
+**Open:** skills selection; DIRECT for the plan and variance-result reads; commentary on several variances.
+
+## 2026-11-27 — H3 FF-H3-01 execution mode: DIRECT certified reads and WORKFLOW pointers — CODE_COMPLETE, in review
+
+Owner, 27 Nov 2026: "go to the harness". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §3, §4.3, §8 (H3); evals:
+journey 01 (COS-01, "DIRECT; no agent") and COS-05D (no chat start of a budget cycle).
+
+**Problem:**
+- Every Chief of Staff question started a Deep Agents run, also a plain read of a certified figure: 51 s and a model
+  for "what is the approved forecast for Group EBITDA in December 2026?".
+- "Start the FY2027 budget" was handled in chat: the agent asked what to produce. That is the chat bypass of the WS2
+  wizard that COS-05D forbids.
+- `figure_check` read no unit for a Company Brain fact, because the unit is in the row, not in a column name. So every
+  Brain figure quoted with its unit ("−53.21 USD m") was reported as `not_found`.
+
+**Change:**
+- `harness/sidekick/mode.py`: `resolve(message, follow_up, has_context)`.
+  - The choice is deterministic, in English and Dutch, made from the person's own words before any model runs.
+  - It returns DIRECT (a value cue plus a certified object: approved forecast, released outlook or LE, accepted
+    variance; never with why, compare, explain or draft), WORKFLOW (start or decide plus a WS1–WS5 process), or
+    AGENT.
+  - A follow-up or screen context always goes to AGENT.
+- `harness/sidekick/direct.py`:
+  - `certified_answer` makes one `brain.read` through the gateway, with the person's access. It picks the one metric
+    named (the longest label; an ambiguous metric gives None). For the outlook it takes the group, or the entity named.
+    It writes one line per month: value (only when CERTIFIED), state, `[brain:id]`, version and approver.
+  - `workflow_answer` returns `/projects?new=W0x` (the wizard) or `/work` (decide), in the chat's `<url|label>`
+    format. Nothing is started.
+- `agent.start`:
+  - Records `sidekick_run.execution_mode`.
+  - Answers DIRECT or WORKFLOW in `_without_model`: no LLM, no `ai_agent_run`, so the registry rule (which covers LLM
+    calls) is unaffected.
+  - When nothing matches, it falls back to AGENT with the reason.
+  - Every result carries `mode`; `sidekick_chat` stores it with the answer.
+- Setting `sidekick.direct_mode` (default on, audited): off sends everything to AGENT.
+- `figure_check._row_unit`: a row's own `unit` gives its values that unit (USD of 1e6 or more is also read as USD m).
+  An unread figure is still reported.
+- Chat: `answeredBy` shows "Answered directly from the Company Brain · no agent" or "Pointed to the Workspace · no
+  agent" (`SidekickInfo.mode`).
+
+**Tests:**
+- `harness/tests/test_ff_h3_01_execution_mode.py`: 25 passed. Covers the mode table (DIRECT, AGENT, WORKFLOW in en and
+  nl), the metric and entity pick, no value when not certified, ambiguity going to the agent, a real run with no model
+  (the model raises if bound), the workflow run, the fallback, the setting off, and the Brain-unit figure check.
+- Touched suites, all green: `test_sidekick.py` 29, `test_sidekick_*`, `test_ff_b_03`, `test_ff_ff_08`,
+  `test_chat_entry` 18, `test_api`, `test_admin_capabilities`, `test_ff_b_05` 10, `server/chat` 145.
+
+**Live (dev :3025 on API :3021, Corvane, CFO):**
+- DIRECT: 1,483.09 USD m `[brain:forecast:128:2026-12]`, run:35, Jonas Ekdahl, in 15 s. Before, an agent run of 51 s
+  gave the same figure.
+- WORKFLOW: the wizard link `/projects?new=W02`.
+
+**Screenshots:** `docs/verification/2026-11-27-h3-01-execution-mode/`.
+
+**Open (next H3 slices):**
+- AI_FUNCTION as its own mode (bounded commentary).
+- Skills selection.
+- DIRECT for the plan and variance result reads.
+- The mode as an Execution Tree node (H6).
+
+## 2026-11-27 — M7 B-05 One certified fact across WS4, WS5, Performance dashboard and Chief of Staff — CODE_COMPLETE, in review
+
+**Problem:** only the Chief of Staff read `brain_fact`. WS4 (`fpa_variance_case`), WS5 (engine re-run) and the
+dashboards (warehouse SQL) each computed their own figure, with no comparison against the certified fact. There was no
+CONFLICT state. `outlook_facts` was always CERTIFIED (an unprojected release read as an empty list, a re-pinned one was
+not marked). The Chief of Staff's "never quote STALE as current" was a prompt line only.
+
+**Change:**
+- `brain/consistency.py`: `judge(fact, shown_value, shown_version)` returns one of CERTIFIED | STALE |
+  PROJECTION_PENDING | CONFLICT | NOT_APPROVED | UNAVAILABLE, with a value only when CERTIFIED (`last_certified_value`
+  is history for STALE/CONFLICT). Two surface helpers:
+  - `variance_cases` for WS4.
+  - `released_outlook` for WS5 and `fpa.plan.read`: the forward EBITDA against the sum of certified group
+    `pl:ebitda` months.
+- `brain/facts.py`:
+  - CONFLICT when the stored value differs from the source at the same version: variance against the case,
+    forecast against the run's value (tolerance 0.0001).
+  - Outlook: `released_plan` is shared. A published plan without facts gives one PROJECTION_PENDING fact with no
+    value. Only the current pin's facts are served; an earlier pin's facts are served as STALE until the new pin is
+    projected.
+  - `objects.Certification` gains CONFLICT.
+- Surfaces:
+  - WS4: `GET /fpa/variance/cases` and case detail carry `brain`. `VarianceWorklist` shows a badge, `VarianceCase`
+    a line.
+  - WS5: `GET /fpa/ws5/{step}` head carries `brain` for a group scope. `Ws5Panel` shows "EBITDA, horizon: …".
+  - Performance & Variance: the tile key `certified: variance_case` (`packs/dashboards._with_certified`, per reader,
+    after the shared cache) puts the reader's certified WS4 variances of the tile's month before the commentary rows.
+    A non-certified row has no amount; `Commentary` renders no figure for it.
+  - Chief of Staff:
+    - `brain.read` passes each fact through `_brain_fact`: no `certified_value` and no typed object unless
+      CERTIFIED, plus `state_message`.
+    - `fpa.plan.read` carries `plan.certification`.
+
+**Tests:**
+- `test_ff_b_05_certified_states.py`: 10 passed. Covers the judgement, BRAIN-12 conflict, BRAIN-17 stale revision,
+  outlook pending and re-pin, WS4, WS5, dashboard, the Chief of Staff value guard, and BRAIN-01 (same value and
+  version on WS4, dashboard and Chief of Staff).
+- Touched suites: see the PR.
+
+**Live (dev API, Corvane, CFO):**
+- `vc-2026-10-up-operating-cost`: CERTIFIED −53.21, version `76733ab1680734c9` on WS4, on the Performance dashboard
+  commentary card (approved by Noor Haldane) and in `brain.read`. The open Refining case reads NOT_APPROVED.
+- WS5 `plan-00003`: CERTIFIED 18,717.6 USD m, input `1107a38a4bc7`.
+- WS5 `plan-00002` (draft): NOT_APPROVED.
+
+**Screenshots:** `docs/verification/2026-11-27-b05-certified-states/`.
+
+**Open:**
+- The Executive Overview's "EBITDA forecast, FY" reads the warehouse `plan_version`, a separate version space from the
+  WS5 released outlook. It is not marked certified and can differ. Which forecast it shows is an owner decision,
+  recorded; nothing was changed.
+- The source's driver-level commentary is not a Brain fact.
+
+## 2026-11-27 — Forecast model information from the governed engine — CODE_COMPLETE, in review
+
+Owner, 26 Nov 2026: "Yes, fix it".
+
+**Problem:** `predictive.model_candidate`, `backtest_origin`, `driver_sensitivity` and `price_case` (14
+`fpa-forecast` / executive / performance tiles) held the 19 Nov demo run of `fpa/cockpit/forecasting.py`, not the
+deployed models.
+
+**Fix:**
+- `predict/warehouse_models.py`: `model_facts` takes, per prediction, the model deployed for its highest published
+  run, and the candidates (non-baseline, one per engine, the deployed version winning its engine) of that model's
+  experiment. For each it writes accuracy 100 − rolling WAPE, the RMSE share and the WAPE per back-test origin from
+  `evidence.backtest_rows`.
+- Sensitivities and price cases are written only for a deployed driver model (none today).
+- `publish` replaces the four tables as the warehouse writer role, with a governed table comment. `forecasts._publish`
+  calls it after every official publication.
+- Written live for Corvane: 72 candidates and 432 origin rows (from the :3000 container, which holds the writer DSN).
+
+**Tiles:** subtitles no longer say "promoted / not an approved governance outcome". `empty:` texts on the sensitivity,
+price case and driver tiles.
+
+**Analysis evidence:** `insights._model_sentence` reads model health rows (engine, accuracy, WAPE, origins, best other
+candidate); the shape's evidence version rewrites those analyses once.
+
+**Tests:** `predict/tests/test_warehouse_models.py` 3 passed; `packs/tests/test_insights.py` 12 passed.
+
+**Screenshots:** `docs/verification/2026-11-26-forecast-model-info/`.

@@ -4832,6 +4832,17 @@
       },
       "Fact": {
         "properties": {
+          "approved_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved By"
+          },
           "as_of": {
             "anyOf": [
               {
@@ -4895,6 +4906,29 @@
           "metric_id": {
             "title": "Metric Id",
             "type": "string"
+          },
+          "object": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object"
+          },
+          "object_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object Type"
           },
           "owner_module": {
             "title": "Owner Module",
@@ -5702,6 +5736,118 @@
           "reason"
         ],
         "title": "HorizonChange",
+        "type": "object"
+      },
+      "IcRuleIn": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "base_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Line"
+          },
+          "buyer": {
+            "title": "Buyer",
+            "type": "string"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 2,
+            "title": "Lines",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pct"
+          },
+          "periods": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Periods"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "rule_id": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "seller": {
+            "title": "Seller",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "seller",
+          "buyer",
+          "lines",
+          "reason"
+        ],
+        "title": "IcRuleIn",
         "type": "object"
       },
       "IdRef": {
@@ -8346,6 +8492,47 @@
         "title": "PqlAnalysisCreate",
         "type": "object"
       },
+      "PredictiveLinkIn": {
+        "additionalProperties": false,
+        "properties": {
+          "driver_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Id"
+          },
+          "forecast_run_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Run Id"
+          },
+          "manual": {
+            "default": false,
+            "title": "Manual",
+            "type": "boolean"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "PredictiveLinkIn",
+        "type": "object"
+      },
       "PrepareIn": {
         "additionalProperties": false,
         "properties": {
@@ -8937,6 +9124,30 @@
           }
         },
         "title": "ReportRequest",
+        "type": "object"
+      },
+      "ReprocessIn": {
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "ReprocessIn",
         "type": "object"
       },
       "ResolveIn": {
@@ -15618,6 +15829,20 @@
         "title": "MemberIn",
         "type": "object"
       },
+      "auto_ontology__server__fpa__router__ReasonIn": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "ReasonIn",
+        "type": "object"
+      },
       "auto_ontology__server__fpa__router__ScenarioIn": {
         "additionalProperties": false,
         "properties": {
@@ -20667,7 +20892,7 @@
     },
     "/api/brain/facts": {
       "get": {
-        "description": "Certified business facts the person may read: today the accepted variance cases (WS4, G1) of Budgeting & FP&A,\neach with its source record and version, certification ``CERTIFIED`` / ``STALE`` / ``PROJECTION_PENDING``. A person\nwithout the owning module gets an empty list \u2014 no titles, no counts.",
+        "description": "Certified business facts the person may read: the accepted variance cases (WS4, G1) of Budgeting & FP&A, or with\n``kind=approved_forecast`` each prediction's current approved forecast by month (certified once published), or with\n``kind=released_outlook`` the released FP&A outlook's P&L, balance sheet and cash flow by entity and month, each with its source record and version, certification ``CERTIFIED`` / ``STALE`` / ``PROJECTION_PENDING``. A person\nwithout the owning module gets an empty list \u2014 no titles, no counts.",
         "operationId": "list_facts_api_brain_facts_get",
         "parameters": [
           {
@@ -20767,6 +20992,98 @@
           }
         },
         "summary": "Get Fact",
+        "tags": [
+          "brain"
+        ]
+      }
+    },
+    "/api/brain/outbox": {
+      "get": {
+        "description": "The Company Brain outbox (B-02), for an administrator of the organisation: events per kind and status\n(pending, projected, stale, rejected, failed) and the failed or rejected ones with their error.",
+        "operationId": "outbox_status_api_brain_outbox_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Outbox Status Api Brain Outbox Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Outbox Status",
+        "tags": [
+          "brain"
+        ]
+      }
+    },
+    "/api/brain/outbox/reprocess": {
+      "post": {
+        "description": "An administrator puts the outbox events of a kind (or all) back to pending, with a reason (audited), and\nprojects them again; projection is idempotent, so nothing is written twice.",
+        "operationId": "outbox_reprocess_api_brain_outbox_reprocess_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReprocessIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Outbox Reprocess Api Brain Outbox Reprocess Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Outbox Reprocess",
+        "tags": [
+          "brain"
+        ]
+      }
+    },
+    "/api/brain/schemas": {
+      "get": {
+        "description": "The typed business objects of the Company Brain (B-01): the JSON schema of KPI, Entity, Period, VarianceResult,\nPredictiveForecastRun, FinancialForecastVersion, OfficialOutlook and Approval \u2014 the contract every certified fact\nis served in (its ``object``).",
+        "operationId": "get_schemas_api_brain_schemas_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Schemas Api Brain Schemas Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Schemas",
         "tags": [
           "brain"
         ]
@@ -28148,6 +28465,172 @@
         ]
       }
     },
+    "/api/fpa/admin/intercompany": {
+      "get": {
+        "description": "The organisation's intercompany elimination rules and its latest declaration (rules, or certified none).",
+        "operationId": "get_intercompany_api_fpa_admin_intercompany_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Intercompany Api Fpa Admin Intercompany Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Intercompany",
+        "tags": [
+          "fpa"
+        ]
+      }
+    },
+    "/api/fpa/admin/intercompany/certify-none": {
+      "post": {
+        "description": "A named person certifies the entities do not trade with each other (refused while rules exist; audited).",
+        "operationId": "post_ic_none_api_fpa_admin_intercompany_certify_none_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/auto_ontology__server__fpa__router__ReasonIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Ic None Api Fpa Admin Intercompany Certify None Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Ic None",
+        "tags": [
+          "fpa"
+        ]
+      }
+    },
+    "/api/fpa/admin/intercompany/rules": {
+      "post": {
+        "description": "Add or replace a balanced elimination rule (with a reason; audited).",
+        "operationId": "post_ic_rule_api_fpa_admin_intercompany_rules_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IcRuleIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Ic Rule Api Fpa Admin Intercompany Rules Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Ic Rule",
+        "tags": [
+          "fpa"
+        ]
+      }
+    },
+    "/api/fpa/admin/intercompany/rules/{rule_id}": {
+      "delete": {
+        "operationId": "delete_ic_rule_api_fpa_admin_intercompany_rules__rule_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rule_id",
+            "required": true,
+            "schema": {
+              "title": "Rule Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/auto_ontology__server__fpa__router__ReasonIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Delete Ic Rule Api Fpa Admin Intercompany Rules  Rule Id  Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Ic Rule",
+        "tags": [
+          "fpa"
+        ]
+      }
+    },
     "/api/fpa/admin/scopes": {
       "get": {
         "operationId": "get_scopes_api_fpa_admin_scopes_get",
@@ -29355,6 +29838,61 @@
         ]
       }
     },
+    "/api/fpa/planning/forecast/{plan_id}/predictive-link": {
+      "post": {
+        "description": "Name the official predictive run a draft forecast is built on (and the driver it feeds), or declare it is built\nwithout one (TS-P1-06); the W02 model-policy control checks this link.",
+        "operationId": "post_predictive_link_api_fpa_planning_forecast__plan_id__predictive_link_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictiveLinkIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Predictive Link Api Fpa Planning Forecast  Plan Id  Predictive Link Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Predictive Link",
+        "tags": [
+          "fpa"
+        ]
+      }
+    },
     "/api/fpa/planning/scenarios": {
       "get": {
         "operationId": "get_scenarios_api_fpa_planning_scenarios_get",
@@ -30222,6 +30760,67 @@
           }
         },
         "summary": "Get Workspace",
+        "tags": [
+          "fpa"
+        ]
+      }
+    },
+    "/api/fpa/ws5/{step}": {
+      "get": {
+        "description": "WS5 Forecast / Latest Estimate: the read view of one screen (roll, drivers, owner, bridge, trigger, publish),\nfrom the three-statement plan, for the person's FP&A scope (group screens need a group-wide scope).",
+        "operationId": "get_ws5_view_api_fpa_ws5__step__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "step",
+            "required": true,
+            "schema": {
+              "title": "Step",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "process_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Process Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Ws5 View Api Fpa Ws5  Step  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Ws5 View",
         "tags": [
           "fpa"
         ]

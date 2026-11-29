@@ -25,8 +25,9 @@ from typing import Any, Callable
 from langchain_core.tools import StructuredTool
 
 from auto_ontology.harness.sidekick import runtime
+from auto_ontology.harness.sidekick import skills as sk_skills
 from auto_ontology.harness.sidekick.steps import Steps
-from auto_ontology.harness.sidekick.team import BY_ID, Member, effective, enabled, skill_texts
+from auto_ontology.harness.sidekick.team import BY_ID, Member, effective, enabled
 
 logger = logging.getLogger(__name__)
 
@@ -112,10 +113,10 @@ def _run_member(lead: Any, member: Member, task: str, subtasks: list[str], model
     tools = [StructuredTool.from_function(getattr(kit, t)) for t in member.tools]
     tools.append(StructuredTool.from_function(complete_subtask))
     plan = "\n".join(f"{i}. {s}" for i, s in enumerate(subtasks, 1))
-    texts = skill_texts()
-    skills = "\n".join(f"- {n}: {texts[n]}" for n in member.skills if texts.get(n))
+    # only the skills this task needs, each at its pinned version (skills.py, H3 FF-H3-03)
+    chosen = sk_skills.select(member.skills, f"{task}\n{plan}\n{hints or ''}")
     prompt = (f"You are the {member.name} of the Chief of Staff's team. {member.instructions}\n\n{TEAM_RULES}\n\n"
-              + (f"Follow these skills:\n{skills}\n\n" if skills else "")
+              + sk_skills.prompt(chosen)
               + f"Your task: {task}\nYour sub-tasks, in order:\n{plan}\n\n"
               + (f"Where to look (from the Chief of Staff): {hints}\n\n" if hints else "")
               + "Work through them one by one and call complete_subtask after each. Then answer: first one plain "
@@ -161,9 +162,10 @@ def _run_member(lead: Any, member: Member, task: str, subtasks: list[str], model
         return {"agent": member.name, "task": task, "answer": answer, "failed": True, "late": True}
     emit({"type": "agent", "id": member.id, "status": "failed" if failed else "done",
           "summary": (answer if failed else _headline(answer) or answer)[:300], "answer": answer[:2000],
-          "ms": ms, "tokens": tin + tout, "tools": sorted({s.tool for s in kit.steps.items})})
+          "ms": ms, "tokens": tin + tout, "tools": sorted({s.tool for s in kit.steps.items}),
+          "skills": [c.pinned for c in chosen]})
     return {"agent": member.name, "task": task, "answer": answer, "failed": failed,
-            "subtasks_done": [subtasks[i - 1] for i in sorted(done)]}
+            "subtasks_done": [subtasks[i - 1] for i in sorted(done)], "skills": [c.pinned for c in chosen]}
 
 
 def _record(lead: Any, member: Member, tin: int, tout: int, failed: bool, ms: int) -> None:
@@ -321,7 +323,7 @@ def fold(state: dict[str, Any], event: dict[str, Any]) -> None:
     elif kind == "agent" and event.get("id") in by_id:
         a = by_id[event["id"]]
         a["status"] = event.get("status", a["status"])
-        for k in ("summary", "answer", "ms", "tokens", "tools"):
+        for k in ("summary", "answer", "ms", "tokens", "tools", "skills"):
             if k in event:
                 a[k] = event[k]
     elif kind == "subtask" and event.get("agent") in by_id:

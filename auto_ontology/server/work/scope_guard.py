@@ -41,11 +41,29 @@ def _load(spec: str | None) -> Callable[..., str | None] | None:
     return getattr(importlib.import_module(mod), fn)
 
 
+def _entitled(tenant_id: str, proc: dict[str, Any], user_id: str) -> str | None:
+    """B-04: a module's process is for people granted the module (by name or business function), the CFO and the
+    organisation's administrators; deny-default. A process of no module passes."""
+    module = proc.get("module_id")
+    if not module:
+        return None
+    try:
+        from auto_ontology.server.packs import admin as packs_admin  # noqa: PLC0415
+
+        ok = packs_admin.person_has_module(tenant_id, user_id, module)
+    except Exception as exc:  # noqa: BLE001 — fails closed
+        logger.warning("module entitlement check failed for %s/%s: %s", proc.get("id"), user_id, exc)
+        return "the module access check could not run"
+    return None if ok else "this person has no access to the module"
+
+
 def check(
     tenant_id: str, proc: dict[str, Any], step: dict[str, Any], user_id: str
 ) -> str | None:
-    """May ``user_id`` own (or have evidence read for) this step of this process, by the module's data scope?
-    Fails closed: a guard that raises answers with a reason, never with a yes."""
+    """May ``user_id`` own (or have evidence read for) this step of this process, by the module grant (B-04) and the
+    module's data scope? Fails closed: a guard that raises answers with a reason, never with a yes."""
+    if no := _entitled(tenant_id, proc, user_id):
+        return no
     fn = _load(GUARDS.get(proc.get("module_id") or "")) if _applies(tenant_id, proc.get("module_id") or "") else None
     if fn is None:
         return None
@@ -58,6 +76,8 @@ def check(
 
 def viewer(tenant_id: str, proc: dict[str, Any], user_id: str) -> str | None:
     """May ``user_id`` read the evidence of this process (re-checked at every read)?"""
+    if no := _entitled(tenant_id, proc, user_id):
+        return no
     fn = _load(VIEWERS.get(proc.get("module_id") or "")) if _applies(tenant_id, proc.get("module_id") or "") else None
     if fn is None:
         return None

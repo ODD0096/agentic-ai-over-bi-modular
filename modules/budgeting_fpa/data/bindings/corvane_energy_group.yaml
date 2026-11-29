@@ -1,12 +1,21 @@
-# Corvane Energy Group (fictional): its warehouse corvane_energy_group mapped onto the FP&A cockpit contract,
-# one CTE per entity.
+# Corvane Energy Group (fictional): its warehouse corvane_energy_group mapped onto the FP&A contract, one CTE per entity:
+# the cockpit part (data/contract.cockpit.yaml) and, since 25 Nov 2026 (FF-FF-11), the ledger part (data/contract.yaml)
+# from schema ledger (dev_tools/gen_corvane_ledger.py: the ERP ledger in the contract's shape, with a SYNTHETIC balance
+# sheet). Four names belong to both parts: legal_entity, gl_account and budget_code carry both parts' columns on the
+# same rows; fx_rate carries both parts' rows, each with its own columns. A ledger entity Corvane does not have (the
+# purchasing chain, positions, driver actuals, external series) is an empty CTE: not provided, never invented.
 tenant_id: corvane_energy_group
 # the part of Budgeting & FP&A's contract this organisation provides (data/contract.cockpit.yaml)
-parts: [cockpit]
+parts: [cockpit, ledger]
+# defined by both parts: this binding provides both parts' columns for each of them
+shared_entities: [legal_entity, gl_account, budget_code, fx_rate]
+# ledger entities Corvane does not have: empty, said so in the checks; a workspace that needs one still refuses
+not_provided: [driver_actual, pr_line, po_line, goods_receipt, ap_invoice, position, external_series]
 with: |
   legal_entity AS NOT MATERIALIZED (
-      SELECT entity_id, entity_name, entity_short_name, segment
-        FROM erp_fin.legal_entity),
+      SELECT e.entity_id, e.entity_name, e.entity_short_name, e.segment, l.entity_code, l.functional_currency,
+             l.parent_entity_id
+        FROM erp_fin.legal_entity e LEFT JOIN ledger.legal_entity l ON l.entity_id = e.entity_id),
   region AS NOT MATERIALIZED (
       SELECT region_id, region_name
         FROM erp_fin.region),
@@ -14,8 +23,12 @@ with: |
       SELECT cost_centre_id, cost_centre_name, entity_id, region_id, budget_code, asset_id
         FROM erp_fin.cost_centre),
   gl_account AS NOT MATERIALIZED (
-      SELECT account_id, account_name, account_class, pl_sign, is_controllable
-        FROM erp_fin.gl_account),
+      SELECT g.account_id, g.account_name, g.account_class, g.pl_sign, g.is_controllable, l.account_code, l.statement,
+             l.line, l.normal_sign
+        FROM erp_fin.gl_account g LEFT JOIN ledger.gl_account l ON l.account_id = g.account_id
+      UNION ALL
+      SELECT l.account_id, l.account_name, NULL, NULL, NULL, l.account_code, l.statement, l.line, l.normal_sign
+        FROM ledger.gl_account l WHERE NOT EXISTS (SELECT 1 FROM erp_fin.gl_account g WHERE g.account_id = l.account_id)),
   peer_company AS NOT MATERIALIZED (
       SELECT company_id, company_name, profile, document_prefix FROM peers.peer_company),
   peer_statement_line AS NOT MATERIALIZED (
@@ -35,8 +48,10 @@ with: |
       SELECT version_id, fiscal_period, account_id, cost_centre_id, amount_usd_m, pl_line, pl_amount_usd_m, version_type, version_status
         FROM erp_fin.plan_line),
   budget_code AS NOT MATERIALIZED (
-      SELECT budget_code, budget_code_name, entity_id, region_id, spend_type, approved_budget_usd_m, budget_owner
-        FROM erp_fin.budget_code),
+      SELECT b.budget_code, b.budget_code_name, b.entity_id, b.region_id, b.spend_type, b.approved_budget_usd_m,
+             b.budget_owner, (SELECT min(c.cost_centre_id) FROM erp_fin.cost_centre c WHERE c.budget_code = b.budget_code)
+             AS cost_center_id, NULL::text AS account_id, b.budget_code_name AS description
+        FROM erp_fin.budget_code b),
   commitment_document AS NOT MATERIALIZED (
       SELECT document_no, document_prefix, document_type, budget_code, vendor_id, document_date, document_value_usd_m, open_value_usd_m, document_status, is_duplicate
         FROM proc.commitment_document),
@@ -69,8 +84,11 @@ with: |
       SELECT price_month, brent_usd_bbl, price_deck_brent_usd_bbl, crack_321_usd_bbl, plan_crack_321_usd_bbl, gas_price_usd_mmbtu, plan_gas_price_usd_mmbtu
         FROM mkt.market_price_monthly),
   fx_rate AS NOT MATERIALIZED (
-      SELECT rate_month, currency_pair, budget_rate, actual_average_rate
-        FROM mkt.fx_rate_monthly),
+      SELECT rate_month, currency_pair, budget_rate, actual_average_rate, NULL::date AS rate_date,
+             NULL::text AS from_currency, NULL::text AS to_currency, NULL::numeric AS rate, NULL::text AS source
+        FROM mkt.fx_rate_monthly
+      UNION ALL
+      SELECT NULL, NULL, NULL, NULL, rate_date, from_currency, to_currency, rate, source FROM ledger.fx_rate),
   headcount AS NOT MATERIALIZED (
       SELECT cost_centre_id, headcount_month, fte, payroll_usd_m
         FROM hr.headcount_monthly),
@@ -145,4 +163,19 @@ with: |
       UNION ALL SELECT 'Upstream production', period_month, production_kboe_d FROM fpa_series.upstream_production_monthly
       UNION ALL SELECT 'USD/EUR', period_month, usd_eur FROM fpa_series.usd_eur_monthly
       UNION ALL SELECT 'Midstream throughput', period_month, throughput_mmscf_d FROM fpa_series.midstream_throughput_monthly
-      UNION ALL SELECT 'Refinery throughput', period_month, throughput_kbbl_d FROM fpa_series.refinery_throughput_monthly)
+      UNION ALL SELECT 'Refinery throughput', period_month, throughput_kbbl_d FROM fpa_series.refinery_throughput_monthly),
+  company AS NOT MATERIALIZED (SELECT * FROM ledger.company),
+  business_unit AS NOT MATERIALIZED (SELECT * FROM ledger.business_unit),
+  cost_center AS NOT MATERIALIZED (SELECT * FROM ledger.cost_center),
+  fiscal_period AS NOT MATERIALIZED (SELECT * FROM ledger.fiscal_period),
+  pl_actual AS NOT MATERIALIZED (SELECT * FROM ledger.pl_actual),
+  bs_balance AS NOT MATERIALIZED (SELECT * FROM ledger.bs_balance),
+  headcount_monthly AS NOT MATERIALIZED (SELECT * FROM ledger.headcount_monthly),
+  debt_facility AS NOT MATERIALIZED (SELECT * FROM ledger.debt_facility),
+  driver_actual AS NOT MATERIALIZED (SELECT * FROM ledger.driver_actual),
+  pr_line AS NOT MATERIALIZED (SELECT * FROM ledger.pr_line),
+  po_line AS NOT MATERIALIZED (SELECT * FROM ledger.po_line),
+  goods_receipt AS NOT MATERIALIZED (SELECT * FROM ledger.goods_receipt),
+  ap_invoice AS NOT MATERIALIZED (SELECT * FROM ledger.ap_invoice),
+  position AS NOT MATERIALIZED (SELECT * FROM ledger.position),
+  external_series AS NOT MATERIALIZED (SELECT * FROM ledger.external_series)

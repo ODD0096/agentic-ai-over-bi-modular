@@ -1020,7 +1020,15 @@ def generate(asof: date = date(2026, 11, 1), loads_until: date | None = None) ->
               ("Refinery throughput", "dn", "throughput", "fpa_series.refinery_throughput_monthly",
                "throughput_kbbl_d", "kbbl/d"),
               ("Gas plant throughput", "mc", "throughput", "fpa_series.midstream_throughput_monthly",
-               "throughput_mmscf_d", "MMscfd")]
+               "throughput_mmscf_d", "MMscfd"),
+              # forecasts for every operational KPI (owner, 26 Nov 2026: "ik wil voor alles forecasts"): the prices,
+              # uptime, flaring and the cost of sales the inventory estimate is derived from
+              ("Brent", None, "price", "fpa_series.market_driver_monthly", "brent_usd_bbl", "USD/bbl"),
+              ("3-2-1 crack", None, "price", "fpa_series.market_driver_monthly", "crack_321_usd_bbl", "USD/bbl"),
+              ("Uptime", "dn", "uptime", "fpa_series.uptime_monthly", "uptime_pct", "%"),
+              ("Flaring", "mc", "flaring", "fpa_series.flaring_monthly", "flared_mmscf", "MMscf"),
+              ("Cost of sales", None, "cost_of_sales", "fpa_series.cost_of_sales_monthly", "cost_of_sales_usd_m",
+               "USD m")]
     add("fpa_store.forecast_series", "prediction text, entity_id text, measure text, series_table text, "
         "value_column text, unit text, date_column text", [s + ("period_month",) for s in series])
     # the forecasts read the market drivers from fpa_series, which reaches back as far as the series they explain
@@ -1033,6 +1041,7 @@ def generate(asof: date = date(2026, 11, 1), loads_until: date | None = None) ->
         "USD/EUR": ("fpa_series.usd_eur_monthly", "period_month", "usd_eur"),
         "Midstream throughput": ("fpa_series.midstream_throughput_monthly", "period_month", "throughput_mmscf_d"),
         "Refinery throughput": ("fpa_series.refinery_throughput_monthly", "period_month", "throughput_kbbl_d"),
+        "Uptime": ("fpa_series.uptime_monthly", "period_month", "uptime_pct"),
     }
     links = {"Group EBITDA": ["Brent", "Cost inflation", "Crack spread", "Gas price", "Upstream production", "USD/EUR"],
              "Group revenue": ["Brent", "Crack spread", "Gas price", "Upstream production"],
@@ -1044,8 +1053,13 @@ def generate(asof: date = date(2026, 11, 1), loads_until: date | None = None) ->
              "Group net income": ["Brent", "Cost inflation", "Crack spread", "Gas price", "Upstream production"],
              "Capital expenditure": ["Brent", "Rig services index", "Steel index"],
              "Free cash flow": ["Brent", "Gas price", "Steel index", "Upstream production"],
-             "Refinery throughput": ["Crack spread"],
-             "Gas plant throughput": ["Gas price"]}
+             "Refinery throughput": ["Crack spread", "Uptime"],
+             "Gas plant throughput": ["Gas price", "Uptime"],
+             # the drivers of the operational forecasts (owner, 26 Nov 2026: "retrain with drivers")
+             "Brent": ["Gas price", "USD/EUR", "Cost inflation"],
+             "3-2-1 crack": ["Brent", "Gas price"],
+             "Flaring": ["Midstream throughput", "Uptime"],
+             "Cost of sales": ["Brent", "Crack spread", "Refinery throughput"]}
     add("fpa_store.forecast_driver", "prediction text, driver_label text, driver_table text, date_column text, "
         "value_column text, aggregation text",
         [(p, d, *drv[d], "avg") for p, ds in links.items() for d in ds])
@@ -1090,6 +1104,31 @@ def generate(asof: date = date(2026, 11, 1), loads_until: date | None = None) ->
     }
     fs["free_cash_flow_monthly"] = ("fcf_usd_m", [o - c for o, c in zip(fs["operating_cash_flow_monthly"][1],
                                                                        capex_by_month)])
+    fs["cost_of_sales_monthly"] = ("cost_of_sales_usd_m", [-gl_sum(i, lambda a, c: ACC[a][2] == "Cost of sales")
+                                                           for i in range(34)])
+    # uptime and flaring per month: the daily feed's month where it reaches (as the dashboards read it), before that
+    # the operations archive — deterministic, no random draws, so every other table keeps its numbers
+    ut_by: dict[date, list[float]] = {}
+    for r in ut:
+        ut_by.setdefault(r[0].replace(day=1), []).append(float(r[3]))
+    fl_by: dict[date, float] = {}
+    for r in fl:
+        fl_by[r[0].replace(day=1)] = fl_by.get(r[0].replace(day=1), 0.0) + float(r[2]) / 1000.0
+    all_months = [date(y - 4 + k // 12, k % 12 + 1, 1) for k in range(LEGACY_MONTHS)] + list(closed)
+
+    def archive_uptime(k: int, m: date) -> float:
+        return 97.0 + 1.1 * math.sin(1.3 * k) + 0.6 * math.cos(0.7 * k) - (1.4 if m.month in (7, 8) else 0.0)
+
+    def archive_flaring(k: int, m: date) -> float:
+        days_in = (month_end(m) - m).days + 1
+        return days_in * 0.105 * (1 + 0.12 * math.sin(1.1 * k)) * 0.97 ** ((k - len(all_months)) / -12)
+
+    ops_series = {
+        "uptime_monthly": ("uptime_pct", [q3(sum(ut_by[m]) / len(ut_by[m])) if m in ut_by else q3(archive_uptime(k, m))
+                                          for k, m in enumerate(all_months)]),
+        "flaring_monthly": ("flared_mmscf", [q3(fl_by[m]) if m in fl_by else q3(archive_flaring(k, m))
+                                             for k, m in enumerate(all_months)]),
+    }
     # The predictions' series reach further back than the ERP (live from January two years ago): the months before it
     # come from the legacy management-reporting archive, so a forecast can be trained on the earlier years, tested on
     # the last year and asked for the next (owner, 19 Nov 2026). Same season and growth as the ledger's history.
@@ -1107,7 +1146,7 @@ def generate(asof: date = date(2026, 11, 1), loads_until: date | None = None) ->
     legacy["free_cash_flow_monthly"] = [o - c for o, c in zip(legacy["operating_cash_flow_monthly"],
                                                               legacy["capex_group_monthly"])]
     for t, growth, wob in (("usd_eur_monthly", 0.0, .004), ("midstream_throughput_monthly", .015, .006),
-                           ("refinery_throughput_monthly", .01, .006)):
+                           ("refinery_throughput_monthly", .01, .006), ("cost_of_sales_monthly", .04, .01)):
         legacy[t] = [D(f"{v:.4f}") for v in legacy_back([float(v) for v in fs[t][1][:12]], growth, wob)]
     md_cols = (("brent_usd_bbl", 1, .03, .03), ("crack_321_usd_bbl", 3, .02, .04), ("gas_price_usd_mmbtu", 5, .02, .03),
                ("cost_inflation_index", None, .035, 0.0), ("rig_services_index", None, .03, .01),
@@ -1129,6 +1168,8 @@ def generate(asof: date = date(2026, 11, 1), loads_until: date | None = None) ->
         if t in legacy:
             rows = list(zip(legacy_months, legacy[t])) + rows
         add(f"fpa_series.{t}", f"period_month date, {col} numeric(18,4)", rows)
+    for t, (col, vals) in ops_series.items():
+        add(f"fpa_series.{t}", f"period_month date, {col} numeric(18,4)", list(zip(all_months, vals)))
 
     # predictive: the published runs (demo publication of the documented approved runs, not computed here) -----------
     targets = [month_end(date(y, 9, 1)), month_end(date(y, 10, 1)), month_end(date(y, 11, 1)), month_end(date(y, 12, 1))] + \
@@ -1150,7 +1191,7 @@ def generate(asof: date = date(2026, 11, 1), loads_until: date | None = None) ->
         "prediction_as_of date, target_date date, scenario text, predicted_value double precision, lower_80 double "
         "precision, upper_80 double precision, lower_95 double precision, upper_95 double precision, unit text, "
         "authorized_by text, published_at timestamptz", af)
-    assert len(tables) == 53, len(tables)
+    assert len(tables) == 56, len(tables)
     return tables
 
 
@@ -1178,7 +1219,7 @@ PKS = {
         "group_opex_monthly", "upstream_production_monthly", "refinery_throughput_monthly",
         "midstream_throughput_monthly", "brent_monthly", "usd_eur_monthly", "operating_cash_flow_monthly",
         "net_income_monthly", "capex_group_monthly", "free_cash_flow_monthly",
-        "market_driver_monthly")},
+        "market_driver_monthly", "cost_of_sales_monthly", "uptime_monthly", "flaring_monthly")},
 }
 FKS = [  # table, column, referenced table, referenced column
     ("erp_fin.cost_centre", "entity_id", "erp_fin.legal_entity", "entity_id"),
@@ -1260,21 +1301,39 @@ def write(tables: dict, reset: bool) -> dict[str, list[str]]:
         if (set(schemas) - {"predictive"}) & existing and not reset:
             raise SystemExit(f"{TARGET_DB} already has the schemas; rerun with --reset to rebuild them.")
         for s in schemas:
-            if s == "predictive":  # other tools publish model results here too: replace only our own table
+            if s == "predictive":  # the forecast engine publishes here too (FF-PF-13): never drop its rows or its table
                 pg.execute('CREATE SCHEMA IF NOT EXISTS "predictive"')
-                pg.execute("DROP TABLE IF EXISTS predictive.approved_forecast")
                 continue
             pg.execute(f'DROP SCHEMA IF EXISTS "{s}" CASCADE')
             pg.execute(f'CREATE SCHEMA "{s}"')
             pg.execute(f'COMMENT ON SCHEMA "{s}" IS %s'.replace("%s", "'" + SCHEMA_TEXT[s].replace("'", "''") + "'"))
+        engine_table = bool(pg.execute("SELECT 1 FROM pg_description d JOIN pg_class c ON c.oid = d.objoid "
+                                       "WHERE c.oid = to_regclass('predictive.approved_forecast') AND d.objsubid = 0 "
+                                       "AND d.description LIKE 'Approved forecasts published by Predictive%'"
+                                       ).fetchone())
         for name, (cols, rows) in tables.items():
             s, t = name.split(".")
+            if name == "predictive.approved_forecast" and pg.execute(
+                    "SELECT to_regclass('predictive.approved_forecast')").fetchone()[0]:
+                # the table and the engine's publications stay, with their owner (the writer role): only the demo runs'
+                # own rows are written again
+                pg.execute("DELETE FROM predictive.approved_forecast WHERE forecast_run_id = ANY(%s)",
+                           (sorted({r[0] for r in rows}),))
+                have = {r[0] for r in pg.execute("SELECT column_name FROM information_schema.columns WHERE "
+                                                 "table_schema='predictive' AND table_name='approved_forecast'")}
+                keep = [i for i, (c, _) in enumerate(cols) if c in have]  # the engine's table has no model_name
+                with pg.cursor().copy(f'COPY "{s}"."{t}" ({", ".join(cols[i][0] for i in keep)}) FROM STDIN') as cp:
+                    for r in rows:
+                        cp.write_row([r[i] for i in keep])
+                continue
             pg.execute(f'CREATE TABLE "{s}"."{t}" (' + ", ".join(f'"{c}" {ty}' for c, ty in cols) + ")")
             with pg.cursor().copy(f'COPY "{s}"."{t}" FROM STDIN') as cp:
                 for r in rows:
                     cp.write_row(r)
-        pg.execute("COMMENT ON TABLE predictive.approved_forecast IS 'Demo publication of the approved forecast runs "
-                   "documented for Corvane (fictional): written by the generator, not computed by the forecast engine.'")
+        if not engine_table:  # a table the engine created keeps its own description
+            pg.execute("COMMENT ON TABLE predictive.approved_forecast IS 'Demo publication of the approved forecast "
+                       "runs documented for Corvane (fictional): written by the generator, not computed by the forecast "
+                       "engine.'")
         pg.execute(f"COMMENT ON DATABASE {TARGET_DB} IS 'Corvane Energy Group: synthetic demo data. The company, "
                    "people, sites, vendors and every figure are fictional.'")
         for name, cols in PKS.items():

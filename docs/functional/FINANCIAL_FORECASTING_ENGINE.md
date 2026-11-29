@@ -63,14 +63,82 @@ the checks, the KPIs, scenario comparisons, and the released outlook with its st
 
 | Limitation | Effect for you | Fixed in |
 |---|---|---|
-| The FP&A overview shows group plan figures to a reader of one business unit | a Retail-only budget owner sees group revenue and EBITDA | M5 (TS-P0-01) |
-| A missing opening balance line is read as 0 | the opening balance sheet can look balanced while receivables and payables are missing | M5 (TS-P0-02) |
-| The plan never applies intercompany elimination rules | group revenue is overstated by intercompany sales (cash-pool balances are eliminated) | M5 (TS-P0-03) |
-| A released outlook is recalculated from current settings and actuals | after a tax-rate change or a new closed month the "released" figures change | M5 (TS-P0-04) |
-| Entity amounts are added without translating their currency | a EUR entity is added as if it were USD | M6 (TS-P1-01) |
 | An elimination larger than the counterparty's balance is accepted | group payables can be understated | to be scheduled (FF-V-00-N1, found in M0) |
 
 ## 8. Release notes
+
+### M6 FF-FF-11 — Corvane on the engine · 25 November 2026 · *in review*
+- **Corvane** now feeds the engine: its ledger postings (P&L by entity, cost centre and account), headcount, capex and
+  exchange rates, and a monthly balance sheet derived from them (SYNTHETIC, like all Corvane data: receivables,
+  inventory and payables from fixed days, PP&E from capex and depreciation, a term loan, equity from profit, cash as the
+  balancing line). The plan runs *verified*: revenue over the next 12 months USD 34,609 m once the Predictive revenue
+  forecast is applied. Corvane's existing dashboards are unchanged.
+- **Limitation:** Corvane pays no dividends in this data, so Upstream's cash builds up (USD 25 bn at October 2026).
+
+### M6 FF-FF-09 — Used by the WS5 forecast workspace · 25 November 2026 · *released*
+- The WS5 workspace reads its own forecast version from this engine on each of its six screens, and the CFO's
+  approval publishes and pins it; see [the WS5 document](FORECAST_WORKSPACE_WS5.md). Now running for Qarnet and Cedarline.
+
+### M6 FF-FF-08 — The Chief of Staff reads the financial plan · 25 November 2026 · *released*
+- **New:** the Chief of Staff and the Forecasting agent can read the financial plan the dashboards show — which version
+  and why, its KPIs, statements or engine checks — for your own FP&A scope (one of your entities if your scope is not
+  group-wide). Each answer names the version, its input fingerprint and whether the result is verified, incomplete or
+  failed a check; a failed result gives no KPI figure. It reads only: saving or releasing a plan stays with people.
+- Listed in Admin → Agents → Tools as "Financial plan".
+
+### M6 FF-FF-07 — A forecast names its predictive input; the right version is shown · 25 November 2026 · *released*
+- **Changed:** a draft forecast names the official Predictive run it is built on (run, model version, data as-of and
+  the plan driver it feeds), or a person declares that it is built without one. The forecast cycle's model-policy check
+  (G2) passes on that link for this forecast only — no longer because some official run exists.
+- **Which version you see:** the released outlook of the current fiscal year (or later); otherwise the newest draft,
+  with the reason shown. An older year's released outlook is no longer shown as the current forecast.
+
+### M6 FF-FF-06 — Always the current figures, and a plain status · 25 November 2026 · *released*
+- **Changed:** the plan is recalculated whenever anything it uses changes (a driver, a setting, an intercompany rule, a
+  newly closed month), instead of showing the previous result for up to a minute.
+- **Status on every result:** *verified*, *incomplete actuals* (a closed month without rows for an entity, named) or
+  *engine check failed*. When a check fails, the overview and the forecast screen show no KPI figure, only which check
+  failed.
+
+### M6 FF-FF-05 — Currencies translated, workforce costs weighted by planned staff · 25 November 2026 · *released*
+- **Currencies:** an entity's amounts in another currency than the company's reporting currency are translated before
+  they are added to the group — P&L at the month's average rate, balances at the month's closing rate, from the
+  exchange rates you load. A missing rate stops the plan and names the currency and month.
+- **Workforce:** each department's cost per FTE now counts with the staff it is planned to have that month (hires,
+  exits, transfers), so a new department that hires is no longer almost ignored in the entity's average cost.
+- **Today:** Cedarline (EUR) and Qarnet (AED) keep every amount in their reporting currency: no figure changes there.
+
+### M5 FF-FF-04 — A released outlook keeps its figures · 25 November 2026 · *released*
+- **Changed:** when the Head of FP&A releases an outlook (forecast cycle, gate G4), its exact input — actuals to the
+  cutoff, drivers, workforce, capex, intercompany rules and treasury policies — is kept with its fingerprint. That
+  version is read from it from then on: a later closed month, a tax-rate change or a new driver value never changes
+  it; they change the working version. An approved or published version released before this change is kept at its
+  first read after this release (said in the record).
+
+### M5 FF-FF-03 — The group plan is net of intercompany · 25 November 2026 · *released*
+- **New:** the organisation's intercompany elimination rules (an internal sale with its cost, a receivable with its
+  payable, …) are kept in Admin → Modules, each change with a reason and in the audit trail. The plan applies them, so
+  group revenue, balances and cash flows are net of internal trade; an unbalanced rule is refused when saved.
+- **Declared, not assumed:** a group of several entities gets no plan until it has rules, or a named person has
+  certified that its entities do not trade with each other.
+- **Today:** no screen changes; Cedarline and Qarnet have the module switched off and Corvane does not use this engine.
+  Before switching it on for a group, its intercompany position must be declared.
+
+### M5 FF-FF-02 — An incomplete opening balance sheet stops the plan · 25 November 2026 · *released*
+- **Changed:** every balance-sheet line of every entity must be in the opening balance sheet at the cutoff. A line
+  that is zero is loaded as a row of 0; a line an entity does not have can be declared not applicable for that entity
+  (Admin → Modules → planning). Otherwise the plan stops and names the entity and lines, instead of reading 0 — so
+  missing receivables and payables can no longer make the balance sheet look balanced.
+- **Today:** Cedarline and Qarnet have complete opening balance sheets (no change); Corvane does not use this engine.
+
+### M5 FF-FF-01 — Group figures need a group-wide scope · 25 November 2026 · *released*
+- **Changed:** the plan's group figures are shown only to people whose FP&A scope covers the whole organisation.
+  Someone limited to an entity, business unit or cost centre now sees, on the FP&A overview, "This shows group figures"
+  instead of group revenue, EBITDA and the cash line, and keeps their own open budget submissions. Scenarios (list,
+  preview, save, sensitivity, Monte Carlo, comparison) and the Chief of Staff's what-if refuse with the same reason;
+  the drivers page hides the group EBITDA effect.
+- **Company Brain:** accepted variance cases are served for the reader's own entities only; without an FP&A scope, none.
+- **Today:** nobody's screen changes; every Corvane FP&A user has a group-wide scope.
 
 ### M0 FF-V-00 — Independent test baseline · 22 November 2026 · *released*
 - Nothing changed on screen. Hand-calculated statements for a fictional two-entity group (P&L, balance sheet, cash flow,

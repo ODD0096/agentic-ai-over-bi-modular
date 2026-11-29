@@ -130,7 +130,20 @@ const hasEmbeddedChart = (content: string): boolean =>
 	/(^|\n)```(?:chart|chart-carousel)\b/.test(content);
 
 /** "Answered by the Chief of Staff with the Forecasting Agent and …" from the team that worked on the answer. */
-const answeredBy = (team?: { name: string; status: string }[]): string => {
+const answeredBy = (
+	team?: { name: string; status: string }[],
+	mode?: { mode: string; reason: string; task_type?: string } | null,
+): string => {
+	// H3: an answer written without a model says so, and where it read the figure (mode.py)
+	if (mode?.mode === 'DIRECT')
+		return mode.task_type === 'plan_read'
+			? 'Answered directly from the plan engine · no agent'
+			: mode.task_type === 'variance_read'
+				? 'Answered directly from the variance result · no agent'
+				: 'Answered directly from the Company Brain · no agent';
+	if (mode?.mode === 'WORKFLOW') return 'Pointed to the Workspace · no agent';
+	if (mode?.mode === 'AI_FUNCTION')
+		return 'Drafted by the Variance & Commentary Agent · one call, no tools';
 	const names = (team ?? []).filter((a) => a.status !== 'failed').map((a) => a.name);
 	if (names.length === 0) return 'Answered by the Chief of Staff';
 	const list =
@@ -224,7 +237,7 @@ export const MessageBubble = ({
 						{/* who answered (audit 20 Nov 2026): the Chief of Staff and the specialists it called for this answer */}
 						<span className="min-w-0 truncate text-xs text-[var(--ff-fg-muted)]">
 							{message.sidekick
-								? answeredBy(message.sidekick.team)
+								? answeredBy(message.sidekick.team, message.sidekick.mode)
 								: 'Answered by the analyst'}
 						</span>
 						<time>{formatDate(message.timestamp, 'HH:mm')}</time>

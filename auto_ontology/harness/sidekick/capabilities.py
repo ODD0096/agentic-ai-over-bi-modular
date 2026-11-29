@@ -133,6 +133,12 @@ def forecast_read(ctx: ServerContext, inp: ForecastIn) -> tuple[ForecastOut, lis
                 for r in approved.latest(ctx.tenant_id)[:20]]
     refs = [EvidenceRef(kind="forecast_run", ref=f"forecast_run:{r.get('forecast_run_id') or r.get('run_id')}")
             for r in rows if isinstance(r, dict) and (r.get("forecast_run_id") or r.get("run_id"))]
+    # the same forecasts as Company Brain facts (FF-PF-12): certified once published, for this person's access
+    from auto_ontology.server.brain import facts as brain  # noqa: PLC0415
+
+    runs = {f"run:{r.get('forecast_run_id') or r.get('run_id')}" for r in rows if isinstance(r, dict)}
+    refs += [EvidenceRef(kind="forecast_run", ref=f"brain:{f.business_object_id}")
+             for f in brain.forecast_facts(ctx.tenant_id, ctx.user_id) if f.source_version in runs][:24]
     return ForecastOut(official_only=official_only, forecasts=[_plain(r) for r in rows]), refs
 
 
@@ -167,6 +173,11 @@ def scenario_preview(ctx: ServerContext, inp: ScenarioIn) -> tuple[ScenarioOut, 
 
     from auto_ontology.server.fpa.cockpit import router as cockpit  # noqa: PLC0415
 
+    from auto_ontology.server.fpa import forecast as fpa_forecast  # noqa: PLC0415
+
+    if fpa_forecast.limited(ctx.tenant_id, ctx.user_id or ""):  # TS-P0-01: the driver model is the group's
+        raise CapabilityError("the what-if runs on group figures and your FP&A scope covers part of the organisation",
+                              "denied")
     limit = float(_cfg(ctx)["scenario.max_driver_change_pct"]) / 100.0
     if inp.drivers:
         base = cockpit.baseline(ctx.tenant)
@@ -249,6 +260,131 @@ def _plain(value: Any) -> Any:
     return plain(value)
 
 
+# --------------------------------------------------------------------------- fpa.plan.read (TS-P1-07, FF-FF-08)
+
+
+class PlanIn(StrictInput):
+    part: str = Field(default="kpis", pattern="^(resolve|kpis|statements|checks)$")
+    entity: str | None = Field(default=None, max_length=60)
+
+
+class PlanOut(BaseModel):
+    plan: dict[str, Any]
+    result: dict[str, Any]
+
+
+def _plan_availability(ctx: ServerContext) -> str | None:
+    tenant = ctx.tenant
+    if hasattr(tenant, "has_module") and not tenant.has_module("budgeting_fpa"):
+        return "your organisation does not use Budgeting & FP&A"
+    from auto_ontology.server.fpa import data  # noqa: PLC0415
+
+    try:
+        data.cutoff(ctx.tenant_id)
+    except data.NeedsSetup as exc:
+        return f"the financial plan is not set up: {exc}"
+    return None
+
+
+def plan_read(ctx: ServerContext, inp: PlanIn) -> tuple[PlanOut, list[EvidenceRef]]:
+    """The three-statement plan the dashboards show, read for the person's own FP&A scope: which version and why
+    (resolve), its KPIs, statements or engine checks, with the input hash and the result's status. Read only: saving or
+    releasing a plan is a Work-gated human action, never this capability."""
+    from auto_ontology.server.fpa import data, model, scope as sc  # noqa: PLC0415
+
+    s = sc.of(ctx.tenant_id, ctx.user_id or "")
+    if "fpa:read" not in s.perms or s.empty:
+        raise CapabilityError("the person has no FP&A data scope", "denied")
+    if inp.entity is None and not s.all:
+        raise CapabilityError("group figures need a group-wide FP&A scope; name one of the person's entities", "denied")
+    if inp.entity is not None and not s.allows(inp.entity, h=data.hierarchy(ctx.tenant_id)):
+        raise CapabilityError(f"entity {inp.entity} is outside the person's FP&A scope", "denied")
+    choice = model.plan_choice(ctx.tenant_id)
+    if not choice["plan_id"]:
+        return PlanOut(plan=choice, result={}), []
+    try:
+        inp_, res = model.run(ctx.tenant_id, choice["plan_id"])
+    except data.NeedsSetup as exc:
+        raise CapabilityError(str(exc), "unavailable") from exc
+    st = model.status(inp_, res)
+    plan = {**choice, "cutoff": inp_.cutoff, "periods": inp_.periods, "input_hash": res.input_hash,
+            "engine_version": res.engine_version, "status": st["status"], "failed_checks": st["failed"],
+            "missing_actuals": st["missing"], "scope": inp.entity or "group"}
+    out: dict[str, Any] = {}
+    if inp.part == "kpis":  # a failed control gives no KPI figure (TS-P1-05)
+        out = {"kpis": None if st["status"] == "FAILED_CONTROL" else model.kpis(res, inp.entity)}
+    elif inp.part == "statements":
+        out = {"statements": None if st["status"] == "FAILED_CONTROL" else model.statements(res, inp.entity)}
+    elif inp.part == "checks":
+        out = {"checks": res.checks}
+    if inp.entity is None and st["status"] != "FAILED_CONTROL":  # B-05: is it the certified released outlook?
+        from auto_ontology.server.brain import consistency  # noqa: PLC0415
+
+        b = consistency.released_outlook(ctx.tenant_id, ctx.user_id, choice["plan_id"], res.input_hash,
+                                         model.kpis(res).get("ebitda_fy"), list(inp_.periods))
+        plan["certification"] = {"state": b.state, "message": b.message, "business_object_id": b.business_object_id}
+    ref = f"fpa_plan:{choice['plan_id']}@{res.input_hash[:12]}"
+    return PlanOut(plan=plan, result=_plain(out)), [EvidenceRef(kind="dashboard_tile", ref=ref)]
+
+
+# --------------------------------------------------------------------------- brain.read (M7 B-03)
+
+
+class BrainIn(StrictInput):
+    kind: str = Field(default="released_outlook", pattern="^(variance_case|approved_forecast|released_outlook)$")
+    business_object_id: str | None = Field(default=None, max_length=200)
+    period: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}$")
+    entity: str | None = Field(default=None, max_length=60)
+    metric: str | None = Field(default=None, max_length=80)
+    limit: int = Field(default=40, ge=1, le=200)
+
+
+class BrainOut(BaseModel):
+    facts: list[dict[str, Any]]
+    total: int
+    note: str
+
+
+def brain_read(ctx: ServerContext, inp: BrainIn) -> tuple[BrainOut, list[EvidenceRef]]:
+    """Certified Company Brain facts for the person's own module access and FP&A scope (the Brain's rules, unchanged):
+    one object by id, or a kind filtered by period, entity and metric. A fact the person may not read is not found —
+    no title, no count. Each fact keeps its certification (CERTIFIED / STALE / PROJECTION_PENDING), source and version."""
+    from auto_ontology.server.brain import facts as brain  # noqa: PLC0415
+
+    if inp.business_object_id:
+        try:
+            got = [brain.fact(ctx.tenant_id, ctx.user_id, inp.business_object_id)]
+        except Exception:  # noqa: BLE001 — not found and not allowed read the same
+            got = []
+    else:
+        reader = {"variance_case": brain.variance_facts, "approved_forecast": brain.forecast_facts,
+                  "released_outlook": brain.outlook_facts}[inp.kind]
+        got = reader(ctx.tenant_id, ctx.user_id, inp.period)
+        got = [f for f in got if (not inp.entity or f.entity_id == inp.entity)
+               and (not inp.metric or inp.metric.casefold() in f.metric_id.casefold())]
+    shown = got[: inp.limit]
+    note = ("Certified figures: quote them with their [brain:<id>] reference. A fact that is not CERTIFIED carries no "
+            "certified_value: say its state and message instead (STALE: last_certified_value is history, never "
+            "current; CONFLICT: the Brain and its source disagree, quote neither)." if shown
+            else "No certified fact found for this question within the person's access.")
+    refs = [EvidenceRef(kind="dashboard_tile", ref=f"brain:{f.business_object_id}") for f in shown]
+    return BrainOut(facts=[_brain_fact(f) for f in shown], total=len(got), note=note), refs
+
+
+def _brain_fact(f: Any) -> dict[str, Any]:
+    """B-05: the fact as the Chief of Staff may use it — a value only when certified; otherwise the state, its message
+    and (stale, conflict) the last certified value as history. Enforced here, not left to the prompt."""
+    from auto_ontology.server.brain import consistency  # noqa: PLC0415
+
+    j = consistency.judge(f)
+    d = f.model_dump()
+    d.update(certified_value=j.certified_value, last_certified_value=j.last_certified_value, state_message=j.message)
+    if j.state != "CERTIFIED":
+        d["object"] = None  # the typed object carries the value too
+        d["content"] = {k: v for k, v in (d.get("content") or {}).items() if k not in ("current_value",)}
+    return _plain(d)
+
+
 def register(gw: Gateway) -> Gateway:
     gw.register(CapabilitySpec("metric.read", "1.0.0", "read", "The organisation's registered metric definitions.",
                                MetricIn, MetricOut, metric_read, timeout_s=15))
@@ -263,6 +399,14 @@ def register(gw: Gateway) -> Gateway:
                                "A what-if on the driver model; nothing is saved, the what-if is audited.",
                                ScenarioIn, ScenarioOut, scenario_preview, timeout_s=30,
                                availability=_scenario_availability))
+    gw.register(CapabilitySpec("fpa.plan.read", "1.0.0", "read",
+                               "The three-statement plan the dashboards show: version and why, KPIs, statements or "
+                               "engine checks, for the person's FP&A scope, with the input hash and the result status.",
+                               PlanIn, PlanOut, plan_read, timeout_s=60, availability=_plan_availability))
+    gw.register(CapabilitySpec("brain.read", "1.0.0", "read",
+                               "Certified Company Brain facts (accepted variances, approved forecasts, the released "
+                               "outlook) for the person's access, with certification, source and version.",
+                               BrainIn, BrainOut, brain_read, timeout_s=60))
     gw.register(CapabilitySpec("memory.read", "1.0.0", "read", "The person's and the organisation's active memories.",
                                MemoryIn, MemoryOut, memory_read, timeout_s=10))
     gw.register(CapabilitySpec("web.search", "1.0.0", "read",

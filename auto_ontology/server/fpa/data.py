@@ -101,12 +101,22 @@ def clear(tenant_id: str | None = None) -> None:
 
 
 def readiness(tenant_id: str) -> list[dict[str, Any]]:
-    """Per contract entity: can it be read, and how many rows (the Admin enable flow and "Needs setup")."""
+    """Per contract entity: can it be read, and how many rows (the Admin enable flow and "Needs setup"). An entity the
+    organisation's binding declares ``not_provided`` (e.g. Corvane's purchasing chain) may be empty: it is said so,
+    and a workspace that needs it still refuses (its ``data_needs``)."""
+    try:
+        from modules._platform import registry  # noqa: PLC0415
+
+        m = registry.get("budgeting_fpa")
+        absent = set(((m.binding(tenant_id) if m else None) or {}).get("not_provided") or [])
+    except Exception:  # noqa: BLE001 — no registry: nothing declared absent
+        absent = set()
     out = []
     for e in ENTITIES:
         try:
             n = len(read(tenant_id, e, fresh=True, _allow_restricted=True))
-            out.append({"entity": e, "ok": n > 0 or e in ("external_series", "fx_rate"), "rows": n})
+            out.append({"entity": e, "ok": n > 0 or e in ("external_series", "fx_rate") or e in absent, "rows": n,
+                        **({"detail": "not provided by this organisation"} if not n and e in absent else {})})
         except NeedsSetup as exc:
             out.append({"entity": e, "ok": False, "rows": 0, "detail": str(exc)})
             if "binding" in str(exc):

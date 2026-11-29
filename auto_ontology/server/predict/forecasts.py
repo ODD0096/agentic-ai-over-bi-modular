@@ -113,6 +113,24 @@ def _fresh_dataset(tenant: tenancy.Tenant, spec: dict[str, Any], pinned_ds: dict
     return df, ds
 
 
+def version_model(tenant_id: str, mv: dict[str, Any]) -> Any:
+    """A version's model, its file checked against the recorded SHA-256 before it is deserialized (PF-P2-02). A version
+    written before hashes were kept gets its hash recorded on first use (audited), and is checked from then on."""
+    sha = mv.get("artifact_sha256")
+    if not sha:
+        sha = _file_sha256(mv["artifact_path"])
+        if store.q("UPDATE pi_model_version SET artifact_sha256=%s WHERE id=%s AND artifact_sha256 IS NULL RETURNING id",
+                   (sha, mv["id"]), one=True):
+            store.audit(tenant_id, "system", "model_artifact_hash_recorded", "model_version", mv["id"], {"sha256": sha})
+        else:  # recorded meanwhile by another reader: check against that one
+            sha = store.q("SELECT artifact_sha256 FROM pi_model_version WHERE id=%s", (mv["id"],), one=True)["artifact_sha256"]
+    try:
+        return engines.load(mv["artifact_path"], sha)
+    except engines.ArtifactIntegrityError:
+        store.audit(tenant_id, "system", "model_artifact_refused", "model_version", mv["id"], {"expected": sha})
+        raise
+
+
 def _file_sha256(path: str) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -187,7 +205,7 @@ def run_forecast(tenant: tenancy.Tenant, actor: str, spec_id: int, mv_id: int | 
             raise ValueError("A scheduled run is official only, and this version is not the one in production.")
         governance.need(tenant.tenant_id, actor, "model_developer", "validator", "approver", "admin")
     ds = store.q("SELECT * FROM pi_dataset WHERE id=%s", (mv["evidence"]["dataset_id"],), one=True)
-    model = engines.load(mv["artifact_path"])
+    model = version_model(tenant.tenant_id, mv)
     h = int(spec["config"]["horizon_months"])
     if official:
         # an official forecast starts from today's data: the pinned engine is refitted with the approved form and checked
@@ -231,8 +249,8 @@ def run_forecast(tenant: tenancy.Tenant, actor: str, spec_id: int, mv_id: int | 
     _ensure_columns()
     run_id = store.q("SELECT nextval(pg_get_serial_sequence('pi_forecast_run', 'id')) AS id", one=True)["id"]
     path = explain.run_artifact_path(tenant.tenant_id, run_id)
-    engines.save(fitted, path)  # the artifact first: a run row never points at a model that is not there
-    refit_rec["artifact_sha256"] = _file_sha256(path)
+    # the artifact first: a run row never points at a model that is not there
+    refit_rec["artifact_sha256"] = engines.save(fitted, path)
     with store.tx() as cur:
         cur.execute("""INSERT INTO pi_forecast_run (id, tenant_id, spec_id, model_version_id, deployment_id, prediction_as_of, data_version,
                                                     official, created_by, model_artifact, dataset_id, refit)
@@ -319,6 +337,20 @@ def _publish(tenant: tenancy.Tenant, run_id: int) -> str:
         store.q("UPDATE pi_forecast_run SET published_to=%s, publication_status='published', publication_error=NULL, "
                 "published_at=now(), publication_attempts=publication_attempts+1 WHERE id=%s RETURNING id",
                 (f"{tenant.catalog_database}.predictive.approved_forecast", run_id))
+        try:  # the governed model facts the dashboards show next to the forecast (engine, candidates, back-test)
+            from . import warehouse_models  # noqa: PLC0415
+
+            warehouse_models.publish(tenant)
+        except Exception:  # noqa: BLE001 — the forecast is published; the model facts are written on the next one
+            logger.warning("model facts for run %s not written now", run_id, exc_info=True)
+        try:  # B-02: the Brain event for the published run (the outbox sweep enqueues it if this fails)
+            from auto_ontology.server.brain import outbox  # noqa: PLC0415
+            from auto_ontology.server.fpa import store as fpa_store  # noqa: PLC0415
+
+            with fpa_store.tx() as cur:
+                outbox.enqueue_source(cur, tenant.tenant_id, "approved_forecast", str(run_id))
+        except Exception:  # noqa: BLE001
+            logger.warning("brain outbox event for run %s not written now", run_id, exc_info=True)
         # the semantic layer picks the table up: re-ingest the tenant's database (best effort, in the ingestion service)
         try:
             from auto_ontology.dal.connections import list_connections
@@ -341,9 +373,45 @@ def _publish(tenant: tenancy.Tenant, run_id: int) -> str:
     return "published"
 
 
+def verify_publication(tenant: tenancy.Tenant) -> int:
+    """Check the runs recorded as published against the warehouse (FF-PF-14): a run whose rows are no longer all there
+    (the table was replaced, rows deleted) is marked ``failed`` with what is missing, so the retry publishes it again.
+    Returns how many runs were found missing. Without the writer role nothing is checked."""
+    runs = store.q("SELECT id FROM pi_forecast_run WHERE tenant_id=%s AND official AND publication_status='published'",
+                   (tenant.tenant_id,))
+    if not runs:
+        return 0
+    try:
+        with psycopg.connect(writer_dsn(tenant.catalog_database)) as c:
+            have = dict(c.execute("SELECT forecast_run_id, count(*) FROM predictive.approved_forecast "
+                                  "WHERE forecast_run_id = ANY(%s) GROUP BY 1", ([r["id"] for r in runs],)).fetchall()) \
+                if c.execute("SELECT to_regclass('predictive.approved_forecast')").fetchone()[0] else {}
+    except WriterRoleMissing:
+        return 0
+    # approved_forecasts holds one row per run, month and entity; the warehouse one per run and month
+    expected = {r["forecast_run_id"]: r["n"] for r in store.q(
+        "SELECT forecast_run_id, count(DISTINCT target_date) AS n FROM approved_forecasts WHERE forecast_run_id = ANY(%s) "
+        "GROUP BY 1", ([r["id"] for r in runs],))}
+    missing = 0
+    for r in runs:
+        want, got = expected.get(r["id"], 0), have.get(r["id"], 0)
+        if got < want:
+            missing += 1
+            store.q("UPDATE pi_forecast_run SET publication_status='failed', publication_attempts=0, publication_error=%s "
+                    "WHERE id=%s RETURNING id",
+                    (f"{want - got} of {want} published months are no longer in the warehouse: published again", r["id"]))
+            store.audit(tenant.tenant_id, "system", "forecast_publication_missing", "forecast_run", r["id"],
+                        {"expected": want, "found": got})
+    return missing
+
+
 def retry_publication(tenant: tenancy.Tenant, limit: int = 50) -> dict[str, int]:
     """Publish the official runs whose publication is pending or failed (oldest first, up to ``limit``, each at most
     ``PUBLISH_MAX_ATTEMPTS`` times). Idempotent: the warehouse insert ignores rows already there."""
+    try:
+        verify_publication(tenant)
+    except Exception as exc:  # noqa: BLE001 — a check that cannot run leaves the states as they are
+        logger.info("Publication check skipped for %s: %s", tenant.tenant_id, exc)
     runs = store.q("SELECT id FROM pi_forecast_run WHERE tenant_id=%s AND official AND publication_status IN "
                    "('pending', 'failed') AND publication_attempts < %s ORDER BY created_at LIMIT %s",
                    (tenant.tenant_id, PUBLISH_MAX_ATTEMPTS, limit))
@@ -402,6 +470,8 @@ def explorer(tenant: tenancy.Tenant, user_id: str, spec_id: int) -> dict[str, An
                   "created_at": mv["created_at"]} if mv else None,
         "drivers": expl,
         "deployment": dep,
+        # who may start the official run from this screen (FF-PF-13): the version in production, a forecast role
+        "can_run_official": bool(dep) and bool(roles & set(governance.FORECAST_ROLES)),
         "runs": [{k: r[k] for k in ("id", "prediction_as_of", "official", "version_label", "created_at")} for r in runs],
     }
 

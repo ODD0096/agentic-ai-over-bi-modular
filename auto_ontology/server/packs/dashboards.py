@@ -332,10 +332,65 @@ def render(sql: str, values: dict[str, Any]) -> str:
 # ----------------------------------------------------------------------------------------------- modules and profile
 
 
+def _ctes(shared: str) -> list[tuple[str, str]] | None:
+    """The shared SQL split into its named CTEs (name, full text), or None when it does not split cleanly."""
+    out, depth, start, i, n = [], 0, 0, 0, len(shared)
+    while i < n:
+        ch = shared[i]
+        if ch == "-" and shared.startswith("--", i):
+            i = shared.find("\n", i)
+            i = n if i < 0 else i
+            continue
+        if ch == "'":
+            j = i + 1
+            while j < n and not (shared[j] == "'" and (j + 1 >= n or shared[j + 1] != "'")):
+                j += 2 if shared[j] == "'" else 1
+            i = j + 1
+            continue
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            out.append(shared[start:i])
+            start = i + 1
+        i += 1
+    out.append(shared[start:])
+    named = []
+    for part in out:
+        m = re.match(r"\s*(?:--[^\n]*\n\s*)*([A-Za-z_][A-Za-z0-9_]*)\s+AS\b", part)
+        if not m or depth != 0:
+            return None
+        named.append((m.group(1), part.strip()))
+    return named
+
+
+def _used(shared: str, body: str) -> str:
+    """Only the CTEs the statement reads, directly or through another kept CTE (the guard's 20,000-character limit;
+    an unread CTE changes nothing). The shared SQL as it is when it does not split cleanly."""
+    ctes = _ctes(shared)
+    if not ctes:
+        return shared
+    names = [n for n, _ in ctes]
+    text = {n: t for n, t in ctes}
+    keep: set[str] = set()
+    todo = [body]
+    while todo:
+        src = todo.pop()
+        for name in names:
+            if name not in keep and re.search(rf"\b{re.escape(name)}\b", src):
+                keep.add(name)
+                todo.append(text[name].split("(", 1)[1] if "(" in text[name] else "")
+    return ",\n".join(text[n] for n in names if n in keep)
+
+
 def with_shared(pack: dict[str, Any], sql: str) -> str:
     """A pack's shared SQL (`with:`, named CTEs such as the as-of and base snapshot dates and the filtered rows) in
-    front of a tile's own statement, so every tile reads the same definitions."""
+    front of a tile's own statement, so every tile reads the same definitions — those it reads (``_used``)."""
     shared = (pack.get("with") or "").strip().rstrip(",")
+    if not shared:
+        return sql
+    shared = _used(shared, sql)
     if not shared:
         return sql
     body = sql.strip()
@@ -595,10 +650,12 @@ def approved_predictions(tenant_id: str) -> set[str]:
     return {str(r["name"]) for r in rows}
 
 
-def _approved_only(tenant: tenancy.Tenant, rows: list[dict[str, Any]], series: set[str]) -> list[dict[str, Any]]:
+def _approved_only(tenant: tenancy.Tenant, rows: list[dict[str, Any]], series: set[str],
+                   forecasts: bool = True) -> list[dict[str, Any]]:
     """A tile's model series only for the predictions whose model is approved (owner, 19 Nov 2026: a model that is not
-    approved never shows); each metric row says whether its model is."""
-    ok = approved_predictions(tenant.tenant_id)
+    approved never shows); each metric row says whether its model is. ``forecasts=False``: a reader whose FP&A scope
+    is narrower than the organisation (PF-P1-07) gets no model series at all."""
+    ok = approved_predictions(tenant.tenant_id) if forecasts else set()
     governed = _governed_points(tenant.tenant_id, ok, series)
     cands = _governed_candidates(tenant.tenant_id, ok)
     current = next((str(r.get("current_month"))[:10] for r in rows if r.get("part") == "metric" and r.get("current_month")), "")
@@ -669,12 +726,12 @@ def _governed_candidates(tenant_id: str, ok: set[str]) -> dict[str, list[dict[st
     return out
 
 
-def _approved_totals(tenant: tenancy.Tenant, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _approved_totals(tenant: tenancy.Tenant, rows: list[dict[str, Any]], forecasts: bool = True) -> list[dict[str, Any]]:
     """Per metric row, the approved run's forecast over its months (summed; averaged for a rate such as kboe/d) and its
     model version; a metric whose model governance did not approve gets none (owner, 19 Nov 2026)."""
     from auto_ontology.server.predict import approved  # noqa: PLC0415
 
-    ok = approved_predictions(tenant.tenant_id)
+    ok = approved_predictions(tenant.tenant_id) if forecasts else set()
     try:
         runs = {str(r["prediction"]): r for r in approved.latest(tenant.tenant_id)}
     except Exception:  # noqa: BLE001 — no governance store: no approved forecast
@@ -747,7 +804,8 @@ def _governed_points(tenant_id: str, ok: set[str], series: set[str]) -> dict[str
     return out
 
 
-def _run_tile(tenant: tenancy.Tenant, tile: dict[str, Any], values: dict[str, Any]) -> dict[str, Any]:
+def _run_tile(tenant: tenancy.Tenant, tile: dict[str, Any], values: dict[str, Any],
+              forecasts: bool = True) -> dict[str, Any]:
     out = {k: v for k, v in tile.items() if k not in ("sql", "when", "row_when", "evidence", "metric_error")}
     if not tile.get("sql"):
         # a tile that reads no SQL here (a module's own interactive tile, e.g. Scenario Planning): no rows, no sources
@@ -764,12 +822,13 @@ def _run_tile(tenant: tenancy.Tenant, tile: dict[str, Any], values: dict[str, An
         out["rows"] = [r for r in rows if str(r.get("label")) not in rules
                        or applies({"when": rules[str(r.get("label"))]}, tenant.profile or {})]
         if tile.get("approved_totals"):
-            out["rows"] = _approved_totals(tenant, out["rows"])
+            out["rows"] = _approved_totals(tenant, out["rows"], forecasts)
         if tile.get("governed_models"):
             out["rows"] = _governed_health(tenant, out["rows"])
         if tile.get("approved_series"):
             names = tile["approved_series"]
-            out["rows"] = _approved_only(tenant, out["rows"], {names} if isinstance(names, str) else set(names))
+            out["rows"] = _approved_only(tenant, out["rows"], {names} if isinstance(names, str) else set(names),
+                                         forecasts)
     except Exception as exc:  # noqa: BLE001 — one tile failing never blanks the dashboard
         out["rows"] = []
         out["error"] = f"This tile could not be read: {str(exc).splitlines()[0][:200]}"
@@ -849,16 +908,20 @@ def dashboard(tenant: tenancy.Tenant, dash_id: str, period: str | None, filters:
     period = period or default_period(pack)
     values = filter_values(tenant, pack, period, filters, uid)
     version = tenantdb.catalog_version(tenant.catalog_database)
+    from auto_ontology.server.fpa import forecast as fpa_forecast  # noqa: PLC0415
+
+    sees_forecasts = not (uid and fpa_forecast.limited(tenant.tenant_id, uid))
     key = hashlib.sha256(repr((tenant.tenant_id, dash_id, period, sorted(values.items()), version,
-                               repr(dash))).encode()).hexdigest()  # the dashboard's definition, wherever it came from
+                               repr(dash), sees_forecasts)).encode()).hexdigest()  # the dashboard's definition, wherever it came from
     hit = _results.get(key)
     if hit and time.time() - hit[0] < TTL:
-        return {**hit[1], "cached": True}
+        return _with_certified(tenant, dash, {**hit[1], "cached": True}, uid)
     asof = _asof(tenant, pack)
     values.update(windows(asof, period, pack.get("period_basis", "flow")))
     profile = tenant.profile or {}
     with ThreadPoolExecutor(max_workers=4) as ex:
-        tiles = list(ex.map(lambda t: _run_tile(tenant, {**t, **({"sql": with_shared(pack, t["sql"])} if t.get("sql") else {})}, values),
+        tiles = list(ex.map(lambda t: _run_tile(tenant, {**t, **({"sql": with_shared(pack, t["sql"])} if t.get("sql") else {})}, values,
+                                                sees_forecasts),
                             [t for t in dash["tiles"] if applies(t, profile)]))
     badges = []
     for b in dash.get("badges", []):
@@ -899,7 +962,45 @@ def dashboard(tenant: tenancy.Tenant, dash_id: str, period: str | None, filters:
     }
     with _lock:
         _results[key] = (time.time(), out)
-    return out
+    return _with_certified(tenant, dash, out, uid)
+
+
+CERTIFIED_STATUS = {"CERTIFIED": "Certified", "STALE": "Not current", "PROJECTION_PENDING": "Certification pending",
+                    "CONFLICT": "Conflict"}
+
+
+def _with_certified(tenant: tenancy.Tenant, dash: dict[str, Any], out: dict[str, Any],
+                    uid: str | None) -> dict[str, Any]:
+    """M7 B-05: a tile with ``certified: variance_case`` lists, before its own rows, the Company Brain's certified WS4
+    variances of the tile's month for this reader — the same value and version WS4 and the Chief of Staff show, or an
+    honest state with no value (not current, pending, conflict). Per reader, never cached (module access and scope)."""
+    want = {t["id"]: t["certified"] for t in dash["tiles"] if t.get("certified") == "variance_case"}
+    if not want or not out.get("windows", {}).get("cur_end"):
+        return out
+    from auto_ontology.server.brain import consistency, facts  # noqa: PLC0415
+
+    month = out["windows"]["cur_end"][:7]
+    entity = (out.get("filters") or {}).get("entity", "all")
+    try:
+        got = [f for f in facts.variance_facts(tenant.tenant_id, uid, month)
+               if entity in ("all", None) or f.entity_id == entity]
+    except Exception:  # noqa: BLE001 — the Brain unreadable: the tile keeps its own rows, nothing is claimed certified
+        log.warning("certified variances unreadable for %s", tenant.tenant_id, exc_info=True)
+        return out
+    rows = []
+    for f in sorted(got, key=lambda f: -abs(f.certified_value or 0.0)):
+        j = consistency.judge(f)
+        c = f.content or {}
+        name = f"{c.get('entity_name') or f.entity_id} · {c.get('line') or f.metric_id.split(':', 1)[-1]}"
+        if j.state == "CERTIFIED":
+            text = (f"{c.get('commentary') or 'Accepted without commentary'} · certified in WS4, revision "
+                    f"{c.get('revision')}" + (f", approved by {j.approved_by_name}" if j.approved_by_name else ""))
+        else:
+            text = j.message
+        rows.append({"line": name, "amount": j.certified_value, "status": CERTIFIED_STATUS[j.state], "text": text,
+                     "certified": j.model_dump()})
+    tiles = [{**t, "rows": rows + list(t.get("rows") or [])} if t.get("id") in want else t for t in out["tiles"]]
+    return {**out, "tiles": tiles}
 
 
 def _provider_dashboard(tenant: tenancy.Tenant, pack: dict[str, Any], dash: dict[str, Any], period: str | None,

@@ -44,7 +44,7 @@
   "sha256": {
     "fixture.json": "b2186ec3943fa7838bd6198eed168da9312d41d20d82c7d5be8642a2d892c802",
     "goldens.json": "a9974fa5ea3cb7586592ebab3fc9dd178412ad5f2208de4dfbc5469e57560c40",
-    "cockpit_schema.sql": "f87a212edd460eb1550f88b29c1af2d80634c2896daf31153a65a2c742889b3c"
+    "cockpit_schema.sql": "11dcf0bd1ebe25bd14760728a80812f3e7207d0d69b8564fc71c26852d1b2f4d"
   },
   "changes": {
     "1.0.0": "first version (2026-10 as the last closed month)",

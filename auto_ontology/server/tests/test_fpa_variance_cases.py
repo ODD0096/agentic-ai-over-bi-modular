@@ -207,6 +207,14 @@ def test_the_head_never_accepts_their_own_commentary_nor_one_of_earlier_figures(
 # ----------------------------------------------------------------------------------------------- Company Brain (FF-V-09)
 
 
+def _brain_scope(monkeypatch: pytest.MonkeyPatch, **kw: Any) -> None:
+    """The reader's FP&A data scope as the Brain reads it (TS-P0-01: variance facts follow it)."""
+    from auto_ontology.server.fpa import data, scope as fsc
+
+    monkeypatch.setattr(fsc, "of", lambda t, u: fsc.Scope(t, u, {"fpa:read"}, set(), **kw))
+    monkeypatch.setattr(data, "hierarchy", lambda t: {"entities": {}, "bus": {}, "cost_centers": {}})
+
+
 def _accepted_case(t: Any, monkeypatch: pytest.MonkeyPatch) -> str:
     _read(monkeypatch, [_line("UP", "Revenue", 112.0, 100.0)])
     _people(monkeypatch)
@@ -229,6 +237,7 @@ def test_an_accepted_case_is_a_certified_brain_fact_for_those_with_the_module(pl
     monkeypatch.setattr(admin, "person_has_module", lambda t, u, m, functions=None: u != "outsider")
     t = SimpleNamespace(tenant_id="org_brain")
     cid = _accepted_case(t, monkeypatch)
+    _brain_scope(monkeypatch, all=True)
     got = facts.variance_facts(t.tenant_id, "ana")
     assert len(got) == 1
     f = got[0]
@@ -263,7 +272,25 @@ def test_a_failed_projection_reads_as_pending_and_is_written_on_the_next_read(pl
     t = SimpleNamespace(tenant_id="org_pending")
     cid = _accepted_case(t, monkeypatch)
     assert vc.detail(t, "head", cid)["state"] == "closed"  # the approval stands though the projection failed
+    _brain_scope(monkeypatch, all=True)
     monkeypatch.setattr(facts, "project_variance_case", lambda t, c: False)
     assert facts.variance_facts(t.tenant_id, "ana")[0].certification == "PROJECTION_PENDING"
     monkeypatch.setattr(facts, "project_variance_case", real)
     assert facts.variance_facts(t.tenant_id, "ana")[0].certification == "CERTIFIED"
+
+
+def test_brain_variance_facts_follow_the_readers_entities(platform, monkeypatch) -> None:
+    """TS-P0-01: a reader limited to another entity, or with no FP&A scope, gets no fact of this entity."""
+    from auto_ontology.server.brain import facts
+    from auto_ontology.server.packs import admin
+
+    monkeypatch.setattr(facts, "_ready", False)
+    monkeypatch.setattr(admin, "person_has_module", lambda t, u, m, functions=None: True)
+    t = SimpleNamespace(tenant_id="org_brain_scope")
+    _accepted_case(t, monkeypatch)
+    _brain_scope(monkeypatch, entities={"UP"})
+    assert len(facts.variance_facts(t.tenant_id, "ana")) == 1
+    _brain_scope(monkeypatch, entities={"DOWN"})
+    assert facts.variance_facts(t.tenant_id, "ana") == []
+    _brain_scope(monkeypatch)
+    assert facts.variance_facts(t.tenant_id, "ana") == []

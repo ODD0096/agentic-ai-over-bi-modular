@@ -74,8 +74,8 @@ CREATE TABLE IF NOT EXISTS org_module_setting (
 -- the module's features the organisation switched off (owner, 20 Nov 2026), by feature code: their dashboards leave
 -- the switcher and their agent is not called
 ALTER TABLE org_module_setting ADD COLUMN IF NOT EXISTS features_off jsonb NOT NULL DEFAULT '[]'::jsonb;
--- who may use the module (owner, 20 Nov 2026): people (user ids) and business functions; both NULL = the whole
--- organisation. Enforced in sees() (dashboards), tenancy.require_module (the module's routes) and the agent team.
+-- who may use the module (owner, 20 Nov 2026): people (user ids) and business functions. Deny-default since B-04
+-- (26 Nov 2026): nobody named = only the CFO and the administrators; grant_current_members() was the transition. Enforced in sees() (dashboards), tenancy.require_module (the module's routes) and the agent team.
 ALTER TABLE org_module_setting ADD COLUMN IF NOT EXISTS access_people jsonb;
 ALTER TABLE org_module_setting ADD COLUMN IF NOT EXISTS access_functions jsonb;
 -- the order of the module's dashboards in the toggle bar and All dashboards (owner, 20 Nov 2026); NULL = the pack's
@@ -560,45 +560,84 @@ def agents_off(tenant_id: str) -> set[str]:
     return out
 
 
-def module_access(tenant_id: str, module_id: str) -> tuple[list[str] | None, list[str] | None]:
-    """Who may use the module: (people, functions); (None, None) = the whole organisation."""
+def module_access(tenant_id: str, module_id: str) -> tuple[list[str], list[str]]:
+    """Who was granted the module: (people, functions). Nobody named = nobody but the CFO and the organisation's
+    administrators (deny-default, B-04, owner decision 26 Nov 2026)."""
     row = (module_settings(tenant_id) or {}).get(module_id) or {}
-    people, functions = row.get("access_people"), row.get("access_functions")
-    return (None, None) if people is None and functions is None else (list(people or []), list(functions or []))
+    return list(row.get("access_people") or []), list(row.get("access_functions") or [])
+
+
+def _is_cfo(tenant_id: str, uid: str) -> bool:
+    from auto_ontology.server.work import permissions as work_perms  # noqa: PLC0415 — work imports packs lazily too
+
+    try:
+        return "cfo" in work_perms.roles_of(tenant_id, uid)
+    except Exception:  # noqa: BLE001 — a role that cannot be read is no exception
+        return False
 
 
 def person_has_module(tenant_id: str, uid: str | None, module_id: str, functions: list[str] | None = None) -> bool:
-    """Whether this person may use the module: when it is not limited, everyone of the organisation; else an
-    administrator of the organisation, a person named, or a person of a business function named. Read on every
-    request (the settings cache is cleared on save), so a change applies at the next request. Fails closed when the
-    limit cannot be read."""
-    try:
-        people, fns = module_access(tenant_id, module_id)
-    except Exception:  # noqa: BLE001 — a limit that cannot be read: no access, except to administrators below
-        people, fns = [], []
-    if people is None and fns is None:
-        return True
+    """Whether this person may use the module (B-04, deny-default): a person granted it by name, a person of a
+    business function granted it, the CFO (the Work role ``cfo``) or an administrator of the organisation. Nobody
+    else, also not when nobody was granted it. It says nothing about whether the organisation has the module switched
+    on (``tenant.has_module``) and grants no data scope, approval or segregation-of-duties exception. Read on every
+    request (the settings cache is cleared on save), so a change applies at the next request. Fails closed."""
     if not uid:
         return False
-    if uid in (people or []):
+    try:
+        people, fns = module_access(tenant_id, module_id)
+    except Exception:  # noqa: BLE001 — grants that cannot be read: no access, except to the exceptions below
+        people, fns = [], []
+    if uid in people:
         return True
     mine = functions if functions is not None else person_functions(tenant_id, uid)
-    if set(mine) & set(fns or []):
+    if set(mine) & set(fns):
         return True
-    return tenancy.is_org_admin(uid, tenant_id)
+    return tenancy.is_org_admin(uid, tenant_id) or _is_cfo(tenant_id, uid)
 
 
 def modules_denied(tenant_id: str, uid: str | None) -> set[str]:
-    """The modules of this organisation this person may not use (their agents are not called for them)."""
+    """The enabled modules of this organisation this person may not use (their agents are not called for them)."""
+    t = next((x for x in tenancy.all_tenants() if x.tenant_id == tenant_id), None)
+    enabled = list((t.modules if t else None) or ())
+    if not uid:
+        return set(enabled)
     try:
-        cfg = module_settings(tenant_id) or {}
+        mine = person_functions(tenant_id, uid)
     except Exception:  # noqa: BLE001
-        return set()
-    limited = [m for m, r in cfg.items() if r.get("access_people") is not None or r.get("access_functions") is not None]
-    if not limited or not uid:
-        return set(limited) if not uid else set()
-    mine = person_functions(tenant_id, uid)
-    return {m for m in limited if not person_has_module(tenant_id, uid, m, functions=mine)}
+        mine = []
+    return {m for m in enabled if not person_has_module(tenant_id, uid, m, functions=mine)}
+
+
+def grant_current_members(tenant_id: str, actor: str, reason: str, *, dry_run: bool = False) -> list[dict[str, Any]]:
+    """The B-04 transition: every enabled module nobody was granted yet (it was open to the whole organisation) is
+    granted by name to each person who is a member today, so nobody loses access when deny-default starts. Run once,
+    before the switch; a module with any grant is left as it is, and a person who joins later gets no grant. Audited
+    per module as ``module_access_migrated``."""
+    t = next((x for x in tenancy.all_tenants() if x.tenant_id == tenant_id), None)
+    if t is None:
+        return []
+    _ensure()
+    members = sorted(tenancy.people_of(tenant_id))
+    cfg = module_settings(tenant_id) or {}
+    done: list[dict[str, Any]] = []
+    for m in t.modules or ():
+        row = cfg.get(m) or {}
+        if row.get("access_people") is not None or row.get("access_functions") is not None:
+            continue
+        done.append({"module_id": m, "people": members})
+        if dry_run:
+            continue
+        with _conn() as c:
+            c.execute("INSERT INTO org_module_setting (tenant_id, module_id, access_people, access_functions, updated_by) "
+                      "VALUES (%s,%s,%s,'[]'::jsonb,%s) ON CONFLICT (tenant_id, module_id) DO UPDATE SET "
+                      "access_people=EXCLUDED.access_people, access_functions=EXCLUDED.access_functions, "
+                      "updated_by=EXCLUDED.updated_by, updated_at=now() "
+                      "WHERE org_module_setting.access_people IS NULL AND org_module_setting.access_functions IS NULL",
+                      (tenant_id, m, json.dumps(members), actor))
+            _audit(c, tenant_id, actor, "module_access_migrated", m, {"people": members, "functions": []}, reason)
+    _mod_cache.pop(tenant_id, None)
+    return done
 
 
 def module_settings(tenant_id: str) -> dict[str, dict[str, Any]]:
@@ -747,7 +786,8 @@ def modules_view(tenant: tenancy.Tenant) -> dict[str, Any]:
     run_stats: dict[str, dict[str, Any]] | None = None
     for m in out:
         ap, af = module_access(tenant.tenant_id, m["id"])
-        m["access"] = {"open": ap is None and af is None, "people": ap or [], "functions": af or []}
+        members = {p["user_id"] for p in people}
+        m["access"] = {"everyone": bool(members) and members <= set(ap), "people": ap, "functions": af}
         # the module's agents from the one registry the Agent Store reads too, with runs, tokens and cost
         if m.get("status") != "deprecated":
             try:
@@ -773,8 +813,9 @@ class ModuleIn(BaseModel):
     start_dashboard: str | None = None
     default_period: str | None = None
     settings: dict[str, float] | None = None
-    # who may use the module: set ``access_open`` to give it back to the whole organisation, or name people and/or
-    # business functions (owner, 20 Nov 2026)
+    # who may use the module (B-04, deny-default): ``access_open`` grants it by name to every person who is a member
+    # now (a later member gets no grant); or name people and/or business functions; naming nobody leaves it to the
+    # CFO and the administrators
     # the order of the module's dashboards (ids) in the toggle bar and All dashboards
     dashboard_order: list[str] | None = None
     access_open: bool | None = None
@@ -828,7 +869,7 @@ def set_module(tenant: tenancy.Tenant, uid: str, module_id: str, body: ModuleIn)
         detail["dashboard_order"] = order
     if body.access_open or body.access_people is not None or body.access_functions is not None:
         if body.access_open:
-            people, fns = None, None
+            people, fns = sorted(m["user_id"] for m in _people(tenant)), []
         else:
             members = {p["user_id"] for p in _people(tenant)}
             people = [p for p in dict.fromkeys(body.access_people or []) if p in members]
@@ -836,17 +877,14 @@ def set_module(tenant: tenancy.Tenant, uid: str, module_id: str, body: ModuleIn)
             fns = [f for f in dict.fromkeys(body.access_functions or []) if f in known_fns]
             if len(people) != len(set(body.access_people or [])) or len(fns) != len(set(body.access_functions or [])):
                 raise HTTPException(422, "Unknown person or business function.")
-            if not people and not fns:
-                raise HTTPException(422, "Name at least one person or business function, or open it to everyone.")
         with _conn() as c:
             c.execute("INSERT INTO org_module_setting (tenant_id, module_id, access_people, access_functions, updated_by) "
                       "VALUES (%s,%s,%s,%s,%s) ON CONFLICT (tenant_id, module_id) DO UPDATE SET "
                       "access_people=EXCLUDED.access_people, access_functions=EXCLUDED.access_functions, "
                       "updated_by=EXCLUDED.updated_by, updated_at=now()",
-                      (tenant.tenant_id, module_id, None if people is None else json.dumps(people),
-                       None if fns is None else json.dumps(fns), uid))
+                      (tenant.tenant_id, module_id, json.dumps(people), json.dumps(fns), uid))
         _mod_cache.pop(tenant.tenant_id, None)
-        detail["access"] = "everyone" if people is None else {"people": people, "functions": fns}
+        detail["access"] = {"people": people, "functions": fns, "everyone_now": bool(body.access_open)}
     if any(v is not None for v in (body.default_dashboards, body.start_dashboard, body.default_period, body.settings)):
         cur = module_settings(tenant.tenant_id).get(module_id) or {}
         dd = cur.get("default_dashboards")

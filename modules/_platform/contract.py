@@ -210,10 +210,13 @@ def validate(mod: Module) -> None:
         raise ContractError(f"{mod.id}: bindings without data/contract.yaml entities")
     for tenant in mod.bindings():
         named = mod.parts_of(tenant)
+        # an entity two parts define is allowed only when the binding names it as shared: it then provides both parts'
+        # columns on its rows (checked by executing the binding: modules/budgeting_fpa/tests/test_data_contract.py)
+        shared = set((mod.binding(tenant) or {}).get("shared_entities") or [])
         seen: dict[str, str] = {}
         for part in named:
             for ent in mod.parts()[part]:
-                if ent in seen:
+                if ent in seen and ent not in shared:
                     raise ContractError(f"{mod.id}: binding {tenant}.yaml names parts {seen[ent]} and {part}, "
                                         f"which both define {ent}")
                 seen[ent] = part

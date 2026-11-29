@@ -67,6 +67,20 @@ PLAIN: dict[str, dict[str, str]] = {
         "the comparison's plan version, coverage and checks, for the person's own access.",
         "when": "When the Chief of Staff is on and your organisation uses the FP&A cockpit.",
     },
+    "brain.read": {
+        "title": "Company Brain",
+        "what": "Reads certified business facts — accepted variances, approved forecasts and the released outlook — "
+        "with their certification, source and version, for the person's own module access and FP&A scope. A fact "
+        "the person may not read is not found.",
+        "when": "When the Chief of Staff is on.",
+    },
+    "fpa.plan.read": {
+        "title": "Financial plan",
+        "what": "Reads the three-statement plan the dashboards show (version and why, KPIs, statements, engine checks) "
+        "for the person's own FP&A scope, with the input hash and whether the result is verified. Never saves or "
+        "releases a plan.",
+        "when": "When the Chief of Staff is on and your organisation's ledger is mapped for the planning engine.",
+    },
     "forecast.read": {
         "title": "Forecasts",
         "what": "Reads your organisation's approved forecasts: the latest approved run per prediction, with its band.",

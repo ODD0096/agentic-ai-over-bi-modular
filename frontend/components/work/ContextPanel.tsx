@@ -10,6 +10,7 @@ import { workApi } from './api';
 import type { AuditEvent, Context, DocHit, DocLink, EvidenceLedger } from './types';
 import { ErrorBox, ReasonDialog, VerifyBadge, day, useLoad, when } from './ui';
 import { VarianceWorklist, WS4_CODE } from './VarianceWorklist';
+import { Ws5Panel, WS5_CODE } from './Ws5Panel';
 import styles from './work.module.css';
 
 /** Machine keys of a process setup (a user id, the creating API): recorded in the audit trail, not shown as scope. */
@@ -118,6 +119,9 @@ function ContextTab({ itemId, refreshKey }: { itemId: string; refreshKey: number
 						under, fixed when it started.
 					</p>
 					{c.process.code === WS4_CODE && <VarianceWorklist />}
+					{c.process.code === WS5_CODE && c.step && (
+						<Ws5Panel stepKey={c.step.key} processId={c.process.id} />
+					)}
 				</>
 			)}
 			{scope.length > 0 && (

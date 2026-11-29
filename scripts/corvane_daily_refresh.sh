@@ -23,6 +23,15 @@ echo "== $(date '+%F %T') generator"
 docker run --rm "${net[@]}" -v "$PWD":/app -w /app --entrypoint python "$img" dev_tools/gen_corvane_fpa.py --reset --split | tail -2
 echo "== peer documents"
 docker run --rm "${net[@]}" -v "$PWD":/app -w /app --entrypoint python "$img" dev_tools/gen_corvane_peers.py | tail -1
+echo "== ledger part"  # the FP&A contract's ledger part from the regenerated ERP rows (FF-FF-11: a synthetic balance sheet)
+docker run --rm "${net[@]}" -v "$PWD":/app -w /app --entrypoint python "$img" dev_tools/gen_corvane_ledger.py | tail -1
+echo "== forecast publications"  # the generator rewrites predictive.*: check the published runs are still there (FF-PF-14)
+docker exec auto-ontology python -c "
+from auto_ontology.server import tenancy
+from auto_ontology.server.predict import forecasts
+t = next(t for t in tenancy.all_tenants() if t.tenant_id == 'corvane_energy_group')
+print(forecasts.retry_publication(t), forecasts.publication(t.tenant_id)['runs'])
+" | tail -1
 echo "== catalog ingest"
 docker exec -i -e FPA_DEMO_PASSWORD="$FPA_DEMO_PASSWORD" auto-ontology python - < scripts/corvane_app_setup.py | tail -1
 echo "== ontology names"

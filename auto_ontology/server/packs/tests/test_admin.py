@@ -12,8 +12,11 @@ def _setup(monkeypatch, is_admin=False, mine=(), assigned=None):
     monkeypatch.setattr(admin.tenancy, "is_org_admin", lambda uid, tenant_id: is_admin)
     monkeypatch.setattr(admin, "person_functions", lambda t, uid: list(mine))
     monkeypatch.setattr(admin, "assignments", lambda t: assigned or {})
-    # no module limited to named people (Admin → Modules → Access): the stored settings are not read here
+    # the person was granted every module (Admin → Modules → Access, deny-default since B-04): these tests are about
+    # which of a module's dashboards reach a function, not about the module grant
     monkeypatch.setattr(admin, "module_settings", lambda t: {})
+    monkeypatch.setattr(admin, "module_access", lambda t, m: (["u"], []))
+    monkeypatch.setattr(admin, "_is_cfo", lambda t, uid: False)
 
 
 def test_module_default_until_published(monkeypatch) -> None:

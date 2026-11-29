@@ -72,6 +72,12 @@ Materiality: absolute **and** percentage, configurable per organisation (owner d
 
 ## 8. Release notes
 
+### M7 B-05 — The worklist says whether a variance is certified · 27 November 2026 · *in review*
+
+- Each case shows its Company Brain state beside its review state: *Certified* (the accepted variance, same value and
+  version as the Brain), *Not current* (the figures changed after acceptance), *Certification pending* or *Conflict*. An
+  opened case says it under the figures, with the version and who approved it. Details: `COMPANY_BRAIN.md`.
+
 ### M2 FF-V-09 — Accepted cases in Company Brain · 22 November 2026 · *released*
 - An accepted case (G1) becomes a certified [Company Brain](COMPANY_BRAIN.md) fact; the Chief of Staff's variance agent
   reads accepted cases as accepted and open ones as drafts, and never accepts.

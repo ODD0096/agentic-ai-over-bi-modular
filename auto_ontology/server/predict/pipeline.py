@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import os
+import socket
 import threading
 import traceback
 from datetime import datetime, timezone
@@ -84,8 +85,13 @@ def run(exp_id: int) -> None:
     cfg = spec["config"]
     settings = store.settings(tenant_id)
     h = int(cfg["horizon_months"])
+    # claim it (FF-PF-17): one process runs an experiment, and keeps saying so while it does
+    if not store.q("UPDATE pi_experiment SET status='running', runner=%s, heartbeat_at=now() WHERE id=%s "
+                   "AND status='queued' RETURNING id", (RUNNER, exp_id), one=True):
+        return
+    alive = threading.Event()
+    threading.Thread(target=_heartbeat, args=(exp_id, alive), daemon=True).start()
     try:
-        store.q("UPDATE pi_experiment SET status='running' WHERE id=%s", (exp_id,))
         # 1. point-in-time feature frame and quality gate: the target on a full monthly calendar (a missing month is
         # filled by interpolation and recorded), then the drivers with their availability (never back-filled); the
         # stored frame — target and drivers — is what the data version hashes, so a run can be reproduced from it
@@ -201,8 +207,8 @@ def run(exp_id: int) -> None:
                                    "stability_wape_sd": bt["stability_wape_sd"]}),
                           store.j(ev), run_id, exp["started_by"]), one=True)
             ap = str(art_dir / f"model-{mv['id']}.pkl")
-            engines.save(model, ap)
-            store.q("UPDATE pi_model_version SET artifact_path=%s WHERE id=%s", (ap, mv["id"]))
+            sha = engines.save(model, ap)
+            store.q("UPDATE pi_model_version SET artifact_path=%s, artifact_sha256=%s WHERE id=%s", (ap, sha, mv["id"]))
             tracking.attach_model(tenant_id, run_id, mv["id"], ap)
             for f in expl.get("features", []):
                 store.q("INSERT INTO pi_explanation (tenant_id, model_version_id, feature, importance, method, note) VALUES (%s,%s,%s,%s,%s,%s)",
@@ -221,6 +227,67 @@ def run(exp_id: int) -> None:
         # people see a plain sentence; the traceback stays in the service log
         store.q("UPDATE pi_experiment SET status='failed', finished_at=now(), error=%s WHERE id=%s", (str(exc)[:1000], exp_id))
         store.audit(tenant_id, exp["started_by"], "experiment_failed", "experiment", exp_id, {"error": str(exc)[:300]})
+    finally:
+        alive.set()
+
+
+# ----------------------------------------------------------------------------------------------- recovery (PF-P2-01)
+
+RUNNER = f"{socket.gethostname()}:{os.getpid()}"
+HEARTBEAT_S = 30
+STALE = "5 minutes"  # no heartbeat for this long: the process running it is gone
+INTERRUPTED = ("Interrupted: the service running this experiment stopped (a restart or a crash) before it finished. "
+               "Nothing it had not finished is used; start the experiment again.")
+
+
+def _heartbeat(exp_id: int, done: threading.Event) -> None:
+    while not done.wait(HEARTBEAT_S):
+        try:
+            store.q("UPDATE pi_experiment SET heartbeat_at=now() WHERE id=%s AND status='running' RETURNING id", (exp_id,))
+        except Exception:  # noqa: BLE001 — a missed beat is retried on the next one
+            logger.debug("heartbeat of experiment %s failed", exp_id, exc_info=True)
+
+
+def recover() -> dict[str, int]:
+    """Experiments a stopped process left (any process sharing this store): a running one without a heartbeat for
+    ``STALE`` is marked failed, said plainly and audited; a queued one nobody claimed for a minute is started here.
+    Model versions an interrupted experiment already recorded stay as they are (each was written whole)."""
+    gone = store.q(f"""UPDATE pi_experiment SET status='failed', finished_at=now(), error=%s
+                        WHERE status='running' AND coalesce(heartbeat_at, started_at) < now() - interval '{STALE}'
+                        RETURNING id, tenant_id, started_by""", (INTERRUPTED,))
+    for e in gone:
+        _step(e["id"], "error", "fail", INTERRUPTED)
+        store.audit(e["tenant_id"], "system", "experiment_interrupted", "experiment", e["id"], {"by": e["started_by"]})
+    waiting = store.q("SELECT id FROM pi_experiment WHERE status='queued' AND started_at < now() - interval '1 minute'")
+    for e in waiting:
+        threading.Thread(target=run, args=(e["id"],), daemon=True).start()
+    return {"interrupted": len(gone), "restarted": len(waiting)}
+
+
+_stop = threading.Event()
+
+
+def _loop() -> None:
+    while not _stop.wait(60):
+        try:
+            recover()
+        except Exception:  # noqa: BLE001 — tried again in a minute
+            logger.warning("experiment recovery failed", exc_info=True)
+
+
+def start_worker() -> None:
+    """At start-up at once (what a stopped process left), then every minute."""
+    _stop.clear()
+    try:
+        store.ensure()
+        recover()
+    except Exception:  # noqa: BLE001
+        logger.warning("experiment recovery at start-up failed", exc_info=True)
+    threading.Thread(target=_loop, daemon=True, name="predict-experiment-recovery").start()
+
+
+def stop_worker() -> None:
+    _stop.set()
 
 
 def start(tenant_id: str, spec_id: int, actor: str, reason: str | None = None, status: str = "queued") -> dict[str, Any]:

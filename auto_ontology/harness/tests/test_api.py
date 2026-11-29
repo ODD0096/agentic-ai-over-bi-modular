@@ -80,6 +80,8 @@ def test_flag_on_lists_capabilities(
         "finance.verify",
         "metric.read",
         "forecast.read",
+        "fpa.plan.read",
+        "brain.read",
         "variance.read",
         "scenario.preview",
         "memory.read",

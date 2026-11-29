@@ -175,8 +175,17 @@ def worklist(tenant: tenancy.Tenant, uid: str | None) -> dict[str, Any]:
     done = refresh(tenant, uid)
     rows = store.q("SELECT * FROM fpa_variance_case WHERE tenant_id=%s AND period=%s AND source_hash IS NOT NULL "
                    "ORDER BY material DESC, abs(variance) DESC", (tenant.tenant_id, done["period"]))
+    brain = _brain(tenant.tenant_id, uid, rows)
     return {"period": done["period"], "policy": done["policy"], "dashboard": DASH, "tested": done["tested"],
-            "refreshed": {k: done[k] for k in ("new", "revised", "same")}, "cases": [_present(r) for r in rows]}
+            "refreshed": {k: done[k] for k in ("new", "revised", "same")},
+            "cases": [{**_present(r), "brain": brain.get(r["id"])} for r in rows]}
+
+
+def _brain(tenant_id: str, uid: str | None, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """B-05: per case, whether the variance shown is the Company Brain's certified fact (value and version)."""
+    from auto_ontology.server.brain import consistency  # noqa: PLC0415
+
+    return {k: v.model_dump() for k, v in consistency.variance_cases(tenant_id, uid, rows).items()}
 
 
 def case(tenant: tenancy.Tenant, uid: str | None, case_id: str) -> dict[str, Any]:
@@ -284,6 +293,7 @@ def detail(tenant: tenancy.Tenant, uid: str, case_id: str) -> dict[str, Any]:
     if r.get("owner_request"):
         r = {**r, "owner_request": {**r["owner_request"], "owner_name": _name(tenant.tenant_id, r["owner_request"]["owner"])}}
     return {**out, "version": c["version"], "review": r, "drivers": drivers(tenant, uid, c), "budget_owners": owners,
+            "brain": _brain(tenant.tenant_id, uid, [c]).get(c["id"]),
             "allowed": allowed(c, uid, roles, perms), "blockers_to_accept": _blockers_to_accept(c)}
 
 
@@ -370,13 +380,17 @@ def act(tenant: tenancy.Tenant, uid: str, case_id: str, body: dict[str, Any]) ->
         store.event(cur, tenant.tenant_id, f"fpa_variance_case_{step}", actor_type="human", actor_id=uid,
                     correlation_id=f"fpa-variance:{case_id}", origin_service="fpa",
                     payload={"case": case_id, "revision": c["revision"], "state": state})
-    if step == "accept":
-        # the accepted case becomes a certified Company Brain fact (FF-V-09); the approval above stands even when the
-        # projection fails — the Brain then reads it as PROJECTION_PENDING until a later projection succeeds
-        try:
-            from auto_ontology.server.brain import facts  # noqa: PLC0415
+        if step == "accept":  # B-02: the Brain event commits with the acceptance and its audit event, or not at all
+            from auto_ontology.server.brain import outbox  # noqa: PLC0415
 
-            facts.project_variance_case(tenant.tenant_id, case_id)
+            outbox.enqueue_source(cur, tenant.tenant_id, "variance_case", case_id)
+    if step == "accept":
+        # the accepted case becomes a certified Company Brain fact (FF-V-09) through the outbox; the approval above
+        # stands even when the projection fails — the Brain then reads it as PROJECTION_PENDING until it succeeds
+        try:
+            from auto_ontology.server.brain import outbox  # noqa: PLC0415
+
+            outbox.drain(tenant.tenant_id)
         except Exception:  # noqa: BLE001
             import logging  # noqa: PLC0415
 

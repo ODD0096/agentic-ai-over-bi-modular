@@ -197,6 +197,30 @@ class ToolKit:
         80% band, as-of date, model version and approver."""
         return self.call("forecast.read", {} if spec_id is None else {"spec_id": spec_id})
 
+    def read_brain(self, kind: str = "released_outlook", business_object_id: str | None = None,
+                   period: str | None = None, entity: str | None = None, metric: str | None = None) -> str:
+        """Certified Company Brain facts — look here first for approved figures: kind "variance_case" (accepted
+        variances), "approved_forecast" (approved model forecasts by month) or "released_outlook" (the CFO-released
+        Latest Estimate: P&L, balance sheet and cash flow by entity and month); or one fact by business_object_id.
+        Filter by period (YYYY-MM), entity ("group" or an entity id) and metric (e.g. "revenue"). Quote a figure with
+        its [brain:<id>]; never present STALE or PROJECTION_PENDING as current."""
+        args: dict[str, Any] = {"kind": kind}
+        for k, v in (("business_object_id", business_object_id), ("period", period), ("entity", entity),
+                     ("metric", metric)):
+            if v:
+                args[k] = v
+        return self.call("brain.read", args)
+
+    def read_plan(self, part: str = "kpis", entity: str | None = None) -> str:
+        """The financial plan (three statements) the dashboards show, for the person's FP&A scope: part "resolve"
+        (which version and why), "kpis", "statements" or "checks"; entity limits it to one legal entity (needed when
+        the person's scope is not group-wide). Says the result's status (VERIFIED, INCOMPLETE, FAILED_CONTROL): never
+        present a failed or incomplete result as verified. Read only: a plan is saved or released by people in Work."""
+        args: dict[str, Any] = {"part": part}
+        if entity:
+            args["entity"] = entity
+        return self.call("fpa.plan.read", args)
+
     def what_if(self, drivers: dict[str, float] | None = None) -> str:
         """A what-if on the organisation's driver model: give driver values by their label (e.g. {"Brent": 70});
         without drivers it returns the baseline with every driver and its history range. Nothing is saved. The
@@ -311,7 +335,8 @@ class ToolKit:
 
     def tools(self) -> list[StructuredTool]:
         on = [self.call_agents] if self.team_model is not None else []
-        on += [self.query_data, self.look_up_definitions, self.read_metrics, self.read_variance, self.read_forecast, self.what_if,
+        on += [self.query_data, self.look_up_definitions, self.read_metrics, self.read_variance, self.read_forecast,
+               self.read_plan, self.read_brain, self.what_if,
               self.search_documents, self.open_passage]
         if self.settings.get("memory.use", True):
             on.append(self.recall_memories)

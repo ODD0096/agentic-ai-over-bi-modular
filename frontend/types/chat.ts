@@ -59,7 +59,12 @@ export type TeamAgent = {
 
 export type AgentPlanEvent = {
 	type: 'agent_plan';
-	agents: Array<Pick<TeamAgent, 'id' | 'name' | 'figure' | 'module' | 'task' | 'subtasks' | 'why' | 'why_detail'>>;
+	agents: Array<
+		Pick<
+			TeamAgent,
+			'id' | 'name' | 'figure' | 'module' | 'task' | 'subtasks' | 'why' | 'why_detail'
+		>
+	>;
 };
 export type AgentEvent = {
 	type: 'agent';
@@ -101,10 +106,23 @@ export type SidekickInfo = {
 	judge?: AnswerJudgement;
 	/** the answer's figures checked in code against everything the run read (figure_check.py) */
 	figure_check?: FigureCheck | null;
+	/** how the question was answered (Harness V3.1 H3, mode.py): read directly, pointed to a Workspace, or investigated */
+	mode?: SidekickMode | null;
+};
+
+export type SidekickMode = {
+	mode: 'DIRECT' | 'AI_FUNCTION' | 'WORKFLOW' | 'AGENT';
+	task_type: string;
+	reason: string;
 };
 
 /** How many figures an answer has, and which of them were not found in what the run read. */
-export type FigureCheck = { figures: number; not_found: string[]; derived?: string[]; read: number };
+export type FigureCheck = {
+	figures: number;
+	not_found: string[];
+	derived?: string[];
+	read: number;
+};
 
 /** LLM as a judge of a Chief of Staff answer (POST /api/chat/sidekick/messages/{id}/judge). */
 export type AnswerJudgement = {

@@ -300,6 +300,10 @@
 	font-size: 0.76rem;
 	color: var(--ff-fg-muted);
 }
+/* statistics in dots keep the title ink, light and dark (design system: dotted numbers) */
+.kpi .kpiDots {
+	color: var(--ff-title);
+}
 .list {
 	display: flex;
 	flex-direction: column;

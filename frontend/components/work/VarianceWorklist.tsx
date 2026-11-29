@@ -6,6 +6,7 @@
 
 import { useState } from 'react';
 import { call } from './api';
+import { BrainBadge, type BrainCertified } from './BrainState';
 import { VarianceCase } from './VarianceCase';
 import { ErrorBox, useLoad } from './ui';
 import styles from './work.module.css';
@@ -29,6 +30,8 @@ export type VarianceCase = {
 	state: string;
 	revision: number;
 	stale: boolean;
+	/** whether the variance shown is the Company Brain's certified fact (B-05) */
+	brain?: BrainCertified | null;
 };
 type Worklist = {
 	period: string;
@@ -119,6 +122,12 @@ export function VarianceWorklist() {
 												{' '}
 												explained against earlier figures
 											</span>
+										) : null}
+										{c.brain && c.brain.state !== 'NOT_APPROVED' ? (
+											<>
+												{' '}
+												<BrainBadge b={c.brain} />
+											</>
 										) : null}
 									</td>
 								</tr>
