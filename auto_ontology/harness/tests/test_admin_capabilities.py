@@ -107,6 +107,7 @@ def test_catalogue_lists_the_five_capabilities_with_rules_and_limits(
         "forecast.read",
         "fpa.plan.read",
         "brain.read",
+        "work.decisions.read",
         "variance.read",
         "scenario.preview",
         "memory.read",

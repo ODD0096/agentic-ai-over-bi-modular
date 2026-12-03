@@ -82,6 +82,7 @@ def test_flag_on_lists_capabilities(
         "forecast.read",
         "fpa.plan.read",
         "brain.read",
+        "work.decisions.read",
         "variance.read",
         "scenario.preview",
         "memory.read",

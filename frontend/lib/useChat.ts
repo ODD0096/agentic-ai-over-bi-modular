@@ -4,6 +4,8 @@
 
 'use client';
 
+import { workApi } from '@/components/work/api';
+import { NOTIFICATIONS_CHANGED } from '@/common/NotificationBell';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chatService, type SidekickReply } from '@core/services/chat';
 import { conversationService, toConversation } from '@core/services/conversations';
@@ -153,6 +155,15 @@ export const useChat = () => {
 				live: true,
 			};
 			setMessages((prev) => [...prev, assistantMsg]);
+			// H5: a long Chief of Staff run is announced in the bell; the person saw this one arrive, so its
+			// announcement is read (the bell then shows only what finished while they were away)
+			const seenIn = activeRunConvIdRef.current;
+			if (extras?.sidekick && seenIn) {
+				void workApi
+					.notificationsReadHref(`/chat?focus=${seenIn}`)
+					.then(() => window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED)))
+					.catch(() => {});
+			}
 		},
 		[],
 	);

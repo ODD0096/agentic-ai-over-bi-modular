@@ -80,7 +80,7 @@ def test_a_waiting_run_is_answered_and_continues(app, monkeypatch) -> None:  # n
     http, saved, sidekick_chat = app
     monkeypatch.setattr(sidekick_chat, "enabled_for", lambda uid: True)
     got: list = []
-    monkeypatch.setattr(agent, "resume", lambda uid, tid, value, lang="en", emit=None: got.append((uid, tid, value))
+    monkeypatch.setattr(agent, "resume", lambda uid, tid, value, lang="en", emit=None, question_id=None: got.append((uid, tid, value))
                         or {"thread_id": tid, "answer": "Task created.", "pending": None, "steps": [], "tools_used": []})
     tid = "sk_" + "b" * 32
     pid = "pr_" + "c" * 32
@@ -106,7 +106,7 @@ def test_a_slow_model_ends_in_try_again_and_try_again_continues_the_run(app, mon
     err = _frames(r.text)[-1]
     assert err == {"type": "error", "message": agent.TOO_SLOW, "retry_thread": tid}
     got: list = []
-    monkeypatch.setattr(agent, "resume", lambda uid, t, value, lang="en", emit=None: got.append(value)
+    monkeypatch.setattr(agent, "resume", lambda uid, t, value, lang="en", emit=None, question_id=None: got.append(value)
                         or {"thread_id": t, "answer": "Revenue was 412.", "pending": None, "steps": [], "tools_used": []})
     r = http.post(f"/api/chat/sidekick/{tid}/answer", headers={"x-auto-ontology-user-id": "u1"}, json={"retry": True})
     assert _frames(r.text)[-1]["answer"]["response"] == "Revenue was 412." and got == [agent.RETRY]

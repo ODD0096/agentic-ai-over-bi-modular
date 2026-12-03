@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import uuid
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
@@ -15,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from auto_ontology.harness.contracts import ServerContext
 from auto_ontology.harness.gateway import Gateway
+from auto_ontology.harness.sidekick import known
 from auto_ontology.harness.sidekick.steps import Steps
 
 logger = logging.getLogger(__name__)
@@ -96,6 +98,9 @@ class ToolKit:
         # trace_run is the run the calls belong to (a member has no run_id of its own, so it cannot draft)
         self.agent = "chief_of_staff"
         self.trace_run = run_id
+        # the person's own words of this run (and their answers): what they named is not asked again (known.py)
+        self.message = ""
+        self.resuming: str | None = None  # the open question a resumed run asks again to receive its answer
 
     # ------------------------------------------------------------------ the gateway call every tool makes
 
@@ -312,23 +317,42 @@ class ToolKit:
         """Propose a document of this conversation: docx, pdf, xlsx or pptx. The person keeps it to download it."""
         return self._propose("document", {"format": format})
 
-    def ask_user(self, question: str, choices: list[str] | None = None) -> str:
-        """Ask the person ONE short question when the request is unclear (which entity, period, scenario, owner,
-        format), with exactly four short multiple-choice answers (the person may also type their own). Do not ask
-        what the data or documents can answer."""
+    def ask_user(self, question: str, choices: list[str] | None = None, multiple: bool = False) -> str:
+        """Ask the person ONE short question, only when what decides the answer (entity, period, version, scenario,
+        owner, format) is neither named nor found in the data. Shape it to the question (H4): give choices when the
+        answer is one of a few known options (two up to the organisation's maximum), set multiple=True when several
+        may apply (which entities, which lines), and give no choices when only the person can say it (a target, a
+        name, a reason). The person may always type their own answer. Do not ask what the data or documents answer."""
         if not self.settings.get("interview.enabled", True) or self._ask is None:
             return "Asking is switched off: state the assumption you make and go on."
-        want = int(self.settings.get("interview.choices", 4))
-        clean = [c.strip()[:80] for c in (choices or []) if c and c.strip()]
-        if want and len(clean) != want:
-            # the organisation's interview has a fixed number of answers (Admin → Agents → Interview): ask again
-            return f"Ask again with exactly {want} short multiple-choice answers in choices."
+        most = int(self.settings.get("interview.choices", 4))
+        clean = list(dict.fromkeys(c.strip()[:80] for c in (choices or []) if c and c.strip()))
+        if len(clean) == 1:
+            return "One choice is no question: give two or more choices, or none for a typed answer."
+        if len(clean) > most:
+            # the organisation's maximum number of answers (Admin → Agents → Interview)
+            return f"Ask again with at most {most} choices, or none for a typed answer."
+        # H4 FF-H4-03: what the person already named is not asked again (in code, not only in the instructions)
+        resumed = self.resuming is not None and question[:300] == self.resuming
+        self.resuming = None  # only the first call after a resume is the question being answered
+        why = None if resumed or not self.message else known.needless(question, self.message,
+                                                                       getattr(self.turn, "tenant_id", ""))
+        if why:
+            said = ", ".join(f"the {k} ({v})" for k, v in why["known"].items())
+            step, t0 = self.steps.start("ask_user", question[:120])
+            self.steps.end(step, t0, "refused", f"not asked: the person already named {said}")
+            if not why["left"]:
+                return f"Do not ask: the person already named {said}. Go on with that."
+            return (f"Do not ask about what the person already named ({said}). Ask only about the "
+                    f"{' and the '.join(why['left'])}, or go on.")
         if self.budget.used_questions >= int(self.settings.get("interview.max_questions", 2)):
             return "No more questions allowed in this run: state the assumption you make and go on."
         self.budget.used_questions += 1
         step, t0 = self.steps.start("ask_user", question[:120])
         step.status = "waiting"
-        payload = {"kind": "question", "question": question[:300], "choices": clean}
+        answer_type = "text" if not clean else "multi" if multiple else "choice"
+        payload = {"kind": "question", "question_id": f"q_{uuid.uuid4().hex[:16]}", "question": question[:300],
+                   "choices": clean, "answer_type": answer_type}
         answer = self._ask(payload)
         self.steps.end(step, t0, "done", f"answer: {str(answer)[:200]}")
         return f"The person answered: {answer}"

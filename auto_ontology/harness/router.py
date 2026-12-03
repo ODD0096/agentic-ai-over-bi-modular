@@ -205,6 +205,7 @@ class _RunIn(BaseModel):
 
 class _AnswerIn(BaseModel):
     answer: str | None = Field(default=None, min_length=1, max_length=1000)
+    question_id: str | None = Field(default=None, pattern=r"^q_[0-9a-f]{16}$")
     proposal_id: str | None = Field(default=None, pattern=r"^pr_[0-9a-f]{32}$")
     keep: bool | None = None
     lang: str = Field(default="en", pattern="^(en|nl)$")
@@ -275,7 +276,8 @@ async def sidekick_answer(thread_id: str, body: _AnswerIn, ctx: ServerContext = 
     else:
         raise HTTPException(status_code=422, detail="Give an answer, or a proposal_id with keep true or false.")
     try:
-        return await run_in_threadpool(lambda: agent.resume(ctx.user_id, thread_id, answer, lang=body.lang))
+        return await run_in_threadpool(lambda: agent.resume(ctx.user_id, thread_id, answer, lang=body.lang,
+                                                            question_id=body.question_id))
     except agent.RunError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 

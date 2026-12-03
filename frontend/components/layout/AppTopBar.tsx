@@ -6,6 +6,7 @@
 
 import { Breadcrumbs } from '@/common/Breadcrumbs';
 import { FrontierLogo } from '@components/brand/FrontierLogo';
+import { NotificationBell } from '@/common/NotificationBell';
 import { UserMenu } from '@/common/UserMenu';
 import { useBreadcrumbs } from '@/contexts/BreadcrumbContext';
 import { useAppName, useDashboardHome, useTenant } from '@lib/tenant/context';
@@ -43,12 +44,27 @@ export const AppTopBar = ({ version, lang = 'en' }: { version?: string; lang?: '
 					{tenant.short_label}
 				</span>
 			)}
-			<Breadcrumbs items={items} />
+			{/* on a phone the title is cut to a word and the bottom navigation names the section: the bar keeps its room
+			    for the bell and the profile picture (H5) */}
+			<div className="flex min-w-0 max-sm:hidden">
+				<Breadcrumbs items={items} />
+			</div>
 			{/* the dashboard toggle bar, in the logo's row on a desk (owner, 18 Nov 2026): DashboardSwitcher draws itself
 			    here from 1024 px; on phones and tablets it stays below the bar */}
 			<div id="ff-topbar-center" className="ff-topbar-center" />
-			<div className="ms-auto flex min-w-0 items-center gap-2 sm:gap-3">
+			<div className="ms-auto flex min-w-0 items-center gap-1.5 sm:gap-3">
 				{rightSlot ? <div className="flex items-center gap-2">{rightSlot}</div> : null}
+				{/* H5: the person's own notifications (a Chief of Staff answer ready while away, Work's own) */}
+				{/* a phone keeps room for the page title and the profile picture: the bell's circle is smaller there */}
+				<span
+					className={
+						glass
+							? 'ff-glass-round ff-unzoom max-sm:!h-[38px] max-sm:!w-[38px]'
+							: 'ff-unzoom'
+					}
+				>
+					<NotificationBell />
+				</span>
 				<span className={glass ? 'ff-glass-round ff-unzoom' : 'ff-unzoom'}>
 					<UserMenu version={version} lang={lang} />
 				</span>

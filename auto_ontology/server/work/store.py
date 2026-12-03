@@ -262,6 +262,9 @@ CREATE TABLE IF NOT EXISTS work_notification (
     dedup_key text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(),
     UNIQUE (tenant_id, dedup_key)
 );
+-- H5 FF-H5-01: where a notification opens (the conversation of a Chief of Staff answer); a work item's is derived
+ALTER TABLE work_notification ADD COLUMN IF NOT EXISTS href text;
+CREATE INDEX IF NOT EXISTS work_notification_inbox ON work_notification (tenant_id, recipient_id, id DESC);
 CREATE TABLE IF NOT EXISTS work_outbox (
     id bigserial PRIMARY KEY, tenant_id text NOT NULL, event_type text NOT NULL, payload jsonb NOT NULL,
     idempotency_key text NOT NULL UNIQUE, available_at timestamptz NOT NULL DEFAULT now(),

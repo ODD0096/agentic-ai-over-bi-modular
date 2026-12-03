@@ -622,5 +622,25 @@ def actor_name(actor_id: str, names: dict[str, dict[str, Any]]) -> str:
 
 
 def notifications(tenant_id: str, user_id: str, limit: int = 30) -> list[dict[str, Any]]:
-    return store.q("SELECT * FROM work_notification WHERE tenant_id=%s AND recipient_id=%s ORDER BY id DESC LIMIT %s",
-                   (tenant_id, user_id, limit))
+    """The person's own in-app notifications, newest first, each with where it opens (H5 FF-H5-01): its own link (a
+    Chief of Staff answer's conversation) or its work item."""
+    out = store.q("SELECT * FROM work_notification WHERE tenant_id=%s AND recipient_id=%s ORDER BY id DESC LIMIT %s",
+                  (tenant_id, user_id, limit))
+    for n in out:
+        n["href"] = n.get("href") or (f"/work/items/{n['work_item_id']}" if n.get("work_item_id") else None)
+    return out
+
+
+def unread(tenant_id: str, user_id: str) -> int:
+    r = store.q("SELECT count(*) AS n FROM work_notification WHERE tenant_id=%s AND recipient_id=%s AND read_at IS NULL",
+                (tenant_id, user_id), one=True)
+    return int((r or {}).get("n") or 0)
+
+
+def notify_user(tenant_id: str, recipient: str, kind: str, body: str, href: str | None, dedup: str) -> None:
+    """One in-app notification for one person, outside a work transaction (a Chief of Staff answer ready while they
+    were away). Written once per *dedup*."""
+    with store.tx() as cur:
+        cur.execute("INSERT INTO work_notification (tenant_id, recipient_id, work_item_id, kind, body, dedup_key, href) "
+                    "VALUES (%s,%s,NULL,%s,%s,%s,%s) ON CONFLICT (tenant_id, dedup_key) DO NOTHING",
+                    (tenant_id, recipient, kind, body[:300], dedup, href))

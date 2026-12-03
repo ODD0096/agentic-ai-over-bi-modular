@@ -68,7 +68,10 @@ def test_ask_user_pauses_and_the_answer_resumes_the_run(setup) -> None:  # noqa:
     four = ["Q3 2026", "YTD 2026", "October 2026", "FY 2026"]
     first = sk.start("u-energy", "make the variance overview",
                      model=model(call("ask_user", question="Which period?", choices=four)))
-    assert first["pending"] == {"kind": "question", "question": "Which period?", "choices": four}
+    q = first["pending"]
+    assert {k: q[k] for k in ("kind", "question", "choices", "answer_type")} == {
+        "kind": "question", "question": "Which period?", "choices": four, "answer_type": "choice"}
+    assert q["question_id"].startswith("q_")  # H4: the answer names it
     assert first["answer"] == ""
     second = sk.resume("u-energy", first["thread_id"], "Q3 2026",
                        model=model(AIMessage(content="Q3 2026 it is.")))  # the run continues at the tool, not the model
@@ -149,11 +152,12 @@ def test_admin_switch_stops_draft_tasks_for_others(setup, monkeypatch) -> None: 
     assert [(s["tool"], s["status"]) for s in out["steps"]] == [("propose.task", "refused")]
 
 
-def test_a_question_without_four_answers_is_asked_again(setup) -> None:  # noqa: ANN001
+def test_a_question_with_more_choices_than_the_maximum_is_asked_again(setup) -> None:  # noqa: ANN001
+    # H4 FF-H4-01: the organisation's number of choices is a maximum, no longer an exact count
     out = sk.start("u-energy", "make the overview", model=model(
-        call("ask_user", question="Which period?", choices=["Q3", "YTD"]),
-        call("ask_user", question="Which period?", choices=["Q3", "YTD", "October", "FY"])))
-    assert out["pending"]["choices"] == ["Q3", "YTD", "October", "FY"]
+        call("ask_user", question="Which period?", choices=["Q3", "YTD", "October", "FY", "H1"]),
+        call("ask_user", question="Which period?", choices=["Q3", "YTD"])))
+    assert out["pending"]["choices"] == ["Q3", "YTD"] and out["pending"]["answer_type"] == "choice"
 
 
 def _team_models(scripts: dict[str, list[AIMessage]]):  # noqa: ANN202

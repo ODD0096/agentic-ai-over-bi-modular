@@ -9,6 +9,7 @@ when paused, what it is waiting for.
 from __future__ import annotations
 
 import dataclasses
+import json
 import logging
 import re
 import threading
@@ -48,8 +49,9 @@ Before the first tool:
    agent's id: it then runs once that agent is done and gets its result.
 3. When the question leaves open what it is about (no period, as in "the period"; no entity or version; or a thing
    named only in general, as in "the overview" or "the commentary") or the data cannot settle a fact that decides the
-   answer (which entity, period, scenario, owner, format), ask ONE short question with ask_user, with exactly four
-   short multiple-choice answers, before you read any data. When everything that decides the answer is named or
+   answer (which entity, period, scenario, owner, format), ask ONE short question with ask_user before you read any
+   data, shaped to what you need: choices when the answer is one of a few known options, multiple=True when several
+   may apply, no choices when only the person can say it (a target, a name, a reason). When everything that decides the answer is named or
    follows from the data, do not ask. A message that points back ("make a deck about it", "and per segment?") is
    about the earlier question and answer you are given: do not ask what it is about.
 
@@ -186,6 +188,19 @@ CREATE TABLE IF NOT EXISTS {s}.sidekick_run (
 ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS follow_up boolean NOT NULL DEFAULT false;
 ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS execution_mode text;
 ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS skills jsonb;
+ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS pending jsonb;
+ALTER TABLE {s}.sidekick_run ADD COLUMN IF NOT EXISTS result jsonb;
+CREATE TABLE IF NOT EXISTS {s}.sidekick_answer (
+    thread_id text NOT NULL,
+    question_id text NOT NULL,
+    tenant_id text NOT NULL,
+    user_id text NOT NULL,
+    answer text NOT NULL,
+    replays integer NOT NULL DEFAULT 0,
+    answered_at timestamptz NOT NULL DEFAULT now(),
+    last_replay_at timestamptz,
+    PRIMARY KEY (thread_id, question_id)
+);
 """
 
 # A message that continues the previous data answer in the same conversation (owner, 19 Nov 2026: "make a deck about
@@ -361,6 +376,7 @@ def _go(
     team_model: Callable[[str], Any] | None = None,
     follow_up: bool = False,
     resolution: mode.Resolution | None = None,
+    resuming: str | None = None,
 ) -> dict[str, Any]:
     from auto_ontology.harness.runtime import gateway  # noqa: PLC0415
 
@@ -391,6 +407,9 @@ def _go(
     t_start = time.perf_counter()
     kit = ToolKit(gw, turn, steps, RunBudget(int(cfg["sidekick.max_steps"]), int(cfg["interview.max_questions"])),
                   cfg, ask=_interrupt, run_id=thread_id)
+    kit.message = message  # the person's own words (and answers): what they named is not asked again (known.py)
+    # the question this run resumes on is asked again by the graph to receive its answer: never refused (known.py)
+    kit.resuming = resuming
     # each agent on the model its organisation chose for it (Admin → Agents → Edit; runtime.py)
     lead_model = model or _model(cfg["sidekick.effort"], runtime.model_name(runtime.LEAD_ID, cfg))
     # the agents of the modules switched on for the organisation join the team (owner, 19 Nov 2026; team.py)
@@ -455,6 +474,7 @@ def _go(
         result["figure_check"] = figure_check.check(result["answer"], kit.results, message)
     _record_lead(turn, thread_id, out, t_start, runtime.recorded_model(runtime.LEAD_ID, cfg))
     _set_status(thread_id, "waiting" if result["pending"] else "answered", result["skills"])
+    _keep(thread_id, result)
     return result
 
 
@@ -520,8 +540,6 @@ def _precheck(agent: Any, config: dict[str, Any], out: dict[str, Any], kit: Tool
 
 def _set_status(thread_id: str, status: str, skills: list[str] | None = None) -> None:
     """The run's status; with *skills*, the pinned skills it followed (``name@version``, skills.py)."""
-    import json  # noqa: PLC0415
-
     store = _runs()
     with store.connect(autocommit=True) as c:
         if skills is None:
@@ -577,6 +595,45 @@ def start(
                model=model, team_model=team_model, follow_up=follow_up, resolution=resolution)
 
 
+def _keep(thread_id: str, result: dict[str, Any]) -> None:
+    """What the run now waits on (its open question, with its id) and its latest result: a repeated answer to the
+    same question gets this result back instead of running again (H4, idempotent resume)."""
+    store = _runs()
+    with store.connect(autocommit=True) as c:
+        c.execute(store.sql.SQL("UPDATE {} SET pending=%s::jsonb, result=%s::jsonb WHERE thread_id=%s").format(
+            store.q("sidekick_run")),
+            (json.dumps(result.get("pending")), json.dumps(result, default=str), thread_id))
+
+
+def _record_answer(thread_id: str, question_id: str, tenant_id: str, user_id: str, answer: str) -> bool:
+    """The person's answer to one question, once: True when it is new, False when this question was answered already
+    (then the replay is counted, for the audit)."""
+    store = _runs()
+    with store.connect(autocommit=True) as c:
+        new = c.execute(
+            store.sql.SQL("INSERT INTO {} (thread_id, question_id, tenant_id, user_id, answer) VALUES (%s,%s,%s,%s,%s) "
+                          "ON CONFLICT (thread_id, question_id) DO NOTHING RETURNING question_id").format(
+                store.q("sidekick_answer")),
+            (thread_id, question_id, tenant_id, user_id, answer[:1000])).fetchone()
+        if new is None:
+            c.execute(store.sql.SQL("UPDATE {} SET replays = replays + 1, last_replay_at = now() "
+                                    "WHERE thread_id=%s AND question_id=%s").format(store.q("sidekick_answer")),
+                      (thread_id, question_id))
+    return new is not None
+
+
+def answers(thread_id: str, tenant_id: str, user_id: str) -> list[dict[str, Any]]:
+    """The answers the person gave in their own run, oldest first, with how often each was sent again."""
+    store = _runs()
+    with store.connect() as c:
+        rows = c.execute(
+            store.sql.SQL("SELECT question_id, answer, replays, answered_at, last_replay_at FROM {} WHERE thread_id=%s "
+                          "AND tenant_id=%s AND user_id=%s ORDER BY answered_at").format(store.q("sidekick_answer")),
+            (thread_id, tenant_id, user_id)).fetchall()
+    keys = ("question_id", "answer", "replays", "answered_at", "last_replay_at")
+    return [dict(r) if isinstance(r, dict) else dict(zip(keys, r)) for r in rows]
+
+
 def _set_mode(thread_id: str, execution_mode: str) -> None:
     store = _runs()
     with store.connect(autocommit=True) as c:
@@ -604,9 +661,19 @@ def _without_model(*, user_id: str, thread_id: str, message: str, conversation_i
     if not cfg.get("sidekick.direct_mode", True):
         return None
     steps = Steps(emit, lang)
-    if resolution.mode == "WORKFLOW":
+    if resolution.mode == "WORKFLOW" and resolution.workflow.get("action") != "decide":
         answer = direct.workflow_answer(resolution, lang)
         results: list[Any] = []
+    elif resolution.mode == "WORKFLOW":  # H4: the person's own decisions in Work, each to decide there
+        gw = gateway()
+        turn = gw.open_turn(base, message=message)
+        kit = ToolKit(gw, turn, steps, RunBudget(int(cfg["sidekick.max_steps"]), 0), cfg, ask=_interrupt,
+                      run_id=thread_id)
+        try:
+            answer = direct.decisions_answer(kit, resolution, message, lang) or direct.workflow_answer(resolution, lang)
+        finally:
+            gw.close_turn(turn)
+        results = []  # links and titles, no figures to check
     else:
         gw = gateway()
         turn = gw.open_turn(base, message=message)
@@ -637,6 +704,8 @@ def _without_model(*, user_id: str, thread_id: str, message: str, conversation_i
     result = {"thread_id": thread_id, "answer": answer, "pending": None, "steps": [s.event() for s in steps.items],
               "tools_used": sorted(set(steps.tool_ids())), "team": [], "mode": resolution.view(),
               "skills": list(getattr(kit, "skills_used", []) if resolution.mode != "WORKFLOW" else [])}
+    if resolution.mode == "WORKFLOW" and resolution.workflow.get("action") == "decide":
+        result["decisions"] = (kit.results[-1].get("decisions") or []) if kit.results else []
     result["figure_check"] = figure_check.check(answer, results, message) if results else None
     _set_status(thread_id, "answered", result["skills"])
     return result
@@ -654,11 +723,14 @@ def resume(
     emit: Callable[[dict[str, Any]], None] | None = None,
     model: Any = None,
     team_model: Callable[[str], Any] | None = None,
+    question_id: str | None = None,
 ) -> dict[str, Any]:
     """Continue a paused run with the person's answer. Only the person who started it, in their organisation.
 
     *answer* is the text of an answer to a question, ``{"proposal_id": …, "keep": bool}`` for an approval card, or
-    ``RETRY`` for a run the model left unfinished (Try again: it continues from its last step)."""
+    ``RETRY`` for a run the model left unfinished (Try again: it continues from its last step). *question_id* names
+    the question answered (H4): an answer to a question that is no longer open is refused, and the same answer sent
+    again (a double click, a retry) gets the run's result back without running anything twice."""
     from langgraph.types import Command  # noqa: PLC0415
 
     base = _context(user_id, None)
@@ -666,8 +738,8 @@ def resume(
     with store.connect() as c:
         row = c.execute(
             store.sql.SQL(
-                "SELECT message, conversation_id, status, follow_up FROM {} WHERE thread_id=%s AND tenant_id=%s "
-                "AND user_id=%s"
+                "SELECT message, conversation_id, status, follow_up, pending, result FROM {} WHERE thread_id=%s "
+                "AND tenant_id=%s AND user_id=%s"
             ).format(store.q("sidekick_run")),
             (thread_id, base.tenant_id, user_id),
         ).fetchone()
@@ -678,7 +750,27 @@ def resume(
             raise RunError("This run did not stop early; there is nothing to try again.")
         return _go(user_id=user_id, thread_id=thread_id, message=row[0], conversation_id=row[1], lang=lang,
                    payload=None, emit=emit, model=model, team_model=team_model, follow_up=bool(row[3]))
-    if row[2] != "waiting":
+    if question_id is not None and not isinstance(answer, dict):
+        def _j(v: Any) -> Any:
+            return json.loads(v) if isinstance(v, str) else v
+
+        open_q = (_j(row[4]) or {}).get("question_id")
+        is_open = row[2] == "waiting" and open_q == question_id
+        answered = any(a["question_id"] == question_id for a in answers(thread_id, base.tenant_id, user_id))
+        if not is_open and not answered:
+            raise RunError("This question is no longer open.")
+        if answered or not _record_answer(thread_id, question_id, base.tenant_id, user_id, str(answer)):
+            # this question was answered already (a double click, a retry): the run's latest result, nothing run
+            # again; the replay is counted for the audit
+            if answered:
+                _record_answer(thread_id, question_id, base.tenant_id, user_id, str(answer))
+            done = _j(row[5])
+            if row[2] in ("running", "waiting") and (not done or (done.get("pending") or {}).get("question_id")
+                                                      == question_id):
+                raise RunError("Your answer to this question is being worked on already.")
+            return {**done, "replayed": True}
+        _set_status(thread_id, "running")
+    elif row[2] != "waiting":
         raise RunError("This run is not waiting for an answer.")
     if isinstance(answer, dict) and "proposal_id" in answer:
         from auto_ontology.harness.sidekick import proposals  # noqa: PLC0415
@@ -695,6 +787,7 @@ def resume(
     # The person's answer to an interview question is their own words too: the turn is judged on both (ADR-14), so
     # "make the overview" + "actual vs budget, group, year to date" is a question about the data.
     said = row[0] if isinstance(answer, dict) else f"{row[0]}\n{answer}"
+    waiting_on = json.loads(row[4]) if isinstance(row[4], str) else row[4]
     return _go(user_id=user_id, thread_id=thread_id, message=said, conversation_id=row[1], lang=lang,
                payload=Command(resume=answer), emit=emit, model=model, team_model=team_model,
-               follow_up=bool(row[3]))
+               follow_up=bool(row[3]), resuming=(waiting_on or {}).get("question"))

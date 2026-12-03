@@ -62,7 +62,7 @@ CATALOGUE: tuple[Setting, ...] = (
     Setting("sidekick.audit_days", "agent", "int", 365, _t("Keep run audit (days)", "Audit bewaren (dagen)"), 30, 3650),
     # --- interview (ask_user)
     Setting("interview.enabled", "agent", "bool", True, _t("Ask when the question is unclear", "Vragen bij onduidelijkheid")),
-    Setting("interview.choices", "agent", "int", 4, _t("Multiple-choice answers per question", "Meerkeuze-antwoorden per vraag"), 0, 6),
+    Setting("interview.choices", "agent", "int", 4, _t("Most choices per question", "Hoogstens keuzes per vraag"), 0, 6),
     Setting("interview.max_questions", "agent", "int", 2, _t("Max questions per run", "Max. vragen per run"), 0, 5),
     Setting("interview.before_propose", "agent", "bool", True, _t("Always ask before a draft with an unclear owner", "Altijd vragen vóór een concept met onduidelijke eigenaar")),
     # --- data and metrics

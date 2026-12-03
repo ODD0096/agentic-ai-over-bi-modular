@@ -1364,6 +1364,183 @@ Reprocessing requires a reason of at least 10 characters and writes a `brain_out
 **Live (dev API on Corvane):** 18 events projected (16 runs, 1 outlook, 1 variance), 9 superseded, 0 failed. The CFO
 reads 1 variance, 183 forecast and 1,248 outlook facts, all CERTIFIED. A second read takes 0.6 s.
 
+## 2026-12-02 — H5 FF-H5-01 a run survives the listener leaving; the notification bell — CODE_COMPLETE, in review
+
+Owner, 2 Dec 2026: "Go to H5". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §4.5 ("a long-running task must survive
+navigation … complete only when output actually exists … the bell/notification opens the original conversation …
+NEEDS_REVIEW, WAITING_FOR_USER, FAILED and READY are distinct states … persistent in-app notifications are required").
+
+**Problem:**
+- `sidekick_chat._stream` stored the answer after the last stream event. A listener that left (another page, a closed
+  tab) ended the generator, so a run that finished later was never stored in the conversation, and nobody was told.
+- `work_notification` and its routes existed, but no screen showed them (no bell); a notification had no link of its
+  own.
+
+**Change:**
+- `_stream(run, persist, away)`: `persist_once` (the stream and the away path cannot both store); on a listener that
+  leaves (`finally` without the end) a thread waits for the run (≤ 30 min), stores the answer and calls `away(message_id,
+  result, error)`. Same shape as the cockpit branch's voice `persist_once`, so the cockpit merge stays small.
+- `_away(user, conversation, question)`: `chief_of_staff_ready` only with a stored message id; `chief_of_staff_waiting`
+  for a pending question (dedup by its question id); `chief_of_staff_failed` on an error; each `href /chat?focus=<conv>`.
+  Wired into the new-message and the answer routes.
+- Work: `work_notification.href` (+ inbox index); `items.notify_user` (outside a work transaction, once per dedup key);
+  `items.notifications` derives `/work/items/{id}` for Work's own; `items.unread`; `GET /work/notifications` returns
+  `unread`; `POST /work/notifications/read?id=` marks one (no id: all), only the caller's own.
+- Frontend: `common/NotificationBell.tsx` in `AppTopBar` (glass round button, unread count in the accent, the account
+  menu's glass panel, newest first, unread dot, a click marks read and opens `href`, Mark all read, polls every 60 s
+  and on focus).
+
+- **Found live and changed:** the web app's proxy (`app/api/chat/completions`, `tee` + `after`) reads the stream to the
+  end after the browser left, so "the listener left" is never seen by the API through the web app (the answer was
+  stored, but nobody was told). Rule now: a run of at least `LONG_RUN_S` (20 s) is announced before its result is
+  sent; the chat marks it read when the answer arrives on screen (`POST /work/notifications/read?href=/chat?focus=…`,
+  `useChat.appendAssistantMessage`), so only someone who left finds it unread. An API client that closes the stream
+  still gets the leave path.
+- Top bar on a phone: the bell's circle is 38 px and the page title is hidden below 640 px (Chat overflowed 7–8 px).
+
+**Tests:** `server/chat/tests/test_ff_h5_01_away_and_notifications.py` 9 passed (leave → stored once and announced,
+fail after leaving, a long run announced before its result, a short watched run not announced, ready/waiting/failed
+with the conversation link, not stored → never ready, inbox order/href/unread/own only, route one / by href / all and
+someone else's untouched, two stores → one); `server/chat` + `test_sidekick` + `test_api` 188 passed.
+
+**Live (dev :3025, Corvane, CFO):** left the chat after the first step → 101 s later "Your answer is ready: …" in the
+bell → a click opened the original conversation, unread 5 → 4; watched a long answer to the end → its notification
+read at once, unread unchanged. Screenshots: `docs/verification/2026-12-02-h5-01-notifications/`.
+
+**Not from this slice:** `server/work` has 21 failing tests and `optimization/tests/test_work_security.py` 5 errors on
+`main` without this change (same counts with main's Work files), e.g. `test_home_widgets::test_with_fpa_the_default_
+keeps_todays_column`.
+
+## 2026-11-29 — H3 and H4 live on :3000 (cockpit merge) — VERIFIED live
+
+Owner, 29 Nov 2026: "Live on :3000 first".
+
+**Finding:** the cockpit's `agent.py` conflicts were not another session's uncommitted work but the cockpit branch
+`feat/product-catalogue` itself (committed voice work: agreements continue a data question, the voice answer style,
+`stop` when a listener leaves). The per-slice syncs used the commit before each slice as merge base; the true common
+ancestor is `d43c546f`, so `capabilities.py` in the cockpit also missed B-03's `brain.read`, B-05's certification and
+H4-02.
+
+**Change (cockpit working tree only; nothing committed or switched there):** `agent.py`, `capabilities.py`,
+`sidekick_chat.py`, `router.py`, and the tests `test_sidekick.py`, `test_sidekick_route.py`, `test_api.py`,
+`test_admin_capabilities.py` merged three-way on `d43c546f` with `handover/main`, both sides kept:
+`_go`/`resume` take `stop` and `resolution` / `resuming` / `question_id`; a voice question is always the agent
+(`has_context` includes `voice`: a DIRECT answer is written, not spoken); the stream keeps the voice structure
+(`answer_text`, persist when the listener leaves) and does not store a replay. The cockpit's other uncommitted work in
+`capabilities.py` was kept. Backups of the pre-merge files are kept outside the repository.
+
+**Also fixed on main (PR #81):** H4-02 had not added `work.decisions.read` to the capability lists of `test_api.py` and
+`test_admin_capabilities.py`; both failed on main.
+
+**Tests (cockpit tree):** H3/H4 suites 89 passed; `server/chat` + `test_sidekick` 176 passed (voice route tests
+included); `test_api` + `test_admin_capabilities` 13 passed; `test_ff_b_03`, `test_ff_b_05` passed; ruff clean.
+
+**Live (:3000, Corvane, CFO):** all seven H3/H4 behaviours and the replayed answer, `docs/verification/
+2026-11-29-h3-h4-live-3000/`.
+
+**Not related to H3/H4, seen in the full harness run on main:** `test_measures.py::test_both_demo_tenants_have_definitions`
+fails (demo data), and `test_chat_answer_quality`, `test_corpus`, `test_intent_vocabulary` do not finish within two
+minutes here (they wait on a model or the database).
+
+## 2026-11-29 — H4 FF-H4-03 what the person named is not asked again — CODE_COMPLETE, in review
+
+Owner, 29 Nov 2026: "Yes, H4-03". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §4.4 ("a question is NOT required if
+entity, period and version are determined from authorized context").
+
+**Problem:** "do not ask when everything that decides the answer is named" was a line in the lead's prompt only.
+
+**Change:**
+- `harness/sidekick/known.py`: `named(message, tenant)` — period (an ISO month or "October 2026" via `mode.period_of`,
+  or relative words: last month, YTD, Q3, FY2026 …), entity ("the group" … or an entity name of the FP&A hierarchy,
+  without the words all names share), version ("against budget", latest estimate, released outlook …), en + nl;
+  `asks_about(question)` — period / entity / version cues; `needless(question, message, tenant)`.
+- `ToolKit.message` = the person's words of the run (with their answers, as `resume` already joins them);
+  `ask_user` refuses a question about what was named (step `refused`, "not asked: the person already named …",
+  no question budget used) and tells the lead to go on, or to ask only about what was not named.
+- Only the person's own words count; the screen (untrusted) never does.
+- On resume the graph runs the open `ask_user` call again to receive its answer; that call (`ToolKit.resuming`, the
+  stored `pending.question`) is never refused, although the answer now names it (found by `test_sidekick`).
+
+**Tests:** `harness/tests/test_ff_h4_03_no_needless_questions.py` 12 passed (named table en/nl, asks table, refusal,
+narrowing, nothing named still asks, a run that names the period does not pause, an earlier answer counts as named);
+touched suites in the PR.
+
+**Live:** "Make the variance overview for the group, year to date, against budget" was answered without a question
+before the change (the model followed the prompt), so there is no visible difference to capture; no screenshot folder.
+
+**Open:** structured, server-validated screen context (route, period, entity) in the chat request; a paused run's deep
+link to its Workspace.
+
+## 2026-11-29 — H4 FF-H4-02 the person's own Work decisions in chat, decided in Work — CODE_COMPLETE, in review
+
+Owner, 29 Nov 2026: "Yes, H4-02". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §4.4 ("a user clicking approval still
+triggers an actual module Work decision, not an LLM's implied approval"), §8 H4 exit ("correct actor, no shadow
+approvals"); journey 05 COS-05D/F.
+
+**Problem:** "Approve the latest estimate" got a static sentence pointing to Work (FF-H3-01); the person did not see
+what waits for them, and nothing linked to the decision itself.
+
+**Change:**
+- Capability `work.decisions.read` (authority `read`, `harness/sidekick/capabilities.py`): `items.list_items(scope=
+  "mine", include_done=False)` filtered on Work's own `allowed_actions` containing `decide` (role, owner, super-approver,
+  separation of duties as `items.allowed_actions` applies them), each with `href /work/items/{id}`; `may_decide` from
+  `work:decide`. Step "Read your open decisions in Work".
+- `direct.decisions_answer`: the decisions the question names first (process words → title), then the rest (≤ 5),
+  due date, `<href|Open the decision>`; plain answers for none waiting, none about this, no deciding role; None when
+  Work cannot be read (the static pointer then). `agent._without_model`: WORKFLOW decide runs it through the gateway;
+  the result carries `decisions`. WORKFLOW start unchanged (wizard link).
+- Chat header for a decision question: "Read your decisions in Work · no agent".
+- The decision stays the Work screen's (`POST /work/items/{id}/decision`: option, rationale, version, idempotency key,
+  gates) by the signed-in person; no harness capability decides (test).
+
+**Tests:** `harness/tests/test_ff_h4_02_chat_decisions.py` 7 passed (only `decide` items read, refs; no capability can
+decide; named first with link and due date; none about this / none waiting / no role / Work unreadable; a chat run
+reads Work and calls no model; start still the wizard); touched suites in the PR.
+
+**Live (dev :3025, Corvane, CFO):** no Corvane item is AWAITING_APPROVAL today → "Nothing is waiting for your decision
+in Work right now"; the positive path is covered by the tests. **Screenshots:**
+`docs/verification/2026-11-29-h4-02-chat-decisions/`.
+
+**Open:** a question skipped when entity/period/version follow from the screen's context; a paused run's deep link to
+its Workspace.
+
+## 2026-11-29 — H4 FF-H4-01 contextual questions and idempotent answers — CODE_COMPLETE, in review
+
+Owner, 27 Nov 2026: "Yes, H4". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §4.4 ("replace fixed forced four-choice
+questions with contextual UI … one concise question if necessary, text field, single/multi-choice as appropriate …
+persisted exact-run pause/resume … replayed interrupts are idempotent and audited").
+
+**Problem:**
+- `ask_user` required exactly `interview.choices` (4) choices, refused anything else, and the lead's prompt demanded
+  four; questions were bent into four combined options.
+- A question had no id. A repeated answer (double click, reconnect) raised "not waiting"; nothing tied an answer to
+  the question it answered, and answers were not recorded apart from the step detail.
+
+**Change:**
+- `tools.ask_user(question, choices=None, multiple=False)`: shape `choice` (2..max), `multi`, or `text` (no
+  choices); one choice or more than the maximum is sent back; duplicates dropped; payload carries `question_id`
+  (`q_` + 16 hex) and `answer_type`. `interview.choices` is now a maximum ("Most choices per question"). Lead prompt
+  rule 3 rewritten accordingly.
+- `agent`: `sidekick_run.pending` / `.result` (jsonb, `_keep` on every stop); `sidekick_answer` (thread, question,
+  tenant, user, answer, replays, timestamps; primary key thread+question); `resume(..., question_id)`:
+  open question → recorded (insert-once) and run; same question again → `replays + 1` and the stored result with
+  `replayed: true` (or "being worked on" while it runs); not open and never answered → "This question is no longer
+  open". Without a question id the old flow is unchanged. `answers(thread, tenant, user)` lists them.
+- Routes: `question_id` on the chat answer route and `/harness/v1/sidekick/runs/{id}/answer`; a replay is not stored
+  as a second chat message. OpenAPI regenerated (also adds the `CONFLICT` state missing since B-05).
+- Chat: the question card takes the shape — numbered choices; ticks and **Send (n)** for several; only a text field
+  ("Type your answer…") for a typed answer; every answer sends the `question_id`.
+
+**Tests:** `harness/tests/test_ff_h4_01_contextual_questions.py` 7 passed (three shapes, one/too many choices sent
+back, duplicate choices, answer once + replay with no model and replays=1, closed question refused, another person
+refused, old flow without id); touched suites in the PR.
+
+**Screenshots:** `docs/verification/2026-11-27-h4-01-contextual-questions/`.
+
+**Open (next H4 slices):** a question skipped when entity/period/version follow from the screen's context; an
+approval click in chat triggering the module's Work decision (with the correct actor); process Workspace deep-links
+from a paused run.
+
 ## 2026-11-27 — H3 FF-H3-04 DIRECT reads of the plan and the variance result — CODE_COMPLETE, in review
 
 Owner, 27 Nov 2026: "Yes, H3-04". Plan: `HARNESS_V3_UPGRADE_IMPLEMENTATION.md` §3 (DIRECT: existing typed read or

@@ -408,6 +408,18 @@
             ],
             "title": "Proposal Id"
           },
+          "question_id": {
+            "anyOf": [
+              {
+                "pattern": "^q_[0-9a-f]{16}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Id"
+          },
           "retry": {
             "anyOf": [
               {
@@ -4862,7 +4874,8 @@
             "enum": [
               "CERTIFIED",
               "STALE",
-              "PROJECTION_PENDING"
+              "PROJECTION_PENDING",
+              "CONFLICT"
             ],
             "title": "Certification",
             "type": "string"
@@ -14721,6 +14734,18 @@
               }
             ],
             "title": "Proposal Id"
+          },
+          "question_id": {
+            "anyOf": [
+              {
+                "pattern": "^q_[0-9a-f]{16}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Id"
           }
         },
         "title": "_AnswerIn",
@@ -50677,6 +50702,7 @@
     },
     "/api/work/notifications": {
       "get": {
+        "description": "The person's own notifications, newest first, each with where it opens, and how many are unread.",
         "operationId": "notifications_api_work_notifications_get",
         "responses": {
           "200": {
@@ -50700,7 +50726,42 @@
     },
     "/api/work/notifications/read": {
       "post": {
+        "description": "Mark the person's own notifications read: one (``id``), those that open ``href`` (the chat, once the person saw\nthe answer arrive), or all.",
         "operationId": "notifications_read_api_work_notifications_read_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "href",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Href"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -50713,6 +50774,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "summary": "Notifications Read",

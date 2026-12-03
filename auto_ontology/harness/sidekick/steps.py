@@ -29,6 +29,7 @@ LOOK: dict[str, tuple[str, str, str]] = {
     "call_agents": ("users", "Called the team", "Het team ingeschakeld"),
     "ai_function.variance_commentary": ("sparkles", "Drafted the commentary (one call, no tools)",
                                         "Commentaar opgesteld (één aanroep, geen tools)"),
+    "work.decisions.read": ("checklist", "Read your open decisions in Work", "Je open besluiten in Work gelezen"),
     "answer.check": ("shield-check", "Checked the answer before sending", "Antwoord gecontroleerd voor verzenden"),
     "answer.revise": ("refresh", "Corrected the answer", "Antwoord gecorrigeerd"),
     "propose.document": ("file-plus", "Draft document", "Conceptdocument"),

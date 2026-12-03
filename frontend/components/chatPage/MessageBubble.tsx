@@ -141,7 +141,10 @@ const answeredBy = (
 			: mode.task_type === 'variance_read'
 				? 'Answered directly from the variance result · no agent'
 				: 'Answered directly from the Company Brain · no agent';
-	if (mode?.mode === 'WORKFLOW') return 'Pointed to the Workspace · no agent';
+	if (mode?.mode === 'WORKFLOW')
+		return mode.task_type === 'process_decision'
+			? 'Read your decisions in Work · no agent'
+			: 'Pointed to the Workspace · no agent';
 	if (mode?.mode === 'AI_FUNCTION')
 		return 'Drafted by the Variance & Commentary Agent · one call, no tools';
 	const names = (team ?? []).filter((a) => a.status !== 'failed').map((a) => a.name);

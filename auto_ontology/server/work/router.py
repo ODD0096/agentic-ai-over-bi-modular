@@ -214,15 +214,25 @@ async def item_audit(item_id: str, request: Request, actor_type: str | None = No
 
 @router.get("/work/notifications")
 async def notifications(request: Request) -> dict:
+    """The person's own notifications, newest first, each with where it opens, and how many are unread."""
     t, u = _who(request)
-    return {"notifications": await _run(items.notifications, t, u)}
+    return {"notifications": await _run(items.notifications, t, u), "unread": await _run(items.unread, t, u)}
 
 
 @router.post("/work/notifications/read")
-async def notifications_read(request: Request) -> dict:
+async def notifications_read(request: Request, id: int | None = None, href: str | None = None) -> dict:
+    """Mark the person's own notifications read: one (``id``), those that open ``href`` (the chat, once the person saw
+    the answer arrive), or all."""
     t, u = _who(request)
-    await _run(store.q, "UPDATE work_notification SET read_at=now() WHERE tenant_id=%s AND recipient_id=%s AND read_at IS NULL",
-               (t, u))
+    if href is not None:
+        await _run(store.q, "UPDATE work_notification SET read_at=now() WHERE tenant_id=%s AND recipient_id=%s "
+                   "AND href=%s AND read_at IS NULL", (t, u, href[:500]))
+    elif id is None:
+        await _run(store.q, "UPDATE work_notification SET read_at=now() WHERE tenant_id=%s AND recipient_id=%s "
+                   "AND read_at IS NULL", (t, u))
+    else:
+        await _run(store.q, "UPDATE work_notification SET read_at=now() WHERE tenant_id=%s AND recipient_id=%s "
+                   "AND id=%s AND read_at IS NULL", (t, u, id))
     return {"ok": True}
 
 

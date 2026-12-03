@@ -78,6 +78,62 @@ it gives an agent no tool and no access.
 - Which skills an agent may use is still set in Admin → Agents → the agent → Skills; selection only leaves out the
   ones a task does not need. A direct answer and a workflow pointer follow no skill.
 
+## 3d. When the Chief of Staff asks you something
+
+The Chief of Staff asks only when what decides the answer — the entity, period, version, scenario, owner or format —
+is neither in your question nor in the data. It asks **one** short question, shaped to what it needs:
+
+| Shape | When | What you do |
+|---|---|---|
+| One choice | The answer is one of a few known options (two up to the organisation's maximum, four by default) | Click it, press its number, or type your own |
+| Several choices | More than one may apply (which entities, which lines) | Tick them, then **Send**; or type your own |
+| Typed answer | Only you can say it: a target, a name, a reason | Type it and press Enter |
+
+**What you named is not asked again.** When your question already names the period ("October 2026", "year to
+date"), the entity ("the group", "Upstream") or the version ("against budget"), the Chief of Staff is not allowed to
+ask about it: such a question is refused before it reaches you, and the run goes on with what you named. A question
+about something you did not name is still asked — only that part. An answer you gave earlier in the run counts as
+named. In the steps you see the refused question as "not asked: you already named …".
+
+**Skip** (or Esc) goes on with the first choice, or with the most likely reading, and the answer says what it assumed.
+
+Each question has its own id. Your answer names it, so:
+- an answer to a question that is no longer open is refused, never applied to another question;
+- the same answer sent twice (a double click, a reconnect) is worked on once: the second time you get the same result
+  back and nothing runs again or is stored twice;
+- every answer is recorded with the run, with how often it was sent again.
+
+Only the person who started the run can answer it.
+
+## 3e. When you ask to approve, release or publish
+
+"Approve the latest estimate", "Release the budget", "Publish the outlook": the Chief of Staff reads your open
+decisions in Work and shows them in the chat — **only the ones Work lets you decide** (your role, the item's owner,
+separation of duties) — the ones your question is about first, then the rest, each with its due date and an **Open
+the decision** link. The decision itself is made there, on the Work screen, by you, with your choice and a reason.
+
+- Nothing waiting for you: it says so.
+- You hold no role in Work that decides: it says that approving is done by the person who holds that role.
+- The Chief of Staff never approves, releases or publishes anything: it has no capability that can.
+- Starting a process ("Start the FY2027 budget") still links to the Workspace wizard.
+
+## 3f. When you leave before the answer — the bell
+
+You do not have to wait on the chat screen. When you go to another page or close the tab while the Chief of Staff is
+working, the run goes on. When it ends you get a notification in the **bell** at the top right, next to your profile
+picture:
+
+| You see | When | It opens |
+|---|---|---|
+| "Your answer is ready: …" | The answer exists and is stored in the conversation | The original conversation, with the answer |
+| "The Chief of Staff is waiting for your answer: …" | It needs one answer from you to go on | The original conversation, with the question |
+| "The Chief of Staff could not finish: …" | The run failed | The original conversation, where Try again continues it |
+
+"Ready" is said only when the answer is really stored — never for an answer that was not kept. The bell also shows
+Work's own notifications (an item assigned to you, a decision waiting); those open the work item. Unread ones have a
+yellow dot and are counted on the bell; a click marks one read, **Mark all read** marks them all. Only your own
+notifications are shown.
+
 ## 4. Controls and governance
 
 - **Admin → Agents → Chief of Staff → settings**: *Answer certified-figure questions directly (no agent)*, on by
@@ -101,7 +157,37 @@ it gives an agent no tool and no access.
 
 ## Release notes
 
-### H3 FF-H3-04 — direct answers from the plan and the variance result — 27 Nov 2026 — *in review*
+### H5 FF-H5-01 — leave the chat; the bell tells you when the answer is ready — 2 Dec 2026 — *in review*
+
+- **New:** a bell in the top bar with your notifications, unread counted, each opening where it belongs.
+- **New:** an answer the Chief of Staff finishes after you left the chat is kept in the conversation and announced in
+  the bell ("Your answer is ready"); a question it waits on and a run that failed are announced too. Before, an answer
+  that finished after you left was not stored in the conversation, and there was no bell.
+
+### H4 FF-H4-03 — what you named is not asked again — 29 Nov 2026 — *released*
+
+- **Changed:** a question about a period, entity or version your words already name is refused in code before it
+  reaches you; the run goes on with what you named, or asks only about the rest. Before, this was an instruction the
+  model could ignore. Nothing changes on screen when the model already follows it (as for "Make the variance overview
+  for the group, year to date, against budget", answered without a question before and after).
+
+### H4 FF-H4-02 — your open decisions in the chat, decided in Work — 29 Nov 2026 — *released*
+
+- **New:** "Approve the latest estimate" now shows the decisions waiting for you in Work, the ones about the latest
+  estimate first, each with an **Open the decision** link to the Work screen where you decide. Before: a general
+  sentence that approvals are made in Work. Corvane today: nothing is waiting for the CFO, and the answer says so.
+- The header reads "Read your decisions in Work · no agent".
+
+### H4 FF-H4-01 — questions shaped to what is needed; an answer is applied once — 29 Nov 2026 — *released*
+
+- **Changed:** the Chief of Staff no longer has to offer exactly four choices. It asks one question as one choice,
+  several choices (tick, then Send) or a typed answer. Before, "Make the variance overview" (Corvane, CFO) got four
+  combined options ("Last closed month, group", "Year to date, by entity" …) because the question had to fit four.
+- **New:** an answer is applied once. A double click or a reconnect returns the same result instead of an error or a
+  second run; an answer to a closed question is refused. Every answer is recorded.
+- **Setting renamed:** "Multiple-choice answers per question" is now "Most choices per question" (a maximum).
+
+### H3 FF-H3-04 — direct answers from the plan and the variance result — 27 Nov 2026 — *released*
 
 - **New:** "What is the full-year EBITDA in the plan?" (Corvane, CFO) answers 18,717.6 USD m for the plan horizon
   Nov 2026 – Oct 2027, plan-00003 (the released outlook), verified, certified by the Company Brain — in seconds,
@@ -109,7 +195,7 @@ it gives an agent no tool and no access.
 - **New:** "What is Upstream EBITDA against budget year to date?" answers +375.0 USD m against Budget FY26 v4,
   marked as working figures, not certified. Before: a 159 s investigation.
 
-### H3 FF-H3-03 — only the skills a task needs, pinned and recorded — 27 Nov 2026 — *in review*
+### H3 FF-H3-03 — only the skills a task needs, pinned and recorded — 27 Nov 2026 — *released*
 
 - **Changed:** an agent now follows only the skills its task needs. Example (Corvane): "Why is Upstream operating cost
   over budget in October 2026?" — the Variance & Commentary Agent followed the FP&A house style and the verification
@@ -117,7 +203,7 @@ it gives an agent no tool and no access.
 - **New:** every answer records its skills with their version (*name@version*); a changed skill is a new version.
 - Nothing changes on screen.
 
-### H3 FF-H3-02 — draft commentary as one bounded AI call — 27 Nov 2026 — *in review*
+### H3 FF-H3-02 — draft commentary as one bounded AI call — 27 Nov 2026 — *released*
 
 - **New:** "Draft commentary on the accepted variance for Upstream operating cost in October 2026" (Corvane, CFO) is
   written by the Variance & Commentary Agent in one call with no tools, from the certified variance: 507.1 USD m
@@ -128,7 +214,7 @@ it gives an agent no tool and no access.
   figures were not found.
 - Nothing is saved: the commentary is recorded in WS4 by the case owner, as before.
 
-### H3 FF-H3-01 — direct answers for certified figures, workflow pointers — 27 Nov 2026 — *in review*
+### H3 FF-H3-01 — direct answers for certified figures, workflow pointers — 27 Nov 2026 — *released*
 
 - **New:** a question for a certified figure is answered directly from the Company Brain, without an AI model. Example
   (Corvane, CFO): "What is the approved forecast for Group EBITDA in December 2026?" — before: an investigation by the

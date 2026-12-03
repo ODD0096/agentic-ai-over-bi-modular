@@ -437,3 +437,64 @@ def variance_answer(kit: Any, res: Resolution, message: str, lang: str) -> str |
             ("Working figures of the Performance & Variance dashboard, not certified: a variance is certified once it "
              "is accepted in WS4. Read directly; no agent was started.")]
     return "\n".join(x for x in out if x is not None)
+
+
+# ---------------------------------------------------------------------------- WORKFLOW: the person's own decisions
+
+# the process a decision question names, as words an item's title carries (H4 FF-H4-02)
+_PROCESS_WORDS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
+    (re.compile(r"\b(latest estimate|le|outlook|reforecast|forecast|laatste schatting)\b"),
+     ("latest estimate", "outlook", "forecast", "release", "ws5")),
+    (re.compile(r"\b(budget|budgets|begroting)\b"), ("budget",)),
+    (re.compile(r"\b(variance|variances|commentary|afwijking|toelichting)\b"), ("variance", "commentary", "ws4")),
+    (re.compile(r"\b(target|targets|assumption|assumptions|doelen)\b"), ("target", "assumption")),
+    (re.compile(r"\b(model|models|prediction|predictions)\b"), ("model", "prediction", "forecast")),
+)
+
+
+def decisions_answer(kit: Any, res: Resolution, message: str, lang: str) -> str | None:
+    """The WORKFLOW answer to "approve / release / publish …": the decisions waiting for this person in Work (only
+    those Work lets them decide), the ones the question names first, each with the link to decide it there. None when
+    Work cannot be read (the plain pointer to Work is given instead)."""
+    nl = lang == "nl"
+    n0 = len(kit.results)
+    kit.call("work.decisions.read", {})
+    if len(kit.results) == n0 or not isinstance(kit.results[-1], dict):
+        return None
+    out = kit.results[-1]
+    ds = list(out.get("decisions") or [])
+    work = "</work|Work>"
+    tail = ("Je beslist in Work, met je keuze en een reden; de Chief of Staff keurt niets goed." if nl else
+            "You decide in Work, with your choice and a reason; the Chief of Staff approves nothing.")
+    if not out.get("may_decide"):
+        return ("Je hebt in Work geen rol die besluiten neemt: goedkeuren en vrijgeven doet de persoon met die rol, "
+                f"in {work}." if nl else
+                "You hold no role in Work that decides: approving and releasing is done by the person who holds that "
+                f"role, in {work}.")
+    if not ds:
+        return (f"Er wacht nu niets op jouw besluit in {work}. " + tail if nl else
+                f"Nothing is waiting for your decision in {work} right now. " + tail)
+    t = _norm(message)
+    words = next((ws for pat, ws in _PROCESS_WORDS if pat.search(t)), ())
+    named = [d for d in ds if words and any(w in _norm(str(d.get("title") or "")) for w in words)]
+    rest = [d for d in ds if d not in named]
+
+    def line(d: dict[str, Any]) -> str:
+        due = (f" · {'uiterlijk' if nl else 'due'} {d['due_at']}" if d.get("due_at") else "")
+        kind = d.get("type") or ""
+        return f"- {d['title']} · {kind}{due} · <{d['href']}|{'Open het besluit' if nl else 'Open the decision'}>"
+
+    lines: list[str] = []
+    if named:
+        lines += [f"*{'Wacht op jouw besluit' if nl else 'Waiting for your decision'} ({len(named)})*",
+                  *(line(d) for d in named)]
+    elif words:
+        lines.append("Er wacht geen besluit dat hierover gaat." if nl else
+                     "No decision waiting for you is about this.")
+    if rest:
+        lines += [f"*{'Ook voor jou' if nl else 'Also waiting for you'} ({len(rest)})*" if named or words else
+                  f"*{'Wacht op jouw besluit' if nl else 'Waiting for your decision'} ({len(rest)})*",
+                  *(line(d) for d in rest[:5])]
+    if out.get("total", len(ds)) > len(ds):
+        lines.append(f"… {'en meer in' if nl else 'and more in'} {work}.")
+    return "\n".join([*lines, "", tail])

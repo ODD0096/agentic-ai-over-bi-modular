@@ -385,6 +385,38 @@ def _brain_fact(f: Any) -> dict[str, Any]:
     return _plain(d)
 
 
+# --------------------------------------------------------------------------- work.decisions.read (H4 FF-H4-02)
+
+
+class DecisionsIn(StrictInput):
+    limit: int = Field(default=20, ge=1, le=50)
+
+
+class DecisionsOut(BaseModel):
+    decisions: list[dict[str, Any]]
+    total: int
+    may_decide: bool
+    note: str
+
+
+def decisions_read(ctx: ServerContext, inp: DecisionsIn) -> tuple[DecisionsOut, list[EvidenceRef]]:
+    """The Work decisions and approvals waiting for this person — only those Work itself lets them decide (its
+    ``allowed_actions``: their role, the item's owner, separation of duties) — each with the link to its decision
+    screen. Read only: the decision is made there, by the person, with its option and reason; never here."""
+    from auto_ontology.server.work import items, permissions  # noqa: PLC0415
+
+    perms = permissions.permissions_of(ctx.tenant_id, ctx.user_id)
+    waiting = [i for i in items.list_items(ctx.tenant_id, ctx.user_id, scope="mine", include_done=False)
+               if "decide" in (i.get("allowed_actions") or [])]
+    shown = [{"id": i["id"], "title": i.get("title") or i["id"], "type": i.get("type"),
+              "state_label": i.get("state_label"), "due_at": str(i["due_at"])[:10] if i.get("due_at") else None,
+              "module_id": i.get("module_id"), "href": f"/work/items/{i['id']}"} for i in waiting[: inp.limit]]
+    note = ("Decisions are made by the person on the Work screen, with an option and a reason; the agent never "
+            "decides." if shown else "Nothing is waiting for this person's decision in Work.")
+    refs = [EvidenceRef(kind="dashboard_tile", ref=f"work_item:{d['id']}") for d in shown]
+    return DecisionsOut(decisions=shown, total=len(waiting), may_decide="work:decide" in perms, note=note), refs
+
+
 def register(gw: Gateway) -> Gateway:
     gw.register(CapabilitySpec("metric.read", "1.0.0", "read", "The organisation's registered metric definitions.",
                                MetricIn, MetricOut, metric_read, timeout_s=15))
@@ -407,6 +439,9 @@ def register(gw: Gateway) -> Gateway:
                                "Certified Company Brain facts (accepted variances, approved forecasts, the released "
                                "outlook) for the person's access, with certification, source and version.",
                                BrainIn, BrainOut, brain_read, timeout_s=60))
+    gw.register(CapabilitySpec("work.decisions.read", "1.0.0", "read",
+                               "The person's own Work decisions and approvals waiting for them, with the link to "
+                               "decide each on the Work screen.", DecisionsIn, DecisionsOut, decisions_read, timeout_s=20))
     gw.register(CapabilitySpec("memory.read", "1.0.0", "read", "The person's and the organisation's active memories.",
                                MemoryIn, MemoryOut, memory_read, timeout_s=10))
     gw.register(CapabilitySpec("web.search", "1.0.0", "read",

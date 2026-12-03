@@ -683,3 +683,14 @@ export type ForecastCard = {
 	/** the same forecast in the widget registry (FCST-…), for its full chart */
 	widget_id: string | null;
 };
+
+/** One in-app notification of the person (GET /work/notifications): what happened and where it opens. */
+export type WorkNotification = {
+	id: number;
+	kind: string;
+	body: string;
+	href: string | null;
+	work_item_id: string | null;
+	read_at: string | null;
+	created_at: string;
+};

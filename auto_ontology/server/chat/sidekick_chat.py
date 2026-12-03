@@ -15,6 +15,7 @@ import logging
 import os
 import queue
 import threading
+import time
 import uuid
 from typing import Any, AsyncIterator, Callable
 
@@ -120,11 +121,62 @@ def infos(conversation_id: str, user_id: str) -> dict[str, Any]:
     return {r[0]: r[1] for r in rows}
 
 
+def _info(result: dict[str, Any]) -> dict[str, Any]:
+    return {"thread_id": result["thread_id"], "pending": result.get("pending"),
+            "tools_used": result.get("tools_used") or [], "steps": result.get("steps") or [],
+            "team": result.get("team") or [], "figure_check": result.get("figure_check"),
+            "precheck": result.get("precheck"), "mode": result.get("mode"),
+            "skills": result.get("skills") or [], "replayed": bool(result.get("replayed"))}
+
+
+def _away(user_id: str, conversation_id: Any, question: str) -> Away:
+    """What the person is told when they left before the answer (H5 FF-H5-01): a notification that opens the original
+    conversation — ready (only when the answer was stored), waiting for their answer, or could not finish."""
+
+    def tell(message_id: str | None, result: dict[str, Any] | None, error: BaseException | None) -> None:
+        from auto_ontology.harness.identity import context_for_user  # noqa: PLC0415
+        from auto_ontology.server.work import items  # noqa: PLC0415
+
+        about = " ".join(question.split())[:120]
+        href = f"/chat?focus={conversation_id}" if conversation_id else "/chat"
+        if error is not None:
+            kind, body, key = "chief_of_staff_failed", f"The Chief of Staff could not finish: {about}", uuid.uuid4().hex
+        elif result and (result.get("pending") or {}).get("kind") == "question":
+            kind, key = "chief_of_staff_waiting", f"{result['thread_id']}:{result['pending'].get('question_id', '')}"
+            body = f"The Chief of Staff is waiting for your answer: {result['pending'].get('question', '')}"
+        elif result and message_id:
+            kind, body, key = "chief_of_staff_ready", f"Your answer is ready: {about}", f"{result['thread_id']}:{message_id}"
+        else:
+            return  # nothing stored, nothing waiting: never a "ready" without an answer
+        items.notify_user(context_for_user(user_id).tenant_id, user_id, kind, body[:300], href, f"cos:{key}")
+
+    return tell
+
+
+#: how long a run whose listener left may still take before it is given up (its own limits end it sooner)
+AWAY_WAIT_S = 30 * 60
+#: a run at least this long is a long task: its end is announced in the bell. The web app's proxy keeps reading a
+#: stream after the browser left, so "the listener left" is not seen here; the chat marks the announcement read when
+#: the person sees the answer arrive (POST /work/notifications/read?href=…), so only the absent find it unread.
+LONG_RUN_S = 20.0
+
+Away = Callable[[str | None, "dict[str, Any] | None", "BaseException | None"], None]
+
+
 async def _stream(run: Callable[[Callable[[dict[str, Any]], None]], dict[str, Any]],
-                  persist: Callable[[str, dict[str, Any]], str | None]) -> AsyncIterator[str]:
-    """Run *run* in a thread; yield each step as it happens, then the result; persist the text of the result."""
+                  persist: Callable[[str, dict[str, Any]], str | None],
+                  away: Away | None = None) -> AsyncIterator[str]:
+    """Run *run* in a thread; yield each step as it happens, then the result; persist the text of the result.
+
+    *away* announces the end of a long run (H5 FF-H5-01): the stored message id and the result, or the error. It is
+    told when the run took at least ``LONG_RUN_S`` (before the result is sent, so the chat can mark it seen), and
+    always when the listener left first (an API client that closed the stream): the run goes on, its answer is still
+    stored once it exists, then announced. Nothing is said to be ready that was not stored."""
     q: queue.Queue[Any] = queue.Queue()
     box: dict[str, Any] = {}
+    ended = threading.Event()
+    lock = threading.Lock()
+    state = {"persisted": False, "message_id": None}
 
     def work() -> None:
         try:
@@ -133,41 +185,79 @@ async def _stream(run: Callable[[Callable[[dict[str, Any]], None]], dict[str, An
             box["error"] = exc
         finally:
             q.put(_DONE)
+            ended.set()
 
+    def persist_once() -> str | None:
+        """Store the answer once (the stream and the away path may both try); a replayed answer is not stored."""
+        with lock:
+            if state["persisted"] or "result" not in box:
+                return state["message_id"]
+            state["persisted"] = True
+        result = box["result"]
+        if result.get("replayed"):
+            return None
+        state["message_id"] = persist(_text_of(result), _info(result))
+        return state["message_id"]
+
+    def after_leaving() -> None:
+        ended.wait(AWAY_WAIT_S)
+        try:  # the answer is kept whether or not anyone is told; then the person is told
+            message_id = persist_once() if "result" in box else None
+            if away is not None:
+                if "result" in box:
+                    away(message_id, box["result"], None)
+                else:
+                    away(None, None, box.get("error") or TimeoutError("the run did not end"))
+        except Exception:  # noqa: BLE001 — a notification must not raise in a background thread
+            logger.exception("The Chief of Staff answer could not be kept or announced")
+
+    started = time.monotonic()
     threading.Thread(target=work, daemon=True, name="sidekick-run").start()
-    while True:
-        item = await asyncio.to_thread(q.get)
-        if item is _DONE:
-            break
-        yield _sse(item)
-    if "error" in box:
-        from auto_ontology.harness.sidekick.agent import RunError  # noqa: PLC0415
+    finished = False
 
-        exc = box["error"]
-        message = str(exc) if isinstance(exc, RunError) else "The Chief of Staff could not finish this answer."
-        if not isinstance(exc, RunError):
-            logger.error("Sidekick run failed", exc_info=exc)
-        event: dict[str, Any] = {"type": "error", "message": message}
-        if isinstance(exc, RunError) and exc.retry_thread:
-            event["retry_thread"] = exc.retry_thread  # the run is kept: Try again continues it
-        yield _sse(event)
-        yield "data: [DONE]\n\n"
-        return
-    result = box["result"]
-    text = _text_of(result)
-    info = {"thread_id": result["thread_id"], "pending": result.get("pending"),
-            "tools_used": result.get("tools_used") or [], "steps": result.get("steps") or [],
-            "team": result.get("team") or [], "figure_check": result.get("figure_check"),
-            "precheck": result.get("precheck"), "mode": result.get("mode"),
-            "skills": result.get("skills") or []}
-    message_id: str | None = None
+    def announce_if_long(message_id: str | None, result: dict[str, Any] | None, error: BaseException | None) -> None:
+        if away is not None and time.monotonic() - started >= LONG_RUN_S:
+            try:
+                away(message_id, result, error)
+            except Exception:  # noqa: BLE001 — the answer goes out even when the bell cannot be written
+                logger.exception("The Chief of Staff answer could not be announced")
     try:
-        message_id = await asyncio.to_thread(persist, text, info)
-    except Exception:  # noqa: BLE001 — persistence must not break the stream
-        logger.exception("Failed to persist the Sidekick answer")
-    # the stored answer's id: the AI workspace asks the answer judge about it (answer_judge)
-    yield _sse({"type": "result", "answer": {"response": text, "sidekick": info, "message_id": message_id}})
-    yield "data: [DONE]\n\n"
+        while True:
+            item = await asyncio.to_thread(q.get)
+            if item is _DONE:
+                break
+            yield _sse(item)
+        if "error" in box:
+            from auto_ontology.harness.sidekick.agent import RunError  # noqa: PLC0415
+
+            exc = box["error"]
+            message = str(exc) if isinstance(exc, RunError) else "The Chief of Staff could not finish this answer."
+            if not isinstance(exc, RunError):
+                logger.error("Sidekick run failed", exc_info=exc)
+            event: dict[str, Any] = {"type": "error", "message": message}
+            if isinstance(exc, RunError) and exc.retry_thread:
+                event["retry_thread"] = exc.retry_thread  # the run is kept: Try again continues it
+            await asyncio.to_thread(announce_if_long, None, None, exc)
+            finished = True
+            yield _sse(event)
+            yield "data: [DONE]\n\n"
+            return
+        result = box["result"]
+        text = _text_of(result)
+        info = _info(result)
+        message_id: str | None = None
+        try:  # an answer sent again gets the stored result back; it is not stored a second time
+            message_id = await asyncio.to_thread(persist_once)
+        except Exception:  # noqa: BLE001 — persistence must not break the stream
+            logger.exception("Failed to persist the Sidekick answer")
+        await asyncio.to_thread(announce_if_long, message_id, result, None)
+        finished = True
+        # the stored answer's id: the AI workspace asks the answer judge about it (answer_judge)
+        yield _sse({"type": "result", "answer": {"response": text, "sidekick": info, "message_id": message_id}})
+        yield "data: [DONE]\n\n"
+    finally:
+        if not finished:  # the listener left before the end: the run goes on, its answer is kept and announced
+            threading.Thread(target=after_leaving, daemon=True, name="sidekick-away").start()
 
 
 def reply(question: str, conversation_id: Any, user_id: str, lang: str, source: str,
@@ -201,7 +291,8 @@ def reply(question: str, conversation_id: Any, user_id: str, lang: str, source: 
         return agent.start(user_id, question, conversation_id=str(conversation_id) if conversation_id else None,
                            lang="nl" if lang == "nl" else "en", emit=emit, context=evidence)
 
-    return StreamingResponse(_stream(run, persist), media_type="text/event-stream", headers=_SSE_HEADERS)
+    return StreamingResponse(_stream(run, persist, away=_away(user_id, conversation_id, question)),
+                             media_type="text/event-stream", headers=_SSE_HEADERS)
 
 
 class AnswerIn(BaseModel):
@@ -209,6 +300,8 @@ class AnswerIn(BaseModel):
     proposal_id: str | None = Field(default=None, pattern=r"^pr_[0-9a-f]{32}$")
     keep: bool | None = None
     retry: bool | None = None  # Try again: continue a run the model left unfinished
+    # the question answered (H4): an answer to a closed question is refused, the same answer again is not run twice
+    question_id: str | None = Field(default=None, pattern=r"^q_[0-9a-f]{16}$")
     conversation_id: str | None = Field(default=None, max_length=100)
     lang: str = Field(default="en", pattern="^(en|nl)$")
 
@@ -253,9 +346,10 @@ async def answer(thread_id: str, body: AnswerIn, http_request: Request) -> Strea
         return None
 
     def run(emit: Callable[[dict[str, Any]], None]) -> dict[str, Any]:
-        return agent.resume(user_id, thread_id, reply_value, lang=body.lang, emit=emit)
+        return agent.resume(user_id, thread_id, reply_value, lang=body.lang, emit=emit, question_id=body.question_id)
 
-    return StreamingResponse(_stream(run, persist), media_type="text/event-stream", headers=_SSE_HEADERS)
+    return StreamingResponse(_stream(run, persist, away=_away(user_id, body.conversation_id, said)),
+                             media_type="text/event-stream", headers=_SSE_HEADERS)
 
 
 class JudgeIn(BaseModel):

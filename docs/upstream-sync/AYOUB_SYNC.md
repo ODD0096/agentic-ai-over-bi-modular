@@ -10,8 +10,9 @@ commit.
 | ----------- | -------------------- | ------------ | ------------------------- | -------- | -------------- |
 | 24 Nov 2026 | up to `30bbd7c3`     | up to #43    | `main` (baseline f292574) | 5046     | 2727           |
 | 29 Nov 2026 | `30bbd7c3..0edbcfd9` | #44 – #76    | `sync/ayoub-2026-11-27`   | 127      | 362            |
+| 3 Dec 2026  | `0edbcfd9..952dbfd3` | #78 – #86    | `sync/ayoub-2026-12-03`   | 33       | 75             |
 
-**Next sync starts from `0edbcfd9`** (PR #76, 27 Nov 2026).
+**Next sync starts from `952dbfd3`** (PR #86, 2 Dec 2026).
 
 ## What is left out
 
@@ -32,6 +33,44 @@ The same rule as the original cleanup:
    the base), with CR stripped because this repo is LF (`.gitattributes`) and upstream is not.
 5. Check: `tsc --noEmit` in `frontend/`, ESLint on the touched files, and the touched backend tests in the `ao-dev`
    image.
+
+## 3 Dec 2026: PRs #78 – #86
+
+Branched from `sync/ayoub-2026-11-27` (not yet merged into `main`), so this branch carries both syncs. 17 upstream
+commits; 33 of 108 changed files kept, +1,897 / −155 upstream. Left out: 71 screenshots and 4 `docs/verification`
+write-ups.
+
+- 6 new files copied in, 20 changed files taken as they are upstream (unchanged here since the last sync).
+- 4 frontend files 3-way merged onto the frontend refactor without conflicts: `MessageBubble`, `SidekickSteps`,
+  `work/types.ts`, `lib/useChat.ts`.
+- 3 upstream files were moved by the refactor; their changes are applied at the new place, and the old paths stay
+  one-line re-exports:
+  - `frontend/api/chat.ts` → `core/services/chat/chat.service.ts` (`question_id` on `SidekickReply`)
+  - `frontend/common/AppTopBar.tsx` → `components/layout/AppTopBar.tsx` (the notification bell)
+  - `frontend/components/work/api.ts` → `core/services/browser/work.ts` (the notification calls)
+
+| PR  | Change                                                                                  |
+| --- | --------------------------------------------------------------------------------------- |
+| #78 | Contextual questions with a question id; an answer is applied once and recorded (H4-01) |
+| #79 | The person's own Work decisions in chat, each decided on the Work screen (H4-02)        |
+| #80 | What the person already named is not asked again, enforced in `ask_user` (H4-03)        |
+| #81 | Fix: harness capability lists include `work.decisions.read`                             |
+| #84 | A Chief of Staff run is kept and announced; the notification bell (H5-01)               |
+| #85 | Fix: a run whose listener left is stored even without a notifier                        |
+
+Docs-only upstream PRs (#82, #86) were screenshot evidence; their ledger and functional-doc text came in with the
+other PRs. Upstream PRs #77 (Strategic Planning) and #83 (voice fixes) are still open and are not included.
+
+### Verification (3 Dec 2026)
+
+- Frontend `tsc --noEmit`: clean.
+- ESLint on the 9 touched frontend files: clean.
+- Backend: not run (no Docker or `uv` on this machine). The backend files are taken unchanged from upstream.
+
+### Follow-ups
+
+- Run the touched backend tests (`harness/tests`, `server/chat/tests`) in `ao-dev` with Postgres.
+- Merge `sync/ayoub-2026-11-27` and this branch into `main`.
 
 ## 29 Nov 2026: PRs #44 – #76
 

@@ -88,7 +88,14 @@ export type TeamEvent = AgentPlanEvent | AgentEvent | SubtaskEvent | ToolStepEve
 
 /** What a waiting Sidekick run asks of the person: a question, or a draft to keep or discard. */
 export type SidekickPending =
-	| { kind: 'question'; question: string; choices: string[] }
+	| {
+			kind: 'question';
+			question: string;
+			choices: string[];
+			/** H4: the question's id (an answer names it) and its shape: one choice, several, or a typed answer */
+			question_id?: string;
+			answer_type?: 'choice' | 'multi' | 'text';
+	  }
 	| { kind: 'approval'; proposal_id: string; proposal_kind: string; summary: string }
 	/** the model did not answer in time: the run is kept, Try again continues it from its last step */
 	| { kind: 'retry' };

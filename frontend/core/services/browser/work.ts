@@ -5,6 +5,7 @@
 /* Calls to the Work API (relayed with the caller's identity; the API decides what they may do). */
 
 import type {
+	WorkNotification,
 	AuditEvent,
 	ChatMessage,
 	Context,
@@ -234,6 +235,11 @@ export const workApi = {
 	dossier: (decisionId: string) =>
 		post<Record<string, unknown>>(`/decisions/${decisionId}/dossier-export`),
 	notificationsRead: () => post('/work/notifications/read'),
+	// H5 FF-H5-01: the person's own in-app notifications (the bell), each with where it opens
+	notifications: () =>
+		call<{ notifications: WorkNotification[]; unread: number }>('/work/notifications'),
+	notificationRead: (id: number) => post(`/work/notifications/read${qs({ id })}`),
+	notificationsReadHref: (href: string) => post(`/work/notifications/read${qs({ href })}`),
 	// processes and projects
 	processes: (project_id?: string) =>
 		call<{ processes: ProcessSummary[]; startable: Startable[] }>(

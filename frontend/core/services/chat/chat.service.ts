@@ -13,7 +13,7 @@ import { consumeSseStream, type ChatEventCallbacks, type StreamChatCallbacks } f
 
 /** The person's reply to a waiting Chief of Staff run: an answer to its question, Keep / Discard of its draft, or Try again on one the model left unfinished. */
 export type SidekickReply =
-	| { answer: string }
+	| { answer: string; question_id?: string }
 	| { proposal_id: string; keep: boolean }
 	| { retry: true };
 
